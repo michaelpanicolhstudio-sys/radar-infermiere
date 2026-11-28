@@ -1185,9 +1185,16 @@ _RE_FIRMA_ARTICOLO = re.compile(r"pubblicato\s+il\s+[\d./-]{6,10}\s+(?:alle\s+[\
                                 r"\bredazione\s+(?:online|web)\b|\bgeschrieben\s+von\b", re.I)
 
 
+# Storie di colleghi e siti di notizie per infermieri: nel giro delle 21:59 la pagina Nurse24 non era letta e
+# restavano solo titolo e sommario («ha raccontato la sua scelta al quotidiano trentino il Dolomiti»).
+_RE_RACCONTO = re.compile(r"\blascia(?:to|re)?\s+il\s+(?:posto|lavoro)|\bha\s+raccontato|\bracconta\b|\bla\s+(?:sua\s+)?scelta\s+di\b|"
+                          r"\bla\s+storia\s+di\b|\bintervist|\btestimonianz|\bquotidiano\b|\bnurse24\b|\bnurse\s?times\b", re.I)
+
+
 def e_notizia(titolo: str, url: str, sommario: str = "", testo: str = "") -> bool:
     """Articolo di giornale su infermieri, senza nulla che lo faccia somigliare a un'offerta."""
-    articolo = bool(_RE_SEZIONE_NOTIZIE.search(url or "") or _RE_FIRMA_ARTICOLO.search((testo or "")[:600]))
+    articolo = bool(_RE_SEZIONE_NOTIZIE.search(url or "") or _RE_FIRMA_ARTICOLO.search((testo or "")[:3000])
+                    or _RE_RACCONTO.search(f"{titolo} {sommario} {(testo or '')[:600]}"))
     # In un articolo «libera professione», «partita IVA», «ricerca» nel titolo non bastano: serve un posto vero.
     if (_RE_SEGNALE_FORTE if articolo else _RE_SEGNALE_OFFERTA).search(titolo):
         return False

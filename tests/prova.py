@@ -1325,6 +1325,10 @@ verifica("notizie: articolo firmato con «libera professione» nel titolo",
          estrai.e_notizia("Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
                           "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html",
                           "infermiere partita IVA Trento", _n24), True)
+verifica("notizie: stessa storia con solo titolo e sommario (pagina non letta)",
+         estrai.e_notizia("Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
+                          "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html",
+                          "Oggi ne ha 33 e ha raccontato la sua scelta al quotidiano trentino il Dolomiti: ritmi di lavoro pesanti…", ""), True)
 verifica("notizie: articolo firmato ma con un posto vero nel titolo resta",
          estrai.e_notizia("APSP di Lavis cerca infermieri in libera professione", "https://www.ildolomiti.it/lavoro/apsp-lavis",
                           "", "Pubblicato il 28.11.26 di Redazione. L'APSP cerca due infermieri…"), False)
