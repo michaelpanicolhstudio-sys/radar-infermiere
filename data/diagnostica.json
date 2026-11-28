@@ -1488,9 +1488,7 @@
    "scartati": []
   },
   "Google Alerts 4": {
-   "accettati": [
-    "Infermiere lascia il posto fisso per la libera professione - Nurse24.it"
-   ],
+   "accettati": [],
    "pagine": [
     {
      "candidati": 1,
@@ -1499,7 +1497,26 @@
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
+     "notizia, non un'offerta di lavoro",
+     "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html"
+    ]
+   ],
+   "senza_pdf": [
+    {
+     "link": [
+      [
+       "a",
+       "Codice deontologico delle professioni infermieristiche",
+       "https://www.fnopi.it/norme-e-codici/deontologia/il-codice-deontologico.htm"
+      ]
+     ],
+     "url": "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html"
+    }
+   ]
   },
   "Google Alerts 5": {
    "accettati": [],
@@ -1604,18 +1621,57 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [],
+   "accettati": [
+    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
+    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
+   ],
+   "gia_scartati": [
+    [
+     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
+     "2026-11-25"
+    ],
+    [
+     "Infermiere a Caorle",
+     "fuori regione",
+     "https://www.opibz.it/infermiere-a-caorle/",
+     "2026-11-25"
+    ],
+    [
+     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
+     "2026-11-25"
+    ],
+    [
+     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
+     "2026-11-25"
+    ],
+    [
+     "INPS – Ricerca infermiere/a",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://www.opibz.it/inps-ricerca-infermiere-a/",
+     "2026-11-25"
+    ],
+    [
+     "Avviso – Collegio tecnico – Dirigenza tecnico-assistenziale",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/avviso-collegio-tecnico-dirigenza-tecnico-assistenziale/",
+     "2026-11-25"
+    ]
+   ],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 12188,
-     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
-     "link_in_pagina": [],
-     "titolo": "Un momento, per favore…",
+     "candidati": 20,
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [],
+   "senza_pdf": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1939,7 +1995,7 @@
    "scartati": []
   }
  },
- "richieste": 100,
+ "richieste": 103,
  "strutture": {
   "saltato": "aggiornato il 2026-11-22"
  }
