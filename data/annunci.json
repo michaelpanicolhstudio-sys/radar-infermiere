@@ -3624,6 +3624,76 @@
   "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-assunzioni-a-tempo-determinato/",
   "zona": "Merano"
  },
+ "9fa3011d4f2d": {
+  "affidabilita": "aggregatore",
+  "avvisi": [],
+  "cambi": [],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": "P.IVA o dipendente",
+  "da_pdf": null,
+  "data_novita": "2026-11-28",
+  "datore": null,
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "P.IVA possibile (anche assunzione)",
+    "punti": 24,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 25 min d'auto",
+    "punti": 12,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "ore e turni non indicati",
+    "punti": 5,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "aggregatore o avviso di ricerca",
+    "punti": 3,
+    "voce": "Fonte"
+   }
+  ],
+  "email": null,
+  "estratto": "Libera professione infermiere \"Stanco di vedere i pazienti come numeri\", infermiere lascia il posto fisso Pubblicato il 28.11.26 di Redazione Aggiornato il 28.11.26 é un infermiere di Isera, in Vallagarina, che a 30 anni…",
+  "euro_ora": null,
+  "fonte": "Google Alerts 4",
+  "id": "9fa3011d4f2d",
+  "impronta": "ac4ddc889ff9",
+  "in_tedesco": false,
+  "km": 20,
+  "letto_il": "2026-11-28",
+  "minuti": 25,
+  "novita": "nuovo",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-11-28",
+  "pubblicato": "2026-11-28",
+  "punteggio": 49,
+  "regole": 14,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "segnali_turni": {},
+  "struttura": "Ospedale o azienda sanitaria",
+  "tipo_fonte": "rss",
+  "titolo": "Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
+  "turni": null,
+  "ultimo_visto": "2026-11-28",
+  "url": "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html",
+  "zona": "Trento"
+ },
  "a5f3215e3880": {
   "affidabilita": "aggregatore",
   "avvisi": [
