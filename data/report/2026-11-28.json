@@ -1,11 +1,29 @@
 {
- "aggiornati": [],
+ "aggiornati": [
+  {
+   "cambi": [
+    "contratto: P.IVA o dipendente → P.IVA / libera professione"
+   ],
+   "compenso": null,
+   "contratto": "P.IVA / libera professione",
+   "datore": null,
+   "id": "9fa3011d4f2d",
+   "minuti": null,
+   "piva": true,
+   "provincia": null,
+   "punteggio": 48,
+   "scadenza": null,
+   "titolo": "Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
+   "url": "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html",
+   "zona": null
+  }
+ ],
  "attivi": 32,
  "attivi_piva": 10,
  "data": "2026-11-28",
- "fonti_lette": 36,
+ "fonti_lette": 35,
  "fonti_totali": 36,
- "giri": 4,
+ "giri": 5,
  "nuovi": [
   {
    "cambi": [],
@@ -23,7 +41,9 @@
    "zona": "Trento"
   }
  ],
- "problemi": [],
+ "problemi": [
+  "OPI Bolzano – offerte di lavoro: pagina di controllo anti-robot al posto dell'elenco (passeggero): annunci tenuti dall'ultima lettura buona"
+ ],
  "scadenze7": [
   {
    "cambi": [
