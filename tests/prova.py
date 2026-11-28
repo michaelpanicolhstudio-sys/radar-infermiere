@@ -1310,5 +1310,11 @@ verifica("incontro: gennaio scritto a dicembre è dell'anno dopo",
          (posta.trova_incontro("Possiamo fare il colloquio il 12 gennaio alle 10?", date(2026, 12, 20)) or {}).get("data"), "2027-01-12")
 verifica("incontro: «3 dicembre» lontano dal colloquio e numeri civici non confondono",
          (posta.trova_incontro("Colloquio domani alle 9 in via 3 Novembre 12", _s) or {}).get("data"), "2026-11-29")
+# 28/11 sera: Molino ha mandato i turni con le sigle («N: 21.00-6.10») e la lettura diceva solo «mattina» (da «al
+# mattino»): un orario che passa la mezzanotte è una notte.
+verifica("risposte: un turno 21-6 è una notte",
+         "notte" in (invio.leggi_esito("I turni sono questi:\nSO: 6-11\nM: 6-13.30\nP:13.30-19.30\nSP:16.00-21.10\nN: 21.00-6.10\n")["turni"] or ""), True)
+verifica("risposte: un orario d'ufficio non è una notte",
+         invio.leggi_esito("Gli uffici sono aperti 8.30-12.30 e 14-17.")["turni"], None)
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

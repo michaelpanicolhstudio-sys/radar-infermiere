@@ -271,6 +271,10 @@ def leggi_esito(testo: str) -> dict:
                          (r"fine\s+settimana|weekend|wochenende|festiv", "fine settimana"), (r"\b12\s*ore|12-?stunden", "turni da 12 ore")):
             if re.search(rx, testo, re.I):
                 parole.append(nome)
+        # Un orario che passa la mezzanotte («N: 21.00-6.10», Molino 27/11) è una notte, anche senza la parola.
+        if "notte" not in parole and any(19 <= int(a) <= 23 and 4 <= int(b) <= 8 for a, b in re.findall(
+                r"(?<![\d.,:/])(\d{1,2})(?:[.:]\d{2})?\s*[-–]\s*(\d{1,2})(?:[.:]\d{2})?(?![\d.,:/]*\d)", testo)):
+            parole.append("notte")
         ore = re.search(r"(\d{1,2})\s*(?:ore|stunden)\s*(?:settimanal|a\s+settimana|pro\s+woche|wöchentlich)", testo, re.I)
         if ore:
             parole.append(f"{ore.group(1)} ore a settimana")
