@@ -1295,5 +1295,20 @@ verifica("elenco: una pagina di controllo anti-robot è un problema passeggero, 
 verifica("elenco: una pagina vera senza link resta «sito cambiato»",
          motore.raccogli_fonte(_f_bl, ReteFinta({_f_bl["url"]: "<html><head><title>Offerte di lavoro</title></head><body><p>Nessuna offerta</p></body></html>"}),
                                CFG, COMUNI, OGGI, {}, {"massimo_candidati": 20}, {})["errore"], None)
+# 28/11 sera: Molino ha proposto «3 dicembre al mattino» (mese a parole, senza anno) e la conferma potrebbe dire
+# «il colloquio il 3 dicembre alle 9»: non si leggeva. Peggio: «venerdì 11 dicembre» dava venerdì 4/12, perché il
+# giorno della settimana vinceva sulla data scritta: appuntamento sbagliato in app, calendario ed email.
+_s = date(2026, 11, 28)
+verifica("incontro: giorno e mese a parole senza anno",
+         {k: v for k, v in (posta.trova_incontro("Le confermo il colloquio il 3 dicembre alle 9.", _s) or {}).items() if k != "frase"},
+         {"data": "2026-12-03", "ora": "09:00"})
+verifica("incontro: la data scritta vince sul giorno della settimana",
+         (posta.trova_incontro("Ci vediamo venerdì 11 dicembre alle 10 per il colloquio", _s) or {}).get("data"), "2026-12-11")
+verifica("incontro: data in tedesco senza anno",
+         (posta.trova_incontro("Gerne zum Gespräch am 3. Dezember um 9 Uhr", _s) or {}).get("data"), "2026-12-03")
+verifica("incontro: gennaio scritto a dicembre è dell'anno dopo",
+         (posta.trova_incontro("Possiamo fare il colloquio il 12 gennaio alle 10?", date(2026, 12, 20)) or {}).get("data"), "2027-01-12")
+verifica("incontro: «3 dicembre» lontano dal colloquio e numeri civici non confondono",
+         (posta.trova_incontro("Colloquio domani alle 9 in via 3 Novembre 12", _s) or {}).get("data"), "2026-11-29")
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

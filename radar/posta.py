@@ -36,6 +36,9 @@ _GIORNI_SETT = ["luned", "marted", "mercoled", "gioved", "venerd", "sabat", "dom
 RE_GIORNO_RELATIVO = re.compile(r"\b(?:(dopodomani)|(domani)|(oggi|in\s+giornata|stamattina|stamani|stasera|questo\s+pomeriggio|heute)|"
                                 r"(luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*)\b", re.I)
 RE_GIORNO_MESE = re.compile(r"(?<![\d/.])(\d{1,2})/(\d{1,2})(?![\d/])")
+# «il 3 dicembre», «am 3. Dezember» senza anno (Molino 27/11); non «via 3 Novembre» né il «mai» italiano.
+RE_GIORNO_MESE_PAROLE = re.compile(r"(?<![\d/.])(?<!via\s)(?<!viale\s)(?<!piazza\s)(?<!corso\s)(?<!largo\s)(\d{1,2})(?:\s*°|\.)?\s*("
+                                   + "|".join(m for m in estrai.MESI if m != "mai") + r"|(?<=\.)\s*mai|(?<=\.\s)mai)\b(?!\s+\d{4})", re.I)
 RE_ORA = re.compile(r"(?:ore|alle|um|h\.?)\s*(\d{1,2})(?:[:.,](\d{2}))?|\b(\d{1,2})[:.](\d{2})\s*(?:uhr)?", re.I)
 
 
@@ -112,10 +115,13 @@ def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | N
     d = estrai.RE_DATA.search(finestra)
     if d:
         return estrai._data_da_match(d), d
-    d = RE_GIORNO_MESE.search(finestra)
+    # La data scritta vince sul giorno della settimana: «venerdì 11 dicembre» dava venerdì 4/12 (28/11).
+    candidati = [x for x in (RE_GIORNO_MESE.search(finestra), RE_GIORNO_MESE_PAROLE.search(finestra)) if x]
+    d = min(candidati, key=lambda x: x.start()) if candidati else None
     if d:
+        mese = int(d.group(2)) if d.re is RE_GIORNO_MESE else estrai.MESI[d.group(2).strip().lower()]
         try:
-            g = date(oggi.year, int(d.group(2)), int(d.group(1)))
+            g = date(oggi.year, mese, int(d.group(1)))
             if g < oggi - timedelta(days=30):
                 g = date(oggi.year + 1, g.month, g.day)
             return g, d
