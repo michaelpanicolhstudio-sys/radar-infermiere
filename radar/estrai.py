@@ -1179,16 +1179,23 @@ _RE_SEGNALE_FORTE = re.compile(
     r"offert[ae]\s+di\s+lavoro|posizion[ei]\s+apert|stellenangebot|wir\s+suchen|gesucht|\bcerc(?:a|ano|hiamo)\s+(?:\d+\s+)?infermier", re.I)
 
 
+# 28/11 Nurse24 «Infermiere lascia il posto fisso per la libera professione»: la firma dell'articolo
+# («Pubblicato il 28.11.26 di Redazione») dice che è un giornale anche fuori da /cronaca/.
+_RE_FIRMA_ARTICOLO = re.compile(r"pubblicato\s+il\s+[\d./-]{6,10}\s+(?:alle\s+[\d.:]+\s+)?di\s+\w|\bdi\s+redazione\b|"
+                                r"\bredazione\s+(?:online|web)\b|\bgeschrieben\s+von\b", re.I)
+
+
 def e_notizia(titolo: str, url: str, sommario: str = "", testo: str = "") -> bool:
     """Articolo di giornale su infermieri, senza nulla che lo faccia somigliare a un'offerta."""
-    if _RE_SEGNALE_OFFERTA.search(titolo):
+    articolo = bool(_RE_SEZIONE_NOTIZIE.search(url or "") or _RE_FIRMA_ARTICOLO.search((testo or "")[:600]))
+    # In un articolo «libera professione», «partita IVA», «ricerca» nel titolo non bastano: serve un posto vero.
+    if (_RE_SEGNALE_FORTE if articolo else _RE_SEGNALE_OFFERTA).search(titolo):
         return False
     if _RE_TITOLO_POLITICA.search(titolo) or _RE_SINDACATI.search(f"{sommario} {(testo or '')[:400]}"):
         return True
-    sezione_notizie = bool(_RE_SEZIONE_NOTIZIE.search(url or ""))
-    if (_RE_SEGNALE_FORTE if sezione_notizie else _RE_SEGNALE_OFFERTA).search(sommario):
+    if (_RE_SEGNALE_FORTE if articolo else _RE_SEGNALE_OFFERTA).search(sommario):
         return False
-    return bool(_RE_TITOLO_NOTIZIA.search(titolo) or _RE_SEZIONE_NOTIZIE.search(url or ""))
+    return bool(_RE_TITOLO_NOTIZIA.search(titolo) or articolo)
 
 
 def frammento(testo: str, parole: list[str], lunghezza: int = 220) -> str:

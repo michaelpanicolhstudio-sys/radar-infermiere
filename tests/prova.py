@@ -1316,5 +1316,19 @@ verifica("risposte: un turno 21-6 è una notte",
          "notte" in (invio.leggi_esito("I turni sono questi:\nSO: 6-11\nM: 6-13.30\nP:13.30-19.30\nSP:16.00-21.10\nN: 21.00-6.10\n")["turni"] or ""), True)
 verifica("risposte: un orario d'ufficio non è una notte",
          invio.leggi_esito("Gli uffici sono aperti 8.30-12.30 e 14-17.")["turni"], None)
+# 28/11 sera, giro di prova delle 21:52: novità «Infermiere lascia il posto fisso per la libera professione - Nurse24.it»
+# (Google Alerts 4), la stessa storia del Dolomiti del 27/11. «Libera professione» nel titolo bastava a salvarla;
+# la firma «Pubblicato il 28.11.26 di Redazione» dice che è un articolo.
+_n24 = ('Libera professione infermiere "Stanco di vedere i pazienti come numeri", infermiere lascia il posto fisso '
+        'Pubblicato il 28.11.26 di Redazione Aggiornato il 28.11.26 é un infermiere di Isera, in Vallagarina, che a 30 anni…')
+verifica("notizie: articolo firmato con «libera professione» nel titolo",
+         estrai.e_notizia("Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
+                          "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html",
+                          "infermiere partita IVA Trento", _n24), True)
+verifica("notizie: articolo firmato ma con un posto vero nel titolo resta",
+         estrai.e_notizia("APSP di Lavis cerca infermieri in libera professione", "https://www.ildolomiti.it/lavoro/apsp-lavis",
+                          "", "Pubblicato il 28.11.26 di Redazione. L'APSP cerca due infermieri…"), False)
+verifica("notizie: annuncio senza firma con «libera professione» resta",
+         estrai.e_notizia("Infermiere in libera professione - Trento", "https://www.bakeca.it/annuncio/infermiere", "", "Cerchiamo infermiere…"), False)
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
