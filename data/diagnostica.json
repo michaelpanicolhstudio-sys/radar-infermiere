@@ -1481,18 +1481,10 @@
   },
   "Google Alerts 4": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
-     "notizia, non un'offerta di lavoro",
-     "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html",
-     "2026-11-28"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1270,
+     "candidati": 0,
+     "caratteri": 414,
      "titolo_feed": "Google Alert - infermiere Trento OR Trentino lavoro",
      "url": "feed"
     }
@@ -1976,7 +1968,7 @@
    "scartati": []
   }
  },
- "richieste": 118,
+ "richieste": 117,
  "strutture": {
   "saltato": "aggiornato il 2026-11-29"
  }
