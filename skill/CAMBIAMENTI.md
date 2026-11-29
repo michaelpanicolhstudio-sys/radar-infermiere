@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-11-29 (sera) — «Inviare lettere»: niente indirizzi dell'informativa privacy, e la PEC delle domande non è un recapito per informazioni (si indica quello del bando). «Report»: il monte ore complessivo di un avviso si riporta com'è scritto, senza dedurre turni.
 - 2026-11-29 — «Inviare lettere»: prima di proporre una lettera controllare che l'indirizzo sia dell'ufficio del bando o del personale, mai urp@ o il responsabile privacy.
 - 2026-11-28 (sera, 2) — «Report»: anche le storie di colleghi sui siti per infermieri (Nurse24) non sono offerte, pure con «libera professione» nel titolo.
 - 2026-11-28 (sera) — «App e stato»: una data scritta (anche «3 dicembre» senza anno) vince sul giorno della settimana negli appuntamenti. «Controllare le risposte»: un orario che passa la mezzanotte è una notte.
