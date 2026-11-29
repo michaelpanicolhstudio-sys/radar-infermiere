@@ -124,6 +124,7 @@ _ATTRIBUTI_LINK = ("href", "src", "data", "data-src", "data-pdf", "data-pdf-url"
 _POSTA_PRIVATA = re.compile(
     r"@(?:gmail|googlemail|libero|hotmail|yahoo|outlook|live|virgilio|alice|tiscali|icloud|me|tim|email|"
     r"fastwebnet|gmx|web|rolmail|msn|inwind|iol|aruba|protonmail|proton)\.", re.I)
+_RE_GENERICO = re.compile(r"urp@", re.I)  # sportello per il pubblico, non chi segue il bando
 _RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -317,8 +318,10 @@ def trova_email(testo: str, escludi_domini: set[str] | None = None) -> dict:
             continue
         if re.search(r"pec|legalmail|postacert|cert\.", dominio):
             pec = pec or indirizzo
-        else:
-            posta = posta or indirizzo
+        elif not posta or (_RE_GENERICO.match(posta) and not _RE_GENERICO.match(indirizzo)):
+            # 29/11 ASUIT SLP 17/26: urp@ (Ufficio relazioni con il pubblico) sta nell'intestazione dei PDF;
+            # se il testo cita anche l'ufficio del bando (incarichilp@, concorsi@…) si scrive a quello.
+            posta = indirizzo
     return {"email": posta, "pec": pec}
 
 

@@ -1334,5 +1334,12 @@ verifica("notizie: articolo firmato ma con un posto vero nel titolo resta",
                           "", "Pubblicato il 28.11.26 di Redazione. L'APSP cerca due infermieri…"), False)
 verifica("notizie: annuncio senza firma con «libera professione» resta",
          estrai.e_notizia("Infermiere in libera professione - Trento", "https://www.bakeca.it/annuncio/infermiere", "", "Cerchiamo infermiere…"), False)
+# 29/11: ASUIT SLP 17/26 (Cles, la migliore) proponeva la lettera a urp@asuit.tn.it, l'Ufficio relazioni con il pubblico
+# dell'intestazione del PDF, mentre l'ufficio degli incarichi è un altro (SLP 15/26: incarichilp@asuit.tn.it).
+verifica("email: l'URP dell'intestazione cede all'ufficio del bando",
+         estrai.trova_email("Ufficio Relazioni con il Pubblico urp@asuit.tn.it PEC asuit@pec.asuit.tn.it … "
+                            "Per informazioni: incarichilp@asuit.tn.it"), {"email": "incarichilp@asuit.tn.it", "pec": "asuit@pec.asuit.tn.it"})
+verifica("email: l'URP resta se è l'unico indirizzo",
+         estrai.trova_email("Per informazioni: urp@asuit.tn.it"), {"email": "urp@asuit.tn.it", "pec": None})
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
