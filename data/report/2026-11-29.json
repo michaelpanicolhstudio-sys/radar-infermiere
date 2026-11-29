@@ -5,7 +5,7 @@
  "data": "2026-11-29",
  "fonti_lette": 36,
  "fonti_totali": 36,
- "giri": 4,
+ "giri": 5,
  "nuovi": [],
  "problemi": [],
  "scadenze7": [
@@ -59,9 +59,7 @@
  ],
  "top5": [
   {
-   "cambi": [
-    "ore e turni: n.d. → 1296 h in totale (14/12/2026–31/03/2027), fascia 8–20"
-   ],
+   "cambi": [],
    "compenso": "40 €/h",
    "contratto": "P.IVA / libera professione",
    "datore": "ASUIT (Trentino)",
