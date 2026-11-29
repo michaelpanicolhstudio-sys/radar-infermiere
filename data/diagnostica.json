@@ -1,5 +1,5 @@
 {
- "data": "2026-11-28",
+ "data": "2026-11-29",
  "esplora": [
   {
    "caratteri": 3291,
@@ -1105,6 +1105,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 4,
+   "candidati": 4,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1349,18 +1404,10 @@
   },
   "Google Alerts 11": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "“Non voglio più ridurre i pazienti a numeri”. La scelta di Giuliano Zandonai, infermiere che ...",
-     "notizia, non un'offerta di lavoro",
-     "https://www.ildolomiti.it/cronaca/2026/non-voglio-piu-ridurre-i-pazienti-a-numeri-la-scelta-di-giuliano-zandonai-infermiere-che-ha-lasciato-il-posto-fisso-in-ospedale-non-tornerei-nemmeno-per-mille-euro-in-piu",
-     "2026-11-28"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1410,
+     "candidati": 0,
+     "caratteri": 436,
      "titolo_feed": "Google Alert - infermiere \"assistenza domiciliare\" OR ADI Trento OR Bolzano",
      "url": "feed"
     }
@@ -1489,6 +1536,14 @@
   },
   "Google Alerts 4": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
+     "notizia, non un'offerta di lavoro",
+     "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html",
+     "2026-11-28"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1497,26 +1552,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Infermiere lascia il posto fisso per la libera professione - Nurse24.it",
-     "notizia, non un'offerta di lavoro",
-     "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html"
-    ]
-   ],
-   "senza_pdf": [
-    {
-     "link": [
-      [
-       "a",
-       "Codice deontologico delle professioni infermieristiche",
-       "https://www.fnopi.it/norme-e-codici/deontologia/il-codice-deontologico.htm"
-      ]
-     ],
-     "url": "https://www.nurse24.it/libera-professione/infermiere-lascia-posto-fisso-libera-professione-domicili.html"
-    }
-   ]
+   "scartati": []
   },
   "Google Alerts 5": {
    "accettati": [],
@@ -1621,57 +1657,18 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [
-    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
-    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
-   ],
-   "gia_scartati": [
-    [
-     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
-     "2026-11-25"
-    ],
-    [
-     "Infermiere a Caorle",
-     "fuori regione",
-     "https://www.opibz.it/infermiere-a-caorle/",
-     "2026-11-25"
-    ],
-    [
-     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
-     "2026-11-25"
-    ],
-    [
-     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
-     "2026-11-25"
-    ],
-    [
-     "INPS – Ricerca infermiere/a",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://www.opibz.it/inps-ricerca-infermiere-a/",
-     "2026-11-25"
-    ],
-    [
-     "Avviso – Collegio tecnico – Dirigenza tecnico-assistenziale",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/avviso-collegio-tecnico-dirigenza-tecnico-assistenziale/",
-     "2026-11-25"
-    ]
-   ],
+   "accettati": [],
    "pagine": [
     {
-     "candidati": 20,
+     "candidati": 0,
+     "caratteri": 12148,
+     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
+     "link_in_pagina": [],
+     "titolo": "Un momento, per favore…",
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [],
-   "senza_pdf": []
+   "scartati": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1995,8 +1992,50 @@
    "scartati": []
   }
  },
- "richieste": 103,
+ "richieste": 98,
  "strutture": {
-  "saltato": "aggiornato il 2026-11-22"
+  "ipa": {
+   "colonne": [
+    "_id",
+    "Codice_IPA",
+    "Denominazione_ente",
+    "Codice_fiscale_ente",
+    "Tipologia",
+    "Codice_Categoria",
+    "Codice_natura",
+    "Codice_ateco",
+    "Ente_in_liquidazione",
+    "Codice_MIUR",
+    "Codice_ISTAT",
+    "Acronimo",
+    "Nome_responsabile",
+    "Cognome_responsabile",
+    "Titolo_responsabile",
+    "Codice_comune_ISTAT",
+    "Codice_catastale_comune",
+    "CAP",
+    "Indirizzo",
+    "Mail1",
+    "Tipo_Mail1",
+    "Mail2",
+    "Tipo_Mail2",
+    "Mail3",
+    "Tipo_Mail3",
+    "Mail4",
+    "Tipo_Mail4",
+    "Mail5",
+    "Tipo_Mail5",
+    "Sito_istituzionale",
+    "Url_facebook",
+    "Url_linkedin",
+    "Url_twitter",
+    "Url_youtube",
+    "Data_aggiornamento"
+   ],
+   "righe": 23781,
+   "trovate": 66
+  },
+  "istat": "282 comuni",
+  "siti_controllati": 1
  }
 }
