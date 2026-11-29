@@ -45,6 +45,7 @@ Prima di tutto: «preparami / prepariamo» NON è «invia». Prepara la lettera,
 - Dopo il push controlla il registro: in data/contatti.json gli invii di oggi devono essere solo quelli autorizzati.
 - Se qualcosa è andato storto, dillo subito a Michael in parole semplici (cosa, conseguenze, cosa hai controllato).
 - Lettera breve: chiede solo se collaborano con partite IVA e se hanno bisogno; la distanza compare solo fino a 50 minuti.
+- Prima di proporre una lettera controlla l'indirizzo: va all'ufficio che segue il bando o il personale, non a urp@ (sportello per il pubblico) né al responsabile privacy (dpo@, rpd@, …protezionedati…). Se l'avviso dà solo urp@, dillo a Michael e indica l'ufficio giusto solo se è scritto in una fonte (es. ASUIT incarichi LP: incarichilp@asuit.tn.it, dalla pagina dell'SLP 15/26).
 
 ## Controllare le risposte
 - `git pull`, poi leggi TUTTO data/contatti.json: per ogni struttura `risposte` (da, data, oggetto, testo, mid) e `mie_risposte`. Non dire mai «non c'è niente» senza averlo letto tutto.
