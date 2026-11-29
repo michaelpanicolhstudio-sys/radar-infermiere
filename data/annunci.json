@@ -394,7 +394,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 7,
+   "v": 8,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-11-13",
@@ -580,7 +580,7 @@
     "notti": true
    },
    "turni": "3 turni (anche notti)",
-   "v": 7,
+   "v": 8,
    "zona": "Meltina"
   },
   "data_novita": "2026-11-13",
@@ -1047,7 +1047,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 7,
+   "v": 8,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-11-13",
@@ -1232,7 +1232,7 @@
     "weekend": true
    },
    "turni": "notti, weekend/festivi",
-   "v": 7,
+   "v": 8,
    "zona": "Rovereto"
   },
   "data_novita": null,
@@ -2399,7 +2399,7 @@
    "cita_tedesco": false,
    "compenso": "40 €/h",
    "contratto": "P.IVA / libera professione",
-   "email": "responsabileprotezionedati@asuit.tn.it",
+   "email": "urp@asuit.tn.it",
    "estratto": "…NTO DI INCARICHI LIBERO PROFESSIONALI A INFERMIERI DA DESTINARE AL PERCORSO DI FAST TRACK ORTOPEDICO-TRAUMATOLOGICO PRESSO L’OSPEDALE DI CLES DURANTE LA STAGIONE INVERNALE 2026/2027. In esecuzione della deliberazione del…",
    "euro_ora": 40.0,
    "infermiere": true,
@@ -2410,7 +2410,7 @@
    "scadenza_frase": "di partecipazione scade il giorno 7 dicembre 2026 ad ore 23.5",
    "segnali_turni": {},
    "turni": null,
-   "v": 7,
+   "v": 8,
    "zona": "Cles"
   },
   "data_novita": "2026-11-23",
@@ -2447,7 +2447,7 @@
     "voce": "Fonte"
    }
   ],
-  "email": "responsabileprotezionedati@asuit.tn.it",
+  "email": "urp@asuit.tn.it",
   "estratto": "…NTO DI INCARICHI LIBERO PROFESSIONALI A INFERMIERI DA DESTINARE AL PERCORSO DI FAST TRACK ORTOPEDICO-TRAUMATOLOGICO PRESSO L’OSPEDALE DI CLES DURANTE LA STAGIONE INVERNALE 2026/2027. Bando Nuovo Borsa di studio o incaric…",
   "euro_ora": 40.0,
   "fonte": "ASUIT – bandi e concorsi",
@@ -2914,7 +2914,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 7,
+   "v": 8,
    "zona": "Parcines"
   },
   "data_novita": "2026-11-25",
@@ -3012,7 +3012,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 7,
+   "v": 8,
    "zona": "Primiero San Martino di Castrozza"
   },
   "data_novita": "2026-11-13",
@@ -3359,7 +3359,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 7,
+   "v": 8,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-11-13",
@@ -4034,7 +4034,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 7,
+   "v": 8,
    "zona": "Trento"
   },
   "data_novita": "2026-11-15",
@@ -4205,7 +4205,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 7,
+   "v": 8,
    "zona": "Rovereto"
   },
   "data_novita": "2026-11-23",
@@ -5560,7 +5560,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 7,
+   "v": 8,
    "zona": "Cavalese"
   },
   "data_novita": "2026-11-13",
