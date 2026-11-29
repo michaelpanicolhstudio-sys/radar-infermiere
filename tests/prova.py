@@ -1341,5 +1341,11 @@ verifica("email: l'URP dell'intestazione cede all'ufficio del bando",
                             "Per informazioni: incarichilp@asuit.tn.it"), {"email": "incarichilp@asuit.tn.it", "pec": "asuit@pec.asuit.tn.it"})
 verifica("email: l'URP resta se è l'unico indirizzo",
          estrai.trova_email("Per informazioni: urp@asuit.tn.it"), {"email": "urp@asuit.tn.it", "pec": None})
+# 29/11 giro di prova: nel PDF SLP 17/26 dopo urp@ c'è solo il responsabile della protezione dei dati (informativa privacy).
+verifica("email: il responsabile privacy non è mai il contatto",
+         estrai.trova_email("urp@asuit.tn.it … Il Responsabile della protezione dei dati: responsabileprotezionedati@asuit.tn.it; dpo@apsp-x.it"),
+         {"email": "urp@asuit.tn.it", "pec": None})
+verifica("email: solo il responsabile privacy = nessun contatto",
+         estrai.trova_email("RPD: rpd@ente.it, privacy@ente.it"), {"email": None, "pec": None})
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

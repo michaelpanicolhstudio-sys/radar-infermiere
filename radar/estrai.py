@@ -125,6 +125,8 @@ _POSTA_PRIVATA = re.compile(
     r"@(?:gmail|googlemail|libero|hotmail|yahoo|outlook|live|virgilio|alice|tiscali|icloud|me|tim|email|"
     r"fastwebnet|gmx|web|rolmail|msn|inwind|iol|aruba|protonmail|proton)\.", re.I)
 _RE_GENERICO = re.compile(r"urp@", re.I)  # sportello per il pubblico, non chi segue il bando
+# Responsabile della protezione dei dati (informativa privacy in fondo ai bandi): mai il contatto per un lavoro (29/11).
+_RE_PRIVACY = re.compile(r"^(?:responsabile)?(?:protezione)?dati@|^(?:dpo|rpd|privacy|gdpr)[\w.-]*@|protezionedati|dataprotection|datenschutz", re.I)
 _RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -314,7 +316,7 @@ def trova_email(testo: str, escludi_domini: set[str] | None = None) -> dict:
         # con una sola lettera, o che è l'inizio di un altro indirizzo trovato, è un pezzo, non un indirizzo.
         if len(dominio.rsplit(".", 1)[-1]) < 2 or any(t != indirizzo and t.startswith(indirizzo) for t in trovati):
             continue
-        if _POSTA_PRIVATA.search(indirizzo) or any(dominio == d or dominio.endswith("." + d) for d in escludi):
+        if _POSTA_PRIVATA.search(indirizzo) or _RE_PRIVACY.search(indirizzo) or any(dominio == d or dominio.endswith("." + d) for d in escludi):
             continue
         if re.search(r"pec|legalmail|postacert|cert\.", dominio):
             pec = pec or indirizzo
