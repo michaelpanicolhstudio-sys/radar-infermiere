@@ -509,6 +509,9 @@ def aggiorna_memoria(memoria: dict, trovati: list[dict], fonti_lette: set[str], 
         # Se sono cambiate le regole di lettura, le differenze vengono dal Radar, non dall'annuncio:
         # non sono novità per Michael. Fa eccezione la scadenza (una proroga non va persa).
         regole_cambiate = vecchio.get("regole") != a.get("regole")
+        # Lo stesso vale per i PDF riletti con regole nuove (29/11 sera: VERSIONE_PDF 9, ASUIT SLP 17/26 «aggiornato»).
+        v_prima, v_ora = ((x.get("da_pdf") or {}).get("v") for x in (vecchio, a))
+        regole_cambiate = regole_cambiate or (v_prima is not None and v_ora is not None and v_prima != v_ora)
         if vecchio.get("impronta") != a["impronta"]:
             for campo in CAMPI_CONFRONTO:
                 if regole_cambiate and campo != "scadenza":

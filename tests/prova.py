@@ -1372,5 +1372,18 @@ _t, _s = estrai.estrai_turni("Il fabbisogno complessivo individuato corrisponde 
 verifica("turni: monte ore complessivo del bando, periodo e fascia oraria", _t, "1296 h in totale (14/12/2026–31/03/2027), fascia 8–20")
 verifica("turni: il monte ore complessivo non abbassa il punteggio", punteggio._turni(_s, _t)[0] >= 0.33, True)
 verifica("turni: «ore totali» senza numero plausibile non conta", estrai.estrai_turni("per un totale di 3 ore totali di formazione")[0], None)
+# 29/11 sera: con VERSIONE_PDF 9 (stesse regole delle pagine) ASUIT SLP 17/26 è finito tra gli «aggiornati»
+# («ore e turni: n.d. → 1296 h in totale…»): la differenza veniva dal Radar che rilegge il PDF, non dal bando.
+_vp = {"id": "vp", "titolo": "Avviso SLP", "regole": motore.VERSIONE_REGOLE, "impronta": "a", "scadenza": "2026-12-07",
+       "turni": None, "da_pdf": {"v": motore.VERSIONE_PDF - 1}, "novita": "nuovo", "data_novita": "2026-11-23",
+       "primo_visto": "2026-11-23", "punteggio": 80}
+_np = dict(_vp, turni="1296 h in totale", impronta="b", da_pdf={"v": motore.VERSIONE_PDF})
+verifica("PDF riletto con regole nuove: i dati in più non sono un aggiornamento",
+         len(motore.aggiorna_memoria({"vp": dict(_vp)}, [dict(_np)], set(), set(), set(), OGGI, CFG)["aggiornati"]), 0)
+verifica("PDF riletto con regole nuove: una proroga resta una novità",
+         [x["cambi"] for x in motore.aggiorna_memoria({"vp": dict(_vp)}, [dict(_np, scadenza="2026-12-14")], set(), set(), set(), OGGI, CFG)["aggiornati"]],
+         [["scadenza: 2026-12-07 → 2026-12-14"]])
+verifica("stesso PDF, stessa versione: un turno cambiato è un aggiornamento",
+         len(motore.aggiorna_memoria({"vp": dict(_vp, da_pdf={"v": motore.VERSIONE_PDF})}, [dict(_np)], set(), set(), set(), OGGI, CFG)["aggiornati"]), 1)
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

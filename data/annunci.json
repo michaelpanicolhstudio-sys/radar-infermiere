@@ -2390,9 +2390,7 @@
   "avvisi": [
    "Dal PDF allegato: scadenza, compenso"
   ],
-  "cambi": [
-   "ore e turni: n.d. → 1296 h in totale (14/12/2026–31/03/2027), fascia 8–20"
-  ],
+  "cambi": [],
   "cita_tedesco": false,
   "compenso": "40 €/h",
   "contratto": "P.IVA / libera professione",
@@ -2417,7 +2415,7 @@
    "v": 9,
    "zona": "Cles"
   },
-  "data_novita": "2026-11-29",
+  "data_novita": "2026-11-23",
   "datore": "ASUIT (Trentino)",
   "dettaglio_punteggio": [
    {
@@ -2461,16 +2459,11 @@
   "km": 22,
   "letto_il": "2026-11-29",
   "minuti": 28,
-  "novita": "aggiornato",
+  "novita": "nuovo",
   "pdf_letti": [
    "https://www.asuit.tn.it/system/files/paragrafi/documenti/55130/p_allegati/65900/SLP%2017%2026%20%20Avviso.pdf"
   ],
   "pec": "asuit@pec.asuit.tn.it",
-  "prima_del_cambio": {
-   "cambi": [],
-   "data_novita": "2026-11-23",
-   "novita": "nuovo"
-  },
   "primo_visto": "2026-11-23",
   "pubblicato": null,
   "punteggio": 82,
