@@ -66,7 +66,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Pitsch cerca personale",
   "turni": null,
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/fondazione-pitsch-cerca-personale/",
   "zona": "Merano"
  },
@@ -394,7 +394,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 7,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-11-13",
@@ -548,7 +548,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a per emodialisi domiciliare",
   "turni": "3 h al giorno, 5–6 giorni a settimana",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/cercasi-infermiere-a-per-emodialisi-domiciliare-bolzano/",
   "zona": "Bolzano"
  },
@@ -580,7 +580,7 @@
     "notti": true
    },
    "turni": "3 turni (anche notti)",
-   "v": 6,
+   "v": 7,
    "zona": "Meltina"
   },
   "data_novita": "2026-11-13",
@@ -1047,7 +1047,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 7,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-11-13",
@@ -1190,7 +1190,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Study nurse @Bolzano @Istituto per la Medicina di Emergenza in Montagna – Eurac Research",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/study-nurse-bolzano-istituto-per-la-medicina-di-emergenza-in-montagna-eurac-research/",
   "zona": "Bolzano"
  },
@@ -1232,7 +1232,7 @@
     "weekend": true
    },
    "turni": "notti, weekend/festivi",
-   "v": 6,
+   "v": 7,
    "zona": "Rovereto"
   },
   "data_novita": null,
@@ -1506,7 +1506,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a a tempo pieno o part time",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/infermiere-a-a-tempo-pieno-o-part-time-luglio24/",
   "zona": "Caldaro"
  },
@@ -1676,7 +1676,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Casa di Riposo Heinrich von Rottenburg Caldaro",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-caldaro/",
   "zona": "Caldaro"
  },
@@ -2103,7 +2103,7 @@
   "impronta": "0055773b95c9",
   "in_tedesco": false,
   "km": 105,
-  "letto_il": "2026-11-28",
+  "letto_il": "2026-11-29",
   "minuti": 90,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -2119,7 +2119,7 @@
   "tipo_fonte": "elenco",
   "titolo": "La casa di riposo di Silandro cerca nuovi collaboratori/trici",
   "turni": null,
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/la-casa-di-riposo-di-silandro-cerca-nuovi-collaboratori-trici/",
   "zona": "Silandro"
  },
@@ -2399,7 +2399,7 @@
    "cita_tedesco": false,
    "compenso": "40 €/h",
    "contratto": "P.IVA / libera professione",
-   "email": "urp@asuit.tn.it",
+   "email": "responsabileprotezionedati@asuit.tn.it",
    "estratto": "…NTO DI INCARICHI LIBERO PROFESSIONALI A INFERMIERI DA DESTINARE AL PERCORSO DI FAST TRACK ORTOPEDICO-TRAUMATOLOGICO PRESSO L’OSPEDALE DI CLES DURANTE LA STAGIONE INVERNALE 2026/2027. In esecuzione della deliberazione del…",
    "euro_ora": 40.0,
    "infermiere": true,
@@ -2410,7 +2410,7 @@
    "scadenza_frase": "di partecipazione scade il giorno 7 dicembre 2026 ad ore 23.5",
    "segnali_turni": {},
    "turni": null,
-   "v": 6,
+   "v": 7,
    "zona": "Cles"
   },
   "data_novita": "2026-11-23",
@@ -2447,7 +2447,7 @@
     "voce": "Fonte"
    }
   ],
-  "email": "urp@asuit.tn.it",
+  "email": "responsabileprotezionedati@asuit.tn.it",
   "estratto": "…NTO DI INCARICHI LIBERO PROFESSIONALI A INFERMIERI DA DESTINARE AL PERCORSO DI FAST TRACK ORTOPEDICO-TRAUMATOLOGICO PRESSO L’OSPEDALE DI CLES DURANTE LA STAGIONE INVERNALE 2026/2027. Bando Nuovo Borsa di studio o incaric…",
   "euro_ora": 40.0,
   "fonte": "ASUIT – bandi e concorsi",
@@ -2611,7 +2611,7 @@
   "impronta": "84e5fc6647b9",
   "in_tedesco": false,
   "km": 125,
-  "letto_il": "2026-11-28",
+  "letto_il": "2026-11-29",
   "minuti": 105,
   "nota_manuale": "Inserito a mano il 12/11/2026. Alloggio nella struttura per 6 mesi.",
   "novita": null,
@@ -2632,7 +2632,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a (m/f/d) per la RSA",
   "turni": "36 h/settimana o part-time, alloggio",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/cerchiamo-infermierei-m-f-d-per-la-nostra-rsa-ciasa-de-palsa-ojop-freinademetz/",
   "zona": "Val Badia"
  },
@@ -2914,7 +2914,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 7,
    "zona": "Parcines"
   },
   "data_novita": "2026-11-25",
@@ -3012,7 +3012,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 7,
    "zona": "Primiero San Martino di Castrozza"
   },
   "data_novita": "2026-11-13",
@@ -3253,7 +3253,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Comunità comprensoriale Burgraviato – Avviso pubblico",
   "turni": null,
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-avviso-pubblico/",
   "zona": "Merano"
  },
@@ -3359,7 +3359,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 7,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-11-13",
@@ -3526,7 +3526,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Fondo Ospedale della S.S. Trinità Residenza per anziani Annenberg Laces – Formazione di una graduatoria per l’assunzione a tempo determinato di un/a infermiera/e professionale a tempo pieno e tempo…",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/fondo-ospedale-della-s-s-trinita-residenza-per-anziani-annenberg-laces-formazione-di-una-graduatoria-per-lassunzione-a-tempo-determinato-di-un-a-infermiera-e-professionale-a-tempo-pieno-e-tempo-p/",
   "zona": "Laces"
  },
@@ -3620,7 +3620,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Comunità Comprensoriale Burgraviato – Assunzioni a tempo determinato",
   "turni": null,
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-assunzioni-a-tempo-determinato/",
   "zona": "Merano"
  },
@@ -3896,7 +3896,7 @@
   "tipo_fonte": "elenco",
   "titolo": "INPS – Ricerca infermiere/a",
   "turni": "weekend/festivi",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/inps-ricerca-infermiere-a-2/",
   "zona": "Bolzano"
  },
@@ -4034,7 +4034,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 7,
    "zona": "Trento"
   },
   "data_novita": "2026-11-15",
@@ -4205,7 +4205,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 6,
+   "v": 7,
    "zona": "Rovereto"
   },
   "data_novita": "2026-11-23",
@@ -4501,7 +4501,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere professionale – si valuta anche la libera professione",
   "turni": null,
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/hotel-palace-merano-cerca-infermiere/",
   "zona": "Merano"
  },
@@ -5086,7 +5086,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a a tempo pieno o part time",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/infermiere-a-a-tempo-pieno-o-part-time/",
   "zona": "Caldaro"
  },
@@ -5455,7 +5455,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Pitsch cerca infermieri/e",
   "turni": null,
-  "ultimo_visto": "2026-11-28",
+  "ultimo_visto": "2026-11-29",
   "url": "https://www.opibz.it/fondazione-pitsch-cerca-infermieri-e/",
   "zona": "Merano"
  },
@@ -5560,7 +5560,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 7,
    "zona": "Cavalese"
   },
   "data_novita": "2026-11-13",
