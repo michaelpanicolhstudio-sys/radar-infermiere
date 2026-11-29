@@ -128,6 +128,11 @@ _RE_GENERICO = re.compile(r"urp@", re.I)  # sportello per il pubblico, non chi s
 # Responsabile della protezione dei dati (informativa privacy in fondo ai bandi): mai il contatto per un lavoro (29/11).
 _RE_PRIVACY = re.compile(r"^(?:responsabile)?(?:protezione)?dati@|^(?:dpo|rpd|privacy|gdpr)[\w.-]*@|protezionedati|dataprotection|datenschutz", re.I)
 _RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# Inizio dell'informativa privacy in fondo ai bandi (29/11 sera, ASUIT SLP 17/26: urp@ c'era solo al punto 11,
+# «per esercitare i diritti»): gli indirizzi che seguono servono per i dati personali, non per il lavoro.
+_RE_INFORMATIVA = re.compile(r"\binformativa\b.{0,160}?(?:trattamento\s+dei\s+dati|dati\s+personali|2016/679|GDPR)|"
+                             r"\bart(?:icolo|\.)\s*13\b.{0,60}?(?:Regolamento|2016/679|GDPR)|\bdatenschutz(?:erkl|hinweis|informat)", re.I | re.S)
+_RE_PER_INFO = re.compile(r"per\s+(?:ulteriori\s+)?informazioni|chiarimenti|f[üu]r\s+(?:weitere\s+)?(?:informationen|ausk[üu]nfte)", re.I)
 
 
 def _nodo_principale(soup: BeautifulSoup, per_elenco: bool):
@@ -309,8 +314,12 @@ def trova_email(testo: str, escludi_domini: set[str] | None = None) -> dict:
     """Indirizzi della struttura citati nell'annuncio. Gli indirizzi privati (gmail, libero…) si scartano."""
     escludi = {d.lower() for d in (escludi_domini or set())}
     posta, pec = None, None
-    trovati = [m.group(0).strip(".").lower() for m in _RE_EMAIL.finditer(testo or "")]
-    for indirizzo in trovati:
+    testo = testo or ""
+    corrispondenze = list(_RE_EMAIL.finditer(testo))
+    trovati = [m.group(0).strip(".").lower() for m in corrispondenze]
+    # L'informativa conta solo se sta nella seconda parte del testo (un rimando iniziale non è l'informativa).
+    info = next((m for m in _RE_INFORMATIVA.finditer(testo) if m.start() >= 0.4 * len(testo)), None)
+    for corr, indirizzo in zip(corrispondenze, trovati):
         dominio = indirizzo.split("@", 1)[1]
         # Indirizzo spezzato a capo nel PDF («…@postacert.i» + «nps.gov.it», INPS 22/11): un dominio che finisce
         # con una sola lettera, o che è l'inizio di un altro indirizzo trovato, è un pezzo, non un indirizzo.
@@ -320,6 +329,8 @@ def trova_email(testo: str, escludi_domini: set[str] | None = None) -> dict:
             continue
         if re.search(r"pec|legalmail|postacert|cert\.", dominio):
             pec = pec or indirizzo
+        elif info and corr.start() > info.start() and not _RE_PER_INFO.search(testo[max(info.start(), corr.start() - 250): corr.start()]):
+            continue  # indirizzo dell'informativa privacy (URP, titolare…): meglio nessun indirizzo
         elif not posta or (_RE_GENERICO.match(posta) and not _RE_GENERICO.match(indirizzo)):
             # 29/11 ASUIT SLP 17/26: urp@ (Ufficio relazioni con il pubblico) sta nell'intestazione dei PDF;
             # se il testo cita anche l'ufficio del bando (incarichilp@, concorsi@…) si scrive a quello.
@@ -869,6 +880,26 @@ def estrai_turni(testo: str) -> tuple[str | None, dict]:
                 else "min. " if re.search(r"(?:minimo|almeno|min\.?|mindestens)\s*(?:di\s+)?$", prima, re.I) else "")
         etichette.append(tipo + (f"{om.group(1)}–{om.group(2)}" if om.group(2) else om.group(1)) + " h/mese")
         segnali["ore_mese"] = int(om.group(2) or om.group(1))
+    # Monte ore complessivo di un bando (ASUIT SLP 17/26, 29/11 sera): «Il fabbisogno complessivo individuato
+    # corrisponde a 1296 ore totali, dal 14 dicembre 2026 al 31 marzo 2027, con orario 8.00 – 20.00.»
+    tot = re.search(r"(?<![\d.,])(\d{1,2}\.?\d{3}|\d{2,4})\s*ore\s+(?:totali|complessive|in\s+totale)|"
+                    r"(?:monte\s+ore|fabbisogno)\s+(?:complessiv\w+\s+)?(?:\w+\s+)?(?:di|pari\s+a|corrisponde\s+a)\s+(\d{1,2}\.?\d{3}|\d{2,4})\s*ore(?:\s+(?:totali|complessive))?",
+                    testo, re.I)
+    if tot and 20 <= int((tot.group(1) or tot.group(2)).replace(".", "")) <= 20000:
+        ore_tot = int((tot.group(1) or tot.group(2)).replace(".", ""))
+        etichetta = f"{ore_tot} h in totale"
+        resto = testo[tot.end(): tot.end() + 160]
+        fine = _RE_FINE_FRASE.search(resto)
+        resto = resto[: fine.start()] if fine else resto
+        periodo = re.match(r"\s*,?\s*(?:nel\s+periodo\s+)?dal\s+", resto, re.I)
+        date_ = [d for d in (_data_da_match(x) for x in RE_DATA.finditer(resto)) if d][:2] if periodo else []
+        if len(date_) == 2 and date_[0] < date_[1]:
+            etichetta += f" ({date_[0]:%d/%m/%Y}–{date_[1]:%d/%m/%Y})"
+        fascia = re.search(r"\borario\s+(?:dalle\s+)?(\d{1,2})[.:]00\s*(?:-|–|alle)\s*(\d{1,2})[.:]00\b", resto, re.I)
+        if fascia:
+            etichetta += f", fascia {int(fascia.group(1))}–{int(fascia.group(2))}"
+        etichette.append(etichetta)
+        segnali["ore_totali"] = ore_tot
     # «12 ore» conta solo se descrive il turno: non quando è un limite («non oltre 12 ore»)
     # o un'eccezione («in relazione al periodo emergenziale… 12 ore»), come nell'avviso Vannetti.
     for m12 in re.finditer(r"\b12\s*(?:h\b|ore\b|stunden)", testo, re.I):

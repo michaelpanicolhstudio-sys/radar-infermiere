@@ -1347,5 +1347,30 @@ verifica("email: il responsabile privacy non è mai il contatto",
          {"email": "urp@asuit.tn.it", "pec": None})
 verifica("email: solo il responsabile privacy = nessun contatto",
          estrai.trova_email("RPD: rpd@ente.it, privacy@ente.it"), {"email": None, "pec": None})
+# 29/11 sera, PDF SLP 17/26 letto con WebFetch: urp@ compare una volta sola, al punto 11 dell'informativa privacy
+# («tel. 0461/904172 – urp@asuit.tn.it»), per i diritti sui dati; per il bando c'è solo il telefono dell'ufficio.
+_corpo_bando = ("Avviso di selezione pubblica per incarichi libero professionali a infermieri. " * 30
+                + "La domanda va inviata via PEC esclusivamente all'indirizzo asuit@pec.asuit.tn.it entro il 7 dicembre 2026. "
+                + "Informazioni: Ufficio gestione contratti flessibili tel. 0461/904076. " * 5)
+_privacy = ("INFORMATIVA ai sensi dell'art. 13 del Regolamento (UE) 2016/679 sul trattamento dei dati personali. "
+            "1. Titolare del trattamento è l'Azienda. " + "I dati sono trattati per la procedura. " * 10
+            + "11. Per esercitare i diritti l'interessato può rivolgersi all'URP tel. 0461/904172 – urp@asuit.tn.it. "
+            "Il Responsabile della protezione dei dati: responsabileprotezionedati@asuit.tn.it.")
+verifica("email: un indirizzo solo nell'informativa privacy in fondo al bando non è un contatto",
+         estrai.trova_email(_corpo_bando + _privacy), {"email": None, "pec": "asuit@pec.asuit.tn.it"})
+verifica("email: l'indirizzo del bando prima dell'informativa resta",
+         estrai.trova_email(_corpo_bando + "Per informazioni: incarichilp@asuit.tn.it. " + _privacy)["email"], "incarichilp@asuit.tn.it")
+verifica("email: «per informazioni» dentro la coda dell'informativa resta un contatto",
+         estrai.trova_email(_corpo_bando + _privacy + " Per informazioni sulla selezione: personale@apsp-x.it")["email"], "personale@apsp-x.it")
+verifica("email: informativa citata all'inizio non nasconde i contatti",
+         estrai.trova_email("Si veda l'informativa sul trattamento dei dati personali allegata. " + _corpo_bando
+                            + "Scrivere a personale@apsp-x.it")["email"], "personale@apsp-x.it")
+# 29/11 sera, stesso PDF: «Il fabbisogno complessivo individuato corrisponde a 1296 ore totali, dal 14 dicembre 2026
+# al 31 marzo 2027, con orario 8.00 – 20.00.» Il Radar diceva turni «n.d.» per l'offerta migliore.
+_t, _s = estrai.estrai_turni("Il fabbisogno complessivo individuato corrisponde a 1296 ore totali, dal 14 dicembre 2026 "
+                             "al 31 marzo 2027, con orario 8.00 – 20.00. Il compenso orario è pari ad € 40,00.")
+verifica("turni: monte ore complessivo del bando, periodo e fascia oraria", _t, "1296 h in totale (14/12/2026–31/03/2027), fascia 8–20")
+verifica("turni: il monte ore complessivo non abbassa il punteggio", punteggio._turni(_s, _t)[0] >= 0.33, True)
+verifica("turni: «ore totali» senza numero plausibile non conta", estrai.estrai_turni("per un totale di 3 ore totali di formazione")[0], None)
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

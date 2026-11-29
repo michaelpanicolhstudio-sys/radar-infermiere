@@ -32,7 +32,7 @@ CAMPI_DAL_DOPPIONE = {"compenso": "compenso", "euro_ora": None, "email": "email"
 CAMPI_DEL_DATORE = {"email": "email", "pec": "PEC", "struttura": None}
 # Si aumenta quando cambiano le regole di pertinenza: le pagine già scartate vengono riaperte una volta.
 VERSIONE_REGOLE = 14  # 14: turni e ore al mese (25/11 sera); 13: pezzi in maiuscolo nei titoli misti (25/11); 12: titoli in maiuscolo, tagli a fine parola (24/11)
-VERSIONE_PDF = 8      # 8: mai il responsabile privacy (29/11); 7: urp@ cede all'ufficio del bando (29/11); cambia quando migliorano le regole: i PDF già letti vengono riletti
+VERSIONE_PDF = 9      # 9: informativa privacy e monte ore complessivo (29/11 sera); 8: mai il responsabile privacy (29/11); 7: urp@ cede all'ufficio del bando (29/11); cambia quando migliorano le regole: i PDF già letti vengono riletti
 # Siti-bacheca: i loro indirizzi email non sono il contatto della struttura che cerca personale.
 DOMINI_BACHECA = {"opi.tn.it", "opibz.it", "upipa.tn.it", "suedtirolerjobs.it", "fnopi.it", "google.com"}
 
