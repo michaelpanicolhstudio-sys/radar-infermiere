@@ -1,8 +1,8 @@
 {
- "data": "2026-11-29",
+ "data": "2026-11-30",
  "esplora": [
   {
-   "caratteri": 3291,
+   "caratteri": 3381,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -28,14 +28,6 @@
     [
      "https://career.bz.it/it/",
      "https://career.bz.it/it/"
-    ],
-    [
-     "Residenza per Anziani Lagundo Mathias Ladurner APSP",
-     "https://www.vds-suedtirol.it/it/swh/445/job/pflegehelferin-als-ersatz-fuer-personal-im-krankenstand-gesucht"
-    ],
-    [
-     "Residenza per Anziani Lagundo Mathias Ladurner APSP",
-     "https://www.vds-suedtirol.it/it/swh/445/job/pflegehelfer-als-ersatz-fuer-personal-im-krankenstand-gesucht"
     ],
     [
      "APSP Fondo Ospedale della Santissima Trinità Residenza per Anziani Ann",
@@ -68,6 +60,14 @@
     [
      "Residenza per Anziani \"Claraheim\"",
      "https://www.vds-suedtirol.it/it/swh/469/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
+    ],
+    [
+     "Residenza per Anziani \"Leoheim\"",
+     "https://www.vds-suedtirol.it/it/swh/521/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
+    ],
+    [
+     "Residenza per Anziani \"Leoheim\"",
+     "https://www.vds-suedtirol.it/it/swh/521/job/koch-koechin-berufsbild-nr-19-der-iv-funktionsebene-cuocoa-profilo-professionale-ndeg--0"
     ],
     [
      "2",
@@ -1105,6 +1105,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 3,
+   "candidati": 3,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1138,7 +1193,7 @@
    "pagine": [
     {
      "candidati": 0,
-     "caratteri": 41427,
+     "caratteri": 41542,
      "inizio": "Stellenangebote der Seniorenwohnheime Südtirols | Verband der Seniorenwohnheime Südtirols Skip to main content Deutsch Italiano Seniorenbetreuung in Südtirol Mitglied Verband der Seniorenwohnheime Südtirols Username * Password * Request new password Login Mitgliederbereich Login Verband der Senioren",
      "link_in_pagina": [
       [
@@ -1160,10 +1215,6 @@
       [
        "https://career.bz.it/it/",
        "https://career.bz.it/it/"
-      ],
-      [
-       "Seniorenheim Algund Mathias Ladurner ÖBPB",
-       "https://www.vds-suedtirol.it/de/swh/445/job/pflegehelferin-als-ersatz-fuer-personal-im-krankenstand-gesucht"
       ],
       [
        "Annenbergheim - ÖBPB Spitalfond zur Hl. Dreifaltigkeit Seniorenwohnhei",
@@ -1200,6 +1251,10 @@
       [
        "Seniorenwohnheim \"Leoheim\"",
        "https://www.vds-suedtirol.it/de/swh/521/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
+      ],
+      [
+       "Seniorenwohnheim \"Leoheim\"",
+       "https://www.vds-suedtirol.it/de/swh/521/job/koch-koechin-berufsbild-nr-19-der-iv-funktionsebene-cuocoa-profilo-professionale-ndeg--0"
       ],
       [
        "2",
