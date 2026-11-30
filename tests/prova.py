@@ -1415,5 +1415,17 @@ _cm["s:m"]["risposte"][-1] = {"data": "2026-11-30", "testo": "Purtroppo abbiamo 
 verifica("esiti: un no dopo il «sì» resta un no", _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG)[0]["esito"] != "sì", True)
 _invm.esiti_manuali = _origm
 
+# 30/11 sera: «Da contattare oggi» proponeva ASUIT SLP 17/26 (Cles) all'indirizzo PEC delle domande, unico del bando.
+print("Da contattare: niente PEC delle domande")
+_mp = {"p1": {"id": "p1", "titolo": "Avviso di selezione pubblica per incarichi libero professionali a infermieri", "datore": "ASUIT (Trentino)",
+              "contratto": "P.IVA / libera professione", "punteggio": 82, "email": None, "pec": "asuit@pec.asuit.tn.it", "scadenza": "2026-12-07"},
+       "p2": {"id": "p2", "titolo": "Freiberufliche Tätigkeit in der Pflege", "datore": "Schloss Moos",
+              "contratto": "P.IVA / libera professione", "punteggio": 55, "email": "info@schlossmoos.it", "pec": None}}
+verifica("da contattare: un annuncio con sola PEC non è proposto",
+         [a["id"] for a in uscite.scegli_da_contattare(_mp, {}, CFG, date(2026, 11, 30))], ["p2"])
+from radar import invio as _invp
+verifica("coda lettere: un annuncio con sola PEC non entra",
+         [v["chiave"] for v in _invp._coda([], _mp, {}, CFG, date(2026, 11, 30))], ["p2"])
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

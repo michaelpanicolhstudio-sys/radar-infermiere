@@ -76,13 +76,14 @@ def _coda(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi:
     voci, visti = [], set()
     modello = cfg.get("email_contatto") or {}
     for a in sorted(memoria.values(), key=lambda a: -a.get("punteggio", 0)):
-        indirizzo = (a.get("email") or a.get("pec") or "").lower()
+        # Per un annuncio la PEC è il canale delle domande, non delle informazioni (ASUIT SLP 17/26, 30/11).
+        indirizzo = (a.get("email") or "").lower()
         if not indirizzo or not motore.e_piva(a) or not motore.aperto(a, oggi, cfg) or a.get("sparito_dal") or a.get("doppione_di"):
             continue
         if indirizzo in gia or indirizzo in visti or (contatti.get(a["id"]) or {}).get("inviata_il"):
             continue
         visti.add(indirizzo)
-        voci.append({"chiave": a["id"], "nome": a.get("datore") or a["titolo"], "a": indirizzo, "via_pec": not a.get("email"),
+        voci.append({"chiave": a["id"], "nome": a.get("datore") or a["titolo"], "a": indirizzo, "via_pec": False,
                      "minuti": a.get("minuti"), "provincia": "BZ" if a.get("in_tedesco") else _provincia(a.get("zona")), "origine": "annuncio", **lettere.lettera_annuncio(a, modello, posta.rif(a["id"]))})
     for s in strutture:
         indirizzo = (s.get("email") or s.get("pec") or "").lower()

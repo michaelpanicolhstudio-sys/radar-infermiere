@@ -389,7 +389,8 @@ def scegli_da_contattare(memoria: dict, contatti: dict, cfg: dict, oggi: date) -
     escluse = [x.lower() for x in ((cfg.get("invio") or {}).get("escludi") or []) if x]
     scelte, indirizzi = [], set()
     for a in sorted(memoria.values(), key=lambda a: -a.get("punteggio", 0)):
-        indirizzo = (a.get("email") or a.get("pec") or "").lower()
+        # Solo un'email ordinaria: la PEC di un annuncio è il canale delle domande (ASUIT SLP 17/26, 30/11), non delle informazioni.
+        indirizzo = (a.get("email") or "").lower()
         if not indirizzo or indirizzo in gia_scritti or indirizzo in indirizzi or contatti.get(a["id"], {}).get("inviata_il"):
             continue
         if not motore.aperto(a, oggi, cfg) or a.get("sparito_dal"):
