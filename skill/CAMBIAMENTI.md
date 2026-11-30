@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-11-30 (sera) — «App e stato»: gli appuntamenti valgono anche in tedesco (giorni della settimana, «morgen»; non «Guten Morgen»). «Report»: le ore di formazione non sono il monte ore dell'incarico.
 - 2026-11-30 — «App e stato»: la conferma di una proposta di Michael («va bene giovedì alle 9») è un appuntamento anche senza la parola «colloquio»; l'esito resta «sì» con giorno, ora e indirizzo.
 - 2026-11-29 (sera) — «Inviare lettere»: niente indirizzi dell'informativa privacy, e la PEC delle domande non è un recapito per informazioni (si indica quello del bando). «Report»: il monte ore complessivo di un avviso si riporta com'è scritto, senza dedurre turni.
 - 2026-11-29 — «Inviare lettere»: prima di proporre una lettera controllare che l'indirizzo sia dell'ufficio del bando o del personale, mai urp@ o il responsabile privacy.
