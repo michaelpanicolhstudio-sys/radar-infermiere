@@ -885,6 +885,13 @@ def estrai_turni(testo: str) -> tuple[str | None, dict]:
     tot = re.search(r"(?<![\d.,])(\d{1,2}\.?\d{3}|\d{2,4})\s*ore\s+(?:totali|complessive|in\s+totale)|"
                     r"(?:monte\s+ore|fabbisogno)\s+(?:complessiv\w+\s+)?(?:\w+\s+)?(?:di|pari\s+a|corrisponde\s+a)\s+(\d{1,2}\.?\d{3}|\d{2,4})\s*ore(?:\s+(?:totali|complessive))?",
                     testo, re.I)
+    if tot:
+        # «un corso di formazione di 40 ore complessive» non è il monte ore dell'incarico (rischio segnato il 29/11 sera).
+        _ini = max(testo.rfind(".", 0, tot.start() - 1), testo.rfind(";", 0, tot.start()), testo.rfind("\n", 0, tot.start())) + 1
+        _fin = [p for p in (testo.find(". ", tot.end()), testo.find(";", tot.end()), testo.find("\n", tot.end())) if p >= 0]
+        if re.search(r"formazion|\bcors[oi]\b|tirocini|\becm\b|aggiornamento|addestrament|affiancament|schulung|fortbildung",
+                     testo[_ini: min(_fin) if _fin else len(testo)], re.I):
+            tot = None
     if tot and 20 <= int((tot.group(1) or tot.group(2)).replace(".", "")) <= 20000:
         ore_tot = int((tot.group(1) or tot.group(2)).replace(".", ""))
         etichetta = f"{ore_tot} h in totale"

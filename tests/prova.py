@@ -1427,5 +1427,14 @@ from radar import invio as _invp
 verifica("coda lettere: un annuncio con sola PEC non entra",
          [v["chiave"] for v in _invp._coda([], _mp, {}, CFG, date(2026, 11, 30))], ["p2"])
 
+# 30/11 sera: «40 ore totali di formazione» non è il monte ore dell'incarico (rischio segnato il 29/11 sera).
+print("Monte ore: la formazione non conta")
+_t, _s = estrai.estrai_turni("Gli incaricati dovranno frequentare un corso di formazione di 40 ore complessive. Turni in tempo pieno.")
+verifica("turni: ore complessive di un corso non sono un monte ore", ("ore_totali" in _s, "in totale" in (_t or "")), (False, False))
+_t, _s = estrai.estrai_turni("È previsto un percorso di 40 ore totali di formazione ECM obbligatoria.")
+verifica("turni: «40 ore totali di formazione» non è un monte ore", "ore_totali" in _s, False)
+_t, _s = estrai.estrai_turni("Il fabbisogno complessivo corrisponde a 1296 ore totali, dal 14 dicembre 2026 al 31 marzo 2027.")
+verifica("turni: il monte ore vero resta", _s.get("ore_totali"), 1296)
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
