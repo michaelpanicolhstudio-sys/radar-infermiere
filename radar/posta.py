@@ -33,8 +33,11 @@ RE_INCONTRO = re.compile(r"colloqui\w*|incontr\w+|appuntament\w*|vederci|conosce
 RE_TELEFONATA = re.compile(r"\b(?:la|le|lo|ti|vi)\s+(?:ri)?(?:chiam|contatt|telefon)\w*|\bci\s+sentiamo\b|\bsentirci\b|"
                            r"\btelefonat\w*|\bchiamata\b|\banrufen\b|\btelefonisch\w*", re.I)
 _GIORNI_SETT = ["luned", "marted", "mercoled", "gioved", "venerd", "sabat", "domenic"]
-RE_GIORNO_RELATIVO = re.compile(r"\b(?:(dopodomani)|(domani)|(oggi|in\s+giornata|stamattina|stamani|stasera|questo\s+pomeriggio|heute)|"
-                                r"(luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*)\b", re.I)
+# 30/11 sera: le strutture dell'Alto Adige possono rispondere in tedesco («passt, Donnerstag um 9»).
+_TAGE = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"]
+RE_GIORNO_RELATIVO = re.compile(r"\b(?:(dopodomani|übermorgen)|(domani|(?<!guten\s)(?<!am\s)(?<!jeden\s)morgen)|"
+                                r"(oggi|in\s+giornata|stamattina|stamani|stasera|questo\s+pomeriggio|heute)|"
+                                r"(luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*|(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))\b", re.I)
 RE_GIORNO_MESE = re.compile(r"(?<![\d/.])(\d{1,2})/(\d{1,2})(?![\d/])")
 # «il 3 dicembre», «am 3. Dezember» senza anno (Molino 27/11); non «via 3 Novembre» né il «mai» italiano.
 RE_GIORNO_MESE_PAROLE = re.compile(r"(?<![\d/.])(?<!via\s)(?<!viale\s)(?<!piazza\s)(?<!corso\s)(?<!largo\s)(\d{1,2})(?:\s*°|\.)?\s*("
@@ -138,7 +141,8 @@ def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | N
             return oggi + timedelta(days=1), d
         if d.group(3):
             return oggi, d
-        avanti = (_GIORNI_SETT.index(d.group(4).lower()) - oggi.weekday()) % 7 or 7
+        n = _GIORNI_SETT.index(d.group(4).lower()) if d.group(4) else _TAGE.index(d.group(5).lower())
+        avanti = (n - oggi.weekday()) % 7 or 7
         return oggi + timedelta(days=avanti), d
     return None, None
 
@@ -186,7 +190,7 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
         dopo = proprio[m.end(): m.end() + 80]
         giorno, d = _giorno_vicino(dopo, oggi)
         # Davanti alla data può esserci solo il giorno della settimana («giovedì 3/12 alle 9»).
-        if not d or not re.fullmatch(r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*[\s,]+)?(?:il\s+)?", dopo[:d.start()], re.I) \
+        if not d or not re.fullmatch(r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\w*[\s,]+)?(?:il\s+|am\s+)?", dopo[:d.start()], re.I) \
                 or not (0 <= (giorno - oggi).days <= 120):
             continue
         o = RE_ORA.match(dopo[d.end():].lstrip(" ,"))

@@ -1436,5 +1436,17 @@ verifica("turni: «40 ore totali di formazione» non è un monte ore", "ore_tota
 _t, _s = estrai.estrai_turni("Il fabbisogno complessivo corrisponde a 1296 ore totali, dal 14 dicembre 2026 al 31 marzo 2027.")
 verifica("turni: il monte ore vero resta", _s.get("ore_totali"), 1296)
 
+# 30/11 sera: le strutture dell'Alto Adige possono rispondere in tedesco: «passt, Donnerstag um 9» non era un appuntamento.
+print("Appuntamenti in tedesco")
+_de = date(2026, 11, 30)
+verifica("conferma in tedesco con il giorno della settimana",
+         {k: v for k, v in (posta.trova_incontro("Passt, Donnerstag um 9 Uhr. Mit freundlichen Grüßen", _de) or {}).items() if k != "frase"},
+         {"data": "2026-12-03", "ora": "09:00"})
+verifica("colloquio in tedesco «am Dienstag um 10:30»",
+         {k: v for k, v in (posta.trova_incontro("Gerne laden wir Sie zu einem Vorstellungsgespräch am Dienstag um 10:30 ein.", _de) or {}).items() if k != "frase"},
+         {"data": "2026-12-01", "ora": "10:30"})
+verifica("colloquio «morgen um 14 Uhr»", (posta.trova_incontro("Können wir uns morgen um 14 Uhr zu einem Gespräch treffen?", _de) or {}).get("data"), "2026-12-01")
+verifica("«Guten Morgen» non è domani", posta.trova_incontro("Guten Morgen, wir melden uns für einen Termin.", _de), None)
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
