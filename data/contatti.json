@@ -897,7 +897,11 @@
     "da": "selene.rossi@residenzamolino.it",
     "data": "2026-11-30",
     "euro_ora": null,
-    "incontro": null,
+    "incontro": {
+     "data": "2026-12-03",
+     "frase": "Buongiorno, va bene giovedì alle 9.00. La struttura di trova in via Molino 11 a Dro. Grazie e buona giornata Selene",
+     "ora": "09:00"
+    },
     "mid": "<PAWPR10MB475618731A83495A89576BFABAF84E2@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
     "oggetto": "R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
     "testo": "Buongiorno,\nva bene giovedì alle 9.00.\nLa struttura di trova in via Molino 11 a Dro.\n\nGrazie e buona giornata\n\nSelene",

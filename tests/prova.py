@@ -1385,5 +1385,35 @@ verifica("PDF riletto con regole nuove: una proroga resta una novità",
          [["scadenza: 2026-12-07 → 2026-12-14"]])
 verifica("stesso PDF, stessa versione: un turno cambiato è un aggiornamento",
          len(motore.aggiorna_memoria({"vp": dict(_vp, da_pdf={"v": motore.VERSIONE_PDF})}, [dict(_np)], set(), set(), set(), OGGI, CFG)["aggiornati"]), 1)
+# 30/11 Residenza Molino: «va bene giovedì alle 9.00» confermava il colloquio proposto da Michael, ma non diventava
+# un appuntamento (niente parola «colloquio») e il «sì» scritto a mano tornava «da leggere» senza passo.
+_mo = date(2026, 11, 30)
+_tmo = "Buongiorno,\nva bene giovedì alle 9.00.\nLa struttura di trova in via Molino 11 a Dro.\n\nGrazie e buona giornata\n\nSelene"
+verifica("conferma: «va bene giovedì alle 9» è un appuntamento",
+         {k: v for k, v in (posta.trova_incontro(_tmo, _mo) or {}).items() if k != "frase"}, {"data": "2026-12-03", "ora": "09:00"})
+verifica("conferma: giorno della settimana e data", (posta.trova_incontro("Va bene giovedì 3/12 alle 9", _mo) or {}).get("data"), "2026-12-03")
+verifica("conferma: «ok» davanti a una scadenza non è un appuntamento", posta.trova_incontro("Ok, il bando scade lunedì alle 12", _mo), None)
+verifica("conferma: un giorno più avanti nella frase no", posta.trova_incontro("Perfetto, grazie. Venerdì alle 10 siamo chiusi", _mo), None)
+verifica("conferma: senza ora no", posta.trova_incontro("Va bene giovedì, la aspettiamo", _mo), None)
+verifica("conferma: quella di Michael citata sotto non conta", posta.trova_incontro(
+    "Grazie, a presto.\n\nIl giorno mer 18 nov 2026 alle 10:00 Michael Panico <m@x.it> ha scritto:\n> perfetto, domani alle 10 per me va bene", _mo), None)
+from radar import invio as _invm
+_tmm = Path(tempfile.mkdtemp()) / "esiti.json"
+_tmm.write_text('{"s:m": {"esito": "sì", "aggiornato": "2026-11-27", "prossimo": "27/11: hai proposto il colloquio per giovedì 3/12 alle 9:00."}}', encoding="utf-8")
+_origm = _invm.esiti_manuali
+_invm.esiti_manuali = lambda percorso=None: _origm(_tmm)
+_cm = {"s:m": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-11-27", "testo": "Ottimo"},
+                                                         {"data": "2026-11-30", "testo": _tmo, "incontro": posta.trova_incontro(_tmo, _mo)}]}}
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG)[0]
+verifica("esiti: conferma dopo il «sì» a mano, il «sì» resta e il passo dice l'appuntamento", (_rm["esito"], _rm["prossimo"], _rm["incontro"]["data"]),
+         ("sì", "30/11: Colloquio confermato per giovedì 03/12 alle 09:00 (data letta in automatico: controllala).", "2026-12-03"))
+_cm["s:m"]["risposte"][-1] = {"data": "2026-11-30", "testo": "Buongiorno, le giro la sua mail alla collega."}
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG)[0]
+verifica("esiti: risposta nuova poco chiara dopo il «sì», resta «sì» da rileggere", (_rm["esito"], _rm["prossimo"]),
+         ("sì", "Nuova risposta del 30/11: leggila (prima era «sì»)."))
+_cm["s:m"]["risposte"][-1] = {"data": "2026-11-30", "testo": "Purtroppo abbiamo deciso di non procedere, non abbiamo più bisogno."}
+verifica("esiti: un no dopo il «sì» resta un no", _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG)[0]["esito"] != "sì", True)
+_invm.esiti_manuali = _origm
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -299,6 +299,7 @@ def esiti_manuali(percorso: Path | None = None) -> dict:
     return {k: v for k, v in dati.items() if not k.startswith("_") and isinstance(v, dict)}
 
 
+_GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
 RE_PROPOSTA_MIA = re.compile(r"\bhai\s+(?:proposto|chiesto|suggerito)\b|\bproponi\b|\bproporre\b", re.I)
 
 
@@ -343,6 +344,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict) -
         esito = leggi_esito("\n\n".join(solo_risposta(r.get("testo") or "") for r in risposte)) if risposte else {}
         incontro = next((r["incontro"] for r in reversed(risposte) if r.get("incontro")), None)
         mano = manuali.get(chiave) or {}
+        mano_prima = mano
         if mano and ultima and ultima.get("data", "") > mano.get("aggiornato", ""):
             mano = {}  # la struttura ha scritto di nuovo: l'esito scritto a mano va riletto
         mie = c.get("mie_risposte") or []
@@ -360,6 +362,20 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict) -
                 riga[campo] = mano[campo]
         if incontro_manuale(mano):
             riga["incontro"] = incontro_manuale(mano)
+        # 30/11 Residenza Molino: «va bene giovedì alle 9.00» sospendeva il «sì» scritto con Michael e la riga tornava
+        # «da leggere», senza passo. Se la risposta nuova non dice niente di chiaro, il «sì» / «più avanti» resta
+        # e il passo dice cosa è arrivato (l'appuntamento, se c'è).
+        if mano_prima and not mano and riga["esito"] == "da leggere" and mano_prima.get("esito") in ("sì", "più avanti"):
+            gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+            riga["esito"] = mano_prima["esito"]
+            inc = ultima.get("incontro")
+            if inc and inc.get("data"):
+                giorno = date.fromisoformat(inc["data"])
+                cosa = "Telefonata" if inc.get("tipo") == "telefonata" else "Colloquio"
+                riga["prossimo"] = (f"{gg(ultima['data'])}: {cosa} confermato per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                                    + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (data letta in automatico: controllala).")
+            else:
+                riga["prossimo"] = f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima['esito']}»)."
         # 21/11 Casa Laner: «Tocca a te» restava anche dopo la risposta di Michael. Se lui ha scritto dopo
         # che il passo «da fare» è stato deciso (o dopo l'ultima risposta della struttura), ora tocca a loro.
         riferimento = mano.get("aggiornato") if mano else (ultima.get("data") if ultima else None)

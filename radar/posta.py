@@ -39,6 +39,9 @@ RE_GIORNO_MESE = re.compile(r"(?<![\d/.])(\d{1,2})/(\d{1,2})(?![\d/])")
 # «il 3 dicembre», «am 3. Dezember» senza anno (Molino 27/11); non «via 3 Novembre» né il «mai» italiano.
 RE_GIORNO_MESE_PAROLE = re.compile(r"(?<![\d/.])(?<!via\s)(?<!viale\s)(?<!piazza\s)(?<!corso\s)(?<!largo\s)(\d{1,2})(?:\s*°|\.)?\s*("
                                    + "|".join(m for m in estrai.MESI if m != "mai") + r"|(?<=\.)\s*mai|(?<=\.\s)mai)\b(?!\s+\d{4})", re.I)
+# Conferma di un giorno proposto da Michael: la parola e, subito dopo (al massimo «per / allora / il»), giorno e ora.
+RE_CONFERMA = re.compile(r"\b(?:va\s+bene|ok(?:ay)?|perfetto|confermo|confermiamo|d'accordo|benissimo|ottimo|"
+                         r"passt|einverstanden)\b[\s,!.:]*(?:(?:per|allora|quindi|anche)\s+)?(?:il\s+|am\s+)?", re.I)
 RE_ORA = re.compile(r"(?:ore|alle|um|h\.?)\s*(\d{1,2})(?:[:.,](\d{2}))?|\b(\d{1,2})[:.](\d{2})\s*(?:uhr)?", re.I)
 
 
@@ -175,6 +178,25 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
         if tipo == "telefonata":
             trovato["tipo"] = "telefonata"
         return trovato
+    # 30/11 Residenza Molino: «va bene giovedì alle 9.00. La struttura si trova in via Molino 11 a Dro» conferma il
+    # colloquio proposto da Michael senza ripetere la parola. Una conferma seguita subito da giorno e ora è un appuntamento.
+    # Solo il testo della struttura: la conferma di Michael citata sotto («perfetto, domani alle 10») non conta.
+    proprio = taglia_citazione(testo)
+    for m in RE_CONFERMA.finditer(proprio):
+        dopo = proprio[m.end(): m.end() + 80]
+        giorno, d = _giorno_vicino(dopo, oggi)
+        # Davanti alla data può esserci solo il giorno della settimana («giovedì 3/12 alle 9»).
+        if not d or not re.fullmatch(r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*[\s,]+)?(?:il\s+)?", dopo[:d.start()], re.I) \
+                or not (0 <= (giorno - oggi).days <= 120):
+            continue
+        o = RE_ORA.match(dopo[d.end():].lstrip(" ,"))
+        if not o:
+            continue
+        h, minuti = int(o.group(1) or o.group(3)), int(o.group(2) or o.group(4) or 0)
+        if not (6 <= h <= 21 and minuti < 60):
+            continue
+        frase = estrai.pulisci(proprio[max(0, m.start() - 20): m.end() + 160])[:200]
+        return {"data": giorno.isoformat(), "ora": f"{h:02d}:{minuti:02d}", "frase": frase}
     return None
 
 
