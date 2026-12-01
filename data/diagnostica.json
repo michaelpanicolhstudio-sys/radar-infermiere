@@ -1,8 +1,8 @@
 {
- "data": "2026-11-30",
+ "data": "2026-12-01",
  "esplora": [
   {
-   "caratteri": 3381,
+   "caratteri": 2548,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -15,11 +15,11 @@
     ],
     [
      "Amministrazione trasparente",
-     "https://www.vds-suedtirol.it/it/amministrazione-trasparente"
+     "https://www.vds-suedtirol.it/it/societa-trasparente"
     ],
     [
      "Contenuti Trasparenza",
-     "https://www.vds-suedtirol.it/it/base-giuridica"
+     "https://www.vds-suedtirol.it/it/contenuti-trasparenza-1"
     ],
     [
      "https://career.bz.it",
@@ -42,40 +42,36 @@
      "https://www.vds-suedtirol.it/it/swh/518/job/befristete-anstellung-als-physiotherapeutin-bzw-ergotherapeutin"
     ],
     [
-     "Residenza per Anziani \"Leoheim\"",
-     "https://www.vds-suedtirol.it/it/swh/521/job/sozialbetreuerin-berufsbild-nr-38-der-v-funktionsebene-operatore-operatrice-socio-2"
+     "Casa di Riposo e di Degenza S. Anna",
+     "https://www.vds-suedtirol.it/it/swh/516/job/operatoreoperatrice-socio-assle-concorso-11"
     ],
     [
-     "Residenza per Anziani \"Claraheim\"",
-     "https://www.vds-suedtirol.it/it/swh/469/job/sozialbetreuerin-berufsbild-nr-38-der-v-funktionsebene-operatore-operatrice-socio-2"
+     "Casa di Riposo e di Degenza S. Anna",
+     "https://www.vds-suedtirol.it/it/swh/516/job/operatoreoperatrice-socio-sanitarioa-concorso-5"
     ],
     [
-     "Residenza per Anziani \"Peter Paul Schrott\"",
-     "https://www.vds-suedtirol.it/it/swh/462/job/sozialbetreuerin-berufsbild-nr-38-der-v-funktionsebene-operatore-operatrice-socio-2"
+     "Residenza per Anziani - Fondazione \"Pilsenhof\" APSP",
+     "https://www.vds-suedtirol.it/it/swh/512/job/hilfskochhilfskoechin-teilzeit"
     ],
     [
-     "Residenza per Anziani \"Peter Paul Schrott\"",
-     "https://www.vds-suedtirol.it/it/swh/462/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
+     "Centro Assistenza Tschögglberg",
+     "https://www.vds-suedtirol.it/it/swh/489/job/kuechemeister-mw-gesucht"
     ],
     [
-     "Residenza per Anziani \"Claraheim\"",
-     "https://www.vds-suedtirol.it/it/swh/469/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
+     "Centro Assistenza Tschögglberg",
+     "https://www.vds-suedtirol.it/it/swh/489/job/fachkraft-fuer-die-direktre-betreuung-gesucht"
     ],
     [
-     "Residenza per Anziani \"Leoheim\"",
-     "https://www.vds-suedtirol.it/it/swh/521/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
+     "Centro Assistenza Tschögglberg",
+     "https://www.vds-suedtirol.it/it/swh/489/job/berufskrankenpfleger-gesucht"
     ],
     [
-     "Residenza per Anziani \"Leoheim\"",
-     "https://www.vds-suedtirol.it/it/swh/521/job/koch-koechin-berufsbild-nr-19-der-iv-funktionsebene-cuocoa-profilo-professionale-ndeg--0"
+     "Centro Assistenza Tschögglberg",
+     "https://www.vds-suedtirol.it/it/swh/489/job/mitarbeiter-mitarbeiterin-fuer-den-rehabereich-gesucht"
     ],
     [
      "2",
      "https://www.vds-suedtirol.it/it/jobs?page=1"
-    ],
-    [
-     "3",
-     "https://www.vds-suedtirol.it/it/jobs?page=2"
     ],
     [
      "Request new password",
@@ -107,19 +103,19 @@
     ],
     [
      "L'ufficio dell'Associazione",
-     "https://www.vds-suedtirol.it/it/lufficio-dellassociazione"
+     "https://www.vds-suedtirol.it/it/luffico-dellassociazione"
     ],
     [
      "Comunicati stampa dell'Associazione",
-     "https://www.vds-suedtirol.it/it/relazioni-pubbliche-0"
+     "https://www.vds-suedtirol.it/it/comunicati-stampa-dellassociazione"
     ],
     [
      "Manifestazioni",
-     "https://www.vds-suedtirol.it/it/manifestazioni-0"
+     "https://www.vds-suedtirol.it/it/manifestazioni-dellassociazione"
     ],
     [
      "Servizi",
-     "https://www.vds-suedtirol.it/it/i-nostri-servizi"
+     "https://www.vds-suedtirol.it/it/i%20nostri%20servizi"
     ],
     [
      "Pubblicazioni",
@@ -1105,6 +1101,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 2,
+   "candidati": 2,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1122,9 +1173,6 @@
   "Case di riposo dell'Alto Adige (VdS) – offerte": {
    "accettati": [
     "Infermiere/a",
-    "Infermiere/a",
-    "Infermiere/a",
-    "Infermiere/a",
     "Infermiere/a (con altri profili)"
    ],
    "gia_scartati": [
@@ -1137,168 +1185,15 @@
    ],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 41542,
-     "inizio": "Stellenangebote der Seniorenwohnheime Südtirols | Verband der Seniorenwohnheime Südtirols Skip to main content Deutsch Italiano Seniorenbetreuung in Südtirol Mitglied Verband der Seniorenwohnheime Südtirols Username * Password * Request new password Login Mitgliederbereich Login Verband der Senioren",
-     "link_in_pagina": [
-      [
-       "Deutsch",
-       "https://www.vds-suedtirol.it/de/jobs"
-      ],
-      [
-       "Italiano",
-       "https://www.vds-suedtirol.it/it/jobs"
-      ],
-      [
-       "Inhalte Transparenz",
-       "https://www.vds-suedtirol.it/de/contenuti-trasparenza-0"
-      ],
-      [
-       "https://career.bz.it",
-       "https://career.bz.it"
-      ],
-      [
-       "https://career.bz.it/it/",
-       "https://career.bz.it/it/"
-      ],
-      [
-       "Annenbergheim - ÖBPB Spitalfond zur Hl. Dreifaltigkeit Seniorenwohnhei",
-       "https://www.vds-suedtirol.it/de/swh/479/job/heimgehilfen-fuer-den-bereich-kueche-gesucht"
-      ],
-      [
-       "Altenheimstiftung \"Heinrich von Rottenburg\"",
-       "https://www.vds-suedtirol.it/de/swh/468/job/auswahlverfahren-fuer-die-ernennung-zur-direktorin-oder-zum-direktor-des-oebpb"
-      ],
-      [
-       "Ö.B.P.B. “Josefsheim”",
-       "https://www.vds-suedtirol.it/de/swh/518/job/befristete-anstellung-als-physiotherapeutin-bzw-ergotherapeutin"
-      ],
-      [
-       "Seniorenwohnheim \"Leoheim\"",
-       "https://www.vds-suedtirol.it/de/swh/521/job/sozialbetreuerin-berufsbild-nr-38-der-v-funktionsebene-operatore-operatrice-socio-2"
-      ],
-      [
-       "Seniorenwohnheim \"Claraheim\"",
-       "https://www.vds-suedtirol.it/de/swh/469/job/sozialbetreuerin-berufsbild-nr-38-der-v-funktionsebene-operatore-operatrice-socio-2"
-      ],
-      [
-       "Seniorenwohnheim \"Peter Paul Schrott\"",
-       "https://www.vds-suedtirol.it/de/swh/462/job/sozialbetreuerin-berufsbild-nr-38-der-v-funktionsebene-operatore-operatrice-socio-2"
-      ],
-      [
-       "Seniorenwohnheim \"Peter Paul Schrott\"",
-       "https://www.vds-suedtirol.it/de/swh/462/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
-      ],
-      [
-       "Seniorenwohnheim \"Claraheim\"",
-       "https://www.vds-suedtirol.it/de/swh/469/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
-      ],
-      [
-       "Seniorenwohnheim \"Leoheim\"",
-       "https://www.vds-suedtirol.it/de/swh/521/job/pflegehelferin-berufsbild-nr-20-der-iv-funktionsebene-operatore-trice-socio-sanitarioa-2"
-      ],
-      [
-       "Seniorenwohnheim \"Leoheim\"",
-       "https://www.vds-suedtirol.it/de/swh/521/job/koch-koechin-berufsbild-nr-19-der-iv-funktionsebene-cuocoa-profilo-professionale-ndeg--0"
-      ],
-      [
-       "2",
-       "https://www.vds-suedtirol.it/de/jobs?page=1"
-      ],
-      [
-       "3",
-       "https://www.vds-suedtirol.it/de/jobs?page=2"
-      ],
-      [
-       "Request new password",
-       "https://www.vds-suedtirol.it/de/user/password"
-      ],
-      [
-       "Login",
-       "https://www.vds-suedtirol.it/de/user/login"
-      ],
-      [
-       "Mitgliederbereich",
-       "https://www.vds-suedtirol.it/de/member-area-info"
-      ],
-      [
-       "",
-       "https://www.vds-suedtirol.it/de"
-      ],
-      [
-       "Über uns",
-       "https://www.vds-suedtirol.it/de/der-verband-der-seniorenwohnheime-suedtirols"
-      ],
-      [
-       "Der Verband",
-       "https://www.vds-suedtirol.it/de/der-verband"
-      ],
-      [
-       "Der Verbandsausschuss",
-       "https://www.vds-suedtirol.it/de/der-verbandsausschuss"
-      ],
-      [
-       "Das Verbandsbüro",
-       "https://www.vds-suedtirol.it/de/buero-verband-der-seniorenwohnheime"
-      ],
-      [
-       "Pressemitteilungen des Verbandes",
-       "https://www.vds-suedtirol.it/de/pressemitteilungen-comunicati-stampa"
-      ],
-      [
-       "Veranstaltungen",
-       "https://www.vds-suedtirol.it/de/veranstaltungen-des-verbandes"
-      ],
-      [
-       "Transparente Verwaltung",
-       "https://www.vds-suedtirol.it/de/transparente-gesellschaft"
-      ],
-      [
-       "Leistungen",
-       "https://www.vds-suedtirol.it/de/unsere_leistungen"
-      ],
-      [
-       "Publikationen",
-       "https://www.vds-suedtirol.it/de/publications"
-      ],
-      [
-       "Mitgliedsheime",
-       "https://www.vds-suedtirol.it/de/swh"
-      ],
-      [
-       "Aktuelles aus den Heimen",
-       "https://www.vds-suedtirol.it/de/aktuelles-aus-den-mitgliedsheimen"
-      ],
-      [
-       "Seniorenbetreuung",
-       "https://www.vds-suedtirol.it/de/seniorenbetreuung"
-      ],
-      [
-       "Nützliche Dokumente",
-       "https://www.vds-suedtirol.it/de/nuetzliche%20dokumente"
-      ],
-      [
-       "le residenze per anziani presenti sul territorio",
-       "https://www.vds-suedtirol.it/it/swh"
-      ],
-      [
-       "Impressum",
-       "https://www.vds-suedtirol.it/de/impressum"
-      ],
-      [
-       "Privacy - Cookies",
-       "https://www.vds-suedtirol.it/de/privacy"
-      ]
-     ],
-     "titolo": "Stellenangebote der Seniorenwohnheime Südtirols | Verband der Seniorenwohnheime Südtirols",
+     "candidati": 1,
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
-     "candidati": 3,
+     "candidati": 2,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
-     "candidati": 3,
+     "candidati": 0,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=2"
     },
     {
@@ -1968,7 +1863,7 @@
    "scartati": []
   }
  },
- "richieste": 101,
+ "richieste": 98,
  "strutture": {
   "saltato": "aggiornato il 2026-11-29"
  }
