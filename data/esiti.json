@@ -2,8 +2,10 @@
   "_nota": "Esito e prossimo passo scritti a mano (Claude con Michael). Vincono sulla lettura automatica finché la struttura non scrive di nuovo dopo la data 'aggiornato'. Esiti: sì, più avanti, no, da leggere, in attesa.",
   "s:ec0b6e4d03ed": {
     "esito": "sì",
-    "aggiornato": "2026-11-27",
-    "prossimo": "27/11: al telefono Cattani ha fissato il colloquio conoscitivo per martedì 1/12 alle 11, APSP Santa Maria, via E. Chini 37, Cles. Chiedi turni, ore al mese e compenso."
+    "aggiornato": "2026-12-01",
+    "prossimo": "Colloquio dell'1/12 fatto (APSP Santa Maria, Cles): 35 €/h. Sono interessati, ma devono valutare se a gennaio se ne vanno i loro liberi professionisti: aspetta la loro risposta.",
+    "compenso": "35 €/h (pattuito al colloquio dell'1/12)",
+    "euro_ora": 35
   },
   "s:afdcfc298516": {
     "esito": "sì",
