@@ -581,7 +581,7 @@
     "notti": true
    },
    "turni": "3 turni (anche notti)",
-   "v": 9,
+   "v": 10,
    "zona": "Meltina"
   },
   "data_novita": "2026-11-13",
@@ -1234,7 +1234,7 @@
     "weekend": true
    },
    "turni": "notti, weekend/festivi",
-   "v": 9,
+   "v": 10,
    "zona": "Rovereto"
   },
   "data_novita": null,
@@ -2390,25 +2390,21 @@
  "6c4608bfb2c5": {
   "affidabilita": "struttura",
   "avvisi": [
-   "Dal PDF allegato: scadenza",
+   "Dal PDF allegato: scadenza, compenso",
    "Cita tedesco o bilinguismo"
   ],
   "cambi": [],
   "cita_tedesco": true,
-  "compenso": null,
+  "compenso": "stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità",
   "contratto": "Concorso / graduatoria",
   "da_pdf": {
    "caratteri": 4915,
    "cita_tedesco": true,
-   "compenso": null,
+   "compenso": "stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità",
    "contratto": "Dipendente",
    "email": "info@seniorenwohnheim-lajen.eu",
    "estratto": "…per l’assunzione a tempo determinato di BERUFSKRANKENPFLEGER/INNEN INFERMIERE PROFESSIONALE VII.ter Funktionsebene in Teilzeit - Vollzeit VII.ter qualifica funzionale a tempo parziale - tempo pieno Für die Zulassung zum…",
    "euro_ora": null,
-   "indizi_compenso": [
-    "due lingue B2 (Ex B) Besoldung: monatliches Anfangsgehalt Vollzeit 100% brutto Euro 1.342,34 zuzüglich Sonderergänzungszulage Euro 1.450,68 zuzüg",
-    "achweis. Trattamento economico: stipendio base mensile a tempo pieno 100% lordo Euro 1.342,34 e indennità integrativa Euro 1.450,68 e indennità di"
-   ],
    "infermiere": true,
    "km": 75,
    "minuti": 60,
@@ -2420,7 +2416,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 9,
+   "v": 10,
    "zona": "Laion"
   },
   "data_novita": "2026-12-01",
@@ -2434,7 +2430,7 @@
    },
    {
     "max": 25,
-    "motivo": "compenso orario non indicato",
+    "motivo": "compenso orario non indicato (stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità)",
     "punti": 5,
     "voce": "Compenso"
    },
@@ -2462,7 +2458,7 @@
   "euro_ora": null,
   "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
   "id": "6c4608bfb2c5",
-  "impronta": "741d2bcada67",
+  "impronta": "a594a529aeb5",
   "in_tedesco": false,
   "km": 75,
   "letto_il": "2026-12-01",
@@ -2518,7 +2514,7 @@
     "ore_totali": 1296
    },
    "turni": "1296 h in totale (14/12/2026–31/03/2027), fascia 8–20",
-   "v": 9,
+   "v": 10,
    "zona": "Cles"
   },
   "data_novita": "2026-11-23",
@@ -2823,6 +2819,79 @@
   "url": "https://it.indeed.com/q-infermiere-con-alloggio-l-trento,-trentino-alto-adige-offerte-lavoro.html",
   "zona": "Rovereto"
  },
+ "7fb4e88bed46": {
+  "affidabilita": "ufficiale",
+  "avvisi": [],
+  "cambi": [],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": "Dipendente a tempo indeterminato",
+  "da_pdf": null,
+  "data_novita": "2026-12-01",
+  "datore": "RSA e Centro diurno Alzheimer",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 40 min d'auto",
+    "punti": 12,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "notti, tempo pieno",
+    "punti": 11,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "email": "direzioneoperativacsf@pssf.it",
+  "estratto": "…Religiosa. La Casa è alla ricerca di un infermiere/a da inserire permanentemente fra le persone che si prendono cura degli anziani e degli ammalati residenti in RSA. Si offre: Tempo pieno o parziale; Contratto a tempo in…",
+  "euro_ora": null,
+  "fonte": "OPI Trento – annunci di lavoro",
+  "id": "7fb4e88bed46",
+  "impronta": "d59fcaae193b",
+  "in_tedesco": false,
+  "km": 45,
+  "letto_il": "2026-12-01",
+  "minuti": 40,
+  "novita": "nuovo",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-12-01",
+  "pubblicato": "2026-11-19",
+  "punteggio": 43,
+  "regole": 14,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "segnali_turni": {
+   "notti": true,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
+  "turni": "notti, tempo pieno",
+  "ultimo_visto": "2026-12-01",
+  "url": "https://opi.tn.it/casa-sacra-famiglia-rsa-e-centro-diurno-alzheimer-rovereto/",
+  "zona": "Rovereto"
+ },
  "81698a595c4b": {
   "affidabilita": "aggregatore",
   "avvisi": [],
@@ -3024,7 +3093,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 9,
+   "v": 10,
    "zona": "Parcines"
   },
   "data_novita": "2026-11-25",
@@ -3122,7 +3191,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 9,
+   "v": 10,
    "zona": "Primiero San Martino di Castrozza"
   },
   "data_novita": "2026-11-13",
@@ -4145,7 +4214,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 9,
+   "v": 10,
    "zona": "Trento"
   },
   "data_novita": "2026-11-15",
@@ -4316,7 +4385,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 9,
+   "v": 10,
    "zona": "Rovereto"
   },
   "data_novita": "2026-11-23",
@@ -5671,7 +5740,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 9,
+   "v": 10,
    "zona": "Cavalese"
   },
   "data_novita": "2026-11-13",

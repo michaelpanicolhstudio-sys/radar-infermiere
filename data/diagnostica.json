@@ -1489,6 +1489,7 @@
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
+    "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
     "Casa di cura Eremo – Arco TN",
     "A.P.S.P. C. Vannetti – Rovereto – Selezione per liberi professionisti – Proroga Termini",
     "Cooperativa Sociale Villa Maria Onlus – ricerca di personale",
@@ -1506,12 +1507,6 @@
      "ruolo diverso (coordinamento, direzione o comando)",
      "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/",
      "2026-11-25"
-    ],
-    [
-     "ParaMedica Srl – Veneto – Ricerca di personale",
-     "fuori regione",
-     "https://opi.tn.it/a-p-s-p-redenta-floriani-castel-ivano-concorso-copy/",
-     "2026-11-25"
     ]
    ],
    "pagine": [
@@ -1523,6 +1518,21 @@
    "pdf_scartati": [],
    "scartati": [],
    "senza_pdf": [
+    {
+     "link": [
+      [
+       "a",
+       "https://www.csfrovereto.com",
+       "https://www.csfrovereto.com"
+      ],
+      [
+       "a",
+       "Precedente",
+       "https://opi.tn.it/messaggio-di-benvenuto-nella-comunita-professionale-ai-futuri-colleghi-e-informazioni-per-liscrizione-allalbo-8/"
+      ]
+     ],
+     "url": "https://opi.tn.it/casa-sacra-famiglia-rsa-e-centro-diurno-alzheimer-rovereto/"
+    },
     {
      "link": [
       [
@@ -1794,7 +1804,7 @@
    "scartati": []
   }
  },
- "richieste": 101,
+ "richieste": 112,
  "strutture": {
   "saltato": "aggiornato il 2026-11-29"
  }

@@ -1,12 +1,27 @@
 {
  "aggiornati": [],
- "attivi": 31,
+ "attivi": 32,
  "attivi_piva": 9,
  "data": "2026-12-01",
  "fonti_lette": 36,
  "fonti_totali": 36,
- "giri": 2,
+ "giri": 3,
  "nuovi": [
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": "Dipendente a tempo indeterminato",
+   "datore": "RSA e Centro diurno Alzheimer",
+   "id": "7fb4e88bed46",
+   "minuti": 40,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 43,
+   "scadenza": null,
+   "titolo": "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
+   "url": "https://opi.tn.it/casa-sacra-famiglia-rsa-e-centro-diurno-alzheimer-rovereto/",
+   "zona": "Rovereto"
+  },
   {
    "cambi": [],
    "compenso": null,
