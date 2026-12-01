@@ -1476,5 +1476,24 @@ uscite.costruisci_sito(CFG, date(2026, 12, 1), _sito_l)
 _inc_sito = __import__("json").loads((_sito_l / "dati.json").read_text(encoding="utf-8"))["incontri"]
 verifica("app: ogni appuntamento con il paese (dati veri)", all("comune" in x for x in _inc_sito), True)
 
+print("Stipendi al mese e con i due punti")
+# 01/12 sera: la novità del giorno (Seniorenwohnheim Lajen) aveva compenso «n.d.» anche se il bando dice
+# «stipendio base mensile a tempo pieno 100% lordo Euro 1.342,34 e indennità integrativa Euro 1.450,68»;
+# lo stesso per il concorso Vannetti («stipendio base iniziale: euro 23.001,72») e D.O.C. («retribuzione mensile di 2.229,40 euro lordi»).
+verifica("stipendio base mensile + indennità integrativa (Lajen)",
+         estrai.estrai_compenso("Trattamento economico: stipendio base mensile a tempo pieno 100% lordo Euro 1.342,34 e indennità integrativa Euro 1.450,68 e indennità di"),
+         ("stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità", None))
+verifica("stipendio in tedesco (Lajen)",
+         estrai.estrai_compenso("Besoldung: monatliches Anfangsgehalt Vollzeit 100% brutto Euro 1.342,34 zuzüglich Sonderergänzungszulage Euro 1.450,68"),
+         ("stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità", None))
+verifica("stipendio base iniziale con i due punti (Vannetti)",
+         estrai.estrai_compenso("• stipendio base iniziale: euro 23.001,72.=; • indennità integrativa speciale: euro 6.545,06."),
+         ("stipendio base 23.001,72 € l'anno, più indennità", None))
+verifica("retribuzione mensile di … euro lordi (D.O.C.)",
+         estrai.estrai_compenso("- contratto a tempo determinato full-time; - retribuzione mensile di 2.229,40 euro lordi (comprensivi di 13esima"),
+         ("retribuzione 2.229,40 € lordi al mese", None))
+verifica("stipendio annuo resta com'era (Primiero)",
+         estrai.estrai_compenso("stipendio base annuo di € 23.001,72 oltre all'indennità"), ("stipendio base 23.001,72 € l'anno, più indennità", None))
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

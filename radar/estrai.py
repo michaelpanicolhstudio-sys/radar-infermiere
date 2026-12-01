@@ -688,8 +688,19 @@ RE_EURO_TURNO = re.compile(_IMPORTO + r"\s*" + _AGG + r"(?:a|per|al|pro)\s+(?:tu
 RE_EURO_MESE = re.compile(
     _IMPORTO + r"\s*" + _AGG + r"(?:al\s+mese|mensil\w*|/\s*mese|monatlich|l['’]anno|annu\w+|/\s*anno|all['’]anno)", re.I)
 
-RE_STIPENDIO_ANNUO = re.compile(r"stipendio\s+(?:(?:tabellare|base|annuo|iniziale)\s+){1,3}(?:di\s+|pari\s+a\s+)?:?\s*"
+# «stipendio base iniziale: euro 23.001,72» (concorso Vannetti, 01/12 sera): anche con i due punti.
+RE_STIPENDIO_ANNUO = re.compile(r"stipendio\s+(?:(?:tabellare|base|annuo|iniziale)\s*:?\s+){1,3}(?:di\s+|pari\s+a\s+)?:?\s*"
                                 + _EURO + r"\s*(\d{2,3}\.\d{3}(?:,\d{2})?)", re.I)
+# Stipendi al mese (01/12 sera, Lajen: «stipendio base mensile a tempo pieno 100% lordo Euro 1.342,34 e indennità integrativa
+# Euro 1.450,68», «monatliches Anfangsgehalt … Euro 1.342,34 zuzüglich Sonderergänzungszulage Euro 1.450,68»;
+# D.O.C.: «retribuzione mensile di 2.229,40 euro lordi»). L'importo è scritto prima o dopo «euro», mai indovinato.
+_MESE_NUM = r"(\d{1,2}\.\d{3}(?:,\d{2})?|\d{3,4},\d{2})(?![\d.,]*\d)"
+RE_STIPENDIO_MESE = re.compile(
+    r"(stipendio|retribuzione|monatliche[sn]?\s+(?:anfangs|grund)?gehalt|monatliche[sn]?\s+(?:brutto)?lohn|(?:anfangs|grund)?gehalt\s+monatlich)"
+    r"(?:\s+(?:tabellare|base|iniziale|lord[oa]))*\s+(?:mensile\b)?(.{0,45}?)(?:" + _EURO + r"\s*" + _MESE_NUM + r"|"
+    + _MESE_NUM + r"\s*" + _EURO + r")(\s*lord\w*)?", re.I)
+_RE_INDENNITA_INTEGRATIVA = re.compile(r"\s*(?:e|più|zuzüglich|und|\+)?\s*(?:l['’])?(?:indennità\s+integrativa(?:\s+speciale)?|sonderergänzungszulage)"
+                                       r"\D{0,15}?" + _EURO + r"\s*(\d{1,2}\.\d{3}(?:,\d{2})?|\d{3,4},\d{2})", re.I)
 
 RE_SCADENZA_FORTE = re.compile(
     r"scadenz\w*|scade\b|termine\s+(?:di\s+)?(?:presentazione|ultimo|perentorio)|pervenire\s+entro|"
@@ -792,6 +803,18 @@ def estrai_compenso(testo: str) -> tuple[str | None, float | None]:
         m = rx.search(testo)
         if m:
             return pulisci(m.group(0))[:60], None
+    for m in RE_STIPENDIO_MESE.finditer(testo):
+        chi, mezzo = m.group(1).lower(), m.group(2) or ""
+        al_mese = "mensil" in m.group(0).lower() or "monat" in chi
+        if not al_mese or re.search(r"anno|annu|jahr", mezzo, re.I):
+            continue
+        importo = m.group(3) or m.group(4)
+        if chi.startswith("retribuzione"):
+            return f"retribuzione {importo} € {'lordi ' if m.group(5) or 'lord' in mezzo.lower() else ''}al mese", None
+        ii = _RE_INDENNITA_INTEGRATIVA.match(testo, m.end())
+        if ii:
+            return f"stipendio base {importo} € al mese + indennità integrativa {ii.group(1)} €, più altre indennità", None
+        return f"stipendio base {importo} € al mese, più indennità", None
     m = RE_STIPENDIO_ANNUO.search(testo)
     if m:
         return f"stipendio base {m.group(1)} € l'anno, più indennità", None
