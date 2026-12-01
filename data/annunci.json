@@ -2387,6 +2387,110 @@
   "url": "https://www.asuit.tn.it/bandi-concorsi",
   "zona": "Mezzolombardo"
  },
+ "6c4608bfb2c5": {
+  "affidabilita": "struttura",
+  "avvisi": [
+   "Dal PDF allegato: scadenza",
+   "Cita tedesco o bilinguismo"
+  ],
+  "cambi": [],
+  "cita_tedesco": true,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 4915,
+   "cita_tedesco": true,
+   "compenso": null,
+   "contratto": "Dipendente",
+   "email": "info@seniorenwohnheim-lajen.eu",
+   "estratto": "…per l’assunzione a tempo determinato di BERUFSKRANKENPFLEGER/INNEN INFERMIERE PROFESSIONALE VII.ter Funktionsebene in Teilzeit - Vollzeit VII.ter qualifica funzionale a tempo parziale - tempo pieno Für die Zulassung zum…",
+   "euro_ora": null,
+   "indizi_compenso": [
+    "due lingue B2 (Ex B) Besoldung: monatliches Anfangsgehalt Vollzeit 100% brutto Euro 1.342,34 zuzüglich Sonderergänzungszulage Euro 1.450,68 zuzüg",
+    "achweis. Trattamento economico: stipendio base mensile a tempo pieno 100% lordo Euro 1.342,34 e indennità integrativa Euro 1.450,68 e indennità di"
+   ],
+   "infermiere": true,
+   "km": 75,
+   "minuti": 60,
+   "pec": null,
+   "scadenza": "2026-12-09",
+   "scadenza_frase": "entro il 09.12.2026, ore 12:00.",
+   "segnali_turni": {
+    "parziale": true,
+    "pieno": true
+   },
+   "turni": "tempo pieno, part-time",
+   "v": 9,
+   "zona": "Laion"
+  },
+  "data_novita": "2026-12-01",
+  "datore": "Stiftung Seniorenwohnheim Lajen",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 60 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "tempo pieno, part-time",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "sito della struttura",
+    "punti": 8,
+    "voce": "Fonte"
+   }
+  ],
+  "email": "info@seniorenwohnheim-lajen.eu",
+  "estratto": "…ordnung für die befristete Aufnahme von BERUFSKRANKENPFLEGER/IN VII. ter Funktionsebene in Teilzeit oder Vollzeit . 10._ansuchen_um_anstellung_neu.pdf 261126_kundmachung_berufskrankenpfleger_voll-teilzeit.pdf",
+  "euro_ora": null,
+  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
+  "id": "6c4608bfb2c5",
+  "impronta": "741d2bcada67",
+  "in_tedesco": false,
+  "km": 75,
+  "letto_il": "2026-12-01",
+  "minuti": 60,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/10._ansuchen_um_anstellung_neu_1.pdf",
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/261126_kundmachung_berufskrankenpfleger_voll-teilzeit.pdf"
+  ],
+  "pec": null,
+  "primo_visto": "2026-12-01",
+  "pubblicato": null,
+  "punteggio": 30,
+  "regole": 14,
+  "scadenza": "2026-12-09",
+  "scadenza_frase": "entro il 09.12.2026, ore 12:00.",
+  "segnali_turni": {
+   "parziale": true,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a – tempo pieno, part-time",
+  "turni": "tempo pieno, part-time",
+  "ultimo_visto": "2026-12-01",
+  "url": "https://www.vds-suedtirol.it/de/swh/474/job/berufskrankenpflegerin-teilzeit-vollzeit-gesucht",
+  "zona": "Laion"
+ },
  "6f35858fc0d3": {
   "affidabilita": "ufficiale",
   "avvisi": [
