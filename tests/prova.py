@@ -1512,5 +1512,17 @@ verifica("retribuzione mensile di … euro lordi (D.O.C.)",
 verifica("stipendio annuo resta com'era (Primiero)",
          estrai.estrai_compenso("stipendio base annuo di € 23.001,72 oltre all'indennità"), ("stipendio base 23.001,72 € l'anno, più indennità", None))
 
+print("Datore «Casa …» davanti al tipo di struttura")
+# 01/12 sera: la novità OPI «Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca» aveva il datore
+# «RSA e Centro diurno Alzheimer» e turni «notti, tempo pieno» anche se il testo dice «Tempo pieno o parziale».
+verifica("datore: «Casa Sacra Famiglia RSA e …»",
+         estrai.estrai_datore("Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca"), "Casa Sacra Famiglia")
+verifica("datore: «Casa di Cura Villa Sant'Anna» resta intero",
+         estrai.estrai_datore("Casa di Cura Villa Sant'Anna – Merano – lavora con noi"), "Casa di Cura Villa Sant'Anna")
+verifica("datore: «La casa di riposo di Silandro» resta", estrai.estrai_datore("La casa di riposo di Silandro cerca nuovi collaboratori/trici"),
+         "Casa di riposo di Silandro")
+verifica("turni: «Tempo pieno o parziale» è anche part-time",
+         estrai.estrai_turni("Si offre: Tempo pieno o parziale; Contratto a tempo indeterminato")[0], "tempo pieno, part-time")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

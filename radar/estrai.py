@@ -963,7 +963,8 @@ def estrai_turni(testo: str) -> tuple[str | None, dict]:
     if re.search(r"tempo\s+pieno|full[\s-]?time|vollzeit", testo, re.I):
         etichette.append("tempo pieno")
         segnali["pieno"] = True
-    if re.search(r"part[\s-]?time|tempo\s+parziale|teilzeit", testo, re.I):
+    # «Tempo pieno o parziale» (Casa Sacra Famiglia, 01/12 sera) è anche part-time.
+    if re.search(r"part[\s-]?time|tempo\s+(?:pieno\s+(?:o|e|oppure)\s+)?parziale|teilzeit", testo, re.I):
         etichette.append("part-time")
         segnali["parziale"] = True
     if re.search(r"\balloggio|unterkunft", testo, re.I):
@@ -1001,8 +1002,14 @@ def estrai_datore(titolo: str) -> str | None:
     Se non si capisce con sicurezza, meglio None (nell'app compare il titolo)."""
     pezzi = [p.strip() for p in re.split(r"\s+[–—|-]\s+", titolo) if p.strip()]
     candidato = None
+    # 01/12 sera, OPI Trento: «Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca» dava il datore
+    # «RSA e Centro diurno Alzheimer». Un nome proprio («Casa/Villa» + parole con la maiuscola) davanti al tipo di ente è il datore.
+    nome_casa = re.match(r"((?:Casa|Villa)(?:\s+(?:[A-ZÀ-Ü][\w'’.]*|di|del|della|dei|S\.))*?\s+[A-ZÀ-Ü][\w'’.]*)\s+" + _RE_ENTE + r"\b",
+                         pezzi[0] if pezzi else "")
     if len(pezzi) >= 2 and re.match(_RE_ENTE, pezzi[0], re.I):
         candidato = pezzi[0]
+    elif nome_casa and not re.match(_RE_ENTE, nome_casa.group(1), re.I):
+        candidato = nome_casa.group(1)
     else:
         m = re.search("(" + _RE_ENTE + r"\s+[^,;:()–—|]{3,60})", titolo, re.I)
         candidato = m.group(1) if m else None
