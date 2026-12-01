@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-01 (sera, 2) — «App e stato»: il prezzo pattuito al colloquio va sempre nei campi `compenso` ed `euro_ora` di data/esiti.json, non solo nel passo.
 - 2026-12-01 (sera) — «App e stato»: dopo un colloquio o una telefonata passati l'app chiede «Com'è andato?»; l'esito si scrive in data/esiti.json con `aggiornato` dal giorno dell'incontro.
 - 2026-12-01 — «App e stato»: giorno e ora di un appuntamento solo dal testo della struttura, non dalla proposta di Michael citata; «per le 09.00» è un'ora. «Report»: ogni appuntamento dice il paese.
 - 2026-11-30 (sera) — «App e stato»: gli appuntamenti valgono anche in tedesco (giorni della settimana, «morgen»; non «Guten Morgen»). «Report»: le ore di formazione non sono il monte ore dell'incarico.
