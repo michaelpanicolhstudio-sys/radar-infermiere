@@ -1431,6 +1431,13 @@ _cm = {"s:m": {"inviata_il": "2026-11-17", "risposte": [
 _tmm.write_text('{}', encoding="utf-8")
 verifica("colloquio passato e poi risposta della struttura: niente domanda",
          _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 2))[0].get("dopo_incontro"), None)
+# 01/12 sera (Michael: «nel resoconto metti anche il prezzo pattuito»): il compenso scritto solo nel passo a mano va nel resoconto.
+_tmm.write_text('{"s:m": {"esito": "sì", "aggiornato": "2026-12-01", "prossimo": "Colloquio del 1/12 andato bene: 36 €/h + 4% ENPAPI, turni da 8 ore."}}', encoding="utf-8")
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, {"s:m": {"inviata_il": "2026-11-17", "risposte": []}}, CFG, date(2026, 12, 2))[0]
+verifica("resoconto: il compenso pattuito scritto nel passo", (_rm["compenso"], _rm["euro_ora"], _rm["netto_ora"] is not None), ("36 €/h", 36.0, True))
+_tmm.write_text('{"s:m": {"esito": "sì", "aggiornato": "2026-12-01", "prossimo": "Colloquio fatto, compenso da concordare.", "compenso": "da concordare"}}', encoding="utf-8")
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, {"s:m": {"inviata_il": "2026-11-17", "risposte": []}}, CFG, date(2026, 12, 2))[0]
+verifica("resoconto: senza importo niente compenso inventato", (_rm["compenso"], _rm["euro_ora"]), ("da concordare", None))
 _invm.esiti_manuali = _origm
 
 # 30/11 sera: «Da contattare oggi» proponeva ASUIT SLP 17/26 (Cles) all'indirizzo PEC delle domande, unico del bando.

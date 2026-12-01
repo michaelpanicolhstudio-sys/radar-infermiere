@@ -80,7 +80,9 @@
   "s:ae492b93a78d": {
     "esito": "in attesa",
     "aggiornato": "2026-11-19",
-    "prossimo": "Tariffa per liberi professionisti 33 €/h (riferita da Michael il 19/11). Non hanno ancora risposto per mail: passare di persona o telefonare e chiedere quanti turni al mese."
+    "prossimo": "Tariffa per liberi professionisti 33 €/h (riferita da Michael il 19/11). Non hanno ancora risposto per mail: passare di persona o telefonare e chiedere quanti turni al mese.",
+    "compenso": "33 €/h (tariffa per liberi professionisti)",
+    "euro_ora": 33
   },
   "s:73ce6cbf7b20": {
     "esito": "più avanti",
@@ -105,7 +107,9 @@
   "s:9cee32bc6a1e": {
     "esito": "sì",
     "aggiornato": "2026-11-19",
-    "prossimo": "Telefonata del direttore Gianni Delpero (19/11): pagano 38 €/h a un loro collaboratore per le notti. Da chiarire: orario della notte, quante notti al mese, da quando."
+    "prossimo": "Telefonata del direttore Gianni Delpero (19/11): pagano 38 €/h a un loro collaboratore per le notti. Da chiarire: orario della notte, quante notti al mese, da quando.",
+    "compenso": "38 €/h (quanto pagano a un loro collaboratore per le notti)",
+    "euro_ora": 38
   },
   "s:abb9fae4a76a": {
     "esito": "sì",

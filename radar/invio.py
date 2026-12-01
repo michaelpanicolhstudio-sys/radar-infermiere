@@ -364,6 +364,13 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga[campo] = mano[campo]
         if incontro_manuale(mano):
             riga["incontro"] = incontro_manuale(mano)
+        # 01/12 sera (Michael: «nel resoconto metti anche il prezzo pattuito»): il compenso detto al telefono o al colloquio
+        # spesso è scritto solo nel passo a mano («Tariffa per liberi professionisti 33 €/h», «pagano 38 €/h … per le notti»).
+        # Se i campi `compenso`/`euro_ora` mancano, si legge dal passo; solo un importo orario scritto, mai stimato.
+        if mano.get("prossimo") and not riga["compenso"] and not riga["euro_ora"]:
+            testo_passo, euro = estrai.estrai_compenso(mano["prossimo"])
+            if euro:
+                riga["compenso"], riga["euro_ora"] = testo_passo, euro
         # 30/11 Residenza Molino: «va bene giovedì alle 9.00» sospendeva il «sì» scritto con Michael e la riga tornava
         # «da leggere», senza passo. Se la risposta nuova non dice niente di chiaro, il «sì» / «più avanti» resta
         # e il passo dice cosa è arrivato (l'appuntamento, se c'è).
