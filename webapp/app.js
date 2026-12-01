@@ -285,10 +285,12 @@
     var lista = el("div", { class: "priorita" });
     var righe = DATI.resoconto || [];
     righe.filter(function (r) {
-      return r.esito === "da fare" || (r.esito !== "no" && r.esito !== "hai risposto" &&
+      return r.esito === "da fare" || r.dopo_incontro || (r.esito !== "no" && r.esito !== "hai risposto" &&
         /\b(?:richiam[a-z]*|telefonare|chiamare|chiamalo|chiamala|chiama)\b/i.test(r.prossimo || ""));
     }).forEach(function (r) {
-      lista.appendChild(attivitaContatto("telefono", r.esito === "da fare" ? "Tocca a te" : "Da richiamare", r));
+      // 01/12 sera: dopo un colloquio passato il Radar chiede com'è andato, finché l'esito non è scritto.
+      if (r.dopo_incontro) lista.appendChild(attivitaContatto("calendario", "Com'è andato?", r));
+      else lista.appendChild(attivitaContatto("telefono", r.esito === "da fare" ? "Tocca a te" : "Da richiamare", r));
     });
     (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi); }).forEach(function (x) {
       lista.appendChild(el("a", { class: "priorita-riga", href: x.ics },

@@ -329,7 +329,8 @@ def incontro_manuale(mano: dict) -> dict | None:
     return None
 
 
-def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict) -> list[dict]:
+def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi: date | None = None) -> list[dict]:
+    oggi = oggi or date.today()
     nomi = {s["chiave"]: s for s in strutture}
     par = conti.parametri(cfg)
     manuali = esiti_manuali()
@@ -412,6 +413,19 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict) -
                 fatto = "mandato" if chiede_cv and not chiede_tel else "fatto"
                 riga["prossimo"] = (f"Ti hanno chiesto {cosa[0]} il {gg(ultima['data'])}: se non l'hai ancora {fatto}, "
                                     f"rispondi alla loro email {cosa[1]}.")
+        # 01/12 sera: dopo il colloquio di Cles (1/12 alle 11) il passo scritto il 27/11 diceva ancora «ha fissato il colloquio…
+        # Chiedi turni, ore al mese e compenso». Un appuntamento passato senza nulla di nuovo dopo (né un passo a mano dal
+        # giorno dell'incontro, né una risposta della struttura) chiede a Michael com'è andato.
+        inc = riga.get("incontro") or {}
+        if (inc.get("data") and inc["data"] < oggi.isoformat() and riga["esito"] in ("sì", "più avanti", "in attesa")
+                and not (mano and (mano.get("aggiornato") or "") >= inc["data"])
+                and not (ultima and (ultima.get("data") or "") > inc["data"])):
+            giorno = date.fromisoformat(inc["data"])
+            cosa, o = ("La telefonata", "a") if inc.get("tipo") == "telefonata" else ("Il colloquio", "o")
+            riga["dopo_incontro"] = True
+            riga["prossimo"] = (f"{cosa} di {_GIORNI[giorno.weekday()]} {inc['data'][8:10]}/{inc['data'][5:7]}"
+                                + (f" alle {inc['ora']}" if inc.get("ora") else "")
+                                + f" è passat{o}: com'è andat{o}? Scrivi con Claude l'esito (turni, ore al mese, compenso, da quando).")
         if riga["euro_ora"]:
             calcolo = conti.conto_offerta({"euro_ora": riga["euro_ora"], "km": riga["km"] or 0, "minuti": riga["minuti"] or 0,
                                            **{k: mano[k] for k in ("ore_turno", "ore_pagate", "turni_max_mese") if mano.get(k)}}, par)

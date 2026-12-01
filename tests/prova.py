@@ -1404,15 +1404,32 @@ _origm = _invm.esiti_manuali
 _invm.esiti_manuali = lambda percorso=None: _origm(_tmm)
 _cm = {"s:m": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-11-27", "testo": "Ottimo"},
                                                          {"data": "2026-11-30", "testo": _tmo, "incontro": posta.trova_incontro(_tmo, _mo)}]}}
-_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG)[0]
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 11, 30))[0]
 verifica("esiti: conferma dopo il «sì» a mano, il «sì» resta e il passo dice l'appuntamento", (_rm["esito"], _rm["prossimo"], _rm["incontro"]["data"]),
          ("sì", "30/11: Colloquio confermato per giovedì 03/12 alle 09:00 (data letta in automatico: controllala).", "2026-12-03"))
 _cm["s:m"]["risposte"][-1] = {"data": "2026-11-30", "testo": "Buongiorno, le giro la sua mail alla collega."}
-_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG)[0]
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 11, 30))[0]
 verifica("esiti: risposta nuova poco chiara dopo il «sì», resta «sì» da rileggere", (_rm["esito"], _rm["prossimo"]),
          ("sì", "Nuova risposta del 30/11: leggila (prima era «sì»)."))
 _cm["s:m"]["risposte"][-1] = {"data": "2026-11-30", "testo": "Purtroppo abbiamo deciso di non procedere, non abbiamo più bisogno."}
 verifica("esiti: un no dopo il «sì» resta un no", _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG)[0]["esito"] != "sì", True)
+# 01/12 sera: dopo il colloquio di Cles (1/12 alle 11) il passo del 27/11 diceva ancora «ha fissato il colloquio… Chiedi turni».
+_tmm.write_text('{"s:m": {"esito": "sì", "aggiornato": "2026-11-27", "prossimo": "27/11: al telefono ha fissato il colloquio per martedì 1/12 alle 11, Cles. Chiedi turni."}}', encoding="utf-8")
+_cm = {"s:m": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-11-26", "testo": "Mi chiami pure."}]}}
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 1))[0]
+verifica("colloquio di oggi: il passo resta quello scritto", (_rm.get("dopo_incontro"), _rm["prossimo"].startswith("27/11: al telefono")), (None, True))
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 2))[0]
+verifica("colloquio passato: il Radar chiede com'è andato", (_rm["esito"], _rm.get("dopo_incontro"), _rm["prossimo"]),
+         ("sì", True, "Il colloquio di martedì 01/12 alle 11:00 è passato: com'è andato? Scrivi con Claude l'esito (turni, ore al mese, compenso, da quando)."))
+_tmm.write_text('{"s:m": {"esito": "sì", "aggiornato": "2026-12-01", "prossimo": "Colloquio del 1/12 andato bene: 35 €/h."}}', encoding="utf-8")
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 2))[0]
+verifica("colloquio passato con l'esito già scritto: niente domanda", (_rm.get("dopo_incontro"), _rm["prossimo"]), (None, "Colloquio del 1/12 andato bene: 35 €/h."))
+_cm = {"s:m": {"inviata_il": "2026-11-17", "risposte": [
+    {"data": "2026-11-20", "testo": "Ok, ci vediamo il 24/11 alle 9", "incontro": {"data": "2026-11-24", "ora": "09:00"}},
+    {"data": "2026-11-25", "testo": "Grazie per il colloquio di ieri, le mandiamo il contratto."}]}}
+_tmm.write_text('{}', encoding="utf-8")
+verifica("colloquio passato e poi risposta della struttura: niente domanda",
+         _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 2))[0].get("dopo_incontro"), None)
 _invm.esiti_manuali = _origm
 
 # 30/11 sera: «Da contattare oggi» proponeva ASUIT SLP 17/26 (Cles) all'indirizzo PEC delle domande, unico del bando.

@@ -542,7 +542,7 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
         lettera_s = next((v for v in in_coda if v["chiave"] == s["chiave"]), None)
         if lettera_s:
             s["lettera"] = {"oggetto": lettera_s["oggetto"], "testo": lettera_s["testo"]}
-    righe_resoconto = invio.resoconto(strutture, memoria, contatti, cfg)
+    righe_resoconto = invio.resoconto(strutture, memoria, contatti, cfg, oggi)
     if righe_resoconto:
         invio.scrivi_resoconto_excel(righe_resoconto, dest / "report" / "resoconto-contatti.xlsx")
     invio_info = {"attivo": attivo, "al_giorno": al_giorno, "in_coda": len(in_coda),
