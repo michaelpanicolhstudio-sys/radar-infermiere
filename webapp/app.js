@@ -293,7 +293,7 @@
     (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi); }).forEach(function (x) {
       lista.appendChild(el("a", { class: "priorita-riga", href: x.ics },
         iconaPriorita(x.tipo === "telefonata" ? "telefono" : "calendario"),
-        el("span", {}, el("small", { text: (x.tipo === "telefonata" ? "Telefonata · " : "Colloquio · ") + giornoBreve(x.data) + (x.ora ? " · " + x.ora : "") }),
+        el("span", {}, el("small", { text: (x.tipo === "telefonata" ? "Telefonata · " : "Colloquio · ") + giornoBreve(x.data) + (x.ora ? " · " + x.ora : "") + (x.comune ? " · " + x.comune : "") }),
           el("strong", { text: x.nome }), el("span", { text: "Aggiungi al calendario" })),
         el("span", { "aria-hidden": "true", text: "›" })));
     });

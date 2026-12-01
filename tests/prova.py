@@ -1462,6 +1462,19 @@ verifica("la proposta di Michael citata sotto non è un appuntamento",
          posta.trova_incontro("Buongiorno, ci sentiamo.\n\nDa \"Michael Panico\" x@y.it\n\nSarei disponibile per un colloquio martedì 24 novembre in mattinata.",
                               date(2026, 11, 20)), None)
 verifica("conferma «ok, verso le 10 di giovedì» resta no (giorno dopo l'ora)", posta.trova_incontro("Ok, verso le 10 di giovedì", _mo), None)
+# 01/12: l'email del mattino diceva «oggi alle 11:00 – colloquio: APSP Santa Maria» senza il paese (Cles), e il file
+# del calendario non aveva il luogo: chi legge dal telefono deve sapere dove andare.
+_inc_l = [{"id": None, "nome": "APSP Santa Maria", "comune": "Cles", "data": "2026-12-01", "ora": "11:00"}]
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-01", "appuntamenti": uscite.appuntamenti_vicini(_inc_l, date(2026, 12, 1))}, None)
+verifica("email: l'appuntamento dice il paese", ("oggi alle 11:00 – colloquio: APSP Santa Maria (Cles)" in _t, "APSP Santa Maria (Cles)" in _h), (True, True))
+verifica("calendario: il luogo dell'incontro",
+         "LOCATION:Cles" in uscite.incontro_ics("APSP Santa Maria", {"data": "2026-12-01", "ora": "11:00", "frase": "…"}, "x", datetime(2026, 11, 30, 9), "Cles"), True)
+verifica("calendario: senza paese niente luogo",
+         "LOCATION" in uscite.incontro_ics("X", {"data": "2026-12-01", "ora": "11:00"}, "x", datetime(2026, 11, 30, 9)), False)
+_sito_l = Path(tempfile.mkdtemp()) / "sito"
+uscite.costruisci_sito(CFG, date(2026, 12, 1), _sito_l)
+_inc_sito = __import__("json").loads((_sito_l / "dati.json").read_text(encoding="utf-8"))["incontri"]
+verifica("app: ogni appuntamento con il paese (dati veri)", all("comune" in x for x in _inc_sito), True)
 
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

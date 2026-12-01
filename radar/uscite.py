@@ -66,7 +66,7 @@ def appuntamenti_vicini(incontri: list[dict], oggi: date, giorni: int = 7) -> li
         if not inc.get("data") or not (oggi.isoformat() <= inc["data"] <= fine) or chiave in visti:
             continue
         visti.add(chiave)
-        vicini.append({k: inc.get(k) for k in ("nome", "data", "ora", "tipo")})
+        vicini.append({k: inc.get(k) for k in ("nome", "comune", "data", "ora", "tipo")})
     return vicini
 
 
@@ -204,9 +204,11 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
         corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Appuntamenti dei prossimi giorni</h2>")
         for inc in appuntamenti:
             cosa = "telefonata" if inc.get("tipo") == "telefonata" else "colloquio"
-            testo.append(f"- {_quando(inc, giorno)} – {cosa}: {inc.get('nome') or 'n.d.'}")
+            # 01/12: senza il paese l'email non diceva dove andare (Cles).
+            chi = (inc.get("nome") or "n.d.") + (f" ({inc['comune']})" if inc.get("comune") else "")
+            testo.append(f"- {_quando(inc, giorno)} – {cosa}: {chi}")
             corpo.append(f"<p style='margin:0 0 8px;font-size:14px'><b>{html.escape(_quando(inc, giorno))}</b> – "
-                         f"{cosa}: {html.escape(inc.get('nome') or 'n.d.')}</p>")
+                         f"{cosa}: {html.escape(chi)}</p>")
     if risposte:
         testo += ["", "RISPOSTE ARRIVATE"]
         corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Risposte arrivate</h2>")
@@ -314,7 +316,7 @@ def evento_ics(a: dict, adesso: datetime) -> str:
     return "\r\n".join(_ics_piega(r) for r in righe) + "\r\n"
 
 
-def incontro_ics(nome: str, incontro: dict, uid: str, adesso: datetime) -> str:
+def incontro_ics(nome: str, incontro: dict, uid: str, adesso: datetime, luogo: str | None = None) -> str:
     tel = incontro.get("tipo") == "telefonata"
     giorno = date.fromisoformat(incontro["data"])
     if incontro.get("ora"):
@@ -327,6 +329,7 @@ def incontro_ics(nome: str, incontro: dict, uid: str, adesso: datetime) -> str:
              "BEGIN:VEVENT", f"UID:incontro-{uid}@radar-infermiere", f"DTSTAMP:{adesso.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}",
              *quando, f"SUMMARY:{_ics_testo(('Telefonata: ' if tel else 'Incontro: ') + nome)}",
              f"DESCRIPTION:{_ics_testo('Dalla risposta: ' + (incontro.get('frase') or '') + ' (data letta in automatico: controllala)')}",
+             *([f"LOCATION:{_ics_testo(luogo)}"] if luogo and not tel else []),
              "BEGIN:VALARM", "TRIGGER:-PT15M" if tel else "TRIGGER:-P1D", "ACTION:DISPLAY",
              "DESCRIPTION:Telefonata tra 15 minuti" if tel else "DESCRIPTION:Incontro domani", "END:VALARM",
              "END:VEVENT", "END:VCALENDAR"]
@@ -504,8 +507,9 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
         for r in risposte:
             if r.get("incontro") and r["incontro"]["data"] >= oggi.isoformat():
                 nome = a.get("datore") or a["titolo"]
-                (dest / "ics" / f"incontro-{a['id']}.ics").write_text(incontro_ics(nome, r["incontro"], a["id"], adesso), encoding="utf-8", newline="")
-                incontri.append({"id": a["id"], "nome": nome, **r["incontro"], "ics": f"ics/incontro-{a['id']}.ics"})
+                (dest / "ics" / f"incontro-{a['id']}.ics").write_text(incontro_ics(nome, r["incontro"], a["id"], adesso, a.get("zona")),
+                                                                       encoding="utf-8", newline="")
+                incontri.append({"id": a["id"], "nome": nome, "comune": a.get("zona"), **r["incontro"], "ics": f"ics/incontro-{a['id']}.ics"})
         offerte.append(o)
     offerte.sort(key=lambda o: -o["punteggio"])
     for s in strutture:
@@ -518,8 +522,9 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
         for inc in fissati:
             r = {"incontro": inc}
             if r.get("incontro") and r["incontro"]["data"] >= oggi.isoformat():
-                (dest / "ics" / f"incontro-{s['id']}.ics").write_text(incontro_ics(s["nome"], r["incontro"], s["id"], adesso), encoding="utf-8", newline="")
-                incontri.append({"id": None, "nome": s["nome"], **r["incontro"], "ics": f"ics/incontro-{s['id']}.ics"})
+                (dest / "ics" / f"incontro-{s['id']}.ics").write_text(incontro_ics(s["nome"], r["incontro"], s["id"], adesso, s.get("comune")),
+                                                                       encoding="utf-8", newline="")
+                incontri.append({"id": None, "nome": s["nome"], "comune": s.get("comune"), **r["incontro"], "ics": f"ics/incontro-{s['id']}.ics"})
 
     report = []
     for f in sorted(motore.CARTELLA_REPORT.glob("*.json"), reverse=True)[:60]:
