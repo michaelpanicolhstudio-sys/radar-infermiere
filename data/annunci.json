@@ -50,7 +50,7 @@
   "impronta": "0c7a07b8f820",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -58,7 +58,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-06-12",
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -130,7 +130,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 37,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -277,7 +277,7 @@
   "primo_visto": "2026-11-25",
   "pubblicato": null,
   "punteggio": 31,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -529,7 +529,7 @@
   "impronta": "425181896b0e",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 35,
   "nota_manuale": "Inserito a mano il 12/11/2026. Serve esperienza dialitica. Annuncio di fine luglio: chiedere se è ancora aperto.",
   "novita": null,
@@ -539,7 +539,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-07-28",
   "punteggio": 61,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -637,7 +637,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -826,7 +826,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-15",
   "punteggio": 49,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -996,7 +996,7 @@
   "impronta": "be143774f29a",
   "in_tedesco": false,
   "km": 75,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 78,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -1004,7 +1004,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-06-01",
   "punteggio": 33,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -1173,7 +1173,7 @@
   "impronta": "ce01d72d1609",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -1181,7 +1181,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2024-07-17",
   "punteggio": 39,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -1292,7 +1292,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-16",
   "punteggio": 79,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-11-27",
   "scadenza_frase": "Personale dell’Azienda. Proroga termini di scadenza: 27/11/2026 ore 12.00 A",
   "segnali_turni": {
@@ -1441,7 +1441,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 10,
    "zona": "Caldaro"
   },
   "data_novita": "2026-11-13",
@@ -1487,7 +1487,7 @@
   "impronta": "575a78bc82f5",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1497,7 +1497,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2024-07-29",
   "punteggio": 42,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -1611,7 +1611,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 10,
    "zona": "Caldaro"
   },
   "data_novita": "2026-11-13",
@@ -1657,7 +1657,7 @@
   "impronta": "246a2fc88b4c",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1667,7 +1667,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-06-25",
   "punteggio": 42,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -1854,7 +1854,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": null,
   "punteggio": 40,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -1940,7 +1940,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": null,
   "punteggio": 52,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -1984,7 +1984,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 6,
+   "v": 10,
    "zona": "Nomi"
   },
   "data_novita": "2026-11-13",
@@ -2029,7 +2029,7 @@
   "impronta": "4efa784bb8d8",
   "in_tedesco": false,
   "km": 40,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 38,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -2039,7 +2039,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-04-28",
   "punteggio": 39,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-05-22",
   "scadenza_frase": "21 – 38060 Nomi (TN), entro e non oltre le ore 12.00 del giorno 22 maggio 2026 A.P.S.P. “O",
   "segnali_turni": {
@@ -2113,7 +2113,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-09-25",
   "punteggio": 33,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -2141,7 +2141,7 @@
    "cita_tedesco": false,
    "compenso": "40 €/h",
    "contratto": "P.IVA / libera professione",
-   "email": "urp@asuit.tn.it",
+   "email": null,
    "estratto": "…LISTI IN ORTOPEDIA E TRAUMATOLOGIA E AD INFERMIERI PER LO SVOLGIMENTO DI PRESTAZIONI DI PRONTO SOCCORSO ORTOPEDICO-TRAUMATOLOGICO NELLE UU.OO. DI PRONTO SOCCORSO DEGLI OSPEDALI DI CLES E CAVALESE, NONCHÉ PRESSO GLI AMBUL…",
    "euro_ora": 40.0,
    "infermiere": true,
@@ -2151,10 +2151,11 @@
    "scadenza": "2026-09-10",
    "scadenza_frase": "di partecipazione scade il giorno 10 settembre 2026 ad ore 23.5",
    "segnali_turni": {
-    "dodici": true
+    "dodici": true,
+    "ore_totali": 1404
    },
-   "turni": "turni da 12 h, alloggio",
-   "v": 6,
+   "turni": "1404 h in totale, fascia 9–21, turni da 12 h, alloggio",
+   "v": 10,
    "zona": "Madonna di Campiglio"
   },
   "data_novita": "2026-11-15",
@@ -2180,7 +2181,7 @@
    },
    {
     "max": 15,
-    "motivo": "turni da 12 h",
+    "motivo": "1404 h in totale, fascia 9–21, turni da 12 h",
     "punti": 10,
     "voce": "Ore e turni"
    },
@@ -2196,10 +2197,10 @@
   "euro_ora": 40.0,
   "fonte": "ASUIT – bandi e concorsi",
   "id": "6529422d89d3",
-  "impronta": "18e45d021669",
+  "impronta": "770d5e7e91f2",
   "in_tedesco": false,
   "km": 65,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 75,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -2209,16 +2210,17 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 80,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-09-10",
   "scadenza_frase": "di partecipazione scade il giorno 10 settembre 2026 ad ore 23.5",
   "segnali_turni": {
-   "dodici": true
+   "dodici": true,
+   "ore_totali": 1404
   },
   "struttura": "Stagionale o turistico",
   "tipo_fonte": "elenco",
   "titolo": "Avviso di selezione pubblica per il conferimento di incarichi libero professionali a medici specialisti in ortopedia e traumatologia e ad infermieri per lo svolgimento di prestazioni di pronto…",
-  "turni": "turni da 12 h",
+  "turni": "1404 h in totale, fascia 9–21, turni da 12 h",
   "ultimo_visto": "2026-12-01",
   "url": "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-il-conferimento-di-incarichi-libero-professionali-14",
   "zona": "Madonna di Campiglio"
@@ -2294,7 +2296,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-18",
   "punteggio": 55,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -2472,7 +2474,7 @@
   "primo_visto": "2026-12-01",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-09",
   "scadenza_frase": "entro il 09.12.2026, ore 12:00.",
   "segnali_turni": {
@@ -2569,7 +2571,7 @@
   "primo_visto": "2026-11-23",
   "pubblicato": null,
   "punteggio": 82,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-07",
   "scadenza_frase": "di partecipazione scade il giorno 7 dicembre 2026 ad ore 23.5",
   "segnali_turni": {
@@ -2727,7 +2729,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-27",
   "punteggio": 27,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -2828,7 +2830,7 @@
   "contratto": "Dipendente a tempo indeterminato",
   "da_pdf": null,
   "data_novita": "2026-12-01",
-  "datore": "RSA e Centro diurno Alzheimer",
+  "datore": "Casa Sacra Famiglia",
   "dettaglio_punteggio": [
    {
     "max": 30,
@@ -2850,7 +2852,7 @@
    },
    {
     "max": 15,
-    "motivo": "notti, tempo pieno",
+    "motivo": "notti, tempo pieno, part-time",
     "punti": 11,
     "voce": "Ore e turni"
    },
@@ -2866,7 +2868,7 @@
   "euro_ora": null,
   "fonte": "OPI Trento – annunci di lavoro",
   "id": "7fb4e88bed46",
-  "impronta": "d59fcaae193b",
+  "impronta": "4024974dfd72",
   "in_tedesco": false,
   "km": 45,
   "letto_il": "2026-12-01",
@@ -2877,17 +2879,18 @@
   "primo_visto": "2026-12-01",
   "pubblicato": "2026-11-19",
   "punteggio": 43,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
    "notti": true,
+   "parziale": true,
    "pieno": true
   },
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
-  "turni": "notti, tempo pieno",
+  "turni": "notti, tempo pieno, part-time",
   "ultimo_visto": "2026-12-01",
   "url": "https://opi.tn.it/casa-sacra-famiglia-rsa-e-centro-diurno-alzheimer-rovereto/",
   "zona": "Rovereto"
@@ -2993,7 +2996,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 10,
    "zona": "Levico Terme"
   },
   "data_novita": "2026-11-13",
@@ -3038,7 +3041,7 @@
   "impronta": "4ff96d7751c9",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 42,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3048,7 +3051,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-04-22",
   "punteggio": 39,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-05-22",
   "scadenza_frase": "e selezioni ”. Il termine di presentazione della domanda scade il giorno 22 maggio 2026 alle ore 12",
   "segnali_turni": {
@@ -3148,7 +3151,7 @@
   "primo_visto": "2026-11-25",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-15",
   "scadenza_frase": "essere presentate entro le ore 11.00 del 15/12/2026 nella segre",
   "segnali_turni": {
@@ -3247,7 +3250,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-11-03",
   "punteggio": 27,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-04",
   "scadenza_frase": "505,54 kB) Termine di presentazione Venerdì, 04 Dicembre 2026 ore 12:00 I",
   "segnali_turni": {
@@ -3331,7 +3334,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-19",
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -3369,7 +3372,7 @@
    "scadenza_frase": null,
    "segnali_turni": {},
    "turni": null,
-   "v": 6,
+   "v": 10,
    "zona": "Merano"
   },
   "data_novita": "2026-11-13",
@@ -3414,7 +3417,7 @@
   "impronta": "7b0b5017feae",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3424,7 +3427,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2024-07-17",
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -3486,7 +3489,7 @@
   "impronta": "84e717aa3553",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -3494,7 +3497,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-06-23",
   "punteggio": 40,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -3640,7 +3643,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 10,
    "zona": "Laces"
   },
   "data_novita": "2026-11-13",
@@ -3685,7 +3688,7 @@
   "impronta": "e4f7d2f896b8",
   "in_tedesco": false,
   "km": 95,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 82,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3695,7 +3698,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-02-27",
   "punteggio": 32,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-03-06",
   "scadenza_frase": "essere pre­sentate entro le ore 12.00 del 06.03.2026 in Segreter",
   "segnali_turni": {
@@ -3736,7 +3739,7 @@
    "scadenza_frase": null,
    "segnali_turni": {},
    "turni": null,
-   "v": 6,
+   "v": 10,
    "zona": "Merano"
   },
   "data_novita": "2026-11-13",
@@ -3782,7 +3785,7 @@
   "impronta": "9b32d89b83c5",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3792,7 +3795,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2023-09-24",
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -3992,7 +3995,7 @@
   "compenso": null,
   "contratto": "Concorso / graduatoria",
   "da_pdf": {
-   "caratteri": 42392,
+   "caratteri": 42300,
    "cita_tedesco": true,
    "compenso": null,
    "contratto": "Concorso / graduatoria",
@@ -4010,7 +4013,7 @@
     "weekend": true
    },
    "turni": "weekend/festivi",
-   "v": 6,
+   "v": 10,
    "zona": "Bolzano"
   },
   "data_novita": "2026-11-13",
@@ -4055,7 +4058,7 @@
   "impronta": "6ac3f97f38d5",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 35,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -4066,7 +4069,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-12-19",
   "punteggio": 40,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2025-12-26",
   "scadenza_frase": "postacert.inps.gov.it entro il termine perentorio di venerdì 26/12/2025. Il bando i",
   "segnali_turni": {
@@ -4083,7 +4086,7 @@
  "b0d14534f7ab": {
   "affidabilita": "ufficiale",
   "avvisi": [
-   "Dal PDF allegato: contratto, ore e turni",
+   "Dal PDF allegato: contratto, ore e turni, compenso",
    "Zona non riconosciuta"
   ],
   "cambi": [
@@ -4091,19 +4094,16 @@
    "ore e turni: n.d. → tempo pieno, alloggio"
   ],
   "cita_tedesco": false,
-  "compenso": null,
+  "compenso": "retribuzione 2.229,40 € lordi al mese",
   "contratto": "Dipendente a tempo determinato",
   "da_pdf": {
    "caratteri": 1783,
    "cita_tedesco": false,
-   "compenso": null,
+   "compenso": "retribuzione 2.229,40 € lordi al mese",
    "contratto": "Dipendente a tempo determinato",
    "email": "job@cooperativadoc.it",
    "estratto": "COOPERATIVA D.O.C. RICERCA PERSONALE INFERMIERISTICO PER SOGGIORNI-VACANZA ESTIVI PER MINORI D.O.C. s.c.s.: oltre 35 anni di esperienza nella progettazione educativa, nella gestione alberghiera e nell’erogazione di perco…",
    "euro_ora": null,
-   "indizi_compenso": [
-    "previsti: - contratto a tempo determinato full-time; - retribuzione mensile di 2.229,40 euro lordi (comprensivi di 13esima, 14esima, ore supplementari,"
-   ],
    "infermiere": true,
    "km": null,
    "minuti": null,
@@ -4114,7 +4114,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, alloggio",
-   "v": 6,
+   "v": 10,
    "zona": null
   },
   "data_novita": "2026-11-13",
@@ -4128,7 +4128,7 @@
    },
    {
     "max": 25,
-    "motivo": "compenso orario non indicato",
+    "motivo": "compenso orario non indicato (retribuzione 2.229,40 € lordi al mese)",
     "punti": 5,
     "voce": "Compenso"
    },
@@ -4156,10 +4156,10 @@
   "euro_ora": null,
   "fonte": "OPI Trento – annunci di lavoro",
   "id": "b0d14534f7ab",
-  "impronta": "09fbe03f39ef",
+  "impronta": "9624c0cbe605",
   "in_tedesco": false,
   "km": null,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": null,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -4169,7 +4169,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-01-12",
   "punteggio": 32,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -4270,7 +4270,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-31",
   "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
   "segnali_turni": {
@@ -4440,7 +4440,7 @@
   "primo_visto": "2026-11-23",
   "pubblicato": "2026-11-23",
   "punteggio": 39,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-04",
   "scadenza_frase": "230,43 kB) Termine di presentazione Venerdì, 04 Dicembre 2026 ore 12:00 I",
   "segnali_turni": {
@@ -4589,7 +4589,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 40,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -4663,7 +4663,7 @@
   "impronta": "e35986935a8a",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 55,
   "nota_manuale": "Inserito a mano il 12/11/2026. Annuncio di marzo 2026: verificare se è ancora aperto.",
   "novita": null,
@@ -4673,7 +4673,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-03-05",
   "punteggio": 49,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -4891,7 +4891,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 33,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -4996,7 +4996,7 @@
    "cita_tedesco": false,
    "compenso": "40 €/h",
    "contratto": "P.IVA / libera professione",
-   "email": "urp@apss.tn.it",
+   "email": null,
    "estratto": "…NTO DI INCARICHI LIBERO PROFESSIONALI A INFERMIERI PRESSO GLI AMBULATORI DI PRIMO SOCCORSO TRAUMATOLOGICO DI MADONNA DI CAMPIGLIO E SEN JAN DI FASSA PER IL POTENZIAMENTO INVERNALE. In esecuzione della Deliberazione del D…",
    "euro_ora": 40.0,
    "infermiere": true,
@@ -5007,7 +5007,7 @@
    "scadenza_frase": "di partecipazione scade il giorno 15 gennaio 2026 alle ore 23",
    "segnali_turni": {},
    "turni": null,
-   "v": 6,
+   "v": 10,
    "zona": "Madonna di Campiglio"
   },
   "data_novita": "2026-11-25",
@@ -5044,7 +5044,7 @@
     "voce": "Fonte"
    }
   ],
-  "email": "urp@apss.tn.it",
+  "email": null,
   "estratto": "…nto di incarichi libero professionali a infermieri presso gli ambulatori di primo soccorso traumatologico di Madonna di Campiglio e Sen Jan di Fassa per il potenziamento invernale – Azienda Provinciale per i Servizi Sani…",
   "euro_ora": 40.0,
   "fonte": "OPI Trento – annunci di lavoro",
@@ -5052,7 +5052,7 @@
   "impronta": "308451bc32ec",
   "in_tedesco": false,
   "km": 65,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 75,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -5067,7 +5067,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-01-07",
   "punteggio": 75,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-01-15",
   "scadenza_frase": "di partecipazione scade il giorno 15 gennaio 2026 alle ore 23",
   "segnali_turni": {},
@@ -5105,7 +5105,7 @@
    "scadenza_frase": null,
    "segnali_turni": {},
    "turni": null,
-   "v": 6,
+   "v": 10,
    "zona": "Pinzolo"
   },
   "data_novita": "2026-11-13",
@@ -5150,7 +5150,7 @@
   "impronta": "3e296c0146ef",
   "in_tedesco": false,
   "km": 62,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 72,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -5160,7 +5160,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-05-22",
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -5199,7 +5199,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 6,
+   "v": 10,
    "zona": "Caldaro"
   },
   "data_novita": "2026-11-13",
@@ -5245,7 +5245,7 @@
   "impronta": "575a78bc82f5",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -5255,7 +5255,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2023-09-13",
   "punteggio": 42,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -5445,7 +5445,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-07-03",
   "punteggio": 25,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-04",
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -5619,7 +5619,7 @@
   "impronta": "4efba8df41b6",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -5627,7 +5627,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-08-08",
   "punteggio": 30,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -5796,7 +5796,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-12-31",
   "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
   "segnali_turni": {
@@ -5874,7 +5874,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 56,
-  "regole": 14,
+  "regole": 15,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -5919,7 +5919,7 @@
     "weekend": true
    },
    "turni": "36 h/settimana, weekend/festivi, tempo pieno, part-time",
-   "v": 6,
+   "v": 10,
    "zona": "Castello Tesino"
   },
   "data_novita": "2026-11-13",
@@ -5964,7 +5964,7 @@
   "impronta": "eb75ac2cec29",
   "in_tedesco": false,
   "km": 80,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-01",
   "minuti": 80,
   "novita": "nuovo",
   "pdf_letti": [
@@ -5974,7 +5974,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-07-15",
   "punteggio": 32,
-  "regole": 14,
+  "regole": 15,
   "scadenza": "2026-08-14",
   "scadenza_frase": "dell’APSP “Suor Agnese” entro le ore 12.00 del giorno 14.08.2026. A.P.S.P. S",
   "segnali_turni": {
