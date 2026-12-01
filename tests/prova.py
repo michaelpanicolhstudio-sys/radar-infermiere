@@ -1418,6 +1418,7 @@ _tmm.write_text('{"s:m": {"esito": "sì", "aggiornato": "2026-11-27", "prossimo"
 _cm = {"s:m": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-11-26", "testo": "Mi chiami pure."}]}}
 _rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 1))[0]
 verifica("colloquio di oggi: il passo resta quello scritto", (_rm.get("dopo_incontro"), _rm["prossimo"].startswith("27/11: al telefono")), (None, True))
+verifica("colloquio di oggi: la domanda è pronta per l'app (sera del colloquio)", _rm.get("domanda_dopo", "").startswith("Il colloquio di martedì 01/12 alle 11:00 è passato"), True)
 _rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 2))[0]
 verifica("colloquio passato: il Radar chiede com'è andato", (_rm["esito"], _rm.get("dopo_incontro"), _rm["prossimo"]),
          ("sì", True, "Il colloquio di martedì 01/12 alle 11:00 è passato: com'è andato? Scrivi con Claude l'esito (turni, ore al mese, compenso, da quando)."))

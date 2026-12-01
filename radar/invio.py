@@ -416,16 +416,22 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         # 01/12 sera: dopo il colloquio di Cles (1/12 alle 11) il passo scritto il 27/11 diceva ancora «ha fissato il colloquio…
         # Chiedi turni, ore al mese e compenso». Un appuntamento passato senza nulla di nuovo dopo (né un passo a mano dal
         # giorno dell'incontro, né una risposta della struttura) chiede a Michael com'è andato.
+        # 01/12 sera (2): la sera stessa del colloquio l'app non chiedeva ancora nulla (il sito si costruisce con la data
+        # del giro). Per l'appuntamento di oggi o dei prossimi giorni la domanda è pronta in `domanda_dopo`:
+        # l'app la mostra da sola quando, sull'orologio del telefono, l'appuntamento è passato.
         inc = riga.get("incontro") or {}
-        if (inc.get("data") and inc["data"] < oggi.isoformat() and riga["esito"] in ("sì", "più avanti", "in attesa")
+        if (inc.get("data") and riga["esito"] in ("sì", "più avanti", "in attesa")
                 and not (mano and (mano.get("aggiornato") or "") >= inc["data"])
                 and not (ultima and (ultima.get("data") or "") > inc["data"])):
             giorno = date.fromisoformat(inc["data"])
             cosa, o = ("La telefonata", "a") if inc.get("tipo") == "telefonata" else ("Il colloquio", "o")
-            riga["dopo_incontro"] = True
-            riga["prossimo"] = (f"{cosa} di {_GIORNI[giorno.weekday()]} {inc['data'][8:10]}/{inc['data'][5:7]}"
-                                + (f" alle {inc['ora']}" if inc.get("ora") else "")
-                                + f" è passat{o}: com'è andat{o}? Scrivi con Claude l'esito (turni, ore al mese, compenso, da quando).")
+            domanda = (f"{cosa} di {_GIORNI[giorno.weekday()]} {inc['data'][8:10]}/{inc['data'][5:7]}"
+                       + (f" alle {inc['ora']}" if inc.get("ora") else "")
+                       + f" è passat{o}: com'è andat{o}? Scrivi con Claude l'esito (turni, ore al mese, compenso, da quando).")
+            if inc["data"] < oggi.isoformat():
+                riga["dopo_incontro"], riga["prossimo"] = True, domanda
+            else:
+                riga["domanda_dopo"] = domanda
         if riga["euro_ora"]:
             calcolo = conti.conto_offerta({"euro_ora": riga["euro_ora"], "km": riga["km"] or 0, "minuti": riga["minuti"] or 0,
                                            **{k: mano[k] for k in ("ore_turno", "ore_pagate", "turni_max_mese") if mano.get(k)}}, par)

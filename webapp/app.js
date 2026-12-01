@@ -283,7 +283,7 @@
     attivita.appendChild(el("p", { class: "oggi-data", text: new Intl.DateTimeFormat("it-IT", { dateStyle: "full" }).format(oggi) }));
     attivita.appendChild(el("h2", { id: "priorita", text: "Da fare" }));
     var lista = el("div", { class: "priorita" });
-    var righe = DATI.resoconto || [];
+    var righe = (DATI.resoconto || []).map(passatoIncontro);
     righe.filter(function (r) {
       return r.esito === "da fare" || r.dopo_incontro || (r.esito !== "no" && r.esito !== "hai risposto" &&
         /\b(?:richiam[a-z]*|telefonare|chiamare|chiamalo|chiamala|chiama)\b/i.test(r.prossimo || ""));
@@ -292,7 +292,7 @@
       if (r.dopo_incontro) lista.appendChild(attivitaContatto("calendario", "Com'è andato?", r));
       else lista.appendChild(attivitaContatto("telefono", r.esito === "da fare" ? "Tocca a te" : "Da richiamare", r));
     });
-    (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi); }).forEach(function (x) {
+    (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi) && !incontroFinito(x); }).forEach(function (x) {
       lista.appendChild(el("a", { class: "priorita-riga", href: x.ics },
         iconaPriorita(x.tipo === "telefonata" ? "telefono" : "calendario"),
         el("span", {}, el("small", { text: (x.tipo === "telefonata" ? "Telefonata · " : "Colloquio · ") + giornoBreve(x.data) + (x.ora ? " · " + x.ora : "") + (x.comune ? " · " + x.comune : "") }),
@@ -912,7 +912,7 @@
 
   // ---------- vista: contatti (lettere in coda e resoconto delle risposte) ----------
   function riepilogoContatti() {
-    var righe = DATI.resoconto || [];
+    var righe = (DATI.resoconto || []).map(passatoIncontro);
     var interessate = righe.filter(function (r) { return r.esito === "sì" || r.esito === "da fare" || r.esito === "hai risposto"; });
     var valori = [
       ["Lettere inviate", (DATI.invio || {}).inviate || 0],
@@ -936,6 +936,21 @@
     var icona = sv("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
     icona.appendChild(sv("path", { d: tracciati[tipo] }));
     return el("span", { class: "priorita-icona " + tipo }, icona);
+  }
+
+  // 01/12 sera: la sera del colloquio la domanda «Com'è andato?» non usciva, perché il sito era stato costruito
+  // la mattina. Quando l'orologio del telefono supera l'ora dell'appuntamento (o la fine del giorno, se manca l'ora),
+  // la riga mostra la domanda preparata dal Radar.
+  function incontroFinito(x) {
+    var p = x.data.split("-"), h = String(x.ora || "23:59").split(":");
+    var fine = new Date(+p[0], +p[1] - 1, +p[2], +h[0], +(h[1] || 0));
+    if (x.ora) fine.setHours(fine.getHours() + 1);
+    return new Date() > fine;
+  }
+  function passatoIncontro(r) {
+    if (r.dopo_incontro || !r.domanda_dopo || !r.incontro || !r.incontro.data) return r;
+    if (incontroFinito(r.incontro)) { r.dopo_incontro = true; r.prossimo = r.domanda_dopo; }
+    return r;
   }
 
   function attivitaContatto(icona, azione, r) {
