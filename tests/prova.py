@@ -1448,5 +1448,20 @@ verifica("colloquio in tedesco «am Dienstag um 10:30»",
 verifica("colloquio «morgen um 14 Uhr»", (posta.trova_incontro("Können wir uns morgen um 14 Uhr zu einem Gespräch treffen?", _de) or {}).get("data"), "2026-12-01")
 verifica("«Guten Morgen» non è domani", posta.trova_incontro("Guten Morgen, wir melden uns für einen Termin.", _de), None)
 
+print("Appuntamenti: citazioni e «per le»")
+# 01/12: la risposta di Borgo Valsugana del 20/11 («va bene martedì per le 09.00?») dava un colloquio il 24/11 senza ora,
+# preso dalla proposta di Michael citata sotto («Sarei disponibile martedì 24 novembre in mattinata»), e la conferma
+# vera non veniva letta perché l'ora era scritta «per le 09.00».
+_bo = ("Buongiorno, va bene martedì per le 09.00? \nPer quanto riguarda i seguenti punti le rispondo subito;\n\nLaura Fratton\n\n"
+       "Da \"Michael Panico\" infermiere.michaelpanico@gmail.com\n\nOggetto Re: colloquio conoscitivo\n\n"
+       "Gentile dott.ssa Fratton,\nla ringrazio per il messaggio, sono molto interessato a un colloquio conoscitivo. "
+       "Sarei disponibile martedì 24 novembre in mattinata, all'orario che preferisce.")
+verifica("conferma «va bene martedì per le 09.00?» (Borgo, 20/11)",
+         {k: v for k, v in (posta.trova_incontro(_bo, date(2026, 11, 20)) or {}).items() if k != "frase"}, {"data": "2026-11-24", "ora": "09:00"})
+verifica("la proposta di Michael citata sotto non è un appuntamento",
+         posta.trova_incontro("Buongiorno, ci sentiamo.\n\nDa \"Michael Panico\" x@y.it\n\nSarei disponibile per un colloquio martedì 24 novembre in mattinata.",
+                              date(2026, 11, 20)), None)
+verifica("conferma «ok, verso le 10 di giovedì» resta no (giorno dopo l'ora)", posta.trova_incontro("Ok, verso le 10 di giovedì", _mo), None)
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

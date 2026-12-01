@@ -150,6 +150,9 @@ def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | N
 def trova_incontro(testo: str, oggi: date) -> dict | None:
     """Se la risposta propone un incontro o una telefonata con un giorno, la restituisce (con l'ora, se c'è).
     `oggi` è il giorno della risposta: «domani» e «venerdì» si contano da lì."""
+    # Solo il testo della struttura: la proposta di Michael citata sotto («Sarei disponibile martedì 24 novembre»)
+    # dava a Borgo Valsugana (20/11) un colloquio senza ora al posto della loro conferma (01/12).
+    testo = taglia_citazione(testo)
     trovati = sorted([(m, "incontro") for m in RE_INCONTRO.finditer(testo)] + [(m, "telefonata") for m in RE_TELEFONATA.finditer(testo)],
                      key=lambda x: x[0].start())
     for m, tipo in trovati:
@@ -184,8 +187,8 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
         return trovato
     # 30/11 Residenza Molino: «va bene giovedì alle 9.00. La struttura si trova in via Molino 11 a Dro» conferma il
     # colloquio proposto da Michael senza ripetere la parola. Una conferma seguita subito da giorno e ora è un appuntamento.
-    # Solo il testo della struttura: la conferma di Michael citata sotto («perfetto, domani alle 10») non conta.
-    proprio = taglia_citazione(testo)
+    # La conferma di Michael citata sotto («perfetto, domani alle 10») non conta: `testo` è già senza citazione.
+    proprio = testo
     for m in RE_CONFERMA.finditer(proprio):
         dopo = proprio[m.end(): m.end() + 80]
         giorno, d = _giorno_vicino(dopo, oggi)
@@ -193,10 +196,15 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
         if not d or not re.fullmatch(r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\w*[\s,]+)?(?:il\s+|am\s+)?", dopo[:d.start()], re.I) \
                 or not (0 <= (giorno - oggi).days <= 120):
             continue
-        o = RE_ORA.match(dopo[d.end():].lstrip(" ,"))
+        resto = dopo[d.end():].lstrip(" ,")
+        o = RE_ORA.match(resto)
+        if not o:
+            # «va bene martedì per le 09.00?» (Borgo Valsugana, 20/11): l'ora dopo «per le» / «verso le».
+            o = re.match(r"(?:per|verso)\s+le\s+(\d{1,2})(?:[:.](\d{2}))?\b", resto, re.I)
         if not o:
             continue
-        h, minuti = int(o.group(1) or o.group(3)), int(o.group(2) or o.group(4) or 0)
+        g = [x for x in o.groups()] + [None, None]
+        h, minuti = int(g[0] or g[2]), int(g[1] or g[3] or 0)
         if not (6 <= h <= 21 and minuti < 60):
             continue
         frase = estrai.pulisci(proprio[max(0, m.start() - 20): m.end() + 160])[:200]
