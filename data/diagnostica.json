@@ -1,8 +1,8 @@
 {
- "data": "2026-12-01",
+ "data": "2026-12-02",
  "esplora": [
   {
-   "caratteri": 2557,
+   "caratteri": 2548,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -28,14 +28,6 @@
     [
      "https://career.bz.it/it/",
      "https://career.bz.it/it/"
-    ],
-    [
-     "Fondazione Residenza per Anziani Laion",
-     "https://www.vds-suedtirol.it/it/swh/474/job/infermiere-professionale-tempo-parzialepieno"
-    ],
-    [
-     "Fondazione Residenza per Anziani Laion",
-     "https://www.vds-suedtirol.it/it/swh/474/job/assistente-amministrativoa-vi-qualifica-funzionale"
     ],
     [
      "APSP Fondo Ospedale della Santissima Trinità Residenza per Anziani Ann",
@@ -68,6 +60,14 @@
     [
      "Centro Assistenza Tschögglberg",
      "https://www.vds-suedtirol.it/it/swh/489/job/fachkraft-fuer-die-direktre-betreuung-gesucht"
+    ],
+    [
+     "Centro Assistenza Tschögglberg",
+     "https://www.vds-suedtirol.it/it/swh/489/job/berufskrankenpfleger-gesucht"
+    ],
+    [
+     "Centro Assistenza Tschögglberg",
+     "https://www.vds-suedtirol.it/it/swh/489/job/mitarbeiter-mitarbeiterin-fuer-den-rehabereich-gesucht"
     ],
     [
      "2",
@@ -1101,6 +1101,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 1,
+   "candidati": 1,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1117,7 +1172,6 @@
   },
   "Case di riposo dell'Alto Adige (VdS) – offerte": {
    "accettati": [
-    "Infermiere/a – tempo pieno, part-time",
     "Infermiere/a",
     "Infermiere/a (con altri profili)"
    ],
@@ -1135,7 +1189,7 @@
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
-     "candidati": 3,
+     "candidati": 2,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
@@ -1590,8 +1644,8 @@
    ],
    "pagine": [
     {
-     "caratteri": 345,
-     "inizio": "Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer Projektarbeit 17.11.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wiesen-Pfitsch Personalabteilung +39 0472 765179 info@schlossmoos.it +39 0472 765179 info@schlossmoos.it Zum Arbeitgeber Profil",
+     "caratteri": 743,
+     "inizio": "Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer Projektarbeit 17.11.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wiesen-Pfitsch Personalabteilung +39 0472 765179 info@schlossmoos.it +39 0472 765179 info@schlossmoos.it Al profilo aziendale Posti di lavoro simili Sozialarbeiter/in (23 Wochenstund",
      "pdf": [],
      "url": "https://www.suedtirolerjobs.it/jobs/freiberufliche-taetigkeit-in-der-pflege,115073"
     }
@@ -1804,7 +1858,7 @@
    "scartati": []
   }
  },
- "richieste": 99,
+ "richieste": 98,
  "strutture": {
   "saltato": "aggiornato il 2026-11-29"
  }
