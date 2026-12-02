@@ -66,8 +66,27 @@ def appuntamenti_vicini(incontri: list[dict], oggi: date, giorni: int = 7) -> li
         if not inc.get("data") or not (oggi.isoformat() <= inc["data"] <= fine) or chiave in visti:
             continue
         visti.add(chiave)
-        vicini.append({k: inc.get(k) for k in ("nome", "comune", "data", "ora", "tipo")})
+        vicini.append({k: inc.get(k) for k in ("nome", "comune", "luogo", "data", "ora", "tipo")})
     return vicini
+
+
+# 02/12 (Residenza Molino): «La struttura si trova in via Molino 11 a Dro». La via si copia dalla risposta, mai indovinata.
+_RE_VIA = re.compile(
+    r"\b((?i:via|viale|piazza|piazzale|corso|vicolo|largo|strada|località|loc\.)\s+[A-ZÀ-Ý][\w'’.]*(?:\s+[A-ZÀ-Ýd][\w'’.]*){0,3}"
+    r"|[A-ZÄÖÜ][\wäöüß]*(?:straße|strasse|gasse|weg|platz))\s*,?\s*(\d{1,4}(?:/?[a-zA-Z])?)\b")
+
+
+def luogo_incontro(incontro: dict, comune: str | None, altri_nomi: list[str] | None = None) -> str | None:
+    """Via e paese dell'incontro se la risposta li scrive entrambi, altrimenti il solo paese."""
+    if not comune:
+        return None
+    frase = incontro.get("frase") or ""
+    nomi = [n for n in [comune, *(altri_nomi or [])] if n]
+    for m in _RE_VIA.finditer(frase):
+        dopo = frase[m.end(): m.end() + 40].lower()
+        if any(n.lower() in dopo for n in nomi):
+            return f"{m.group(1).strip()} {m.group(2)}, {comune}"
+    return comune
 
 
 def _quando(inc: dict, oggi: date) -> str:
@@ -205,7 +224,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
         for inc in appuntamenti:
             cosa = "telefonata" if inc.get("tipo") == "telefonata" else "colloquio"
             # 01/12: senza il paese l'email non diceva dove andare (Cles).
-            chi = (inc.get("nome") or "n.d.") + (f" ({inc['comune']})" if inc.get("comune") else "")
+            dove = inc.get("luogo") or inc.get("comune")  # 02/12: la via, se la risposta la scrive (Molino)
+            chi = (inc.get("nome") or "n.d.") + (f" ({dove})" if dove else "")
             testo.append(f"- {_quando(inc, giorno)} – {cosa}: {chi}")
             corpo.append(f"<p style='margin:0 0 8px;font-size:14px'><b>{html.escape(_quando(inc, giorno))}</b> – "
                          f"{cosa}: {html.escape(chi)}</p>")
@@ -472,6 +492,7 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
     parametri = conti.parametri(cfg)
     proposte = {a["id"] for a in scegli_da_contattare(memoria, contatti, cfg, oggi)}
     incontri = []
+    altri_nomi = {c["nome"]: c.get("nomi") or [] for c in comuni_tutti}  # Laion/Lajen: la risposta può usare il nome tedesco
     offerte = []
     (dest / "ics").mkdir(exist_ok=True)
     for a in memoria.values():
@@ -507,9 +528,11 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
         for r in risposte:
             if r.get("incontro") and r["incontro"]["data"] >= oggi.isoformat():
                 nome = a.get("datore") or a["titolo"]
-                (dest / "ics" / f"incontro-{a['id']}.ics").write_text(incontro_ics(nome, r["incontro"], a["id"], adesso, a.get("zona")),
+                luogo = luogo_incontro(r["incontro"], a.get("zona"), altri_nomi.get(a.get("zona")))
+                (dest / "ics" / f"incontro-{a['id']}.ics").write_text(incontro_ics(nome, r["incontro"], a["id"], adesso, luogo),
                                                                        encoding="utf-8", newline="")
-                incontri.append({"id": a["id"], "nome": nome, "comune": a.get("zona"), **r["incontro"], "ics": f"ics/incontro-{a['id']}.ics"})
+                incontri.append({"id": a["id"], "nome": nome, "comune": a.get("zona"), "luogo": luogo, **r["incontro"],
+                                 "ics": f"ics/incontro-{a['id']}.ics"})
         offerte.append(o)
     offerte.sort(key=lambda o: -o["punteggio"])
     for s in strutture:
@@ -522,9 +545,11 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
         for inc in fissati:
             r = {"incontro": inc}
             if r.get("incontro") and r["incontro"]["data"] >= oggi.isoformat():
-                (dest / "ics" / f"incontro-{s['id']}.ics").write_text(incontro_ics(s["nome"], r["incontro"], s["id"], adesso, s.get("comune")),
+                luogo = luogo_incontro(r["incontro"], s.get("comune"), altri_nomi.get(s.get("comune")))
+                (dest / "ics" / f"incontro-{s['id']}.ics").write_text(incontro_ics(s["nome"], r["incontro"], s["id"], adesso, luogo),
                                                                        encoding="utf-8", newline="")
-                incontri.append({"id": None, "nome": s["nome"], "comune": s.get("comune"), **r["incontro"], "ics": f"ics/incontro-{s['id']}.ics"})
+                incontri.append({"id": None, "nome": s["nome"], "comune": s.get("comune"), "luogo": luogo, **r["incontro"],
+                                 "ics": f"ics/incontro-{s['id']}.ics"})
 
     report = []
     for f in sorted(motore.CARTELLA_REPORT.glob("*.json"), reverse=True)[:60]:

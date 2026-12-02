@@ -1532,5 +1532,25 @@ verifica("datore: «La casa di riposo di Silandro» resta", estrai.estrai_datore
 verifica("turni: «Tempo pieno o parziale» è anche part-time",
          estrai.estrai_turni("Si offre: Tempo pieno o parziale; Contratto a tempo indeterminato")[0], "tempo pieno, part-time")
 
+print("Indirizzo dell'incontro copiato dalla risposta")
+# 02/12: Residenza Molino conferma il colloquio del 3/12 scrivendo «La struttura si trova in via Molino 11 a Dro», ma il
+# calendario aveva solo «LOCATION:Dro» e l'email «(Dro)». La via si copia dal testo, solo se c'è anche il paese.
+_fr_mo = "Buongiorno, va bene giovedì alle 9.00. La struttura di trova in via Molino 11 a Dro. Grazie e buona giornata Selene"
+verifica("luogo: via e paese dalla risposta (Molino)", uscite.luogo_incontro({"frase": _fr_mo}, "Dro"), "via Molino 11, Dro")
+verifica("luogo: senza via resta il paese", uscite.luogo_incontro({"frase": "va bene martedì alle 11"}, "Cles"), "Cles")
+verifica("luogo: via di un altro paese non si usa", uscite.luogo_incontro({"frase": "ci vediamo in via Roma 3 a Trento"}, "Dro"), "Dro")
+verifica("luogo: via tedesca (Kirchgasse 2, Lajen)",
+         uscite.luogo_incontro({"frase": "Wir treffen uns am Montag um 10 Uhr in der Kirchgasse 2 in Lajen."}, "Laion", ["Lajen"]), "Kirchgasse 2, Laion")
+verifica("luogo: piazza con il numero dopo la virgola", uscite.luogo_incontro({"frase": "presso la sede in Piazza Duomo, 5 - Cles"}, "Cles"),
+         "Piazza Duomo 5, Cles")
+verifica("luogo: senza paese niente", uscite.luogo_incontro({"frase": _fr_mo}, None), None)
+verifica("calendario: la via nel luogo (Molino)",
+         "LOCATION:via Molino 11\\, Dro" in uscite.incontro_ics("Residenza Molino", {"data": "2026-12-03", "ora": "09:00", "frase": _fr_mo}, "x",
+                                                                datetime(2026, 12, 2, 9), uscite.luogo_incontro({"frase": _fr_mo}, "Dro")), True)
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-02", "appuntamenti": uscite.appuntamenti_vicini(
+    [{"id": None, "nome": "A.P.S.P. Residenza Molino", "comune": "Dro", "luogo": "via Molino 11, Dro", "data": "2026-12-03", "ora": "09:00"}],
+    date(2026, 12, 2))}, None)
+verifica("email: l'appuntamento dice la via", "domani alle 09:00 – colloquio: A.P.S.P. Residenza Molino (via Molino 11, Dro)" in _t, True)
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
