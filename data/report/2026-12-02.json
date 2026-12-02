@@ -1,11 +1,11 @@
 {
  "aggiornati": [],
- "attivi": 31,
+ "attivi": 32,
  "attivi_piva": 9,
  "data": "2026-12-02",
  "fonti_lette": 36,
  "fonti_totali": 36,
- "giri": 2,
+ "giri": 3,
  "nuovi": [],
  "problemi": [],
  "scadenze7": [
@@ -53,6 +53,21 @@
    "titolo": "Avviso di selezione pubblica per il conferimento di incarichi libero professionali a infermieri da destinare al percorso di fast track ortopedico-traumatologico presso l’ospedale di Cles durante la…",
    "url": "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-il-conferimento-di-incarichi-libero-professionali-15",
    "zona": "Cles"
+  },
+  {
+   "cambi": [],
+   "compenso": "stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità",
+   "contratto": "Concorso / graduatoria",
+   "datore": "Stiftung Seniorenwohnheim Lajen",
+   "id": "6c4608bfb2c5",
+   "minuti": 60,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 30,
+   "scadenza": "2026-12-09",
+   "titolo": "Infermiere/a – tempo pieno, part-time",
+   "url": "https://www.vds-suedtirol.it/de/swh/474/job/berufskrankenpflegerin-teilzeit-vollzeit-gesucht",
+   "zona": "Laion"
   }
  ],
  "top5": [
