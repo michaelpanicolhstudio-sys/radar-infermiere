@@ -1552,5 +1552,29 @@ _o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-02", "appuntamenti
     date(2026, 12, 2))}, None)
 verifica("email: l'appuntamento dice la via", "domani alle 09:00 – colloquio: A.P.S.P. Residenza Molino (via Molino 11, Dro)" in _t, True)
 
+print("Annuncio tolto dalla bacheca prima della scadenza del bando")
+# 02/12 sera: Lajen (VdS) «non più in elenco» dal 2/12 e finito tra le «chiuse», ma il bando dice «entro il 09.12.2026»:
+# la bacheca VdS toglie gli annunci alla sua data. Con una scadenza futura l'annuncio resta aperto.
+_lj = {"id": "lj", "titolo": "Infermiere/a", "scadenza": "2026-12-09", "sparito_dal": "2026-12-02", "primo_visto": "2026-12-01"}
+verifica("sparito ma il bando scade il 9/12: non è chiuso", motore.sparito(_lj, date(2026, 12, 2)), False)
+verifica("sparito e scadenza passata: chiuso", motore.sparito(_lj, date(2026, 12, 10)), True)
+verifica("sparito senza scadenza: chiuso", motore.sparito({**_lj, "scadenza": None}, date(2026, 12, 2)), True)
+verifica("mai sparito: non chiuso", motore.sparito({**_lj, "sparito_dal": None}, date(2026, 12, 2)), False)
+_mem_lj = {"lj": {**_lj, "url": "https://www.vds-suedtirol.it/x", "datore": "Stiftung Seniorenwohnheim Lajen", "zona": "Laion",
+                  "contratto": "P.IVA / libera professione", "email": "info@lajen.example", "punteggio": 60, "ultimo_visto": "2026-12-01"}}
+verifica("da contattare: annuncio fuori bacheca ma con bando aperto resta proposto",
+         [a["id"] for a in uscite.scegli_da_contattare(_mem_lj, {}, CFG, date(2026, 12, 2))], ["lj"])
+_cart_lj = Path(tempfile.mkdtemp())
+_vecchio_lj = motore.FILE_ANNUNCI
+motore.FILE_ANNUNCI = _cart_lj / "annunci.json"
+motore.scrivi_json(motore.FILE_ANNUNCI, _mem_lj)
+try:
+    import json as _json_lj
+    _off_lj = {o["id"]: o for o in _json_lj.loads((uscite.costruisci_sito(CFG, date(2026, 12, 2), _cart_lj / "sito") / "dati.json")
+                                                   .read_text(encoding="utf-8"))["offerte"]}["lj"]
+finally:
+    motore.FILE_ANNUNCI = _vecchio_lj
+verifica("app: fuori bacheca ma aperto, non «non più in elenco»", (_off_lj["sparito_dal"], _off_lj.get("fuori_elenco_dal")), (None, "2026-12-02"))
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

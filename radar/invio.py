@@ -78,7 +78,7 @@ def _coda(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi:
     for a in sorted(memoria.values(), key=lambda a: -a.get("punteggio", 0)):
         # Per un annuncio la PEC è il canale delle domande, non delle informazioni (ASUIT SLP 17/26, 30/11).
         indirizzo = (a.get("email") or "").lower()
-        if not indirizzo or not motore.e_piva(a) or not motore.aperto(a, oggi, cfg) or a.get("sparito_dal") or a.get("doppione_di"):
+        if not indirizzo or not motore.e_piva(a) or not motore.aperto(a, oggi, cfg) or motore.sparito(a, oggi) or a.get("doppione_di"):
             continue
         if indirizzo in gia or indirizzo in visti or (contatti.get(a["id"]) or {}).get("inviata_il"):
             continue

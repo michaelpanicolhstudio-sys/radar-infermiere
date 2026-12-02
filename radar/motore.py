@@ -102,6 +102,14 @@ def aperto(a: dict, oggi: date, cfg: dict) -> bool:
     return visibile(a, cfg) and not e_scaduto(a, oggi) and not e_datato(a, oggi, cfg)
 
 
+def sparito(a: dict, oggi: date) -> bool:
+    """Non più nell'elenco della fonte e quindi probabilmente chiuso. 02/12: la bacheca VdS ha tolto Lajen il 2/12
+    («Deadline 01.12.2026»), ma il bando scade il 09/12: con una scadenza scritta e futura vale la scadenza."""
+    if not a.get("sparito_dal"):
+        return False
+    return not (a.get("scadenza") and str(a["scadenza"]) >= oggi.isoformat())
+
+
 def _impronta(a: dict) -> str:
     return hashlib.sha1(json.dumps([a.get(c) for c in CAMPI_CONFRONTO],
                                    ensure_ascii=False).encode()).hexdigest()[:12]
@@ -931,7 +939,7 @@ def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
     for a in segna_doppioni(memoria, oggi):
         a["punteggio"], a["dettaglio_punteggio"] = punteggio.calcola(a, cfg)
 
-    attivi = [a for a in memoria.values() if aperto(a, oggi, cfg) and not a.get("sparito_dal")]
+    attivi = [a for a in memoria.values() if aperto(a, oggi, cfg) and not sparito(a, oggi)]
     attivi.sort(key=lambda a: -a["punteggio"])
     tra7 = (oggi + timedelta(days=7)).isoformat()
     scadenze = sorted((a for a in attivi if a.get("scadenza") and a["scadenza"] <= tra7),

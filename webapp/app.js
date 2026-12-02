@@ -606,6 +606,7 @@
     else if (o.scaduto) corpo.appendChild(el("p", { class: "avviso rosso", text: "Scadenza passata (" + giorno(o.scadenza) + ")." }));
     else if (g !== null && g <= 7) corpo.appendChild(el("p", { class: "avviso rosso", text: "Attenzione: " + quando(o) + " (" + giorno(o.scadenza) + ")." }));
     if (o.sparito_dal) corpo.appendChild(el("p", { class: "avviso", text: "Dal " + giorno(o.sparito_dal) + " non compare più nell'elenco della fonte: potrebbe essere chiuso." }));
+    else if (o.fuori_elenco_dal) corpo.appendChild(el("p", { class: "avviso", text: "Dal " + giorno(o.fuori_elenco_dal) + " non compare più nell'elenco della fonte, ma il bando scade il " + giorno(o.scadenza) + ": resta aperto fino ad allora." }));
     if (o.cambi && o.cambi.length && eNuovo(o)) corpo.appendChild(el("p", { class: "avviso", text: "Aggiornato il " + giorno(o.data_novita) + ": " + o.cambi.join("; ") }));
     (o.avvisi || []).forEach(function (a) { corpo.appendChild(el("p", { class: "avviso", text: a })); });
     if (o.nota_manuale) corpo.appendChild(el("p", { class: "avviso", text: o.nota_manuale }));

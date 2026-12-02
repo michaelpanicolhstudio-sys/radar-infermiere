@@ -416,7 +416,7 @@ def scegli_da_contattare(memoria: dict, contatti: dict, cfg: dict, oggi: date) -
         indirizzo = (a.get("email") or "").lower()
         if not indirizzo or indirizzo in gia_scritti or indirizzo in indirizzi or contatti.get(a["id"], {}).get("inviata_il"):
             continue
-        if not motore.aperto(a, oggi, cfg) or a.get("sparito_dal"):
+        if not motore.aperto(a, oggi, cfg) or motore.sparito(a, oggi):
             continue
         if any(x in f"{a.get('datore') or ''} {a.get('titolo') or ''}".lower() for x in escluse):
             continue
@@ -503,6 +503,9 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             continue
         o = {k: a.get(k) for k in CAMPI_APP}
         o["provincia"] = motore.provincia_senza_comune(a)
+        if a.get("sparito_dal") and not motore.sparito(a, oggi):
+            # Tolto dalla bacheca prima della scadenza del bando (Lajen, VdS, 02/12): resta aperto, l'app lo dice.
+            o["fuori_elenco_dal"], o["sparito_dal"] = a["sparito_dal"], None
         o["datato"] = motore.e_datato(a, oggi, cfg)
         o["scaduto"] = motore.e_scaduto(a, oggi) or o["datato"]
         o["dipendente"] = motore.e_dipendente(a)
@@ -604,7 +607,7 @@ def trova_allarmi(memoria: dict, cfg: dict, gia: dict | None = None) -> list[dic
         siti = [x.lower() for x in al.get("siti") or []]
         segnalati = set(gia.get(al["nome"]) or [])
         for aid, a in memoria.items():
-            if a.get("sparito_dal") or a.get("doppione_di"):
+            if motore.sparito(a, date.today()) or a.get("doppione_di"):
                 continue  # una copia dello stesso bando su un altro sito non fa un secondo allarme
             if a.get("scadenza") and str(a["scadenza"]) < date.today().isoformat():
                 continue  # bando già scaduto: nessun allarme
