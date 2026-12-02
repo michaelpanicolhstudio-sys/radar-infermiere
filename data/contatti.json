@@ -462,7 +462,19 @@
   "automatica": true,
   "inviata_il": "2026-11-18",
   "rif": "R-8113c66d",
-  "risposte": [],
+  "risposte": [
+   {
+    "compenso": null,
+    "da": "hannes.plank@cityclinic.it",
+    "data": "2026-12-02",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<AM5PR03MB2785970D5E595B6BFEE450A944854C2@AM5PR03MB278597.eurprd03.prod.outlook.com>",
+    "oggetto": "AW: Infermiere libero professionista – richiesta di informazioni (Rif. R-8113c66d)",
+    "testo": "Buongiorno,\n\nLa ringraziamo per la Sua candidatura. Al momento non abbiamo posizioni disponibili.\n\nCi scusiamo per il ritardo nella risposta e La ringraziamo per la comprensione.\n\nCordiali saluti\nHannes Plank\nPflegedienstleiter | Direttore infermieristico\n\n[image]\n\nWaltraud Gebert Deeg Str. 3g | via Waltraud Gebert Deeg 3g | 39100 Bozen/Bolzano\nTel.: + 39 0471 1551015<tel:+3904711551015>\nTel.: +39 0471 1551010<tel:+3904711551010> | Fax: +39 0471 1551019<tel:+3904711551019>\nwww.cityclinic.it<http://www.cityclinic.it/>\n\nIm Sinne des Gesetzesdekretes 196/2003 weisen wir ausdrücklich darauf hin, dass die Informationen dieser Mitteilung ausschließlich für den Empfänger bestimmt sind. Falls Sie diese Mitteilung fälschlicherweise erhalten haben, ersuchen wir Sie, diese zu vernichten und nicht zu kopieren bzw. an Dritte weiterzuleiten und uns davon in Kenntnis zu setzen. Wir möchten Sie ausserdem darauf hinweisen, dass Ihnen sämtliche Rechte im Sinne des Art. 7 der EV 196/03 (unter anderem Zugang, Änderung und Löschen der Daten) gewährt werden.\nAi sensi del D.Lgs. 196/2003 si precisa che le informazioni contenute in questo messaggio sono riservate e a uso esclusivo del destinatario. Qualora il messaggio in parola Le fosse pervenute per errore, La invitiamo ad eliminarlo senza copiarlo e a non inoltrare a terzi, dandocene gentilmente comunicazione. Le ricordiamo infine che Le sono riconosciute i diritti di cui all'art. 7 del D.Lgs. 196/03 (tra cui diritto di accesso, rettifica e cancellazione dei dati).",
+    "turni": null
+   }
+  ],
   "via": "gmail"
  },
  "s:840fe5afffb8": {
