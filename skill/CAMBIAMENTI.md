@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-02 (sera) — «Report e allarmi»: un annuncio tolto dalla bacheca ma con la scadenza del bando futura si riporta come aperto fino alla scadenza.
 - 2026-12-02 — «App e stato»: negli eventi di calendario il luogo è via e paese quando la struttura li scrive nella risposta, altrimenti il solo paese.
 - 2026-12-01 (sera, 2) — «App e stato»: il prezzo pattuito al colloquio va sempre nei campi `compenso` ed `euro_ora` di data/esiti.json, non solo nel passo.
 - 2026-12-01 (sera) — «App e stato»: dopo un colloquio o una telefonata passati l'app chiede «Com'è andato?»; l'esito si scrive in data/esiti.json con `aggiornato` dal giorno dell'incontro.
