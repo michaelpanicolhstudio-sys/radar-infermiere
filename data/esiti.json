@@ -135,9 +135,12 @@
   },
   "s:d9403e7295d6": {
     "esito": "sì",
-    "aggiornato": "2026-11-27",
-    "prossimo": "27/11: hai proposto il colloquio per giovedì 3/12 alle 9:00 e chiesto indirizzo e referente. Aspetta la conferma di Selene. Turni: SO 6-11, M 6-13:30, P 13:30-19:30, SP 16-21:10, N 21-6:10.",
-    "turni": "SO 6-11, M 6-13:30, P 13:30-19:30, SP 16-21:10, N 21-6:10"
+    "aggiornato": "2026-12-03",
+    "prossimo": "Colloquio del 3/12 fatto (Residenza Molino, Dro): 37 €/h + 4% ENPAPI. Turni 6-11, 6-13:30, pomeriggio e notte da 9 ore; chiedono da 3 a 6 turni al mese (in media 4-5).",
+    "compenso": "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12)",
+    "euro_ora": 37,
+    "turni": "6-11, 6-13:30, pomeriggio, notte da 9 h; 3-6 turni al mese (in media 4-5)",
+    "turni_max_mese": 6
   },
   "s:13c04d2d120e": {
     "esito": "no",
