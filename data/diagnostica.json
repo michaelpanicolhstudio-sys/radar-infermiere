@@ -150,7 +150,7 @@
    "url": "https://www.vds-suedtirol.it/it/jobs"
   },
   {
-   "caratteri": 2804,
+   "caratteri": 2755,
    "inizio": "Die Stiftung St. Elisabeth ist mehr als eine Pflegeinstitution. Mit 5 Seniorenwohnheimen, 2 Privatkliniken, einem Bildungs- & Tagungszentrum, einem Mehrgenerationenhaus und einer Kita bieten wir an 7 Standorten im ganzen Land Raum für verschiedenste Talente und Qualifikationen. 7 Standorte 700 Mitar",
    "link": [
     [
@@ -184,10 +184,6 @@
     [
      "Physiotherapeut/Physiotherapeutin (m/w/d) Jesuheim (Girlan) Teilzeit",
      "https://stiftung-st-elisabeth.onboard.org/de/jobs/RGbow7e2"
-    ],
-    [
-     "Koch/Köchin im Wohnbereich des Seniorenwohnheims Grieserhof (Bozen)",
-     "https://stiftung-st-elisabeth.onboard.org/de/jobs/B4pOvPm5"
     ],
     [
      "Röntgentechniker/Röntgentechnikerin (w/m/d) Martinsbrunn (Meran) Teilz",
@@ -1260,61 +1256,6 @@
     ]
    ]
   },
-  "Avvisi email – Adecco": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Etjca": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Gi Group": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Indeed": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – InfoJobs": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Jobrapido": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – LinkedIn": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Manpower": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Openjobmetis": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Randstad": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Umana": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1331,6 +1272,7 @@
   },
   "Case di riposo dell'Alto Adige (VdS) – offerte": {
    "accettati": [
+    "Infermiere/a – tempo pieno",
     "Infermiere/a",
     "Infermiere/a (con altri profili)"
    ],
@@ -1348,7 +1290,7 @@
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
-     "candidati": 2,
+     "candidati": 3,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
@@ -1625,7 +1567,7 @@
    ],
    "pagine": [
     {
-     "caratteri": 2804,
+     "caratteri": 2755,
      "inizio": "Die Stiftung St. Elisabeth ist mehr als eine Pflegeinstitution. Mit 5 Seniorenwohnheimen, 2 Privatkliniken, einem Bildungs- & Tagungszentrum, einem Mehrgenerationenhaus und einer Kita bieten wir an 7 Standorten im ganzen Land Raum für verschiedenste Talente und Qualifikationen. 7 Standorte 700 Mitarbeitende Unsere Einrichtungen 1 Freyenthurn Mühlbach 2 Grieserhof Bozen 3 Jesuheim Girlan 4 Lebensrä",
      "pdf": [],
      "url": "https://www.martinsbrunn.it/job-karriere/"
@@ -1803,8 +1745,8 @@
    ],
    "pagine": [
     {
-     "caratteri": 345,
-     "inizio": "Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer Projektarbeit 17.11.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wiesen-Pfitsch Personalabteilung +39 0472 765179 info@schlossmoos.it +39 0472 765179 info@schlossmoos.it Zum Arbeitgeber Profil",
+     "caratteri": 743,
+     "inizio": "Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer Projektarbeit 17.11.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wiesen-Pfitsch Personalabteilung +39 0472 765179 info@schlossmoos.it +39 0472 765179 info@schlossmoos.it Al profilo aziendale Posti di lavoro simili Sozialarbeiter/in (23 Wochenstund",
      "pdf": [],
      "url": "https://www.suedtirolerjobs.it/jobs/freiberufliche-taetigkeit-in-der-pflege,115073"
     }
@@ -2017,7 +1959,7 @@
    "scartati": []
   }
  },
- "richieste": 98,
+ "richieste": 101,
  "strutture": {
   "saltato": "aggiornato il 2026-11-29"
  }

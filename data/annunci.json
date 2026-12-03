@@ -2280,7 +2280,7 @@
    }
   ],
   "email": "info@schlossmoos.it",
-  "estratto": "Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer Projektarbeit 17.11.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wi…",
+  "estratto": "…“ Neumarkt Offene Jugendarbeit Südtirol Krankenpfleger:in (w/m/d) Siculiana, Sizilien ADLER Spa Resorts & Retreats Freiberufler / Freelancer (m/w) Bozen, südtirolweit PEGASUS",
   "euro_ora": null,
   "fonte": "Schloss Moos – libera professione (suedtirolerjobs)",
   "id": "670aca98057e",
@@ -2394,7 +2394,8 @@
   "affidabilita": "struttura",
   "avvisi": [
    "Dal PDF allegato: scadenza, compenso",
-   "Cita tedesco o bilinguismo"
+   "Cita tedesco o bilinguismo",
+   "Stesso bando anche per: Stiftung Seniorenwohnheim Lajen (Laion)"
   ],
   "cambi": [],
   "cita_tedesco": true,
@@ -3510,6 +3511,107 @@
   "ultimo_visto": "2026-12-03",
   "url": "https://opi.tn.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-apsp-caldaro-bz/",
   "zona": "Caldaro"
+ },
+ "907092b26e30": {
+  "affidabilita": "struttura",
+  "avvisi": [
+   "Dal PDF allegato: scadenza, compenso",
+   "Cita tedesco o bilinguismo"
+  ],
+  "cambi": [],
+  "cita_tedesco": true,
+  "compenso": "stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità",
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 4915,
+   "cita_tedesco": true,
+   "compenso": "stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità",
+   "contratto": "Dipendente",
+   "email": "info@seniorenwohnheim-lajen.eu",
+   "estratto": "…per l’assunzione a tempo determinato di BERUFSKRANKENPFLEGER/INNEN INFERMIERE PROFESSIONALE VII.ter Funktionsebene in Teilzeit - Vollzeit VII.ter qualifica funzionale a tempo parziale - tempo pieno Für die Zulassung zum…",
+   "euro_ora": null,
+   "infermiere": true,
+   "km": 75,
+   "minuti": 60,
+   "pec": null,
+   "scadenza": "2026-12-09",
+   "scadenza_frase": "entro il 09.12.2026, ore 12:00.",
+   "segnali_turni": {
+    "parziale": true,
+    "pieno": true
+   },
+   "turni": "tempo pieno, part-time",
+   "v": 10,
+   "zona": "Laion"
+  },
+  "data_novita": "2026-12-03",
+  "datore": "Stiftung Seniorenwohnheim Lajen",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato (stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità)",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 60 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "tempo pieno, part-time",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "sito della struttura",
+    "punti": 8,
+    "voce": "Fonte"
+   }
+  ],
+  "doppione_di": "6c4608bfb2c5",
+  "email": "info@seniorenwohnheim-lajen.eu",
+  "estratto": "…ordnung für die befristete Aufnahme von BERUFSKRANKENPFLEGER/IN VII. ter Funktionsebene in Teilzeit oder Vollzeit . 10._ansuchen_um_anstellung_neu.pdf 261126_kundmachung_berufskrankenpfleger_voll-teilzeit.pdf",
+  "euro_ora": null,
+  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
+  "id": "907092b26e30",
+  "impronta": "1ef4f8e10010",
+  "in_tedesco": false,
+  "km": 75,
+  "letto_il": "2026-12-03",
+  "minuti": 60,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/10._ansuchen_um_anstellung_neu_1.pdf",
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/261126_kundmachung_berufskrankenpfleger_voll-teilzeit.pdf"
+  ],
+  "pec": null,
+  "primo_visto": "2026-12-03",
+  "pubblicato": null,
+  "punteggio": 30,
+  "regole": 15,
+  "scadenza": "2026-12-09",
+  "scadenza_frase": "entro il 09.12.2026, ore 12:00.",
+  "segnali_turni": {
+   "parziale": true,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a – tempo pieno",
+  "turni": "tempo pieno, part-time",
+  "ultimo_visto": "2026-12-03",
+  "url": "https://www.vds-suedtirol.it/de/swh/474/job/berufskrankenpflegerin-vollzeit-gesucht",
+  "zona": "Laion"
  },
  "97a3270008d0": {
   "affidabilita": "struttura",
