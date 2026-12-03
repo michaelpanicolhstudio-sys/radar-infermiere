@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-03 (sera) — «App e stato»: l'esito di un colloquio o di una telefonata raccontati da Michael va scritto subito in data/esiti.json, in qualunque chat.
 - 2026-12-03 — «Aggiungere strutture»: mai rinominare una struttura già in elenco o contattata (il nome è la chiave); nei testi per Michael il nome si scrive leggibile (accenti al posto degli apostrofi, niente maiuscolo).
 - 2026-12-02 (sera) — «Report e allarmi»: un annuncio tolto dalla bacheca ma con la scadenza del bando futura si riporta come aperto fino alla scadenza.
 - 2026-12-02 — «App e stato»: negli eventi di calendario il luogo è via e paese quando la struttura li scrive nella risposta, altrimenti il solo paese.
