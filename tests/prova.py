@@ -1598,5 +1598,16 @@ _righe_sf = invio.resoconto([_s_sf], {}, {"s:sf1": {"inviata_il": "2026-11-18", 
 verifica("resoconto: il nome si legge (Suor Filippina)", [r["nome"] for r in _righe_sf], ["A.P.S.P. Suor Filippina Casa di Soggiorno"])
 verifica("resoconto: la chiave resta quella di prima", [r["chiave"] for r in _righe_sf], ["s:sf1"])
 
+print("Annunci simili in fondo alla pagina in italiano (suedtirolerjobs)")
+# 03/12: nel giro di prova suedtirolerjobs è arrivato in italiano; il riquadro «Posti di lavoro simili» non si tagliava
+# e l'estratto di Schloss Moos mostrava gli annunci di altri datori (Caritas, un hotel in Sicilia, Pegasus).
+_sm = ("Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer "
+       "Projektarbeit 17.11.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wiesen-Pfitsch Personalabteilung "
+       "+39 0472 765179 info@schlossmoos.it Al profilo aziendale Posti di lavoro simili Sozialarbeiter/in (23 Wochenstunden) Brixen "
+       "Caritas Krankenpfleger:in (w/m/d) Siculiana, Sizilien ADLER Spa Resorts & Retreats Freiberufler / Freelancer (m/w) Bozen PEGASUS")
+_sm_t = estrai.taglia_correlati(_sm)
+verifica("simili: «Posti di lavoro simili» si taglia", ("Siculiana" in _sm_t, _sm_t.endswith("Al profilo aziendale")), (False, True))
+verifica("simili: il contatto della struttura resta", "info@schlossmoos.it" in _sm_t, True)
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

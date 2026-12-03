@@ -341,7 +341,7 @@ def trova_email(testo: str, escludi_domini: set[str] | None = None) -> dict:
 # Titoli dei riquadri con gli annunci di altri datori, in fondo alla pagina di un annuncio.
 _RE_CORRELATI = re.compile(
     r"\b(?:ähnliche|weitere|passende)\s+(?:jobs|stellen(?:angebote)?|stellenanzeigen)\b|"
-    r"\b(?:annunci|offerte|lavori)\s+simili\b|\baltri\s+annunci\b|\bpotrebbero\s+interessarti\b|"
+    r"\b(?:annunci|offerte|lavori|posti\s+di\s+lavoro)\s+simili\b|\baltri\s+annunci\b|\bpotrebbero\s+interessarti\b|"  # 03/12 suedtirolerjobs in italiano
     r"\bsimilar\s+jobs\b", re.I)
 
 
