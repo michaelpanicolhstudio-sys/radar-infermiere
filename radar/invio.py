@@ -350,7 +350,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         if mano and ultima and ultima.get("data", "") > mano.get("aggiornato", ""):
             mano = {}  # la struttura ha scritto di nuovo: l'esito scritto a mano va riletto
         mie = c.get("mie_risposte") or []
-        riga = {"chiave": chiave, "nome": s.get("nome") or a.get("datore") or a.get("titolo") or chiave,
+        riga = {"chiave": chiave, "nome": estrai.nome_da_mostrare(s.get("nome")) or a.get("datore") or a.get("titolo") or chiave,
                 "comune": s.get("comune") or a.get("zona"), "minuti": s.get("minuti", a.get("minuti")), "km": s.get("km", a.get("km")),
                 "inviata_il": c["inviata_il"], "risposta_il": ultima.get("data") if ultima else None,
                 "esito": esito.get("esito") or "in attesa", "rapporto": esito.get("rapporto"),

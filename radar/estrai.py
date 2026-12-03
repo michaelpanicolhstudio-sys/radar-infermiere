@@ -1056,6 +1056,24 @@ def nome_leggibile(nome: str | None) -> str | None:
     return _minuscole_nome(nome)
 
 
+def nome_da_mostrare(nome: str | None) -> str | None:
+    """Il nome di una struttura come lo legge Michael (03/12: dall'IPA arrivano «SUOR FILIPPINA», «Male'», «Gia'»,
+    «Trinita'», «Citta di Riva»). Solo per mostrarlo: chiavi, selezioni e lettere usano il nome originale."""
+    if not nome or not re.search(r"[a-zà-ü]", nome):
+        return nome_leggibile(nome)
+    parole, aperta = [], False
+    for p in nome.split(" "):
+        if p.startswith(("'", "’")):
+            aperta = True  # «'Abelardo Collini'»: l'apostrofo finale chiude la citazione, non è un accento
+        elif not aperta:
+            p = re.sub(r"([aeiou])['’]$", lambda m: _ACCENTI[m.group(1).upper()], p)
+        if aperta and re.search(r"\w['’]$", p):
+            aperta = False
+        parole.append(p)
+    testo = re.sub(r"\bCitta\b", "Città", " ".join(parole))
+    return _maiuscole_nel_titolo(testo)
+
+
 _SIGLE_TITOLO = {"ASUIT", "APSS", "APSP", "ASDAA", "SABES", "RSA", "RSAO", "OSS", "OSA", "INPS", "OPI", "UPIPA", "ÖBPB",
                  "ENPAPI", "CCNL", "AIOP", "IVA", "TN", "BZ", "UO", "SC", "SLP", "SRL", "SPA", "ONLUS", "ASL", "ULSS", "PS"}
 

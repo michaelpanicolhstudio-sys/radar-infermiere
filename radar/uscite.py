@@ -447,7 +447,7 @@ def aggiorna_posta(cfg: dict, oggi: date, registra=print) -> tuple[list[dict], d
     registra = annota
     nuove = posta.aggiorna_contatti(contatti, chiavi_rif(memoria, strutture), oggi, registra)
     motore.scrivi_json(FILE_CONTATTI, contatti)
-    nomi = {s["chiave"]: s["nome"] for s in strutture}
+    nomi = {s["chiave"]: estrai.nome_da_mostrare(s["nome"]) for s in strutture}
     for r in nuove:
         a = memoria.get(r["chiave"])
         r["nome"] = (a.get("datore") or a.get("titolo")) if a else nomi.get(r["chiave"], r["da"])
@@ -549,7 +549,7 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             r = {"incontro": inc}
             if r.get("incontro") and r["incontro"]["data"] >= oggi.isoformat():
                 luogo = luogo_incontro(r["incontro"], s.get("comune"), altri_nomi.get(s.get("comune")))
-                (dest / "ics" / f"incontro-{s['id']}.ics").write_text(incontro_ics(s["nome"], r["incontro"], s["id"], adesso, luogo),
+                (dest / "ics" / f"incontro-{s['id']}.ics").write_text(incontro_ics(estrai.nome_da_mostrare(s["nome"]), r["incontro"], s["id"], adesso, luogo),
                                                                        encoding="utf-8", newline="")
                 incontri.append({"id": None, "nome": s["nome"], "comune": s.get("comune"), "luogo": luogo, **r["incontro"],
                                  "ics": f"ics/incontro-{s['id']}.ics"})
@@ -582,8 +582,10 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             "mio_telefono": str(cfg.get("profilo", {}).get("telefono") or ""),
             "email_contatto": cfg.get("email_contatto") or {},
             "offerte": offerte, "report": report, "comuni": comuni,
-            "strutture": strutture, "incontri": sorted(incontri, key=lambda x: x["data"]),
-            "lettere": lettere_app, "resoconto": righe_resoconto, "invio": invio_info,
+            # Nomi da mostrare leggibili (03/12: «SUOR FILIPPINA», «Male'»); le chiavi restano quelle di sempre.
+            "strutture": [{**s, "nome": estrai.nome_da_mostrare(s["nome"])} for s in strutture],
+            "incontri": sorted(({**i, "nome": estrai.nome_da_mostrare(i["nome"])} for i in incontri), key=lambda x: x["data"]),
+            "lettere": [{**v, "nome": estrai.nome_da_mostrare(v["nome"])} for v in lettere_app], "resoconto": righe_resoconto, "invio": invio_info,
             "conti": {**parametri, "quota_netta": round(conti.quota_netta(parametri), 5)}}
     (dest / "dati.json").write_text(json.dumps(dati, ensure_ascii=False), encoding="utf-8")
 

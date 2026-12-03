@@ -1576,5 +1576,27 @@ finally:
     motore.FILE_ANNUNCI = _vecchio_lj
 verifica("app: fuori bacheca ma aperto, non «non più in elenco»", (_off_lj["sparito_dal"], _off_lj.get("fuori_elenco_dal")), (None, "2026-12-02"))
 
+print("Nomi delle strutture leggibili in app e nel resoconto")
+# 03/12: nel resoconto dell'app c'erano «A.P.S.P. SUOR FILIPPINA Casa di Soggiorno», «…Residenziali Male' A.P.S.P.»,
+# «Beato De Tschiderer Gia' Istituto…», «APSP Citta di Riva», «S.S.Trinita' di Laces»: nomi copiati dall'IPA così come sono.
+for _grezzo, _atteso in [
+        ("A.P.S.P. SUOR FILIPPINA Casa di Soggiorno", "A.P.S.P. Suor Filippina Casa di Soggiorno"),
+        ("Centro Servizi Socio Sanitari e Residenziali Male' A.P.S.P.", "Centro Servizi Socio Sanitari e Residenziali Malè A.P.S.P."),
+        ("A.P.S.P. Beato De Tschiderer Gia' Istituto Arcivescovile per Sordi", "A.P.S.P. Beato De Tschiderer Già Istituto Arcivescovile per Sordi"),
+        ("APSP Citta di Riva", "APSP Città di Riva"),
+        ("APSP Fondo Ospedale della S.S.Trinita' di Laces", "APSP Fondo Ospedale della S.S.Trinità di Laces"),
+        ("A.P.S.P. Centro Residenziale 'Abelardo Collini' di Pinzolo", "A.P.S.P. Centro Residenziale 'Abelardo Collini' di Pinzolo"),
+        ("APSP 'San Giuseppe' di Primiero", "APSP 'San Giuseppe' di Primiero"),
+        ("CITTA' AZZURRA SOC. COOP. BOLZANO", "Città Azzurra Soc. Coop. Bolzano"),
+        ("Altershilfe Tschögglberg ÖBPB", "Altershilfe Tschögglberg ÖBPB"),
+        ("APSP S. Spirito - Fondazione Montel", "APSP S. Spirito - Fondazione Montel"),
+        ("Casa Mia APSP", "Casa Mia APSP"), ("ASUIT", "ASUIT"), (None, None)]:
+    verifica(f"nome da mostrare: {_grezzo}", estrai.nome_da_mostrare(_grezzo), _atteso)
+_s_sf = {"id": "sf1", "chiave": "s:sf1", "rif": "R-SF1", "nome": "A.P.S.P. SUOR FILIPPINA Casa di Soggiorno", "comune": "Mezzolombardo",
+         "minuti": 0, "km": 0, "email": "info@sf.example"}
+_righe_sf = invio.resoconto([_s_sf], {}, {"s:sf1": {"inviata_il": "2026-11-18", "a": "info@sf.example"}}, CFG, date(2026, 12, 3))
+verifica("resoconto: il nome si legge (Suor Filippina)", [r["nome"] for r in _righe_sf], ["A.P.S.P. Suor Filippina Casa di Soggiorno"])
+verifica("resoconto: la chiave resta quella di prima", [r["chiave"] for r in _righe_sf], ["s:sf1"])
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
