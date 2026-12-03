@@ -1609,5 +1609,34 @@ _sm_t = estrai.taglia_correlati(_sm)
 verifica("simili: «Posti di lavoro simili» si taglia", ("Siculiana" in _sm_t, _sm_t.endswith("Al profilo aziendale")), (False, True))
 verifica("simili: il contatto della struttura resta", "info@schlossmoos.it" in _sm_t, True)
 
+print("Conti: le proposte vere delle strutture nel confronto")
+# 03/12 sera: dopo il colloquio di Molino (37 €/h + 4% ENPAPI) la pagina Conti → «Offerte a confronto» mostrava solo
+# gli annunci, quasi tutti con «compenso non dichiarato, stimo 35 €/h»; Borgo (40), Malè (38), Molino (37), Cles (35),
+# Solatrix (35), Cerba (30) non c'erano, anche se il resoconto ha già compenso e netto all'ora col viaggio.
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <confronto-offerte>"):_js.index("// </confronto-offerte>")]
+    _prova_js = _pezzo + """
+var offerte = [
+  { id: "a1", datore: "CHC Italy", zona: "Trento", conti: { netto_ora_porta_a_porta: 26.1, tariffa: 35, tariffa_stimata: true, turni_per_obiettivo: 17 } },
+  { id: "36e85170a7c8", datore: "APSP Vannetti", zona: "Rovereto", conti: { netto_ora_porta_a_porta: 21.4, tariffa: 33, tariffa_stimata: false, turni_per_obiettivo: 20 } }];
+var resoconto = [
+  { chiave: "s:molino", nome: "A.P.S.P. Residenza Molino", comune: "Dro", esito: "sì", euro_ora: 37, netto_ora: 23.48,
+    compenso: "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12)", turni_obiettivo: 17, turni_max_mese: 6, basta_da_sola: false },
+  { chiave: "s:borgo", nome: "Apsp Borgo", comune: "Borgo Valsugana", esito: "sì", euro_ora: 40, netto_ora: 25.85, compenso: "40 €/h proposti da te", turni_obiettivo: 14 },
+  { chiave: "s:no", nome: "Casa X", comune: "Laives", esito: "no", euro_ora: 30, netto_ora: 20 },
+  { chiave: "s:muta", nome: "Casa Y", comune: "Trento", esito: "più avanti", euro_ora: null, netto_ora: null },
+  { chiave: "36e85170a7c8", nome: "APSP «Clementino Vannetti»", comune: "Rovereto", esito: "sì", euro_ora: 33, netto_ora: 21.42, compenso: "33 €/h", turni_obiettivo: 20 }];
+var r = confrontoOfferte(offerte, resoconto);
+console.log(JSON.stringify(r.map(function (x) { return [x.tipo, x.nome, Math.round(x.netto), x.nota]; })));
+"""
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("conti: nel confronto entrano le proposte delle strutture, in ordine di netto", [x[:3] for x in _ris],
+             [["offerta", "CHC Italy, Trento", 26], ["contatto", "Apsp Borgo, Borgo Valsugana", 26],
+              ["contatto", "A.P.S.P. Residenza Molino, Dro", 23], ["contatto", "APSP «Clementino Vannetti», Rovereto", 21]])
+    verifica("conti: la proposta dice da dove viene il compenso e se basta da sola", _ris[2][3],
+             "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12) · da sola non basta: servirebbero 17 turni, ne offre al massimo 6")
+    verifica("conti: l'annuncio stimato resta com'era", _ris[0][3], "compenso non dichiarato, stimo 35 €/h, 17 turni")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -899,17 +899,46 @@
       campoNumero("Imposta (0,05 o 0,15)", c.imposta, cambia("imposta"), "0.01")));
     v.appendChild(el("p", { class: "nota", text: "Stima per il regime forfettario: reddito al 78% del fatturato, ENPAPI 16% del reddito, imposta sul reddito tolti i contributi. Il 4% integrativo lo paga il cliente. Fai controllare i numeri al commercialista prima di decidere." }));
 
-    var conConti = DATI.offerte.filter(function (o) { return o.conti && eAttiva(o); })
-      .sort(function (a, b) { return b.conti.netto_ora_porta_a_porta - a.conti.netto_ora_porta_a_porta; });
+    var confronto = confrontoOfferte(DATI.offerte.filter(function (o) { return o.conti && eAttiva(o); }), DATI.resoconto || []);
     v.appendChild(titoloSezione("Offerte a confronto", "netto all'ora, viaggio compreso"));
-    if (!conConti.length) v.appendChild(el("p", { class: "vuoto", text: "Nessuna offerta in libera professione attiva." }));
-    conConti.forEach(function (o) {
-      v.appendChild(el("button", { class: "zona-riga conto", onclick: function () { apriScheda(o.id); } },
-        el("b", { text: o.conti.netto_ora_porta_a_porta.toLocaleString("it-IT", { maximumFractionDigits: 0 }) + " €" }),
-        el("span", { text: (o.datore || o.titolo) + (o.zona ? ", " + o.zona : "") }),
-        el("small", { text: (o.conti.tariffa_stimata ? "compenso non dichiarato, stimo " : "") + o.conti.tariffa + " €/h, " + (o.conti.turni_per_obiettivo || "n.d.") + " turni" })));
+    if (!confronto.length) v.appendChild(el("p", { class: "vuoto", text: "Nessuna offerta in libera professione attiva." }));
+    confronto.forEach(function (x) {
+      v.appendChild(el("button", { class: "zona-riga conto", onclick: function () {
+        if (x.tipo === "offerta") { apriScheda(x.id); return; }
+        FILTRO_CONTATTI = "";
+        cambiaVista("contatti");
+        var d = document.getElementById("contatto-" + x.id);
+        if (d) { d.open = true; d.scrollIntoView({ block: "start" }); }
+      } },
+        el("b", { text: x.netto.toLocaleString("it-IT", { maximumFractionDigits: 0 }) + " €" }),
+        el("span", { text: x.nome }),
+        el("small", { text: x.nota })));
     });
   }
+
+  // <confronto-offerte> (funzione pura, provata da tests/prova.py con node)
+  // 03/12 sera: dopo il colloquio di Molino il confronto mostrava solo gli annunci (quasi tutti «stimo 35 €/h»),
+  // non le proposte vere delle strutture (Borgo 40, Malè 38, Molino 37, Cles 35…), che il resoconto ha già con il netto.
+  // Le righe del resoconto con un compenso (tranne i «no») entrano nel confronto; se c'è anche l'annuncio, vince la risposta.
+  function confrontoOfferte(offerte, resoconto) {
+    var proposte = resoconto.filter(function (r) { return r.euro_ora && r.netto_ora && r.esito !== "no"; });
+    var gia = {};
+    proposte.forEach(function (r) { gia[r.chiave] = true; });
+    var righe = offerte.filter(function (o) { return !gia[o.id]; }).map(function (o) {
+      return { tipo: "offerta", id: o.id, netto: o.conti.netto_ora_porta_a_porta,
+        nome: (o.datore || o.titolo) + (o.zona ? ", " + o.zona : ""),
+        nota: (o.conti.tariffa_stimata ? "compenso non dichiarato, stimo " : "") + o.conti.tariffa + " €/h, " + (o.conti.turni_per_obiettivo || "n.d.") + " turni" };
+    });
+    proposte.forEach(function (r) {
+      var turni = !r.turni_obiettivo ? "" : r.basta_da_sola === false
+        ? "da sola non basta: servirebbero " + r.turni_obiettivo + " turni, ne offre al massimo " + r.turni_max_mese
+        : r.turni_obiettivo + " turni";
+      righe.push({ tipo: "contatto", id: r.chiave, netto: r.netto_ora, nome: r.nome + (r.comune ? ", " + r.comune : ""),
+        nota: [r.compenso || r.euro_ora + " €/h", turni].filter(Boolean).join(" · ") });
+    });
+    return righe.sort(function (a, b) { return b.netto - a.netto; });
+  }
+  // </confronto-offerte>
 
   // ---------- vista: contatti (lettere in coda e resoconto delle risposte) ----------
   function riepilogoContatti() {
