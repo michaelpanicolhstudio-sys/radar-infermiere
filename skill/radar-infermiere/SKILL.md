@@ -61,6 +61,7 @@ Prima di tutto: «preparami / prepariamo» NON è «invia». Prepara la lettera,
 - Dopo l'invio aggiorna data/esiti.json (esito e prossimo passo) e, se c'era un promemoria in calendario per rispondere, toglilo.
 - La risposta parte come «Re:» con In-Reply-To; nel registro va solo un'impronta sha256, mai il testo né il numero.
 - Cellulare da usare nei contatti di lavoro: 346 5787395.
+- Disponibilità e turni: proponi solo giorni dopo l'ultimo giorno da dipendente (`profilo.dipendente_fino_al` in config.yaml, oggi 30/12/2026, dal modulo di dimissioni). Se Michael cambia la data delle dimissioni, aggiornala lì: l'Agenda dell'app la usa per «Giorni che puoi offrire».
 
 ## App e stato delle strutture
 - data/esiti.json: per ogni chiave della struttura `esito` (da fare, sì, più avanti, no, da leggere, in attesa), `prossimo` (una frase) e `aggiornato`. Vince sulla lettura automatica finché la struttura non riscrive. Aggiornalo dopo ogni risposta letta o inviata e subito dopo ogni colloquio o telefonata che Michael racconta (in qualunque chat: se non lo scrivi qui, l'app resta ferma su «Com'è andato?»), con compenso, `euro_ora`, turni e `turni_max_mese` se detti: è ciò che Michael vede in Oggi e Contatti. Nel `prossimo` scrivi i numeri della struttura (diventano bottoni «Chiama»), non quello di Michael.

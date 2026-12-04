@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-04 — «Rispondere a una struttura»: disponibilità e turni si propongono solo per i giorni dopo l'ultimo giorno da dipendente (config.yaml → profilo.dipendente_fino_al, oggi 30/12/2026), da aggiornare lì se cambia la data delle dimissioni.
 - 2026-12-03 (notte) — «App e stato»: per confrontare le offerte si parte dai compensi veri detti dalle strutture, non dalla stima degli annunci; in app sono in Conti → «Offerte a confronto».
 - 2026-12-03 (sera) — «App e stato»: l'esito di un colloquio o di una telefonata raccontati da Michael va scritto subito in data/esiti.json, in qualunque chat.
 - 2026-12-03 — «Aggiungere strutture»: mai rinominare una struttura già in elenco o contattata (il nome è la chiave); nei testi per Michael il nome si scrive leggibile (accenti al posto degli apostrofi, niente maiuscolo).
