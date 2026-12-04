@@ -455,7 +455,7 @@ conti:
 # ---- Parole chiave (minuscole) ----
 parole:
   # Almeno una deve comparire perché un annuncio sia considerato "per infermieri"
-  infermiere: [infermier, krankenpfleg, pflegefach, pflegekraft, berufskrankenpfleg]
+  infermiere: [infermier, krankenpfleg, krankenschwester, pflegefach, pflegekraft, berufskrankenpfleg]
   # Link da aprire nelle pagine "elenco" quando la fonte non ha parole_link né tutti_i_link
   link: [infermier, krankenpfleg, pflege, libero profession, libero-profession,
          libera profession, incarichi lp, freiberuf, partita iva, p.iva,

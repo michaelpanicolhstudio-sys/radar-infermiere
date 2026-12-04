@@ -156,6 +156,11 @@ def _leggi_pdf(link_pdf: list[dict], titolo: str, rete, cfg: dict, comuni: list[
     return da_pdf, indirizzi
 
 
+# 04/12: «Registered Nurse» (avviso Indeed) era scartato con «non riguarda infermieri». «Nurse» vale solo nel
+# titolo: nel testo di una pagina può essere il nome di un giornale (Nurse24, Nurse Times) o un menu.
+_RE_NURSE_TITOLO = re.compile(r"\bnurses?\b", re.I)
+
+
 def _costruisci(cand: dict, testo: str, pubblicato, fonte: dict, cfg: dict, comuni: list[dict], oggi: date,
                 avvisi: list[str], da_pdf: dict | None = None, pdf_letti: list[str] | None = None,
                 controlla_ruolo: bool = True) -> tuple[dict | None, str | None]:
@@ -172,7 +177,8 @@ def _costruisci(cand: dict, testo: str, pubblicato, fonte: dict, cfg: dict, comu
         return None, "notizia, non un'offerta di lavoro"
     if controlla_ruolo and estrai.ruolo_diverso(titolo, corpo):
         return None, "ruolo diverso (coordinamento, direzione o comando)"
-    ha_infermiere = estrai.contiene(tutto, parole["infermiere"]) or (pdf_utile and da_pdf.get("infermiere"))
+    ha_infermiere = (estrai.contiene(tutto, parole["infermiere"]) or (pdf_utile and da_pdf.get("infermiere"))
+                     or bool(_RE_NURSE_TITOLO.search(titolo)))
     # Nelle bacheche dedicate agli infermieri (tutti_i_link) la parola può mancare: basta esserci.
     if not fonte.get("tutti_i_link") and not ha_infermiere:
         return None, "non riguarda infermieri"

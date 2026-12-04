@@ -1638,5 +1638,23 @@ console.log(JSON.stringify(r.map(function (x) { return [x.tipo, x.nome, Math.rou
              "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12) · da sola non basta: servirebbero 17 turni, ne offre al massimo 6")
     verifica("conti: l'annuncio stimato resta com'era", _ris[0][3], "compenso non dichiarato, stimo 35 €/h, 17 turni")
 
+print("Avvisi email: «Registered Nurse» e «Krankenschwester» sono infermieri")
+# 04/12: l'avviso Indeed «Registered Nurse presso Growman Research group – Lavoro da casa» era tra gli scarti con
+# «non riguarda infermieri»: l'email lo prende per la parola «nurse», ma il filtro conosceva solo infermier/krankenpfleg.
+# Un «Nurse» o una «Krankenschwester» a Bolzano sarebbero spariti allo stesso modo.
+_fonte_email = {"nome": "Avvisi email – Indeed", "tipo": "rss", "affidabilita": "aggregatore", "solo_regione": True}
+_rn, _rn_m = motore._costruisci({"titolo": "Registered Nurse", "url": "https://it.indeed.com/viewjob?jk=rn",
+                                 "sommario": "Registered Nurse Growman Research group Lavoro da casa"},
+                                "Registered Nurse Growman Research group Lavoro da casa", None, _fonte_email, CFG, COMUNI, OGGI, [])
+verifica("email: «Registered Nurse» da casa è scartato perché fuori regione, non perché non è un infermiere", _rn_m, "fuori regione")
+_ks, _ks_m = motore._costruisci({"titolo": "Krankenschwester (m/w/d)", "url": "https://it.indeed.com/viewjob?jk=ks",
+                                 "sommario": "Krankenschwester (m/w/d) Seniorenheim Beispiel Bozen, Trentino-Alto Adige"},
+                                "Krankenschwester (m/w/d) Seniorenheim Beispiel Bozen, Trentino-Alto Adige", None, _fonte_email, CFG, COMUNI, OGGI, [])
+verifica("email: «Krankenschwester» a Bolzano è un annuncio", (_ks_m, (_ks or {}).get("zona")), (None, "Bolzano"))
+_mg, _mg_m = motore._costruisci({"titolo": "Clinic Manager", "url": "https://it.indeed.com/viewjob?jk=cm",
+                                 "sommario": "Clinic Manager Alberto Locarno Srl Bolzano"},
+                                "Clinic Manager Alberto Locarno Srl Bolzano", None, _fonte_email, CFG, COMUNI, OGGI, [])
+verifica("email: «Clinic Manager» resta fuori", _mg_m, "non riguarda infermieri")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
