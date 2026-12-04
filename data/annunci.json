@@ -4287,6 +4287,103 @@
   "url": "https://opi.tn.it/cooperativa-d-o-c-ricerca-personale-infermieristico/",
   "zona": null
  },
+ "b4b51ded28db": {
+  "affidabilita": "ufficiale",
+  "avvisi": [],
+  "cambi": [],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 2306,
+   "cita_tedesco": false,
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "email": null,
+   "estratto": "…PER LA COPERTURA DI N. 3 (TRE) POSTI DI INFERMIERE A TEMPO PIENO (36 ORE SETTIMANALI), CON CONTRATTO A TEMPO INDETERMINATO, AREA 3 FUNZIONARI LIVELLO BASE, 1^ POSIZIONE RETRIBUTIVA DEI QUALI N. 1 A TEMPO PIENO RISERVATO…",
+   "euro_ora": null,
+   "indizi_compenso": [],
+   "infermiere": true,
+   "km": 12,
+   "minuti": 15,
+   "pec": null,
+   "scadenza": "2026-12-15",
+   "scadenza_frase": "di scadenza: Il nuovo termine perentorio per la presentazione delle domande di partecipazione è fissato per le ore 12:00 del giorno 15 dicembre 2026. Possesso d",
+   "segnali_turni": {
+    "ore_settimana": 36,
+    "pieno": true
+   },
+   "turni": "36 h/settimana, tempo pieno",
+   "v": 10,
+   "zona": "Lavis"
+  },
+  "data_novita": "2026-12-04",
+  "datore": "APSP di Lavis",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 15 min d'auto",
+    "punti": 20,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "36 h/settimana, tempo pieno",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "email": null,
+  "estratto": "Vai menu di sezione APSP di Lavis - Infermiere - Riapertura termini Bando AVVISO DI RIAPERTURA DEI TERMINI PER LA PRESENTAZIONE DELLE DOMANDE DI PARTECIPAZIONE AL CONCORSO PUBBLICO PER ESAMI PER LA COPERTURA DI N. 3 (TRE…",
+  "euro_ora": null,
+  "fonte": "UPIPA – concorsi delle APSP",
+  "id": "b4b51ded28db",
+  "impronta": "9a2731fd7f5b",
+  "in_tedesco": false,
+  "km": 12,
+  "letto_il": "2026-12-04",
+  "minuti": 15,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.upipa.tn.it/content/download/49688/698277/file/RIAPERTURA_TERMINI_Bando_IP_APSP_Giovanni_Endrizzi_2026.pdf"
+  ],
+  "pec": null,
+  "primo_visto": "2026-12-04",
+  "pubblicato": "2026-12-04",
+  "punteggio": 47,
+  "regole": 15,
+  "scadenza": "2026-12-15",
+  "scadenza_frase": "156,81 kB) Termine di presentazione Martedì, 15 Dicembre 2026 ore 12:00 I",
+  "segnali_turni": {
+   "ore_settimana": 36,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "APSP di Lavis - Infermiere - Riapertura termini Bando",
+  "turni": "36 h/settimana, tempo pieno",
+  "ultimo_visto": "2026-12-04",
+  "url": "https://www.upipa.tn.it/Bacheca/Concorsi/APSP-di-Lavis-Infermiere-Riapertura-termini-Bando",
+  "zona": "Lavis"
+ },
  "b6439eafe514": {
   "affidabilita": "ufficiale",
   "avvisi": [
