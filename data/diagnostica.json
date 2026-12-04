@@ -1,5 +1,5 @@
 {
- "data": "2026-12-03",
+ "data": "2026-12-04",
  "esplora": [
   {
    "caratteri": 2548,
@@ -1030,7 +1030,7 @@
    "pagine": [
     {
      "candidati": 0,
-     "caratteri": 144358,
+     "caratteri": 144361,
      "inizio": "Concorsi, Selezioni, Mobilità, Incarichi LP, Borse | ASUIT Trento Salta al contenuto principale Amministrazione Trasparente Lavora con noi Operatori e partner Stanza del cittadino Chi siamo Chi siamo Chi siamo Entità organizzative Persone Organigramma Amministrazione Trasparente Documenti e dati Le ",
      "link_in_pagina": [
       [
@@ -1255,6 +1255,67 @@
      "non riguarda infermieri"
     ]
    ]
+  },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 0,
+   "candidati": 1,
+   "scartati": [
+    [
+     "Registered Nurse Growman Research group Lavoro da casa",
+     "non riguarda infermieri",
+     "https://cts.indeed.com/v3/H4sIAAAAAAAA_42RSW-jQBCF_wvScIpj9sUSGjmOg-zYhMXB2BfUNEs3zSZoiO0o_z3tOUykOc2ppPfqqUrv--RGbsEhSrthMZ9j-oibNMvSR9jW8x7OYUV-l8QCBjRlkAEIc0lNcsjnfVtbZZtgCcRs1IBCNOvZAsUToLhtZpjONo"
+    ]
+   ]
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
   },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
@@ -1959,7 +2020,7 @@
    "scartati": []
   }
  },
- "richieste": 99,
+ "richieste": 100,
  "strutture": {
   "saltato": "aggiornato il 2026-11-29"
  }

@@ -1,26 +1,9 @@
 {
  "avvisi": {
   "Adecco": {
-   "altri_link": [
-    "Per vedere questa mail come una pagina web clicca qui",
-    "Scopri di più",
-    "Scopri di più",
-    "Scopri di più",
-    "Scopri di più",
-    "Scopri di più",
-    "Inizia ora",
-    "clicca qui",
-    "AGGIORNA CV",
-    "CV MAKER",
-    "CONSIGLI",
-    "Iscriviti al canale Telegram della tua città"
-   ],
    "annunci": 0,
-   "email": 1,
-   "esempi": [],
-   "oggetti": [
-    "Fai emergere il tuo valore professionale"
-   ]
+   "email": 0,
+   "esempi": []
   },
   "Etjca": {
    "annunci": 0,
@@ -47,12 +30,15 @@
     "massaggiatrice",
     "Scopri di più"
    ],
-   "annunci": 0,
-   "email": 2,
-   "esempi": [],
+   "annunci": 1,
+   "email": 3,
+   "esempi": [
+    "Registered Nurse Growman Research group Lavoro da casa"
+   ],
    "oggetti": [
     "Clinic Manager presso Alberto Locarno Srl",
-    "massaggiatrice presso Hotel Ideal Park"
+    "massaggiatrice presso Hotel Ideal Park",
+    "Registered Nurse presso Growman Research group"
    ]
   },
   "InfoJobs": {
@@ -96,10 +82,10 @@
    "esempi": []
   }
  },
- "data": "2026-12-03",
+ "data": "2026-12-04",
  "note": [
   "• Posta: 48 contatti inviati, 0 risposte nuove",
-  "• Avvisi di Indeed: 0 annunci per infermieri nelle email degli ultimi giorni",
+  "• Avvisi di Indeed: 1 annunci per infermieri nelle email degli ultimi giorni",
   "• Avvisi di LinkedIn: 0 annunci per infermieri nelle email degli ultimi giorni",
   "• Avvisi di InfoJobs: 0 annunci per infermieri nelle email degli ultimi giorni",
   "• Avvisi di Jobrapido: 0 annunci per infermieri nelle email degli ultimi giorni",
