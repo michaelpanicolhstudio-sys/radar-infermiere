@@ -9,6 +9,9 @@ profilo:
   casa: Mezzolombardo
   # Il tuo numero: l'app non lo propone mai come «Chiama» quando compare in un prossimo passo.
   telefono: "346 5787395"
+  # Ultimo giorno da dipendente ASDAA (modulo di dimissioni: ultimo servizio il 30/12/2026). Prima di questo
+  # giorno l'Agenda non propone giorni da offrire alle strutture. Se la data cambia, correggila qui; "" = nessun limite.
+  dipendente_fino_al: "2026-12-30"
   # no = non lo parlo | base = lo sto studiando | b2 = ho l'attestato
   tedesco: base
   # true = mostra anche concorsi e posti da dipendente (etichettati, punteggio basso)

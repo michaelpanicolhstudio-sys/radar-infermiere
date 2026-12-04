@@ -1656,5 +1656,28 @@ _mg, _mg_m = motore._costruisci({"titolo": "Clinic Manager", "url": "https://it.
                                 "Clinic Manager Alberto Locarno Srl Bolzano", None, _fonte_email, CFG, COMUNI, OGGI, [])
 verifica("email: «Clinic Manager» resta fuori", _mg_m, "non riguarda infermieri")
 
+print("Agenda: niente giorni da offrire finché Michael è dipendente")
+# 04/12: «Giorni che puoi offrire» e il modello «Disponibilità del mese» proponevano tutti i giorni di dicembre,
+# mentre Michael è dipendente ASDAA fino al 30/12: offrire turni prima non si può.
+verifica("config: c'è l'ultimo giorno da dipendente", str(CFG["profilo"].get("dipendente_fino_al")), "2026-12-30")
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <giorni-da-offrire>"):_js.index("// </giorni-da-offrire>")]
+    _prova_js = _pezzo + """
+console.log(JSON.stringify([
+  ["2026-12-04", "2026-12-15", "2026-12-30", "2026-12-31"].map(function (g) { return daOffrire(g, "2026-12", "2026-12-04", "2026-12-30"); }),
+  ["2027-01-02"].map(function (g) { return daOffrire(g, "2027-01", "2026-12-04", "2026-12-30"); }),
+  daOffrire("2026-12-15", "2026-12", "2026-12-04", ""),
+  notaDipendente("2026-12", "2026-12-04", "2026-12-30"),
+  notaDipendente("2027-01", "2026-12-04", "2026-12-30"),
+  notaDipendente("2027-01", "2027-01-05", "2026-12-30")]));
+"""
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("agenda: a dicembre solo dal 31", _ris[0], [False, False, False, True])
+    verifica("agenda: gennaio si offre", _ris[1], [True])
+    verifica("agenda: senza data nessun limite", _ris[2], True)
+    verifica("agenda: la nota lo dice", _ris[3], "Fino al 30/12 sei dipendente: puoi offrire turni solo dal 31/12.")
+    verifica("agenda: a gennaio nessuna nota", [_ris[4], _ris[5]], ["", ""])
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

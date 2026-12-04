@@ -724,6 +724,19 @@
     giorni.forEach(function (x) { x.riposo = riposi.indexOf(giornoSett(x.iso)) >= 0; x.offribile = !x.turno && !x.smonto && !x.riposo && !x.impegno; });
     return { lun: lun, giorni: giorni, mancano: Math.max(0, 2 - liberi.length), weekendLibero: riposi.indexOf(5) >= 0 && riposi.indexOf(6) >= 0 };
   }
+  // <giorni-da-offrire>
+  // 04/12: l'Agenda proponeva di offrire alle strutture tutti i giorni di dicembre, mentre Michael è dipendente ASDAA
+  // fino al 30/12 (config.yaml → profilo.dipendente_fino_al): prima di quel giorno non si offrono turni.
+  function daOffrire(iso, mese, oggi, finoAl) {
+    return iso.slice(0, 7) === mese && iso >= (oggi || "") && (!finoAl || iso > finoAl);
+  }
+  function notaDipendente(mese, oggi, finoAl) {
+    if (!finoAl || finoAl < (oggi || "") || finoAl.slice(0, 7) < mese) return "";
+    var dopo = new Date(Date.UTC(+finoAl.slice(0, 4), +finoAl.slice(5, 7) - 1, +finoAl.slice(8, 10) + 1));
+    return "Fino al " + finoAl.slice(8, 10) + "/" + finoAl.slice(5, 7) + " sei dipendente: puoi offrire turni solo dal "
+      + ("0" + dopo.getUTCDate()).slice(-2) + "/" + ("0" + (dopo.getUTCMonth() + 1)).slice(-2) + ".";
+  }
+  // </giorni-da-offrire>
   function riposiDi(lun) { return settimana(lun).giorni.filter(function (x) { return x.riposo; }).map(function (x) { return x.iso; }); }
   function mettiTurno(iso, turno) {
     var lun = lunedi(iso), prima = riposiDi(lun);
@@ -805,8 +818,10 @@
     if (cm.turni && weekendLiberi < 2) v.appendChild(el("p", { class: "avviso", text: "Meno di due weekend liberi questo mese: se puoi, sposta un turno del sabato o della domenica in settimana." }));
 
     var offribili = [];
-    settimane.forEach(function (s) { s.giorni.forEach(function (x) { if (x.offribile && x.iso.slice(0, 7) === MESE_AGENDA && x.iso >= (DATI.oggi || "")) offribili.push(x.iso); }); });
+    settimane.forEach(function (s) { s.giorni.forEach(function (x) { if (x.offribile && daOffrire(x.iso, MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al)) offribili.push(x.iso); }); });
     v.appendChild(titoloSezione("Giorni che puoi offrire", offribili.length ? String(offribili.length) : null));
+    var notaDip = notaDipendente(MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al);
+    if (notaDip) v.appendChild(el("p", { class: "avviso", text: notaDip }));
     if (offribili.length) {
       var testo = "Disponibilità di " + MESI_LUNGHI[mese - 1] + ": " + offribili.map(nomeGiorno).join(", ") + ".";
       v.appendChild(el("p", { class: "vuoto", text: offribili.map(nomeGiorno).join(", ") }));
@@ -1260,7 +1275,7 @@
     var nomeMese = MESI_LUNGHI[+mese.slice(5) - 1] + " " + mese.slice(0, 4), valori = { mese: nomeMese, data: "[data]" };
     if (chiave === "disponibilita") {
       var liberi = [], lun = lunedi(mese + "-01");
-      while (lun.slice(0, 7) <= mese) { settimana(lun).giorni.forEach(function (x) { if (x.offribile && x.iso.slice(0, 7) === mese && x.iso >= oggiIso()) liberi.push("- " + nomeGiorno(x.iso)); }); lun = piu(lun, 7); }
+      while (lun.slice(0, 7) <= mese) { settimana(lun).giorni.forEach(function (x) { if (x.offribile && daOffrire(x.iso, mese, oggiIso(), DATI.dipendente_fino_al)) liberi.push("- " + nomeGiorno(x.iso)); }); lun = piu(lun, 7); }
       valori.giorni = liberi.join("\n") || "- [giorni]";
     }
     if (chiave === "conferma") valori.turni = turniDelMese(mese).filter(function (t) { return t.iso >= oggiIso(); }).map(function (t) { return "- " + nomeGiorno(t.iso) + ", " + TIPI_TURNO[t.tipo][0].toLowerCase() + (t.dove ? " (" + t.dove + ")" : ""); }).join("\n") || "- [turni]";
