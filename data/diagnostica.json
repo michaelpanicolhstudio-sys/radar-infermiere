@@ -1,8 +1,8 @@
 {
- "data": "2026-12-04",
+ "data": "2026-12-05",
  "esplora": [
   {
-   "caratteri": 2548,
+   "caratteri": 2799,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -42,14 +42,6 @@
      "https://www.vds-suedtirol.it/it/swh/518/job/befristete-anstellung-als-physiotherapeutin-bzw-ergotherapeutin"
     ],
     [
-     "Casa di Riposo e di Degenza S. Anna",
-     "https://www.vds-suedtirol.it/it/swh/516/job/operatoreoperatrice-socio-assle-concorso-11"
-    ],
-    [
-     "Casa di Riposo e di Degenza S. Anna",
-     "https://www.vds-suedtirol.it/it/swh/516/job/operatoreoperatrice-socio-sanitarioa-concorso-5"
-    ],
-    [
      "Residenza per Anziani - Fondazione \"Pilsenhof\" APSP",
      "https://www.vds-suedtirol.it/it/swh/512/job/hilfskochhilfskoechin-teilzeit"
     ],
@@ -68,6 +60,14 @@
     [
      "Centro Assistenza Tschögglberg",
      "https://www.vds-suedtirol.it/it/swh/489/job/mitarbeiter-mitarbeiterin-fuer-den-rehabereich-gesucht"
+    ],
+    [
+     "Residenza per anziani Parcines Johann Nepomuk Schöpf - A.P.S.P.",
+     "https://www.vds-suedtirol.it/it/seniorenheim-partschins/job/auswahlverfahren-mittels-mobilitaet-fuer-1-stelle-als-physiotherapeuti-0"
+    ],
+    [
+     "Residenza per anziani Parcines Johann Nepomuk Schöpf - A.P.S.P.",
+     "https://www.vds-suedtirol.it/it/seniorenheim-partschins/job/physiotherapeut-7ter-funktionsebene-voll-oder-teilzeit-fisioterapista"
     ],
     [
      "2",
@@ -1030,7 +1030,7 @@
    "pagine": [
     {
      "candidati": 0,
-     "caratteri": 144358,
+     "caratteri": 144361,
      "inizio": "Concorsi, Selezioni, Mobilità, Incarichi LP, Borse | ASUIT Trento Salta al contenuto principale Amministrazione Trasparente Lavora con noi Operatori e partner Stanza del cittadino Chi siamo Chi siamo Chi siamo Entità organizzative Persone Organigramma Amministrazione Trasparente Documenti e dati Le ",
      "link_in_pagina": [
       [
@@ -1255,6 +1255,67 @@
      "non riguarda infermieri"
     ]
    ]
+  },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 1,
+   "candidati": 2,
+   "scartati": [
+    [
+     "Registered Nurse Growman Research group Lavoro da casa",
+     "fuori regione",
+     "https://cts.indeed.com/v3/H4sIAAAAAAAA_42RSW-jQBCF_wvScIpj9sUSGjmOg-zYhMXB2BfUNEs3zSZoiO0o_z3tOUykOc2ppPfqqUrv--RGbsEhSrthMZ9j-oibNMvSR9jW8x7OYUV-l8QCBjRlkAEIc0lNcsjnfVtbZZtgCcRs1IBCNOvZAsUToLhtZpjONo"
+    ]
+   ]
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
   },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
@@ -1647,8 +1708,7 @@
     "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
     "Casa di cura Eremo – Arco TN",
     "A.P.S.P. C. Vannetti – Rovereto – Selezione per liberi professionisti – Proroga Termini",
-    "Cooperativa Sociale Villa Maria Onlus – ricerca di personale",
-    "APSP “San Giuseppe” di Primiero (TN) – ricerca di personale"
+    "Cooperativa Sociale Villa Maria Onlus – ricerca di personale"
    ],
    "gia_scartati": [
     [
@@ -1712,16 +1772,6 @@
       ]
      ],
      "url": "https://opi.tn.it/cooperativa-sociale-villa-maria-onlus-ricerca-di-personale/"
-    },
-    {
-     "link": [
-      [
-       "a",
-       "https://www.apsp-primiero.net/",
-       "https://www.apsp-primiero.net/"
-      ]
-     ],
-     "url": "https://opi.tn.it/apsp-san-giuseppe-di-primiero-tn-ricerca-di-personale/"
     }
    ]
   },
@@ -1960,7 +2010,7 @@
    "scartati": []
   }
  },
- "richieste": 101,
+ "richieste": 99,
  "strutture": {
   "saltato": "aggiornato il 2026-11-29"
  }
