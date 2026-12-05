@@ -78,15 +78,15 @@
   "cambi": [],
   "cita_tedesco": false,
   "compenso": null,
-  "contratto": null,
+  "contratto": "P.IVA / libera professione",
   "da_pdf": null,
   "data_novita": "2026-12-05",
   "datore": "PHD Lifescience Srl",
   "dettaglio_punteggio": [
    {
     "max": 30,
-    "motivo": "contratto non indicato",
-    "punti": 8,
+    "motivo": "libera professione / P.IVA",
+    "punti": 30,
     "voce": "Contratto"
    },
    {
@@ -119,7 +119,7 @@
   "euro_ora": null,
   "fonte": "Avvisi email – Indeed",
   "id": "09a7b3c3938d",
-  "impronta": "0cbd973e8bd4",
+  "impronta": "14ecea36cba9",
   "in_tedesco": false,
   "km": 20,
   "letto_il": "2026-12-05",
@@ -129,8 +129,8 @@
   "pec": null,
   "primo_visto": "2026-12-05",
   "pubblicato": "2026-12-05",
-  "punteggio": 33,
-  "regole": 15,
+  "punteggio": 55,
+  "regole": 16,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},

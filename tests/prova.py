@@ -1679,5 +1679,21 @@ console.log(JSON.stringify([
     verifica("agenda: la nota lo dice", _ris[3], "Fino al 30/12 sei dipendente: puoi offrire turni solo dal 31/12.")
     verifica("agenda: a gennaio nessuna nota", [_ris[4], _ris[5]], ["", ""])
 
+print("Contratto: «libero/a professionista» con la barra")
+# 05/12: l'avviso Indeed «Infermiere/a libero/a professionista Trentino Alto Adige» (PHD Lifescience) era
+# «contratto non indicato» (8/30 punti): la barra tra «libero» e «/a» rompeva la regola della libera professione.
+verifica("libero/a professionista è P.IVA",
+         estrai.estrai_contratto("Infermiere/a libero/a professionista Trentino Alto Adige PHD Lifescience Srl Trento, Trentino-Alto Adige"),
+         "P.IVA / libera professione")
+verifica("liberi/e professionisti è P.IVA", estrai.estrai_contratto("Cerchiamo infermieri liberi/e professionisti"),
+         "P.IVA / libera professione")
+verifica("libera/o professionista è P.IVA", estrai.estrai_contratto("Infermiera/e libera / o professionista"),
+         "P.IVA / libera professione")
+_phd, _phd_m = motore._costruisci({"titolo": "Infermiere/a libero/a professionista Trentino Alto Adige", "url": "https://it.indeed.com/viewjob?jk=phd",
+                                   "sommario": "Infermiere/a libero/a professionista Trentino Alto Adige PHD Lifescience Srl Trento, Trentino-Alto Adige"},
+                                  "Infermiere/a libero/a professionista Trentino Alto Adige PHD Lifescience Srl Trento, Trentino-Alto Adige",
+                                  None, _fonte_email, CFG, COMUNI, OGGI, [])
+verifica("email PHD: contratto P.IVA", (_phd_m, (_phd or {}).get("contratto")), (None, "P.IVA / libera professione"))
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

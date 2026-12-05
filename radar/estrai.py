@@ -649,7 +649,7 @@ RE_NUMERO_IVA = re.compile(
     r"[^a-zA-Z\d]{0,6}(?:(?:e|ed)\s+)?(?:(?:c\.?\s?f\.?|cod(?:ice)?\.?\s+fisc\w*)[^a-zA-Z\d]{0,6})?"
     r"(?:n\.?|nr\.?)?\s*(?:IT)?\s*\d{8,11}", re.I)
 RE_PIVA = re.compile(
-    r"partita\s*iva|p\.\s?iva|\bp\.?iva\b|liber[oaie][\s-]*profession|incaric\w+\s+lp\b|"
+    r"partita\s*iva|p\.\s?iva|\bp\.?iva\b|liber[oaie](?:\s*/\s*[oaie])?[\s-]*profession|incaric\w+\s+lp\b|"
     r"freiberuf|freelanc|honorarbasis|auf\s+honorar|lavoro\s+autonomo|werkvertrag", re.I)
 RE_COLLAB = re.compile(
     r"contratt\w+\s+di\s+collaborazion|rapport\w+\s+di\s+collaborazion|"
