@@ -3,9 +3,9 @@
  "attivi": 32,
  "attivi_piva": 10,
  "data": "2026-12-05",
- "fonti_lette": 47,
- "fonti_totali": 47,
- "giri": 1,
+ "fonti_lette": 35,
+ "fonti_totali": 36,
+ "giri": 2,
  "nuovi": [
   {
    "cambi": [],
@@ -23,7 +23,9 @@
    "zona": "Trento"
   }
  ],
- "problemi": [],
+ "problemi": [
+  "Gruppo Bonvicini – lavora con noi: risposta HTTP 202"
+ ],
  "scadenze7": [
   {
    "cambi": [],
@@ -108,6 +110,21 @@
    "cambi": [],
    "compenso": null,
    "contratto": "P.IVA / libera professione",
+   "datore": "PHD Lifescience Srl",
+   "id": "09a7b3c3938d",
+   "minuti": 25,
+   "piva": true,
+   "provincia": null,
+   "punteggio": 55,
+   "scadenza": null,
+   "titolo": "Infermiere/a libero/a professionista Trentino Alto Adige",
+   "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42UWcujWBCG_0tgcjX25740hMEtxsS4xiTmRo4ed48aNcbY9H9ve2aY66EKCt6XWqDg-bF5bb5v8nHshu9fX8X4rWhgksBvcYu-OpAlAH7FdfVX2rdoV7ZRQYJwLQiMcY71CYjHYgJj0TZYMWL6JUwQKOpt2Y_VjsFilBPYGpVAxkRNUV2WszyeYVRCCTEfw4ghGIpIoy1qd_0WwB3GmkEdpZWJi2mKjCQMFg1PeNIz-1hXuaowPmX5oY515x5EBNJEZmNLxhM2cOfF2TPz3hf8OrkcnzyC_j2aIjOIihsTlGxqOY2thC35zI19ZlEPthJ5ST83U1JZwWyiz-MQnAxBTCj5nSEXXpt0ZHt2TJ7KJGm-YV6KWhRs9iHBxaEzCuydaoDj6V5waTBnams-YWKGWPnglCUwm6y8qpYst8WRUlObfqcCA2wUFR1F1w9YQ5WRBZ07mWcZyUYxy-XReDiPyMaMVg9EMr8MyrL_WMtJItWzG1YvTVOf03BQ65AiaUbJY8a2bDGRJDclPg7V8LwKh7uUDSIYNWT5Y1FKPePd1BNwmL0qQ9camM5L1zNbX0nuFsdhs_1oiPDEVNdMWs6eWafvq1A-9oHjTJ46NPHNJ5lJCA3P1E-di5aRa6P-o_MaS58UP8X2DZoM490TtM14RuVw6cH0rif5Zb_pSHMxQQ_yA9z39Bir2d4-Qrz02JkfJH7yqNGztNf9hbAwLRFQ8v7ah1H1bGgb7tFMHu-Zn4a-nD3palRTC4BK5023JTxXDgOaDLEmzkHnH9iFnu355uTCEb2LPaNgchifo0ggsckgdO7tmM0AH3h7YxYf4ZZ7yaN4fJw8FNxyN-0Pj54TEx9CiVm0pXfrlrIu4WQWRSqJhfdmHY9MtSzn1fTyNgSHM2oqTMzb6RhGQ2O0Yotbuoul4scmcnhIlw6MnH8Ob6LuV7IDu1Qxniw1L90d6_XLTVGBmGi0075U3u-lTzPge57KZ__FP58TRfRHRKsxCWIg2sORlob7csXW__WGmkkP3JzI-3JPzkuR4IrsaZlU0Xux7J4u0T77J2_jFSfRWgOIA3_xe7uStEoLTcpPcwOvG_Q5HSVWB_TVIMvUx82DbWY1HcDycMexw9typwuC1SvzgmaB5Sz-QSlrbnu0I7dzFUc7rxVfbHgmo8I5ap9F4TrciJYKytC2t-UAdjxLCdsYoGoHzqphNdgCoRUCUbh0B1e-_Dtx8-cGbb7_2IA4bl_NqMMVRCTFcITA8jyNrzbIsmMb_W0QOEXTgoATDLcacV3E1SXv21eWr-bYv5L_1E-XrNJUJO8VVKv6G12r8H_htXaM1e-F_1CriSqCKXic2Pz8-QscLmLlLAUAAA/lO7RunXOHRj4VvGYAaFX_-t9TdT9Zzd8OKoLLmAbbHg",
+   "zona": "Trento"
+  },
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": "P.IVA / libera professione",
    "datore": "Italiassistenza spa",
    "id": "1a836b7c1e81",
    "minuti": 35,
@@ -133,21 +150,6 @@
    "titolo": "Infermiere P.IVA (TN)",
    "url": "https://it.indeed.com/q-infermiere-professionale-l-rovereto,-trentino-alto-adige-offerte-lavoro.html",
    "zona": "Trento"
-  },
-  {
-   "cambi": [],
-   "compenso": null,
-   "contratto": "P.IVA / libera professione",
-   "datore": "Seniorenwohnheim Schloss Moos",
-   "id": "670aca98057e",
-   "minuti": 80,
-   "piva": true,
-   "provincia": null,
-   "punteggio": 55,
-   "scadenza": null,
-   "titolo": "Freiberufliche Tätigkeit in der Pflege (Krankenpfleger/in)",
-   "url": "https://www.suedtirolerjobs.it/jobs/freiberufliche-taetigkeit-in-der-pflege,115073",
-   "zona": "Vipiteno"
   }
  ]
 }
