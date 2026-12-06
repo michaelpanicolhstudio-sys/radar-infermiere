@@ -1,11 +1,11 @@
 {
  "aggiornati": [],
- "attivi": 33,
+ "attivi": 32,
  "attivi_piva": 11,
  "data": "2026-12-06",
- "fonti_lette": 46,
- "fonti_totali": 47,
- "giri": 1,
+ "fonti_lette": 36,
+ "fonti_totali": 36,
+ "giri": 2,
  "nuovi": [
   {
    "cambi": [],
@@ -23,9 +23,7 @@
    "zona": "Trento"
   }
  ],
- "problemi": [
-  "Case di riposo dell'Alto Adige (VdS) – offerte: tempo scaduto"
- ],
+ "problemi": [],
  "scadenze7": [
   {
    "cambi": [],
