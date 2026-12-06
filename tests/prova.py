@@ -1695,5 +1695,26 @@ _phd, _phd_m = motore._costruisci({"titolo": "Infermiere/a libero/a professionis
                                   None, _fonte_email, CFG, COMUNI, OGGI, [])
 verifica("email PHD: contratto P.IVA", (_phd_m, (_phd or {}).get("contratto")), (None, "P.IVA / libera professione"))
 
+print("Avviso Indeed CHC Italy: sigle senza vocali e «M/F M/F»")
+# 06/12: l'avviso Indeed «Infermiere P.IVA -(TN) M/F M/F presso CHC ITALY» è entrato con datore «Chc Italy»
+# (la sigla CHC abbassata come una parola) e il titolo con «M/F» ripetuto e «-(TN)».
+verifica("CHC ITALY → CHC Italy", estrai.nome_leggibile("CHC ITALY"), "CHC Italy")
+verifica("sigle senza vocali restano, parole no",
+         [estrai.nome_leggibile(x) for x in ("KSH SRL BOLZANO", "CITTA' AZZURRA SOC. COOP. BOLZANO", "CASA DI CURA EREMO")],
+         ["KSH SRL Bolzano", "Città Azzurra Soc. Coop. Bolzano", "Casa di Cura Eremo"])
+verifica("titolo: «M/F M/F» una volta sola, «-(TN)» → «(TN)»",
+         estrai.titolo_leggibile_maiuscolo("Infermiere P.IVA -(TN) M/F M/F", COMUNI), "Infermiere P.IVA (TN) M/F")
+verifica("titolo: parole ripetute di proposito restano",
+         [estrai.titolo_leggibile_maiuscolo(t, COMUNI) for t in ("Infermiere/a – part-time 18, 20 o 22 h", "Notti 2-3 al mese")],
+         ["Infermiere/a – part-time 18, 20 o 22 h", "Notti 2-3 al mese"])
+_chc, _chc_m = motore._costruisci({"titolo": "Infermiere P.IVA -(TN) M/F M/F", "url": "https://it.indeed.com/viewjob?jk=chc",
+                                   "sommario": "Infermiere P.IVA -(TN) M/F M/F CHC ITALY 38122 Trento"},
+                                  "Infermiere P.IVA -(TN) M/F M/F CHC ITALY 38122 Trento",
+                                  None, _fonte_email, CFG, COMUNI, OGGI, [])
+verifica("email CHC: titolo pulito", (_chc_m, (_chc or {}).get("titolo")), (None, "Infermiere P.IVA (TN) M/F"))
+verifica("oggetto CHC: datore con la sigla",
+         posta._datore_da_oggetto("Infermiere P.IVA -(TN) M/F M/F presso CHC ITALY", "Infermiere P.IVA -(TN) M/F M/F",
+                                  "Infermiere P.IVA -(TN) M/F M/F CHC ITALY 38122 Trento"), "CHC Italy")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

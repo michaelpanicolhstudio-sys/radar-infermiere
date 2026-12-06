@@ -1043,6 +1043,8 @@ def _minuscole_nome(nome: str) -> str:
             parole.append(p[0] + p[1:].lower())  # abbreviazioni: «SOC.» → «Soc.», «COOP.» → «Coop.»
         elif "." in p or p in ("RSA", "APSP", "ÖBPB") or re.fullmatch(r"\W*[A-Z](?:/[A-Z])+\W*", p):
             parole.append(p)  # sigle (S.S., A.P.S.P., RSA)
+        elif re.fullmatch(r"\W*[B-DF-HJ-NP-TV-XZ]{2,5}\W*", p):
+            parole.append(p)  # una parola senza vocali è una sigla: «CHC ITALY» → «CHC Italy» (Indeed 06/12)
         else:
             parole.append(re.sub(r"^(\W*)(\w)", lambda m: m.group(1) + m.group(2).upper(), p.lower()))
     return " ".join(parole)
@@ -1135,9 +1137,18 @@ def _maiuscole_nel_titolo(titolo: str) -> str:
     return " ".join(uscita)
 
 
+def _ripulisci_titolo(titolo: str) -> str:
+    """Indeed 06/12: «Infermiere P.IVA -(TN) M/F M/F». Una sigla ripetuta subito dopo se stessa si scrive una volta,
+    un trattino attaccato a una parentesi aperta si toglie. Le altre parole ripetute restano come sono."""
+    titolo = re.sub(r"(?<=\s)[-–—]\(", "(", titolo)
+    return re.sub(r"(?<!\S)([A-Za-z](?:/[A-Za-z])+|[A-Z]{2,})(?:\s+\1)+(?!\S)", r"\1", titolo)
+
+
 def titolo_leggibile_maiuscolo(titolo: str, comuni: list[dict] | None = None) -> str:
     """Un titolo tutto in maiuscolo («INFERMIERE M/F», Indeed 24/11; avvisi ASUIT) si riscrive come frase:
     maiuscola all'inizio, sigle e numeri intatti, nomi dei comuni con la maiuscola (se passati)."""
+    if titolo:
+        titolo = _ripulisci_titolo(titolo)
     if titolo and re.search(r"[a-zà-ü]", titolo):
         return _maiuscole_nel_titolo(titolo)
     if not titolo or len(re.sub(r"\W", "", titolo)) <= 3:
