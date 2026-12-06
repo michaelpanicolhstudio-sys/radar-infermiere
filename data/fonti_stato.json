@@ -1,6 +1,6 @@
 {
  "APSP Margherita Grazioli (Trento) – lavora con noi": {
-  "giorni_a_zero": 162,
+  "giorni_a_zero": 163,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -9,11 +9,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "APSP Vannetti Rovereto – concorsi e avvisi": {
-  "giorni_a_zero": 162,
+  "giorni_a_zero": 163,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -22,12 +22,12 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "ASUIT – bandi e concorsi": {
   "giorni_a_zero": 0,
-  "letti": 4,
+  "letti": 3,
   "massimo_candidati": 6,
   "pertinenti": 3,
   "regole": 16,
@@ -43,8 +43,8 @@
    }
   },
   "ultimi_candidati": 4,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Altenheim Kaltern (Caldaro) – Karriere": {
   "giorni_a_zero": 0,
@@ -56,8 +56,8 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Brixsana Bressanone – Karriere": {
   "giorni_a_zero": 0,
@@ -69,17 +69,17 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Case di riposo dell'Alto Adige (VdS) – offerte": {
   "giorni_a_zero": 0,
-  "letti": 4,
+  "letti": 0,
   "massimo_candidati": 8,
-  "pertinenti": 3,
+  "pertinenti": 0,
   "regole": 16,
   "riusati": 0,
-  "scartati": 1,
+  "scartati": 0,
   "scarti": {
    "2e8631768b51": {
     "d": "2026-12-05",
@@ -89,11 +89,12 @@
    }
   },
   "ultimi_candidati": 4,
-  "ultimo_giro": "2026-12-05",
+  "ultimo_errore": "tempo scaduto",
+  "ultimo_giro": "2026-12-06",
   "ultimo_ok": "2026-12-05"
  },
  "Google Alerts 1": {
-  "giorni_a_zero": 165,
+  "giorni_a_zero": 166,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -102,11 +103,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 10": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -115,11 +116,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 11": {
-  "giorni_a_zero": 25,
+  "giorni_a_zero": 26,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
@@ -128,11 +129,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 12": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -141,11 +142,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 13": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -154,11 +155,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 14": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -167,11 +168,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 15": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -180,11 +181,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 16": {
-  "giorni_a_zero": 28,
+  "giorni_a_zero": 29,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
@@ -193,11 +194,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 17": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -206,11 +207,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 18": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -219,11 +220,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 19": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -232,11 +233,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 2": {
-  "giorni_a_zero": 165,
+  "giorni_a_zero": 166,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -245,11 +246,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 3": {
-  "giorni_a_zero": 30,
+  "giorni_a_zero": 31,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
@@ -258,11 +259,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 4": {
-  "giorni_a_zero": 22,
+  "giorni_a_zero": 23,
   "letti": 0,
   "massimo_candidati": 2,
   "pertinenti": 0,
@@ -271,11 +272,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 5": {
-  "giorni_a_zero": 82,
+  "giorni_a_zero": 83,
   "letti": 0,
   "massimo_candidati": 2,
   "pertinenti": 0,
@@ -284,11 +285,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 6": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -297,11 +298,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 7": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -310,11 +311,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 8": {
-  "giorni_a_zero": 138,
+  "giorni_a_zero": 139,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -323,11 +324,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Google Alerts 9": {
-  "giorni_a_zero": 61,
+  "giorni_a_zero": 62,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
@@ -336,22 +337,21 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Gruppo Bonvicini – lavora con noi": {
   "giorni_a_zero": 0,
-  "letti": 0,
+  "letti": 1,
   "massimo_candidati": 1,
-  "pertinenti": 0,
+  "pertinenti": 1,
   "regole": 16,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_errore": "risposta HTTP 202",
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Martinsbrunn Merano – Job & Karriere": {
   "giorni_a_zero": 0,
@@ -363,8 +363,8 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Melittaklinik Bolzano – lavora con noi": {
   "giorni_a_zero": 0,
@@ -376,16 +376,16 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "OPI Bolzano – offerte di lavoro": {
   "giorni_a_zero": 0,
-  "letti": 20,
+  "letti": 2,
   "massimo_candidati": 20,
   "pertinenti": 14,
   "regole": 16,
-  "riusati": 0,
+  "riusati": 12,
   "scartati": 6,
   "scarti": {
    "5bafa01d710d": {
@@ -426,16 +426,16 @@
    }
   },
   "ultimi_candidati": 20,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "OPI Trento – annunci di lavoro": {
   "giorni_a_zero": 0,
-  "letti": 15,
+  "letti": 4,
   "massimo_candidati": 16,
   "pertinenti": 13,
   "regole": 16,
-  "riusati": 0,
+  "riusati": 9,
   "scartati": 2,
   "scarti": {
    "3ca69f8fe699": {
@@ -453,8 +453,8 @@
    }
   },
   "ultimi_candidati": 15,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Schloss Moos – Jobs (sito della cooperativa)": {
   "giorni_a_zero": 0,
@@ -466,8 +466,8 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Schloss Moos – libera professione (suedtirolerjobs)": {
   "giorni_a_zero": 0,
@@ -479,11 +479,11 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "UPIPA – avvisi delle APSP": {
-  "giorni_a_zero": 165,
+  "giorni_a_zero": 166,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
@@ -492,14 +492,14 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 0,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "UPIPA – concorsi delle APSP": {
   "giorni_a_zero": 0,
-  "letti": 4,
+  "letti": 1,
   "massimo_candidati": 6,
-  "pertinenti": 3,
+  "pertinenti": 1,
   "regole": 16,
   "riusati": 0,
   "scartati": 1,
@@ -512,9 +512,9 @@
     "u": "https://www.upipa.tn.it/Bacheca/Concorsi/Selezione-pubblica-per-il-conferimento-di-un-incarico-libero-professionale-per-Psicologo-APSP-di-Folgaria"
    }
   },
-  "ultimi_candidati": 4,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimi_candidati": 2,
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Villa Sant'Anna Merano – lavora con noi": {
   "giorni_a_zero": 0,
@@ -526,8 +526,8 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  },
  "Vinzenzhaus Bolzano – Jobs": {
   "giorni_a_zero": 0,
@@ -539,7 +539,7 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_giro": "2026-12-05",
-  "ultimo_ok": "2026-12-05"
+  "ultimo_giro": "2026-12-06",
+  "ultimo_ok": "2026-12-06"
  }
 }
