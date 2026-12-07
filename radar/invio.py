@@ -55,6 +55,17 @@ def coda(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi: 
     return scelte
 
 
+def fuori_selezione(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi: date) -> list[dict]:
+    """Strutture con un indirizzo mai contattate che restano fuori da `invio.selezione`, dalla più vicina.
+    Servono solo a dirlo nell'app (07/12: la coda vuota diceva «tutte contattate», ma ne mancavano 58);
+    non entrano mai in coda da sole: la selezione la decide Michael."""
+    selezione = [x.lower() for x in (cfg.get("invio") or {}).get("selezione") or []]
+    if not selezione:
+        return []
+    return [v for v in _coda(strutture, memoria, contatti, cfg, oggi)
+            if v["origine"] == "struttura" and not any(x in v["nome"].lower() for x in selezione)]
+
+
 def _provincia(comune: str | None) -> str | None:
     """Provincia (TN/BZ) di un comune, da data/comuni.csv; None se non lo conosciamo."""
     if not comune:

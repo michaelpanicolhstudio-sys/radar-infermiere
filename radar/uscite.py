@@ -573,7 +573,10 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
     righe_resoconto = invio.resoconto(strutture, memoria, contatti, cfg, oggi)
     if righe_resoconto:
         invio.scrivi_resoconto_excel(righe_resoconto, dest / "report" / "resoconto-contatti.xlsx")
+    fuori = invio.fuori_selezione(strutture, memoria, contatti, cfg, oggi)
     invio_info = {"attivo": attivo, "al_giorno": al_giorno, "in_coda": len(in_coda),
+                  "fuori_selezione": len(fuori),
+                  "fuori_prima": {"nome": estrai.nome_da_mostrare(fuori[0]["nome"]), "minuti": fuori[0].get("minuti")} if fuori else None,
                   "inviate": sum(1 for c in contatti.values() if c.get("inviata_il")),
                   "excel": "report/resoconto-contatti.xlsx" if righe_resoconto else None}
     dati = {"generato": adesso.strftime("%d/%m/%Y %H:%M"), "ora": adesso.strftime("%H:%M"),

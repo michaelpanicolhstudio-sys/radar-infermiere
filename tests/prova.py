@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import yaml
 
-from radar import estrai, motore, punteggio, uscite
+from radar import estrai, invio, motore, punteggio, uscite
 
 OGGI = date(2026, 11, 12)
 RADICE = Path(__file__).resolve().parent.parent
@@ -1724,6 +1724,42 @@ _html_chc = ("<table><tr><td><a href='https://cts.indeed.com/v3/chc'>Infermiere 
 verifica("avviso CHC dall'email intera: titolo pulito e datore dall'oggetto",
          [(x["titolo"], x.get("datore")) for x in posta.annunci_da_avviso(_html_chc, ["infermier"], {}, "Infermiere P.IVA -(TN) M/F M/F presso CHC ITALY")],
          [("Infermiere P.IVA (TN) M/F", "CHC Italy")])
+
+print("Lettere in coda: la coda vuota non dice «tutte contattate» se restano strutture fuori dalla selezione")
+# 07/12 sera: Contatti → «Lettere in coda» diceva «tutte le strutture con un indirizzo sono già state contattate»,
+# ma la coda era vuota solo perché `invio.selezione` limita le lettere alle strutture scelte da Michael:
+# 58 strutture con un indirizzo (la più vicina a Mezzolombardo) non avevano mai ricevuto nulla.
+_str_sel = [{"chiave": "s:a", "nome": "APSP Scelta", "email": "a@a.it", "minuti": 10, "rif": "R-A"},
+            {"chiave": "s:b", "nome": "Clinica Vicina", "email": "b@b.it", "minuti": 0, "rif": "R-B"},
+            {"chiave": "s:c", "nome": "Casa Lontana", "email": "c@c.it", "minuti": 90, "rif": "R-C"}]
+_cfg_sel = {**CFG, "invio": {**(CFG.get("invio") or {}), "selezione": ["APSP Scelta"]}}
+_cont_sel = {"s:a": {"inviata_il": "2026-11-17", "a": ["a@a.it"]}}
+verifica("coda vuota con la selezione già contattata", invio.coda(_str_sel, {}, _cont_sel, _cfg_sel, OGGI), [])
+verifica("fuori selezione: quante e la più vicina",
+         [(x["nome"], x["minuti"]) for x in invio.fuori_selezione(_str_sel, {}, _cont_sel, _cfg_sel, OGGI)],
+         [("Clinica Vicina", 0), ("Casa Lontana", 90)])
+verifica("senza selezione nessuna è «fuori»",
+         invio.fuori_selezione(_str_sel, {}, _cont_sel, {**CFG, "invio": {"selezione": []}}, OGGI), [])
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <coda-vuota>"):_js.index("// </coda-vuota>")]
+    _prova_js = _pezzo + """
+console.log(JSON.stringify([
+  notaCodaVuota({fuori_selezione: 58, fuori_prima: {nome: "Centro di Medicina Integrata San Raffaele", minuti: 0}}),
+  notaCodaVuota({fuori_selezione: 1, fuori_prima: {nome: "Clinica X", minuti: null}}),
+  notaCodaVuota({fuori_selezione: 0}),
+  notaCodaVuota({})]));
+"""
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("coda vuota: dice quante restano fuori e la più vicina", _ris[0],
+             "Le strutture che hai scelto per le lettere sono già state contattate. Altre 58 strutture con un indirizzo "
+             "non hanno ancora ricevuto nulla (la più vicina: Centro di Medicina Integrata San Raffaele, 0 min): "
+             "si aggiungono alla selezione solo se lo decidi tu.")
+    verifica("coda vuota: una sola, senza minuti", _ris[1],
+             "Le strutture che hai scelto per le lettere sono già state contattate. Un'altra struttura con un indirizzo "
+             "non ha ancora ricevuto nulla (Clinica X): si aggiunge alla selezione solo se lo decidi tu.")
+    verifica("coda vuota: davvero tutte contattate", [_ris[2], _ris[3]],
+             ["Nessuna lettera in coda: tutte le strutture con un indirizzo sono già state contattate."] * 2)
 
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -724,6 +724,19 @@
     giorni.forEach(function (x) { x.riposo = riposi.indexOf(giornoSett(x.iso)) >= 0; x.offribile = !x.turno && !x.smonto && !x.riposo && !x.impegno; });
     return { lun: lun, giorni: giorni, mancano: Math.max(0, 2 - liberi.length), weekendLibero: riposi.indexOf(5) >= 0 && riposi.indexOf(6) >= 0 };
   }
+  // <coda-vuota>
+  // 07/12: la coda vuota diceva «tutte contattate» anche quando restavano strutture fuori dalla selezione di Michael.
+  function notaCodaVuota(info) {
+    var n = (info && info.fuori_selezione) || 0;
+    if (!n) return "Nessuna lettera in coda: tutte le strutture con un indirizzo sono già state contattate.";
+    var p = info.fuori_prima || {};
+    var dove = p.nome ? " (" + (n === 1 ? "" : "la più vicina: ") + p.nome +
+      (p.minuti !== null && p.minuti !== undefined ? ", " + p.minuti + " min" : "") + ")" : "";
+    return "Le strutture che hai scelto per le lettere sono già state contattate. " + (n === 1
+      ? "Un'altra struttura con un indirizzo non ha ancora ricevuto nulla" + dove + ": si aggiunge alla selezione solo se lo decidi tu."
+      : "Altre " + n + " strutture con un indirizzo non hanno ancora ricevuto nulla" + dove + ": si aggiungono alla selezione solo se lo decidi tu.");
+  }
+  // </coda-vuota>
   // <giorni-da-offrire>
   // 04/12: l'Agenda proponeva di offrire alle strutture tutti i giorni di dicembre, mentre Michael è dipendente ASDAA
   // fino al 30/12 (config.yaml → profilo.dipendente_fino_al): prima di quel giorno non si offrono turni.
@@ -1131,7 +1144,7 @@
       : "Invio automatico spento · Puoi preparare le email dalle schede delle strutture." }));
 
     v.appendChild(titoloSezione("Lettere in coda", coda.length ? String(coda.length) : null));
-    if (!coda.length) v.appendChild(el("p", { class: "vuoto", text: "Nessuna lettera in coda: tutte le strutture con un indirizzo sono già state contattate." }));
+    if (!coda.length) v.appendChild(el("p", { class: "vuoto", text: notaCodaVuota(info) }));
     coda.forEach(function (x) {
       var d = el("details", { class: "rep" });
       d.appendChild(el("summary", {}, el("span", { text: x.nome }),
