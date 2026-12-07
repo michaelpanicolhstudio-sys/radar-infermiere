@@ -86,6 +86,7 @@ Prima di tutto: «preparami / prepariamo» NON è «invia». Prepara la lettera,
 ## Aggiungere strutture
 - Riga in data/strutture.csv con note «Scelta N …» o «Scartata per ora: motivo». Se il nome esiste già, correggi la riga esistente (altrimenti la lettera non entra in coda).
 - Non rinominare mai una struttura già in elenco o già contattata, nemmeno per correggere accenti o maiuscole: il nome fa da chiave per contatti, esiti e `invio.selezione`. Nei report, nelle lettere e in chat scrivilo leggibile («Malè», «Già», «Città di Riva», «Suor Filippina» al posto di «Male'», «Gia'», «Citta», «SUOR FILIPPINA»), come fa l'app.
+- «Lettere in coda» vuota vuol dire solo che le strutture di `invio.selezione` sono già state contattate, non tutte: le altre con un indirizzo (`invio.fuori_selezione`, dalla più vicina; il 07/12 erano 58) non hanno mai ricevuto nulla. Se Michael chiede a chi scrivere ancora, elencale da lì; entrano nella selezione solo con la sua scelta, nome per nome.
 - Una pagina «lavora con noi» aggiunta come fonte in config.yaml ha sempre un `titolo:` che dice che cercano (anche) un infermiere, ricavato solo da ciò che dice la pagina; se la struttura ha più sedi e la pagina non dice quale, la zona va segnata come da verificare.
 
 ## Lezioni
