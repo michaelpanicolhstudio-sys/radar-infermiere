@@ -1716,5 +1716,14 @@ verifica("oggetto CHC: datore con la sigla",
          posta._datore_da_oggetto("Infermiere P.IVA -(TN) M/F M/F presso CHC ITALY", "Infermiere P.IVA -(TN) M/F M/F",
                                   "Infermiere P.IVA -(TN) M/F M/F CHC ITALY 38122 Trento"), "CHC Italy")
 
+# 07/12: nel giro delle 7, che rilegge la posta, l'avviso CHC è tornato senza datore. La prova del 06/12
+# chiamava _datore_da_oggetto con il titolo grezzo, ma annunci_da_avviso gli passava il titolo già pulito
+# («Infermiere P.IVA (TN) M/F»), diverso dall'oggetto e dal riassunto («… -(TN) M/F M/F»).
+_html_chc = ("<table><tr><td><a href='https://cts.indeed.com/v3/chc'>Infermiere P.IVA -(TN) M/F M/F</a>"
+             "<div>CHC ITALY</div><div>38122 Trento</div></td></tr></table>")
+verifica("avviso CHC dall'email intera: titolo pulito e datore dall'oggetto",
+         [(x["titolo"], x.get("datore")) for x in posta.annunci_da_avviso(_html_chc, ["infermier"], {}, "Infermiere P.IVA -(TN) M/F M/F presso CHC ITALY")],
+         [("Infermiere P.IVA (TN) M/F", "CHC Italy")])
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

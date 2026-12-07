@@ -392,11 +392,13 @@ def annunci_da_avviso(pagina: str, parole: list[str], note: dict | None = None, 
         if chiave in visti:
             continue
         visti.add(chiave)
+        # Il datore si confronta con il titolo del link così com'è: oggetto e riassunto lo ripetono grezzo
+        # («Infermiere P.IVA -(TN) M/F M/F presso CHC ITALY»); il titolo pulito non combacia più (07/12).
+        datore = _datore_da_oggetto(oggetto, titolo, intorno)
         titolo = estrai.titolo_leggibile_maiuscolo(titolo)
         if titolo[:1].islower():
             titolo = titolo[:1].upper() + titolo[1:]  # «infermiere/a» del link → «Infermiere/a» (22/11)
         voce = {"titolo": titolo, "url": _url_pulito(a["href"]), "sommario": intorno[:450]}
-        datore = _datore_da_oggetto(oggetto, titolo, intorno)
         if datore:
             voce["datore"] = datore
         trovati.append(voce)
