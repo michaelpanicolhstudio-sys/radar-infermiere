@@ -1,10 +1,10 @@
 {
  "APSP Margherita Grazioli (Trento) – lavora con noi": {
-  "giorni_a_zero": 168,
+  "giorni_a_zero": 169,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -13,11 +13,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "APSP Vannetti Rovereto – concorsi e avvisi": {
-  "giorni_a_zero": 168,
+  "giorni_a_zero": 169,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -27,15 +27,15 @@
  },
  "ASUIT – bandi e concorsi": {
   "giorni_a_zero": 0,
-  "letti": 3,
+  "letti": 4,
   "massimo_candidati": 6,
   "pertinenti": 3,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 1,
   "scarti": {
    "b5a61d84e016": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "non riguarda infermieri",
     "t": "AVVISO DI SELEZIONE PUBBLICA SELEZIONE PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONA",
     "tl": "AVVISO DI SELEZIONE PUBBLICA SELEZIONE PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONALI A LAUREATI IN MEDICINA E CHIRURGIA PER LO SVOLGIMENTO DI ATTIVITÀ SANITARIA PRESSO L’OSPEDALE DI COMUNITÀ…",
@@ -51,7 +51,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -64,7 +64,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -74,15 +74,15 @@
  },
  "Case di riposo dell'Alto Adige (VdS) – offerte": {
   "giorni_a_zero": 0,
-  "letti": 3,
+  "letti": 4,
   "massimo_candidati": 8,
   "pertinenti": 3,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 1,
   "scarti": {
    "2e8631768b51": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (coordinamento, direzione o comando)",
     "t": "Seniorenheim Partschins Johann Nepomuk Schöpf - Ö.B.P.B.",
     "u": "https://www.vds-suedtirol.it/de/seniorenheim-partschins/job/mobilitaet-zwischen-den-koerperschaften-berufskrankenpflegerinnen-4"
@@ -93,11 +93,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 1": {
-  "giorni_a_zero": 171,
+  "giorni_a_zero": 172,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -106,11 +106,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 10": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -119,11 +119,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 11": {
-  "giorni_a_zero": 31,
+  "giorni_a_zero": 32,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -132,11 +132,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 12": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -145,11 +145,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 13": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -158,11 +158,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 14": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -171,11 +171,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 15": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -187,11 +187,17 @@
   "giorni_a_zero": 0,
   "letti": 2,
   "massimo_candidati": 2,
-  "pertinenti": 1,
-  "regole": 17,
+  "pertinenti": 0,
+  "regole": 18,
   "riusati": 0,
-  "scartati": 1,
+  "scartati": 2,
   "scarti": {
+   "27f480aef6af": {
+    "d": "2026-12-08",
+    "m": "notizia, non un'offerta di lavoro",
+    "t": "Napoli Est piange Gennaro Muscetti: una vita dedicata alle lotte sociali",
+    "u": "https://napolitan.it/2026/12/07/168318/gennaro-muscetti-morto-napoli-est-lotte-sociali/"
+   },
    "d43d84a31321": {
     "d": "2026-12-08",
     "m": "fuori regione",
@@ -204,11 +210,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 17": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -217,11 +223,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 18": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -230,11 +236,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 19": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -243,11 +249,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 2": {
-  "giorni_a_zero": 171,
+  "giorni_a_zero": 172,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -256,11 +262,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 3": {
-  "giorni_a_zero": 36,
+  "giorni_a_zero": 37,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -269,11 +275,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 4": {
-  "giorni_a_zero": 28,
+  "giorni_a_zero": 29,
   "letti": 0,
   "massimo_candidati": 2,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -282,11 +288,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 5": {
-  "giorni_a_zero": 88,
+  "giorni_a_zero": 89,
   "letti": 0,
   "massimo_candidati": 2,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -295,11 +301,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 6": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -308,11 +314,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 7": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -321,11 +327,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 8": {
-  "giorni_a_zero": 144,
+  "giorni_a_zero": 145,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -334,11 +340,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "Google Alerts 9": {
-  "giorni_a_zero": 67,
+  "giorni_a_zero": 68,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -351,7 +357,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -364,7 +370,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -377,7 +383,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -387,45 +393,45 @@
  },
  "OPI Bolzano – offerte di lavoro": {
   "giorni_a_zero": 0,
-  "letti": 2,
+  "letti": 20,
   "massimo_candidati": 20,
   "pertinenti": 14,
-  "regole": 17,
-  "riusati": 12,
+  "regole": 18,
+  "riusati": 0,
   "scartati": 6,
   "scarti": {
    "5bafa01d710d": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (dal titolo)",
     "t": "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
     "u": "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/"
    },
    "7cf9e8beb729": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (dal titolo)",
     "t": "Avviso – Collegio tecnico – Dirigenza tecnico-assistenziale",
     "u": "https://www.opibz.it/avviso-collegio-tecnico-dirigenza-tecnico-assistenziale/"
    },
    "8cf6eedf9c7c": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (coordinamento, direzione o comando)",
     "t": "INPS – Ricerca infermiere/a",
     "u": "https://www.opibz.it/inps-ricerca-infermiere-a/"
    },
    "8da56e6bf004": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (dal titolo)",
     "t": "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
     "u": "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/"
    },
    "8f03c58d63f6": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "fuori regione",
     "t": "Infermiere a Caorle",
     "u": "https://www.opibz.it/infermiere-a-caorle/"
    },
    "9a4a2d3719fa": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (dal titolo)",
     "t": "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
     "u": "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/"
@@ -437,22 +443,22 @@
  },
  "OPI Trento – annunci di lavoro": {
   "giorni_a_zero": 0,
-  "letti": 4,
+  "letti": 15,
   "massimo_candidati": 16,
   "pertinenti": 13,
-  "regole": 17,
-  "riusati": 9,
+  "regole": 18,
+  "riusati": 0,
   "scartati": 2,
   "scarti": {
    "3ca69f8fe699": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (coordinamento, direzione o comando)",
     "t": "Società Cooperativa Sociale Stella Montis Fondo – Borgo d’Ananunia (TN) – ricerca di perso",
     "tl": "Società Cooperativa Sociale Stella Montis Fondo – Borgo d’Ananunia (TN) – ricerca di personale",
     "u": "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/"
    },
    "e330f50b2d56": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "ruolo diverso (dal titolo)",
     "t": "A.P.S.P. Margherita Grazioli – Trento – pubblica selezione per coordinatore",
     "u": "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/"
@@ -467,7 +473,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -480,7 +486,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -489,11 +495,11 @@
   "ultimo_ok": "2026-12-08"
  },
  "UPIPA – avvisi delle APSP": {
-  "giorni_a_zero": 171,
+  "giorni_a_zero": 172,
   "letti": 0,
   "massimo_candidati": 0,
   "pertinenti": 0,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -503,15 +509,15 @@
  },
  "UPIPA – concorsi delle APSP": {
   "giorni_a_zero": 0,
-  "letti": 1,
+  "letti": 2,
   "massimo_candidati": 6,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 1,
   "scarti": {
    "f4b8a3261b0d": {
-    "d": "2026-12-06",
+    "d": "2026-12-08",
     "m": "non riguarda infermieri",
     "t": "Selezione pubblica per il conferimento di un incarico libero professionale per Psicologo -",
     "tl": "Selezione pubblica per il conferimento di un incarico libero professionale per Psicologo - APSP di Folgaria",
@@ -527,7 +533,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
@@ -540,7 +546,7 @@
   "letti": 1,
   "massimo_candidati": 1,
   "pertinenti": 1,
-  "regole": 17,
+  "regole": 18,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},

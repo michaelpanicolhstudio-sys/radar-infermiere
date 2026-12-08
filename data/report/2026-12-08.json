@@ -1,28 +1,12 @@
 {
  "aggiornati": [],
- "attivi": 33,
+ "attivi": 32,
  "attivi_piva": 10,
  "data": "2026-12-08",
- "fonti_lette": 47,
- "fonti_totali": 47,
- "giri": 1,
- "nuovi": [
-  {
-   "cambi": [],
-   "compenso": null,
-   "contratto": null,
-   "datore": null,
-   "id": "27f480aef6af",
-   "minuti": 55,
-   "piva": false,
-   "provincia": null,
-   "punteggio": 26,
-   "scadenza": null,
-   "titolo": "Napoli Est piange Gennaro Muscetti: una vita dedicata alle lotte sociali",
-   "url": "https://napolitan.it/2026/12/07/168318/gennaro-muscetti-morto-napoli-est-lotte-sociali/",
-   "zona": "Arco"
-  }
- ],
+ "fonti_lette": 36,
+ "fonti_totali": 36,
+ "giri": 2,
+ "nuovi": [],
  "problemi": [],
  "scadenze7": [
   {
