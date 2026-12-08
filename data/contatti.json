@@ -365,6 +365,14 @@
   ],
   "automatica": true,
   "inviata_il": "2026-11-17",
+  "mie_risposte": [
+   {
+    "a": "urp@apsp-pergine.it",
+    "data": "2026-12-09",
+    "impronta": "3d1a63db6ec53cbd",
+    "sollecito": true
+   }
+  ],
   "rif": "R-5cd83882",
   "risposte": [],
   "via": "gmail"
