@@ -1,9 +1,9 @@
 {
   "_nota": "Esito e prossimo passo scritti a mano (Claude con Michael). Vincono sulla lettura automatica finché la struttura non scrive di nuovo dopo la data 'aggiornato'. Esiti: sì, più avanti, no, da leggere, in attesa.",
   "s:ec0b6e4d03ed": {
-    "esito": "sì",
-    "aggiornato": "2026-12-01",
-    "prossimo": "Colloquio dell'1/12 fatto (APSP Santa Maria, Cles): 35 €/h. Sono interessati, ma devono valutare se a gennaio se ne vanno i loro liberi professionisti: aspetta la loro risposta.",
+    "esito": "in attesa",
+    "aggiornato": "2026-12-08",
+    "prossimo": "Colloquio dell'1/12 fatto (35 €/h). Devono capire se a gennaio perdono i loro liberi professionisti. Per ora non li ricontatti: aspetta che si facciano sentire loro.",
     "compenso": "35 €/h (pattuito al colloquio dell'1/12)",
     "euro_ora": 35
   },
