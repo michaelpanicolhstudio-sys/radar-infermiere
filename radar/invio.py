@@ -157,7 +157,8 @@ def invia(voci: list[dict], contatti: dict, cfg: dict, oggi: date, registra=prin
 
 def rispondi(contatti: dict, rif: str, testo: str, oggi: date, cfg: dict, registra=print, allegato: str = "") -> bool:
     """Risponde una volta, su richiesta esplicita di Michael, all'ultima risposta ricevuta dal contatto con quel Rif.
-    Stessa conversazione (Re: + In-Reply-To). Il testo arriva dall'avvio a mano del workflow, non sta nel repository."""
+    Stessa conversazione (Re: + In-Reply-To). Il testo arriva dall'avvio a mano del workflow, non sta nel repository.
+    Se il contatto non ha mai risposto manda un solo sollecito all'indirizzo della lettera (mai alla PEC)."""
     utente = os.environ.get("GMAIL_USER", "").strip()
     chiave_gmail = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "")
     chiave = next((k for k, v in contatti.items() if v.get("rif") == rif.strip()), None)
@@ -165,19 +166,32 @@ def rispondi(contatti: dict, rif: str, testo: str, oggi: date, cfg: dict, regist
         registra(f"⚠ Risposta non inviata: contatto {rif} non trovato o testo vuoto")
         return False
     voce = contatti[chiave]
-    if not voce.get("risposte"):
-        registra(f"⚠ Risposta non inviata: {rif} non ha ancora risposto")
-        return False
-    ultima = sorted(voce["risposte"], key=lambda r: r.get("data") or "")[-1]
     impronta = hashlib.sha256(estrai.chiave(testo).encode()).hexdigest()[:16]   # solo un'impronta: il testo non si salva
     if any(m.get("impronta") == impronta for m in voce.get("mie_risposte", [])):
         registra("⚠ Risposta già inviata: non la rimando")
         return False
+    if voce.get("risposte"):
+        ultima = sorted(voce["risposte"], key=lambda r: r.get("data") or "")[-1]
+        oggetto = ultima.get("oggetto") or ""
+        oggetto = oggetto if oggetto.lower().startswith(("r:", "re:")) else "Re: " + oggetto
+        destinatario, sollecito = ultima["da"], False
+    else:
+        # Sollecito (dal 09/12, chiesto da Michael): chi non ha mai risposto riceve UN solo promemoria,
+        # allo stesso indirizzo della lettera, solo con l'avvio a mano e mai sulla PEC (le PEC le manda lui).
+        ultima = {}
+        indirizzi = [x for x in voce.get("a") or [] if "pec" not in x.lower()]
+        if not voce.get("inviata_il") or not indirizzi or voce.get("via") == "pec":
+            registra(f"⚠ Sollecito non inviato: {rif} senza lettera inviata o solo PEC")
+            return False
+        if any(m.get("sollecito") for m in voce.get("mie_risposte", [])):
+            registra(f"⚠ Sollecito non inviato: {rif} ha già avuto il suo sollecito")
+            return False
+        destinatario, sollecito = indirizzi[0], True
+        oggetto = f"Infermiere libero professionista – promemoria (Rif. {voce.get('rif') or rif.strip()})"
     msg = EmailMessage()
-    oggetto = ultima.get("oggetto") or ""
-    msg["Subject"] = oggetto if oggetto.lower().startswith(("r:", "re:")) else "Re: " + oggetto
+    msg["Subject"] = oggetto
     msg["From"] = formataddr(((cfg.get("invio") or {}).get("mittente") or "Michael Panico", utente))
-    msg["To"] = ultima["da"]
+    msg["To"] = destinatario
     msg["Message-ID"] = make_msgid(domain=utente.split("@")[-1])
     if ultima.get("mid"):
         msg["In-Reply-To"] = ultima["mid"]
@@ -199,9 +213,10 @@ def rispondi(contatti: dict, rif: str, testo: str, oggi: date, cfg: dict, regist
     except Exception as e:
         registra(f"⚠ Risposta non inviata ({type(e).__name__})")
         return False
-    voce.setdefault("mie_risposte", []).append({"data": oggi.isoformat(), "a": ultima["da"], "impronta": impronta,
-                                               **({"allegato": Path(allegato).name} if allegato else {})})
-    registra(f"Risposta inviata a {ultima['da']}")
+    voce.setdefault("mie_risposte", []).append({"data": oggi.isoformat(), "a": destinatario, "impronta": impronta,
+                                               **({"allegato": Path(allegato).name} if allegato else {}),
+                                               **({"sollecito": True} if sollecito else {})})
+    registra(f"{'Sollecito' if sollecito else 'Risposta'} inviat{'o' if sollecito else 'a'} a {destinatario}")
     return True
 
 

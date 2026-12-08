@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-09 — «Rispondere a una struttura»: con il Rif. di chi non ha mai risposto il dispatch manda un solo sollecito all'indirizzo della lettera (mai PEC), su richiesta esplicita di Michael.
+
 - 2026-12-07 — «Aggiungere strutture»: la coda delle lettere vuota non vuol dire «tutte contattate»; le strutture con indirizzo fuori dalla selezione (58 il 07/12) si propongono dalla più vicina solo se Michael chiede, ed entrano nella selezione solo con la sua scelta.
 - 2026-12-06 — «Report»: le sigle senza vocali nei nomi dei datori restano in maiuscolo («CHC Italy») e una sigla ripetuta nel titolo («M/F M/F») si scrive una volta.
 - 2026-12-04 — «Rispondere a una struttura»: disponibilità e turni si propongono solo per i giorni dopo l'ultimo giorno da dipendente (config.yaml → profilo.dipendente_fino_al, oggi 30/12/2026), da aggiornare lì se cambia la data delle dimissioni.

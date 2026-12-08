@@ -1782,5 +1782,29 @@ console.log(JSON.stringify([
     verifica("coda vuota: davvero tutte contattate", [_ris[2], _ris[3]],
              ["Nessuna lettera in coda: tutte le strutture con un indirizzo sono già state contattate."] * 2)
 
+# Sollecito (09/12): chi non ha mai risposto riceve un solo promemoria, mai alla PEC, mai due volte.
+import smtplib as _smtp, os as _os
+from datetime import date as _d
+from radar import invio as _inv
+class _FintoSMTP:
+    mandati = []
+    def __init__(self, *a, **k): pass
+    def login(self, *a): pass
+    def send_message(self, m): _FintoSMTP.mandati.append((m["To"], m["Subject"]))
+    def quit(self): pass
+_vecchio = _smtp.SMTP_SSL; _smtp.SMTP_SSL = _FintoSMTP
+_os.environ.setdefault("GMAIL_USER", "prova@example.com"); _os.environ.setdefault("GMAIL_APP_PASSWORD", "x")
+_cont = {"a": {"rif": "R-aaa", "inviata_il": "2026-11-17", "a": ["info@rsa.it"], "via": "gmail"},
+         "p": {"rif": "R-ppp", "inviata_il": "2026-11-17", "a": ["rsa@pec.it"], "via": "pec"},
+         "n": {"rif": "R-nnn", "a": ["x@rsa.it"]}}
+_r1 = _inv.rispondi(_cont, "R-aaa", "Primo promemoria", _d(2026, 12, 9), {}, registra=lambda *_: None)
+_r2 = _inv.rispondi(_cont, "R-aaa", "Secondo promemoria diverso", _d(2026, 12, 9), {}, registra=lambda *_: None)
+_r3 = _inv.rispondi(_cont, "R-ppp", "Promemoria PEC", _d(2026, 12, 9), {}, registra=lambda *_: None)
+_r4 = _inv.rispondi(_cont, "R-nnn", "Mai inviata", _d(2026, 12, 9), {}, registra=lambda *_: None)
+_smtp.SMTP_SSL = _vecchio
+verifica("sollecito: uno solo, all'indirizzo della lettera, mai PEC né senza lettera",
+         [_r1, _r2, _r3, _r4, _FintoSMTP.mandati, _cont["a"]["mie_risposte"][0].get("sollecito")],
+         [True, False, False, False, [("info@rsa.it", "Infermiere libero professionista – promemoria (Rif. R-aaa)")], True])
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

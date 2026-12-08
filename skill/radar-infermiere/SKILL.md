@@ -56,6 +56,7 @@ Prima di tutto: «preparami / prepariamo» NON è «invia». Prepara la lettera,
 
 ## Rispondere a una struttura (solo dopo «invia»)
 - Dispatch con rispondi_rif = codice R-xxxx, rispondi_testo = testo, rispondi_allegato = nome file in data/allegati/ (es. CV_Michael_Panico_infermiere.pdf).
+- Sollecito a chi non ha mai risposto (dal 09/12, chiesto da Michael): stesso dispatch con il Rif. della lettera; parte UNA sola volta, all'indirizzo email della lettera, mai alla PEC. Resta vietata una seconda lettera di presentazione.
 - Più risposte: una alla volta, aspettando che il giro precedente sia finito (la concurrency di GitHub tiene un solo giro in attesa: un secondo dispatch lo sostituirebbe). Dopo ogni giro verifica `mie_risposte`.
 - Il codice Rif. va sempre letto da data/contatti.json, mai scritto a memoria.
 - Dopo l'invio aggiorna data/esiti.json (esito e prossimo passo) e, se c'era un promemoria in calendario per rispondere, toglilo.
