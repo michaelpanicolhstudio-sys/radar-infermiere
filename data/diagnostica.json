@@ -1,5 +1,5 @@
 {
- "data": "2026-12-07",
+ "data": "2026-12-08",
  "esplora": [
   {
    "caratteri": 2918,
@@ -1248,6 +1248,67 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 2,
+   "candidati": 3,
+   "scartati": [
+    [
+     "Registered Nurse Growman Research group Lavoro da casa",
+     "fuori regione",
+     "https://cts.indeed.com/v3/H4sIAAAAAAAA_42RSW-jQBCF_wvScIpj9sUSGjmOg-zYhMXB2BfUNEs3zSZoiO0o_z3tOUykOc2ppPfqqUrv--RGbsEhSrthMZ9j-oibNMvSR9jW8x7OYUV-l8QCBjRlkAEIc0lNcsjnfVtbZZtgCcRs1IBCNOvZAsUToLhtZpjONo"
+    ]
+   ]
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1396,16 +1457,102 @@
    "scartati": []
   },
   "Google Alerts 16": {
-   "accettati": [],
+   "accettati": [
+    "Napoli Est piange Gennaro Muscetti: una vita dedicata alle lotte sociali"
+   ],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 439,
+     "candidati": 2,
+     "caratteri": 2122,
      "titolo_feed": "Google Alert - infermiere lavoro Rovereto OR Riva OR Arco OR Pergine OR Cles",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "Concorsi da 85 posti per infermieri in Lombardia: requisiti e scadenze - QuiFinanza",
+     "fuori regione",
+     "https://quifinanza.it/lavoro/bandi-e-concorsi/concorso-lombardia-85-posti-infermieri/1027064/"
+    ]
+   ],
+   "senza_pdf": [
+    {
+     "link": [
+      [
+       "a",
+       "Asst Santi Paolo e Carlo",
+       "https://www.asst-santipaolocarlo.it/concorsi"
+      ],
+      [
+       "img",
+       "",
+       "https://quifinanza.it/wp-content/uploads/sites/5/2018/05/smaltire-olio-di-frittura.jpg?w=283&h=162"
+      ],
+      [
+       "img",
+       "",
+       "https://quifinanza.it/wp-content/uploads/sites/5/2023/11/sinner.jpg?w=283&h=162"
+      ],
+      [
+       "img",
+       "",
+       "https://quifinanza.it/wp-content/uploads/sites/5/2023/07/Come-abbassare-le-rate-del-mutuo.jpeg?w=283&h=162"
+      ],
+      [
+       "img",
+       "",
+       "https://quifinanza.it/wp-content/uploads/sites/5/2022/10/supermercato-1.jpg?w=283&h=162"
+      ],
+      [
+       "img",
+       "",
+       "https://quifinanza.it/wp-content/uploads/sites/5/2023/04/tessera-sanitaria.jpg?w=283&h=162"
+      ],
+      [
+       "img",
+       "",
+       "https://quifinanza.it/wp-content/uploads/sites/5/2019/07/redditometro.jpg?w=283&h=162"
+      ],
+      [
+       "img",
+       "",
+       "https://quifinanza.it/wp-content/uploads/sites/5/2021/02/berlusconi.jpg?w=283&h=162"
+      ]
+     ],
+     "url": "https://quifinanza.it/lavoro/bandi-e-concorsi/concorso-lombardia-85-posti-infermieri/1027064/"
+    },
+    {
+     "link": [
+      [
+       "img",
+       "",
+       "https://napolitan.it/wp-content/uploads/2014/04/favicon1.png"
+      ],
+      [
+       "a",
+       "",
+       "https://napolitan.it/wp-content/uploads/2026/12/935934653_1213346767870287_4284885564380257900_n.png.jpeg"
+      ],
+      [
+       "img",
+       "",
+       "https://napolitan.it/wp-content/uploads/2026/12/935934653_1213346767870287_4284885564380257900_n.png-750x375.jpeg"
+      ],
+      [
+       "a",
+       "",
+       "https://www.pinterest.com/pin/create/bookmarklet/?pinFave=1&url=https%3A%2F%2Fnapolitan.it%2F2026%2F12%2F07%2F168318%2Fgennaro-muscetti-morto-napoli-est-lotte-sociali%2F&media=https://napolitan.it/wp-"
+      ],
+      [
+       "img",
+       "",
+       "https://napolitan.it/wp-content/uploads/2022/02/carabinieri-215936.660x368.jpg"
+      ]
+     ],
+     "url": "https://napolitan.it/2026/12/07/168318/gennaro-muscetti-morto-napoli-est-lotte-sociali/"
+    }
+   ]
   },
   "Google Alerts 17": {
    "accettati": [],
@@ -1954,7 +2101,7 @@
    "scartati": []
   }
  },
- "richieste": 98,
+ "richieste": 101,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }
