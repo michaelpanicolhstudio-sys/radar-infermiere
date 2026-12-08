@@ -9,12 +9,12 @@
   },
   "s:afdcfc298516": {
     "esito": "sì",
-    "aggiornato": "2026-11-22",
-    "prossimo": "Telefonata del 19/11: centro prelievi lun–sab, 3 ore la mattina, 30 €/h + 4% ENPAPI. Conti fatti su Baselga di Piné, in apertura: 3 ore di lavoro, 4 pagate (il viaggio oltre mezz'ora è pagato). A Trento invece 3 ore pagate, viaggio a carico tuo. Vogliono 1–2 sabati al mese a rotazione e non accettano chi smonta dalla notte. Mezzolombardo chiusa, Andalo e Lavis già coperte. CV inviato il 19/11.",
+    "aggiornato": "2026-12-08",
+    "prossimo": "30 €/h + 4% ENPAPI, centro prelievi la mattina (3 ore). Chiede almeno 3 mattine a settimana; 1–2 sabati al mese, no dopo una notte. Contatto: Francesca Girardi.",
     "ore_turno": 3,
     "ore_pagate": 4,
     "turni_max_mese": 26,
-    "turni": "3 ore la mattina, lun–sab; 1–2 sabati al mese; no dopo una notte",
+    "turni": "almeno 3 mattine a settimana (3 ore), lun–sab; 1–2 sabati al mese; no dopo una notte",
     "euro_ora": 30,
     "compenso": "30 €/h + 4% ENPAPI",
     "comune": "Baselga di Piné",
@@ -108,8 +108,8 @@
   },
   "s:9cee32bc6a1e": {
     "esito": "sì",
-    "aggiornato": "2026-11-19",
-    "prossimo": "Telefonata del direttore Gianni Delpero (19/11): pagano 38 €/h a un loro collaboratore per le notti. Da chiarire: orario della notte, quante notti al mese, da quando.",
+    "aggiornato": "2026-12-08",
+    "prossimo": "Di riserva. Il direttore Gianni Delpero (19/11) paga 38 €/h a un collaboratore per le notti; da chiarire orario della notte, quante notti al mese e da quando.",
     "compenso": "38 €/h (quanto pagano a un loro collaboratore per le notti)",
     "euro_ora": 38
   },
