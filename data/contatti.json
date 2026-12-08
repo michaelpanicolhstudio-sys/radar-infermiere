@@ -1083,6 +1083,14 @@
   ],
   "automatica": true,
   "inviata_il": "2026-11-24",
+  "mie_risposte": [
+   {
+    "a": "coordinatore@apsptaio.org",
+    "data": "2026-12-09",
+    "impronta": "7f63c625f5089557",
+    "sollecito": true
+   }
+  ],
   "rif": "R-e33293bf",
   "risposte": [],
   "via": "gmail"
