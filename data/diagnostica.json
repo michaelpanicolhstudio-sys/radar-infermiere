@@ -1,5 +1,5 @@
 {
- "data": "2026-12-08",
+ "data": "2026-12-09",
  "esplora": [
   {
    "caratteri": 2918,
@@ -1011,6 +1011,14 @@
     "Selezione pubblica, per titoli, per la formazione di graduatorie per assunzioni a tempo de",
     "SC 03/26 Avviso aperto infermiere Cavalese"
    ],
+   "gia_scartati": [
+    [
+     "AVVISO DI SELEZIONE PUBBLICA SELEZIONE PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONALI A LAUREATI IN MEDICINA E CHIRURGIA PER LO SVOLGIMENTO DI ATTIVITÀ SANITARIA PRESSO L’OSPEDALE DI COMUNITÀ…",
+     "non riguarda infermieri",
+     "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-selezione-il-conferimento-di-incarichi-libero-1",
+     "2026-12-08"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 0,
@@ -1219,13 +1227,7 @@
     }
    ],
    "pdf_scartati": [],
-   "scartati": [
-    [
-     "AVVISO DI SELEZIONE PUBBLICA SELEZIONE PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONALI A LAUREATI IN MEDICINA E CHIRURGIA PER LO SVOLGIMENTO DI ATTIVITÀ SANITARIA PRESSO L’OSPEDALE DI COMUNITÀ…",
-     "non riguarda infermieri",
-     "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-selezione-il-conferimento-di-incarichi-libero-1"
-    ]
-   ]
+   "scartati": []
   },
   "Altenheim Kaltern (Caldaro) – Karriere": {
    "accettati": [],
@@ -1266,6 +1268,14 @@
     "Infermiere/a",
     "Infermiere/a (con altri profili)"
    ],
+   "gia_scartati": [
+    [
+     "Seniorenheim Partschins Johann Nepomuk Schöpf - Ö.B.P.B.",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://www.vds-suedtirol.it/de/seniorenheim-partschins/job/mobilitaet-zwischen-den-koerperschaften-berufskrankenpflegerinnen-4",
+     "2026-12-08"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 2,
@@ -1299,13 +1309,7 @@
      "url": "https://www.vds-suedtirol.it/de/seniorenheim-partschins/job/berufskrankenpflegerinnen-sozialbetreuerinnen-und-pflegehelferinnen-4"
     }
    ],
-   "scartati": [
-    [
-     "Seniorenheim Partschins Johann Nepomuk Schöpf - Ö.B.P.B.",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://www.vds-suedtirol.it/de/seniorenheim-partschins/job/mobilitaet-zwischen-den-koerperschaften-berufskrankenpflegerinnen-4"
-    ]
-   ]
+   "scartati": []
   },
   "Google Alerts 1": {
    "accettati": [],
@@ -1393,6 +1397,20 @@
   },
   "Google Alerts 16": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Concorsi da 85 posti per infermieri in Lombardia: requisiti e scadenze - QuiFinanza",
+     "fuori regione",
+     "https://quifinanza.it/lavoro/bandi-e-concorsi/concorso-lombardia-85-posti-infermieri/1027064/",
+     "2026-12-08"
+    ],
+    [
+     "Napoli Est piange Gennaro Muscetti: una vita dedicata alle lotte sociali",
+     "notizia, non un'offerta di lavoro",
+     "https://napolitan.it/2026/12/07/168318/gennaro-muscetti-morto-napoli-est-lotte-sociali/",
+     "2026-12-08"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 2,
@@ -1401,96 +1419,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Concorsi da 85 posti per infermieri in Lombardia: requisiti e scadenze - QuiFinanza",
-     "fuori regione",
-     "https://quifinanza.it/lavoro/bandi-e-concorsi/concorso-lombardia-85-posti-infermieri/1027064/"
-    ],
-    [
-     "Napoli Est piange Gennaro Muscetti: una vita dedicata alle lotte sociali",
-     "notizia, non un'offerta di lavoro",
-     "https://napolitan.it/2026/12/07/168318/gennaro-muscetti-morto-napoli-est-lotte-sociali/"
-    ]
-   ],
-   "senza_pdf": [
-    {
-     "link": [
-      [
-       "a",
-       "Asst Santi Paolo e Carlo",
-       "https://www.asst-santipaolocarlo.it/concorsi"
-      ],
-      [
-       "img",
-       "",
-       "https://quifinanza.it/wp-content/uploads/sites/5/2021/10/squid-game-1.jpg?w=283&h=162"
-      ],
-      [
-       "img",
-       "",
-       "https://quifinanza.it/wp-content/uploads/sites/5/2019/09/codice-bic.jpg?w=283&h=162"
-      ],
-      [
-       "img",
-       "",
-       "https://quifinanza.it/wp-content/uploads/sites/5/2023/11/sinner.jpg?w=283&h=162"
-      ],
-      [
-       "img",
-       "",
-       "https://quifinanza.it/wp-content/uploads/sites/5/2022/02/miss-italia.jpg?w=283&h=162"
-      ],
-      [
-       "img",
-       "",
-       "https://quifinanza.it/wp-content/uploads/sites/5/2021/12/vaccino-2.jpg?w=283&h=162"
-      ],
-      [
-       "img",
-       "",
-       "https://quifinanza.it/wp-content/uploads/sites/5/2021/10/Alice-Carli-top-100-manager-italiani.jpg?w=283&h=162"
-      ],
-      [
-       "img",
-       "",
-       "https://quifinanza.it/wp-content/uploads/sites/5/2022/08/primark.jpg?w=283&h=162"
-      ]
-     ],
-     "url": "https://quifinanza.it/lavoro/bandi-e-concorsi/concorso-lombardia-85-posti-infermieri/1027064/"
-    },
-    {
-     "link": [
-      [
-       "img",
-       "",
-       "https://napolitan.it/wp-content/uploads/2014/04/favicon1.png"
-      ],
-      [
-       "a",
-       "",
-       "https://napolitan.it/wp-content/uploads/2026/12/935934653_1213346767870287_4284885564380257900_n.png.jpeg"
-      ],
-      [
-       "img",
-       "",
-       "https://napolitan.it/wp-content/uploads/2026/12/935934653_1213346767870287_4284885564380257900_n.png-750x375.jpeg"
-      ],
-      [
-       "a",
-       "",
-       "https://www.pinterest.com/pin/create/bookmarklet/?pinFave=1&url=https%3A%2F%2Fnapolitan.it%2F2026%2F12%2F07%2F168318%2Fgennaro-muscetti-morto-napoli-est-lotte-sociali%2F&media=https://napolitan.it/wp-"
-      ],
-      [
-       "img",
-       "",
-       "https://napolitan.it/wp-content/uploads/2022/02/carabinieri-215936.660x368.jpg"
-      ]
-     ],
-     "url": "https://napolitan.it/2026/12/07/168318/gennaro-muscetti-morto-napoli-est-lotte-sociali/"
-    }
-   ]
+   "scartati": []
   },
   "Google Alerts 17": {
    "accettati": [],
@@ -1669,19 +1598,45 @@
   "OPI Bolzano – offerte di lavoro": {
    "accettati": [
     "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
-    "La casa di riposo di Silandro cerca nuovi collaboratori/trici",
-    "Cercasi infermiere/a per emodialisi domiciliare – Bolzano",
-    "Hotel Palace Merano cerca infermiere",
-    "Fondo Ospedale della S.S. Trinità Residenza per anziani Annenberg Laces – Formazione di un",
-    "INPS – Ricerca infermiere/a",
-    "Fondazione Pitsch cerca infermieri/e",
-    "Fondazione Casa di Riposo Heinrich von Rottenburg Caldaro",
-    "Fondazione Pitsch cerca personale",
-    "Infermiere/a a tempo pieno o part time",
-    "Study nurse @Bolzano @Istituto per la Medicina di Emergenza in Montagna – Eurac Research",
-    "Comunità comprensoriale Burgraviato – Avviso pubblico",
-    "Comunità Comprensoriale Burgraviato – Assunzioni a tempo determinato",
-    "Infermiere/a a tempo pieno o part time"
+    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
+   ],
+   "gia_scartati": [
+    [
+     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
+     "2026-12-08"
+    ],
+    [
+     "Infermiere a Caorle",
+     "fuori regione",
+     "https://www.opibz.it/infermiere-a-caorle/",
+     "2026-12-08"
+    ],
+    [
+     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
+     "2026-12-08"
+    ],
+    [
+     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
+     "2026-12-08"
+    ],
+    [
+     "INPS – Ricerca infermiere/a",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://www.opibz.it/inps-ricerca-infermiere-a/",
+     "2026-12-08"
+    ],
+    [
+     "Avviso – Collegio tecnico – Dirigenza tecnico-assistenziale",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/avviso-collegio-tecnico-dirigenza-tecnico-assistenziale/",
+     "2026-12-08"
+    ]
    ],
    "pagine": [
     {
@@ -1689,88 +1644,8 @@
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "pdf_scartati": [
-    {
-     "lasciati": [
-      "https://www.opibz.it/wp-content/uploads/2026/02/Kundmachung-Rangordnung-Berufskrankenpfleger-befristet-Marz-2026.pdf"
-     ],
-     "presi": [
-      "https://www.opibz.it/wp-content/uploads/2026/02/Kundmachung-Rangordnung-Berufskrankenpfleger-befristet-Marz-2026.pdf"
-     ],
-     "url": "https://www.opibz.it/fondo-ospedale-della-s-s-trinita-residenza-per-anziani-annenberg-laces-formazione-di-una-graduatoria-per-lassunzione-a-tempo-determinato-di-un-a-infermiera-e-professionale-a-tempo-pieno-e-tempo-p/"
-    },
-    {
-     "lasciati": [
-      "https://www.opibz.it/wp-content/uploads/2025/09/2025-Auswahlverfahren-PDL_I-signed.pdf"
-     ],
-     "presi": [
-      "https://www.opibz.it/wp-content/uploads/2025/09/2025-Auswahlverfahren-PDL_I-signed.pdf"
-     ],
-     "url": "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/"
-    },
-    {
-     "lasciati": [
-      "https://www.opibz.it/wp-content/uploads/2025/08/Richiesta-inserimento-in-graduatoria-ital_NEU-2025.pdf"
-     ],
-     "presi": [],
-     "url": "https://www.opibz.it/fondazione-pitsch-cerca-infermieri-e/"
-    },
-    {
-     "lasciati": [
-      "https://www.opibz.it/wp-content/uploads/2025/06/Gesuch-Zulassung-zur-RO-ital_NEU-2025.pdf"
-     ],
-     "presi": [],
-     "url": "https://www.opibz.it/fondazione-pitsch-cerca-personale/"
-    },
-    {
-     "lasciati": [
-      "https://www.opibz.it/wp-content/uploads/2025/05/CERCHIAMO-UN-A-RESPONSABILE-DI-PIANO.pdf"
-     ],
-     "presi": [],
-     "url": "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/"
-    },
-    {
-     "lasciati": [
-      "https://www.opibz.it/wp-content/uploads/2024/07/Gesuch-08.08.2024-DomandaM401075643.pdf"
-     ],
-     "presi": [
-      "https://www.opibz.it/wp-content/uploads/2024/07/Kundmachung-08.08.2024-Avviso-pubblico.pdf"
-     ],
-     "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-avviso-pubblico/"
-    }
-   ],
-   "scartati": [
-    [
-     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/"
-    ],
-    [
-     "Infermiere a Caorle",
-     "fuori regione",
-     "https://www.opibz.it/infermiere-a-caorle/"
-    ],
-    [
-     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/"
-    ],
-    [
-     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/"
-    ],
-    [
-     "INPS – Ricerca infermiere/a",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://www.opibz.it/inps-ricerca-infermiere-a/"
-    ],
-    [
-     "Avviso – Collegio tecnico – Dirigenza tecnico-assistenziale",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/avviso-collegio-tecnico-dirigenza-tecnico-assistenziale/"
-    ]
-   ],
+   "pdf_scartati": [],
+   "scartati": [],
    "senza_pdf": []
   },
   "OPI Trento – annunci di lavoro": {
@@ -1778,16 +1653,21 @@
     "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
     "Casa di cura Eremo – Arco TN",
     "A.P.S.P. C. Vannetti – Rovereto – Selezione per liberi professionisti – Proroga Termini",
-    "Cooperativa Sociale Villa Maria Onlus – ricerca di personale",
-    "A.P.S.P. Suor Agnese – Concorso per infermieri",
-    "APSP “San Giuseppe” di Primiero (TN) – ricerca di personale",
-    "Fondazione Casa di Riposo Heinrich von Rottenburg (APSP) – Caldaro BZ – ricerca personale",
-    "A.P.S.P. Padre Odone Nicolini – Pieve di Bono – Prezzo TN – ricerca personale",
-    "A.P.S.P. Centro Residenziale A. Collini – Ricerca personale tempo determinato",
-    "A.P.S.P. “Opera Romani” – Nomi TN – bando di concorso",
-    "A.P.S.P. “Levico CURAE” – Levico Terme (TN) – selezione",
-    "Cooperativa D.O.C. Ricerca personale infermieristico",
-    "Avviso di selezione pubblica per il conferimento di incarichi libero professionali a infer"
+    "Cooperativa Sociale Villa Maria Onlus – ricerca di personale"
+   ],
+   "gia_scartati": [
+    [
+     "A.P.S.P. Margherita Grazioli – Trento – pubblica selezione per coordinatore",
+     "ruolo diverso (dal titolo)",
+     "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/",
+     "2026-12-08"
+    ],
+    [
+     "Società Cooperativa Sociale Stella Montis Fondo – Borgo d’Ananunia (TN) – ricerca di personale",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/",
+     "2026-12-08"
+    ]
    ],
    "pagine": [
     {
@@ -1795,54 +1675,8 @@
      "url": "https://opi.tn.it/segreteria/annunci-di-lavoro/"
     }
    ],
-   "pdf_scartati": [
-    {
-     "lasciati": [
-      "https://opi.tn.it/wp-content/uploads/2026/11/Selezione-per-Coordinatore-2026-domanda-rettifica_Marcato.pdf"
-     ],
-     "presi": [
-      "https://opi.tn.it/wp-content/uploads/2026/11/Selezione-per-Coordinatore-2026-avviso-rettifica_Marcato.pdf"
-     ],
-     "url": "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/"
-    },
-    {
-     "lasciati": [
-      "https://opi.tn.it/wp-content/uploads/2025/03/Domanda-concorso-INFERMIERI-2026.pdf"
-     ],
-     "presi": [
-      "https://opi.tn.it/wp-content/uploads/2025/03/Bando-di-concorso-INFERMIERI-2026_Marcato_firmato.pdf"
-     ],
-     "url": "https://opi.tn.it/a-p-s-p-suor-agnese/"
-    },
-    {
-     "lasciati": [
-      "https://opi.tn.it/wp-content/uploads/2025/07/infermiere-a_2026.pdf"
-     ],
-     "presi": [],
-     "url": "https://opi.tn.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-apsp-caldaro-bz/"
-    },
-    {
-     "lasciati": [
-      "https://opi.tn.it/wp-content/uploads/2025/08/Domanda-selezione-urgente-infermiere.pdf"
-     ],
-     "presi": [
-      "https://opi.tn.it/wp-content/uploads/2025/08/Avviso-selezione-urgente-infermiere.pdf"
-     ],
-     "url": "https://opi.tn.it/a-p-s-p-levico-curae-selezione/"
-    }
-   ],
-   "scartati": [
-    [
-     "A.P.S.P. Margherita Grazioli – Trento – pubblica selezione per coordinatore",
-     "ruolo diverso (dal titolo)",
-     "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/"
-    ],
-    [
-     "Società Cooperativa Sociale Stella Montis Fondo – Borgo d’Ananunia (TN) – ricerca di personale",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/"
-    ]
-   ],
+   "pdf_scartati": [],
+   "scartati": [],
    "senza_pdf": [
     {
      "link": [
@@ -1898,56 +1732,6 @@
       ]
      ],
      "url": "https://opi.tn.it/cooperativa-sociale-villa-maria-onlus-ricerca-di-personale/"
-    },
-    {
-     "link": [
-      [
-       "a",
-       "www.stellamontisfondo.it",
-       "http://www.stellamontisfondo.it"
-      ],
-      [
-       "a",
-       "Bando Premio di Laurea 2026 – OPI Trento",
-       "https://opi.tn.it/bando-premio-di-laurea-2026-opi-trento/"
-      ]
-     ],
-     "url": "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/"
-    },
-    {
-     "link": [
-      [
-       "a",
-       "https://www.apsp-primiero.net/",
-       "https://www.apsp-primiero.net/"
-      ],
-      [
-       "a",
-       "Bando Premio di Laurea 2026 – OPI Trento",
-       "https://opi.tn.it/bando-premio-di-laurea-2026-opi-trento/"
-      ]
-     ],
-     "url": "https://opi.tn.it/apsp-san-giuseppe-di-primiero-tn-ricerca-di-personale/"
-    },
-    {
-     "link": [
-      [
-       "a",
-       "Bando Premio di Laurea 2026 – OPI Trento",
-       "https://opi.tn.it/bando-premio-di-laurea-2026-opi-trento/"
-      ],
-      [
-       "p",
-       "scarica il pdf",
-       "class=uppercase text-md text-slate-400 ↑ span[class=inline-flex items-center gap-5] ↑ div[x-data={ accepted: true }; class=flex flex-col gap-5 w-full max-w-sm h-fit px-5 py-7 border-b-2 border-b-slate"
-      ],
-      [
-       "a",
-       "download",
-       ":href=accepted ? 'https://opi.tn.it/wp-content/uploads/2025/07/infermiere-a_2026.pdf' : '#'; :target=accepted ? '_blank' : ''; @click.prevent=\nif (accepted) {\n// Solo se la checkbox è presente (cioè r"
-      ]
-     ],
-     "url": "https://opi.tn.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-apsp-caldaro-bz/"
     }
    ]
   },
@@ -2134,6 +1918,14 @@
    "accettati": [
     "APSP di Lavis - Infermiere - Riapertura termini Bando"
    ],
+   "gia_scartati": [
+    [
+     "Selezione pubblica per il conferimento di un incarico libero professionale per Psicologo - APSP di Folgaria",
+     "non riguarda infermieri",
+     "https://www.upipa.tn.it/Bacheca/Concorsi/Selezione-pubblica-per-il-conferimento-di-un-incarico-libero-professionale-per-Psicologo-APSP-di-Folgaria",
+     "2026-12-08"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 2,
@@ -2145,13 +1937,7 @@
     }
    ],
    "pdf_scartati": [],
-   "scartati": [
-    [
-     "Selezione pubblica per il conferimento di un incarico libero professionale per Psicologo - APSP di Folgaria",
-     "non riguarda infermieri",
-     "https://www.upipa.tn.it/Bacheca/Concorsi/Selezione-pubblica-per-il-conferimento-di-un-incarico-libero-professionale-per-Psicologo-APSP-di-Folgaria"
-    ]
-   ]
+   "scartati": []
   },
   "Villa Sant'Anna Merano – lavora con noi": {
    "accettati": [
@@ -2182,7 +1968,7 @@
    "scartati": []
   }
  },
- "richieste": 139,
+ "richieste": 97,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }
