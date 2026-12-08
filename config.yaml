@@ -469,7 +469,9 @@ parole:
                    dirigenza, funzionario, in comando, direttore, educatore, ausiliari, medici specialisti]
   # Parole nel titolo che indicano un posto fuori dal Trentino-Alto Adige
   fuori_regione: [caorle, jesolo, veneto, verona, vicenza, belluno, lombardia, milano, brescia,
-                  sicilia, sizilien, sardegna, innsbruck, österreich, austria, svizzera, schweiz, germania]
+                  sicilia, sizilien, sardegna, innsbruck, österreich, austria, svizzera, schweiz, germania,
+                  napoli, campania, roma, lazio, torino, piemonte, genova, liguria, bologna, emilia,
+                  firenze, toscana, padova, venezia, friuli, udine, trieste, bari, puglia, palermo]
 
 # ---- Comportamento in rete (educato) ----
 rete:

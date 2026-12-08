@@ -285,6 +285,27 @@ _o1 = motore._costruisci({"titolo": "Infermieri RSA zona Rovereto", "url": "http
 _o2 = motore._costruisci({"titolo": "Trento, l'ospedale cerca infermieri: aperto il bando", "url": "https://www.ladige.it/territori/trento/bando-infermieri-1"},
                          "Il bando per infermieri a tempo determinato scade il 30 novembre 2026.", None, _fa, CFG, COMUNI, OGGI, [])
 verifica("feed: offerte vere (anche su un giornale) restano", (_o1[0] is not None, _o2[0] is not None), (True, True))
+
+# Giro dell'08/12: Google Alerts 16 ha portato «Napoli Est piange Gennaro Muscetti: una vita dedicata alle lotte
+# sociali» (napolitan.it, un necrologio di un infermiere di Napoli) come novità, con zona «Arco» presa dal testo.
+_m1 = motore._costruisci({"titolo": "Napoli Est piange Gennaro Muscetti: una vita dedicata alle lotte sociali",
+                          "url": "https://napolitan.it/2026/12/07/168318/gennaro-muscetti-morto-napoli-est-lotte-sociali/"},
+                         "Infermiere nella sanità pubblica, era diventato un punto di riferimento. I funerali laici si terranno oggi. "
+                         "Arco Felice, incidente in via Arco Felice Vecchia. Arco Felice, nuovi lavori.",
+                         None, _fa, CFG, COMUNI, OGGI, [])
+verifica("feed: un necrologio non è un'offerta", (_m1[0], _m1[1]), (None, "notizia, non un'offerta di lavoro"))
+verifica("notizie di lutto dal titolo",
+         [estrai.e_notizia(t, "https://x.it/a") for t in (
+             "Addio a Mario Rossi, infermiere di Cles", "Lutto a Rovereto: è scomparso l'infermiere Luca",
+             "Trento piange la sua infermiera", "APSP di Arco cerca infermieri")],
+         [True, True, True, False])
+_m2 = motore._costruisci({"titolo": "Infermiere a Napoli, turni in RSA", "url": "https://x.it/annuncio-9"},
+                         "Cerchiamo infermiere. Sede vicino ad Arco Felice. Arco Felice è servita dai mezzi.",
+                         None, _fa, CFG, COMUNI, OGGI, [])
+_m3 = motore._costruisci({"titolo": "Infermieri tra Verona e Rovereto", "url": "https://x.it/annuncio-10"},
+                         "Cerchiamo infermiere con partita IVA.", None, _fa, CFG, COMUNI, OGGI, [])
+verifica("città fuori regione nel titolo vince su un comune trovato solo nel testo",
+         (_m2[0], _m2[1], _m3[0] is not None and _m3[0]["zona"]), (None, "fuori regione", "Rovereto"))
 # Giro del 18/11: un articolo di Nurse Times sulla sanità privata (sindacati, Parlamento) era una «novità» P.IVA.
 _n3 = motore._costruisci({"titolo": "Sanità privata: 10 giorni per aprire il tavolo. E in Parlamento spunta il rinnovo automatico ...",
                           "url": "https://nursetimes.org/sanita-privata-10-giorni-per-aprire-il-tavolo-e-in-parlamento-spunta-il-rinnovo-automatico-degli-accreditamenti",

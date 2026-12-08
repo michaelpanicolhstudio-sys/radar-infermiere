@@ -31,7 +31,7 @@ CAMPI_DAL_DOPPIONE = {"compenso": "compenso", "euro_ora": None, "email": "email"
 # Tra annunci diversi dello stesso datore si prendono solo i dati del datore, mai compenso o date.
 CAMPI_DEL_DATORE = {"email": "email", "pec": "PEC", "struttura": None}
 # Si aumenta quando cambiano le regole di pertinenza: le pagine già scartate vengono riaperte una volta.
-VERSIONE_REGOLE = 17  # 17: sigle senza vocali nei nomi («CHC»), sigle ripetute e «-(» nei titoli (06/12); 16: «libero/a professionista» con la barra è P.IVA (05/12); 15: «Casa X» davanti a RSA è il datore, «tempo pieno o parziale» (01/12 sera); 14: turni e ore al mese (25/11 sera); 13: pezzi in maiuscolo nei titoli misti (25/11); 12: titoli in maiuscolo, tagli a fine parola (24/11)
+VERSIONE_REGOLE = 18  # 18: necrologi e città fuori regione nel titolo (08/12); 17: sigle senza vocali nei nomi («CHC»), sigle ripetute e «-(» nei titoli (06/12); 16: «libero/a professionista» con la barra è P.IVA (05/12); 15: «Casa X» davanti a RSA è il datore, «tempo pieno o parziale» (01/12 sera); 14: turni e ore al mese (25/11 sera); 13: pezzi in maiuscolo nei titoli misti (25/11); 12: titoli in maiuscolo, tagli a fine parola (24/11)
 VERSIONE_PDF = 10     # 10: stipendi al mese e «stipendio base iniziale:» (01/12 sera); 9: informativa privacy e monte ore complessivo (29/11 sera); 8: mai il responsabile privacy (29/11); 7: urp@ cede all'ufficio del bando (29/11); cambia quando migliorano le regole: i PDF già letti vengono riletti
 # Siti-bacheca: i loro indirizzi email non sono il contatto della struttura che cerca personale.
 DOMINI_BACHECA = {"opi.tn.it", "opibz.it", "upipa.tn.it", "suedtirolerjobs.it", "fnopi.it", "google.com"}
@@ -218,7 +218,10 @@ def _costruisci(cand: dict, testo: str, pubblicato, fonte: dict, cfg: dict, comu
     elif da_pdf is not None and pdf_letti:
         avvisi.append("PDF allegato non leggibile (forse è una scansione): apri l'annuncio")
 
-    if not campi["zona"] and estrai.fuori_regione(titolo, parole.get("fuori_regione", [])):
+    # 08/12: «Napoli Est piange…» aveva zona «Arco» presa dal testo (Arco Felice è a Napoli). Un posto fuori
+    # regione scritto nel titolo vale più di un comune trovato solo nel testo.
+    if estrai.fuori_regione(titolo, parole.get("fuori_regione", [])) and (
+            not campi["zona"] or not (estrai.trova_comune(titolo, "", comuni) or estrai.RE_REGIONE.search(titolo))):
         return None, "fuori regione"
     if fonte.get("solo_regione") and not campi["zona"] and not estrai.RE_REGIONE.search(tutto):
         return None, "fuori regione"

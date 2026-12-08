@@ -1255,7 +1255,9 @@ _RE_TITOLO_NOTIZIA = re.compile(
     r"aggredit|aggression|violenz|spinton|picchiat|minacc|denunci|sindacat|\buil\b|\bcgil\b|\bcisl\b|nursind|"
     r"sciopero|protesta|incidente|\bmort[oaie]\b|arrestat|indagat|condannat|processo|tribunale|"
     r"carenza\s+di\s+(?:personale|infermieri)|mancano\s+(?:gli\s+)?infermieri|polemica|"
-    r"licenziat|mobbing|ricors[oi]\b|sentenz|cassazione|\btar\b|giudice|diritto\s+del\s+lavoro", re.I)
+    r"licenziat|mobbing|ricors[oi]\b|sentenz|cassazione|\btar\b|giudice|diritto\s+del\s+lavoro|"
+    # 08/12 napolitan.it «Napoli Est piange Gennaro Muscetti»: necrologi e lutti.
+    r"\bpiang[eo]\b|\blutto\b|\baddio\s+a(?:l|lla|d)?\b|scompars[oaie]\b|\bfunerali?\b|necrolog|cordoglio", re.I)
 # Segnali di un'offerta vera: se ci sono, l'articolo (o l'annuncio sul giornale) resta.
 _RE_SEGNALE_OFFERTA = re.compile(
     r"\bcerc[ahoi]|\bricerc[ah]|selezion|avviso\s+pubblico|\bbando|concors|assum|assunzion|incaric|"
