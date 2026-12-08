@@ -495,6 +495,14 @@
   ],
   "automatica": true,
   "inviata_il": "2026-11-17",
+  "mie_risposte": [
+   {
+    "a": "info@apsplavis.it",
+    "data": "2026-12-09",
+    "impronta": "3fc2772f31fb8020",
+    "sollecito": true
+   }
+  ],
   "rif": "R-840fe5af",
   "risposte": [],
   "via": "gmail"
