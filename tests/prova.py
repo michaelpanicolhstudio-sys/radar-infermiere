@@ -1700,6 +1700,33 @@ console.log(JSON.stringify([
     verifica("agenda: la nota lo dice", _ris[3], "Fino al 30/12 sei dipendente: puoi offrire turni solo dal 31/12.")
     verifica("agenda: a gennaio nessuna nota", [_ris[4], _ris[5]], ["", ""])
 
+print("Agenda: i giorni da offrire partono dalla disponibilità detta alle strutture")
+# 09/12: l'8-9/12 Michael ha scritto a tutte le strutture «disponibile dal 5/1/2027», ma l'Agenda proponeva di
+# offrire il 31/12 e l'1-4/01 (contava solo l'ultimo giorno da dipendente): copiando le disponibilità si sarebbe
+# contraddetto. La data detta alle strutture sta in config.yaml → profilo.disponibile_dal.
+verifica("config: c'è il primo giorno disponibile", str(CFG["profilo"].get("disponibile_dal")), "2027-01-05")
+if shutil.which("node"):
+    _prova_js = _pezzo + """
+console.log(JSON.stringify([
+  ["2026-12-31"].map(function (g) { return daOffrire(g, "2026-12", "2026-12-09", "2026-12-30", "2027-01-05"); }),
+  ["2027-01-01", "2027-01-04", "2027-01-05", "2027-01-20"].map(function (g) { return daOffrire(g, "2027-01", "2026-12-09", "2026-12-30", "2027-01-05"); }),
+  notaDipendente("2026-12", "2026-12-09", "2026-12-30", "2027-01-05"),
+  notaDipendente("2027-01", "2026-12-09", "2026-12-30", "2027-01-05"),
+  notaDipendente("2027-01", "2027-01-02", "2026-12-30", "2027-01-05"),
+  notaDipendente("2027-01", "2027-01-05", "2026-12-30", "2027-01-05"),
+  notaDipendente("2027-02", "2026-12-09", "2026-12-30", "2027-01-05"),
+  daOffrire("2027-01-02", "2027-01", "2026-12-09", "2026-12-30", "")]));
+"""
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("agenda: il 31/12 non si offre", _ris[0], [False])
+    verifica("agenda: gennaio solo dal 5", _ris[1], [False, False, True, True])
+    _nota_dal = "Fino al 30/12 sei dipendente e alle strutture hai detto che sei disponibile dal 05/01: puoi offrire turni solo da quel giorno."
+    verifica("agenda: la nota lo dice a dicembre e a gennaio", [_ris[2], _ris[3]], [_nota_dal, _nota_dal])
+    verifica("agenda: finito il lavoro da dipendente resta la data detta", _ris[4],
+             "Alle strutture hai detto che sei disponibile dal 05/01: puoi offrire turni solo da quel giorno.")
+    verifica("agenda: dal 5/01 e a febbraio nessuna nota", [_ris[5], _ris[6]], ["", ""])
+    verifica("agenda: senza la data vale solo il lavoro da dipendente", _ris[7], True)
+
 print("Contratto: «libero/a professionista» con la barra")
 # 05/12: l'avviso Indeed «Infermiere/a libero/a professionista Trentino Alto Adige» (PHD Lifescience) era
 # «contratto non indicato» (8/30 punti): la barra tra «libero» e «/a» rompeva la regola della libera professione.

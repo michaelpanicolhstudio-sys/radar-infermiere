@@ -585,6 +585,8 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             "mio_telefono": str(cfg.get("profilo", {}).get("telefono") or ""),
             # Fino a questo giorno Michael è dipendente: l'Agenda non propone giorni da offrire prima (04/12).
             "dipendente_fino_al": str(cfg.get("profilo", {}).get("dipendente_fino_al") or ""),
+            # Disponibilità detta alle strutture (09/12: «dal 5/1/2027»): l'Agenda non offre giorni prima.
+            "disponibile_dal": str(cfg.get("profilo", {}).get("disponibile_dal") or ""),
             "email_contatto": cfg.get("email_contatto") or {},
             "offerte": offerte, "report": report, "comuni": comuni,
             # Nomi da mostrare leggibili (03/12: «SUOR FILIPPINA», «Male'»); le chiavi restano quelle di sempre.

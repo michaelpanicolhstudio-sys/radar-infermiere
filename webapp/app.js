@@ -740,14 +740,25 @@
   // <giorni-da-offrire>
   // 04/12: l'Agenda proponeva di offrire alle strutture tutti i giorni di dicembre, mentre Michael è dipendente ASDAA
   // fino al 30/12 (config.yaml → profilo.dipendente_fino_al): prima di quel giorno non si offrono turni.
-  function daOffrire(iso, mese, oggi, finoAl) {
-    return iso.slice(0, 7) === mese && iso >= (oggi || "") && (!finoAl || iso > finoAl);
+  // 09/12: Michael ha scritto alle strutture «disponibile dal 5/1/2027» (config.yaml → profilo.disponibile_dal):
+  // anche i giorni tra la fine del lavoro da dipendente e quella data non si offrono.
+  function daOffrire(iso, mese, oggi, finoAl, dal) {
+    return iso.slice(0, 7) === mese && iso >= (oggi || "") && (!finoAl || iso > finoAl) && (!dal || iso >= dal);
   }
-  function notaDipendente(mese, oggi, finoAl) {
-    if (!finoAl || finoAl < (oggi || "") || finoAl.slice(0, 7) < mese) return "";
-    var dopo = new Date(Date.UTC(+finoAl.slice(0, 4), +finoAl.slice(5, 7) - 1, +finoAl.slice(8, 10) + 1));
-    return "Fino al " + finoAl.slice(8, 10) + "/" + finoAl.slice(5, 7) + " sei dipendente: puoi offrire turni solo dal "
-      + ("0" + dopo.getUTCDate()).slice(-2) + "/" + ("0" + (dopo.getUTCMonth() + 1)).slice(-2) + ".";
+  function notaDipendente(mese, oggi, finoAl, dal) {
+    function gm(iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); }
+    var primo = "";
+    if (finoAl) {
+      var dopo = new Date(Date.UTC(+finoAl.slice(0, 4), +finoAl.slice(5, 7) - 1, +finoAl.slice(8, 10) + 1));
+      primo = dopo.getUTCFullYear() + "-" + ("0" + (dopo.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + dopo.getUTCDate()).slice(-2);
+    }
+    var conDal = !!dal && dal > primo;
+    if (conDal) primo = dal;
+    if (!primo || primo <= (oggi || "") || primo.slice(0, 7) < mese) return "";
+    var dip = finoAl && finoAl >= (oggi || "");
+    if (!conDal) return "Fino al " + gm(finoAl) + " sei dipendente: puoi offrire turni solo dal " + gm(primo) + ".";
+    return (dip ? "Fino al " + gm(finoAl) + " sei dipendente e alle strutture hai detto" : "Alle strutture hai detto")
+      + " che sei disponibile dal " + gm(primo) + ": puoi offrire turni solo da quel giorno.";
   }
   // </giorni-da-offrire>
   function riposiDi(lun) { return settimana(lun).giorni.filter(function (x) { return x.riposo; }).map(function (x) { return x.iso; }); }
@@ -831,9 +842,9 @@
     if (cm.turni && weekendLiberi < 2) v.appendChild(el("p", { class: "avviso", text: "Meno di due weekend liberi questo mese: se puoi, sposta un turno del sabato o della domenica in settimana." }));
 
     var offribili = [];
-    settimane.forEach(function (s) { s.giorni.forEach(function (x) { if (x.offribile && daOffrire(x.iso, MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al)) offribili.push(x.iso); }); });
+    settimane.forEach(function (s) { s.giorni.forEach(function (x) { if (x.offribile && daOffrire(x.iso, MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al, DATI.disponibile_dal)) offribili.push(x.iso); }); });
     v.appendChild(titoloSezione("Giorni che puoi offrire", offribili.length ? String(offribili.length) : null));
-    var notaDip = notaDipendente(MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al);
+    var notaDip = notaDipendente(MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al, DATI.disponibile_dal);
     if (notaDip) v.appendChild(el("p", { class: "avviso", text: notaDip }));
     if (offribili.length) {
       var testo = "Disponibilità di " + MESI_LUNGHI[mese - 1] + ": " + offribili.map(nomeGiorno).join(", ") + ".";
@@ -1288,7 +1299,7 @@
     var nomeMese = MESI_LUNGHI[+mese.slice(5) - 1] + " " + mese.slice(0, 4), valori = { mese: nomeMese, data: "[data]" };
     if (chiave === "disponibilita") {
       var liberi = [], lun = lunedi(mese + "-01");
-      while (lun.slice(0, 7) <= mese) { settimana(lun).giorni.forEach(function (x) { if (x.offribile && daOffrire(x.iso, mese, oggiIso(), DATI.dipendente_fino_al)) liberi.push("- " + nomeGiorno(x.iso)); }); lun = piu(lun, 7); }
+      while (lun.slice(0, 7) <= mese) { settimana(lun).giorni.forEach(function (x) { if (x.offribile && daOffrire(x.iso, mese, oggiIso(), DATI.dipendente_fino_al, DATI.disponibile_dal)) liberi.push("- " + nomeGiorno(x.iso)); }); lun = piu(lun, 7); }
       valori.giorni = liberi.join("\n") || "- [giorni]";
     }
     if (chiave === "conferma") valori.turni = turniDelMese(mese).filter(function (t) { return t.iso >= oggiIso(); }).map(function (t) { return "- " + nomeGiorno(t.iso) + ", " + TIPI_TURNO[t.tipo][0].toLowerCase() + (t.dove ? " (" + t.dove + ")" : ""); }).join("\n") || "- [turni]";

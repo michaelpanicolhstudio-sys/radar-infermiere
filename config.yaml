@@ -12,6 +12,9 @@ profilo:
   # Ultimo giorno da dipendente ASDAA (modulo di dimissioni: ultimo servizio il 30/12/2026). Prima di questo
   # giorno l'Agenda non propone giorni da offrire alle strutture. Se la data cambia, correggila qui; "" = nessun limite.
   dipendente_fino_al: "2026-12-30"
+  # Primo giorno in cui sei disponibile a P.IVA, come l'hai scritto alle strutture (8-9/12/2026: «dal 5/1/2027»).
+  # L'Agenda offre turni solo da qui. Se cambia, correggila qui; "" = vale solo l'ultimo giorno da dipendente.
+  disponibile_dal: "2027-01-05"
   # no = non lo parlo | base = lo sto studiando | b2 = ho l'attestato
   tedesco: base
   # true = mostra anche concorsi e posti da dipendente (etichettati, punteggio basso)
