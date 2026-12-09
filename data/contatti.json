@@ -69,6 +69,17 @@
     "oggetto": "R: Infermiere libero professionista – richiesta di informazioni (Rif. R-01c80ba8)",
     "testo": "Buongiorno in questo momento non abbiamo bisogno, in ogni caso sarebbero \nsarebbero assai gradite una sua offerta per l'anno 2027 e curriculum vitae\n\n  Dott. Lorenzo Holler\n\n  Direttore\n\n <https://studio-ict.ilger.com/images/72/signatures/1669809602.png>",
     "turni": null
+   },
+   {
+    "compenso": null,
+    "da": "direttore@apsp-pellizzano.it",
+    "data": "2026-12-09",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<000401dd87d3$79e394b0$6daabe10$@apsp-pellizzano.it>",
+    "oggetto": "R: Infermiere libero professionista – richiesta di informazioni (Rif. R-01c80ba8)",
+    "testo": "Le so dire, sono giorni un po' turbolenti ed attendo anche risposte dai \ncolleghi in libera professione già in servizio nel corso del 2026 (prima \nevidentemente devo avere una risposta finale da parte loro per poter \ndeterminare quanto lei mi potrebbe servire).\n\nUn saluto\n\n  Dott. Lorenzo Holler\n\n  Direttore\n\n <https://studio-ict.ilger.com/images/72/signatures/1669809602.png>",
+    "turni": null
    }
   ],
   "via": "gmail"
@@ -556,7 +567,19 @@
    }
   ],
   "rif": "R-840fe5af",
-  "risposte": [],
+  "risposte": [
+   {
+    "compenso": null,
+    "da": "dominga.rossi@apsplavis.it",
+    "data": "2026-12-09",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<001901dd87dc$40e4bc30$c2ae3490$@apsplavis.it>",
+    "oggetto": "R: Infermiere libero professionista – promemoria (Rif. R-840fe5af)",
+    "testo": "Buongiorno, in questo momento non siamo alla ricerca di infermieri, protocolliamo la sua richiesta e la contatteremo nel caso avessimo bisogno di integrare il nostro organico\nRingraziandola per la disponibilità la salutiamo cordialmente\n\n_____________\nDominga Rossi\nUfficio Personale\n \nA.P.S.P. GIOVANNI ENDRIZZI\nVia Orti, 50 – Lavis (TN)\n0461246308 int 406\n \nLe informazioni contenute in questo messaggio sono strettamente confidenziali e rivolte esclusivamente ai destinatari sopra indicati. Ogni successivo inoltro, diffusione, copia e/o altro utilizzo, se non espressamente autorizzato, è vietato e costituisce violazione della disciplina in materia di tutela dei dati personali (Reg. UE 16/679). Nel caso aveste ricevuto questa comunicazione per errore vi chiediamo di informaci immediatamente e di eliminare il messaggio, compresi eventuali file allegati, senza trattenerne copia. Personale incaricato potrà accedere alla risposta fornita alla presente comunicazione. Grazie per l'attenzione.",
+    "turni": null
+   }
+  ],
   "via": "gmail"
  },
  "s:841dc7dad3f8": {
@@ -1038,6 +1061,17 @@
     "mid": "<PAWPR10MB475618731A83495A89576BFABAF84E2@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
     "oggetto": "R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
     "testo": "Buongiorno,\nva bene giovedì alle 9.00.\nLa struttura di trova in via Molino 11 a Dro.\n\nGrazie e buona giornata\n\nSelene",
+    "turni": null
+   },
+   {
+    "compenso": null,
+    "da": "selene.rossi@residenzamolino.it",
+    "data": "2026-12-09",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<PAWPR10MB475618DF05A13A50DE8CA7DA42F8552@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
+    "oggetto": "R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
+    "testo": "Ciao Michael, grazie per il riscontro.\nVa bene dal 5 gennaio. Io avrei bisogno sicuramente di coprire un SO il 30 gennaio.\nPer il resto quali disponibilità puoi darmi?\nConterei qualche turno di affiancamento, se mi dai le tue disponibilità vedo di organizzarlo altrimenti ti metto dei turni e ti comunico quali sono!\n\nGrazie\n\nSelene",
     "turni": null
    }
   ],
