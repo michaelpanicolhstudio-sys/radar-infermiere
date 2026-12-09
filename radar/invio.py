@@ -327,7 +327,10 @@ def esiti_manuali(percorso: Path | None = None) -> dict:
 
 
 _GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
-RE_PROPOSTA_MIA = re.compile(r"\bhai\s+(?:proposto|chiesto|suggerito)\b|\bproponi\b|\bproporre\b", re.I)
+# 09/12: «proposta una telefonata per definire le condizioni» (Bontempelli) era una proposta di Michael, non fissata;
+# «la coordinatrice ha proposto il colloquio per…» invece è loro e resta.
+RE_PROPOSTA_MIA = re.compile(r"\bhai\s+(?:proposto|chiesto|suggerito)\b|\bproponi\b|\bproporre\b|"
+                             r"(?<!\bha\s)(?<!\bhanno\s)\bpropost[ao]\s+(?:un|una|il|la)\b", re.I)
 
 
 def incontro_manuale(mano: dict) -> dict | None:

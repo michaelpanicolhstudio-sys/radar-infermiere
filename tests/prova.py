@@ -1833,5 +1833,22 @@ verifica("sollecito: uno solo, all'indirizzo della lettera, mai PEC né senza le
          [_r1, _r2, _r3, _r4, _FintoSMTP.mandati, _cont["a"]["mie_risposte"][0].get("sollecito")],
          [True, False, False, False, [("info@rsa.it", "Infermiere libero professionista – promemoria (Rif. R-aaa)")], True])
 
+print("Appuntamenti: «disponibile dal 5/1» e «proposta una telefonata» non sono appuntamenti")
+# 09/12: dopo i promemoria del 9/12 l'app mostrava in «Da fare» «Colloquio · 5 gen» (Stella Montis: «disponibile dal
+# 5/1/2027, pronto a concordare i turni e a un colloquio») e «Telefonata · 5 gen» (Bontempelli: «disponibile dal 5/1,
+# proposta una telefonata»): la data era l'inizio della disponibilità di Michael e la telefonata una sua proposta.
+verifica("esito a mano: «disponibile dal 5/1/2027 … a un colloquio» non è un colloquio",
+         invio.incontro_manuale({"aggiornato": "2026-12-09", "prossimo": "9/12: promemoria inviato: disponibile dal 5/1/2027, pronto a concordare i turni e a un colloquio. Aspetta la risposta."}), None)
+verifica("esito a mano: «proposta una telefonata» non è una telefonata",
+         invio.incontro_manuale({"aggiornato": "2026-12-09", "prossimo": "9/12: risposto alla richiesta di offerta 2027: disponibile dal 5/1, proposta una telefonata per definire le condizioni. Tariffe da proporre al telefono: 38 €/h."}), None)
+verifica("risposta: «a partire dal 7 gennaio» non è il giorno del colloquio",
+         posta.trova_incontro("Saremmo interessati a un colloquio, visto che è disponibile a partire dal 7 gennaio.", date(2026, 12, 10)), None)
+verifica("risposta: il colloquio con la data resta",
+         {k: v for k, v in (posta.trova_incontro("Va bene, colloquio il 7/1 alle 10, visto che è disponibile dal 5/1.", date(2026, 12, 10)) or {}).items() if k != "frase"},
+         {"data": "2027-01-07", "ora": "10:00"})
+verifica("esito a mano: «ha proposto il colloquio per martedì 15/12 alle 10» resta",
+         {k: v for k, v in (invio.incontro_manuale({"aggiornato": "2026-12-09", "prossimo": "9/12: la coordinatrice ha proposto il colloquio per martedì 15/12 alle 10."}) or {}).items() if k != "frase"},
+         {"data": "2026-12-15", "ora": "10:00"})
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

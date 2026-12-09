@@ -116,8 +116,18 @@ def taglia_citazione(testo: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(tenute)).strip()
 
 
+# 09/12: «disponibile dal 5/1/2027, pronto a … un colloquio» dava un colloquio il 5/1 (Stella Montis, Bontempelli).
+# Una data dopo «dal / a partire dal / fino al / entro il / ab / bis» è l'inizio o la fine di un periodo, non un giorno fissato.
+RE_PERIODO = re.compile(r"\b(?:(?:a\s+partire\s+)?dal|dall'|fino\s+al|entro\s+il|ab|bis(?:\s+zum)?)\s*"
+                        r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+)?"
+                        r"\d{1,2}(?:\s*[./-]\s*\d{1,2}(?:\s*[./-]\s*\d{2,4})?|\.?\s*°?\s+(?:" + "|".join(estrai.MESI) + r")(?:\s+\d{4})?)",
+                        re.I)
+
+
 def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | None]:
     """La data dell'incontro: completa («24/11/2026»), senza anno («27/11») o detta a parole («oggi», «domani», «venerdì»)."""
+    # Le date di un periodo si coprono con spazi (stessa lunghezza: le posizioni restano quelle del testo).
+    finestra = RE_PERIODO.sub(lambda m: " " * len(m.group(0)), finestra)
     d = estrai.RE_DATA.search(finestra)
     if d:
         return estrai._data_da_match(d), d
