@@ -895,7 +895,9 @@ _r = _inv.resoconto([{"chiave": "s:a", "nome": "A", "comune": "Mori", "minuti": 
 verifica("esiti a mano: esito, prossimo passo e mia risposta", (_r["esito"], _r["prossimo"], _r["mia_risposta_il"]), ("più avanti", "CV inviato", "2026-11-18"))
 _c["s:a"]["risposte"].append({"data": "2026-11-20", "testo": "Siamo interessati"})
 _r = _inv.resoconto([{"chiave": "s:a", "nome": "A", "comune": "Mori", "minuti": 45}], {}, _c, CFG)[0]
-verifica("esiti a mano: nuova risposta dopo l'aggiornamento li sospende", (_r["esito"] != "più avanti", _r["prossimo"]), (True, None))
+# Dal 09/12 il passo dice che è arrivata una risposta nuova (prima restava vuoto).
+verifica("esiti a mano: nuova risposta dopo l'aggiornamento li sospende", (_r["esito"] != "più avanti", _r["prossimo"]),
+         (True, "Nuova risposta del 20/11, letta in automatico come «sì» (prima era «più avanti»): leggila e, se serve, correggi l'esito."))
 # 21/11: Casa Laner restava «Tocca a te: compila il modulo» (esito del 18/11) anche dopo che Michael aveva risposto il 21/11.
 _tm.write_text('{"s:b": {"esito": "da fare", "aggiornato": "2026-11-18", "prossimo": "Compila il loro modulo."}}', encoding="utf-8")
 _cb = {"s:b": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-11-18", "testo": "le chiediamo di compilare l'apposito modulo"}],
@@ -1849,6 +1851,40 @@ verifica("risposta: il colloquio con la data resta",
 verifica("esito a mano: «ha proposto il colloquio per martedì 15/12 alle 10» resta",
          {k: v for k, v in (invio.incontro_manuale({"aggiornato": "2026-12-09", "prossimo": "9/12: la coordinatrice ha proposto il colloquio per martedì 15/12 alle 10."}) or {}).items() if k != "frase"},
          {"data": "2026-12-15", "ora": "10:00"})
+
+print("Resoconto: l'ultima risposta della struttura vince sulle prime")
+# 09/12: Solatrix («Al momento stiamo riorganizzando i reparti … Ci faremo vivi noi in caso di necessità») e Malè
+# («Al momento non abbiamo necessità, ma ci teniamo in contatto») restavano «Interessati», senza passo: l'esito si leggeva
+# su tutte le risposte insieme e vincevano le prime («possiamo vederci», «siamo sempre in difficoltà a reperire infermieri»).
+verifica("esito: «ci faremo vivi noi in caso di necessità» è più avanti",
+         invio.leggi_esito("Buongiorno Al momento stiamo riorganizzando i reparti e rifacendo la pianta organica. Ci faremo vivi noi in caso di necessità.  Un cordiale saluto")["esito"], "più avanti")
+verifica("esito: «non abbiamo necessità, ma ci teniamo in contatto» è più avanti",
+         invio.leggi_esito("Grazie Michael. Al momento non abbiamo necessità, ma ci teniamo in contatto. Grazie Gianni Delpero")["esito"], "più avanti")
+verifica("esito: «collaboriamo con liberi professionisti, la chiamiamo in caso di necessità» resta sì",
+         invio.leggi_esito("Collaboriamo con infermieri liberi professionisti: la chiameremo in caso di necessità.")["esito"], "sì")
+verifica("esito: «coperto da personale dipendente, ci teniamo in contatto» resta no",
+         invio.leggi_esito("Il servizio infermieristico è coperto da personale dipendente, non abbiamo necessità. Ci teniamo in contatto.")["esito"], "no")
+_s_ml = {"id": "ml1", "chiave": "s:ml1", "rif": "R-ML1", "nome": "Casa di Cura Prova", "comune": "Rovereto", "minuti": 40, "km": 30, "email": "info@ml.example"}
+_c_ml = {"s:ml1": {"inviata_il": "2026-11-17", "a": "info@ml.example", "risposte": [
+    {"data": "2026-11-18", "testo": "Buongiorno possiamo vederci già oggi pomeriggio alle 14.30"},
+    {"data": "2026-11-19", "testo": "Va bene Meglio anche per me Se la prenda con calma"},
+    {"data": "2026-12-09", "testo": "Buongiorno Al momento stiamo riorganizzando i reparti e rifacendo la pianta organica. Ci faremo vivi noi in caso di necessità."}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {}
+    _r_ml = invio.resoconto([_s_ml], {}, _c_ml, CFG, date(2026, 12, 9))[0]
+    verifica("resoconto: senza esito a mano vince l'ultima risposta", _r_ml["esito"], "più avanti")
+    invio.esiti_manuali = lambda percorso=None: {"s:ml1": {"esito": "sì", "aggiornato": "2026-12-08", "prossimo": "8/12: promemoria inviato."}}
+    _r_ml = invio.resoconto([_s_ml], {}, _c_ml, CFG, date(2026, 12, 9))[0]
+    verifica("resoconto: dopo un «sì» a mano la risposta nuova cambia l'esito", _r_ml["esito"], "più avanti")
+    verifica("resoconto: il passo dice che è arrivata una risposta nuova", _r_ml["prossimo"],
+             "Nuova risposta del 09/12, letta in automatico come «più avanti» (prima era «sì»): leggila e, se serve, correggi l'esito.")
+    _c_ml["s:ml1"]["risposte"][-1] = {"data": "2026-12-09", "testo": "Grazie, a presto."}
+    _r_ml = invio.resoconto([_s_ml], {}, _c_ml, CFG, date(2026, 12, 9))[0]
+    verifica("resoconto: una risposta nuova senza esito chiaro lascia il «sì»", [_r_ml["esito"], _r_ml["prossimo"]],
+             ["sì", "Nuova risposta del 09/12: leggila (prima era «sì»)."])
+finally:
+    invio.esiti_manuali = _vecchi_manuali
 
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

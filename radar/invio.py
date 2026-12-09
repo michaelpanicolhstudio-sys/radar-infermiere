@@ -240,6 +240,11 @@ RE_NO_DEFINITIVO = re.compile(r"non\s+sanitari[ao]|non\s+(?:è|e)\s+(?:una\s+str
 RE_TERREMO = re.compile(r"\bterr(?:emo|ò|o)\s+(?:comunque\s+)?(?:in\s+(?:debita\s+|dovuta\s+)?considerazione|presente|conto)[^.!?\n]{0,40}?"
                         r"(?:disponibilit|candidatur|propost|curricul|nominativ)", re.I)
 RE_CV = re.compile(r"curricul|\bcv\b|lebenslauf", re.I)
+# 09/12: «Ci faremo vivi noi in caso di necessità» (Solatrix), «non abbiamo necessità, ma ci teniamo in contatto» (Malè):
+# ora no, ma la porta resta aperta.
+RE_PORTA_APERTA = re.compile(r"\bci\s+faremo\s+viv[io]|\b(?:ci\s+)?(?:teniamo|terremo|restiamo|rimaniamo)\s+in\s+contatto|"
+                             r"\b(?:la|vi|ti)\s+(?:ri)?contatter(?:emo|ò)\s+(?:noi\s+)?(?:in\s+caso\s+di|se|qualora|appena)|"
+                             r"\bin\s+caso\s+di\s+(?:future\s+)?(?:necessit|bisogno|esigenz)|\bmelden\s+uns\b", re.I)
 # Una richiesta del CV è un passo per Michael (Città Azzurra, Griesfeld 23/11); «averci inviato il CV» no.
 RE_CHIEDE_CV = re.compile(r"(?:\binviar\w*|\binvii\b|\bmandar\w*|\bmandi\b|\btrasmetter\w*|\btrasmetta\b|\bgir[ai]\b|\ballegar\w*|"
                           r"\bl['’]\s*invio\s+d|\bschicken|\bzusenden|\bübermitteln)[^.?!\n]{0,60}?(?:curricul|\bcv\b|lebenslauf)", re.I)
@@ -263,11 +268,13 @@ def _esito(testo: str, euro_ora) -> str:
         # (Cristani 24/11). «Coperto da personale dipendente» resta un no anche se promettono di ricontattare.
         if RE_CV.search(testo) or re.search(r"offerta\s+per", testo, re.I):
             return "più avanti"
-        if RE_TERREMO.search(testo) and not re.search(r"copert[oai]\s+da\s+personale", testo, re.I):
+        if (RE_TERREMO.search(testo) or RE_PORTA_APERTA.search(testo)) and not re.search(r"copert[oai]\s+da\s+personale", testo, re.I):
             return "più avanti"
         return "no"
     if RE_COLLABORA_LP.search(testo) or RE_SI.search(testo):
         return "sì"
+    if RE_PORTA_APERTA.search(testo):
+        return "più avanti"
     if RE_CV.search(testo):
         return "più avanti"
     return "da leggere"
@@ -373,6 +380,12 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         ultima = risposte[-1] if risposte else None
         # Ogni risposta si pulisce da sola: tagliare la citazione sul testo unito perderebbe le risposte dopo la prima.
         esito = leggi_esito("\n\n".join(solo_risposta(r.get("testo") or "") for r in risposte)) if risposte else {}
+        # 09/12: Solatrix e Malè restavano «sì» per le prime risposte («possiamo vederci») anche dopo un «ora no» nuovo.
+        # Se l'ultima risposta da sola dice qualcosa di chiaro, l'esito è il suo; altrimenti valgono tutte insieme.
+        if len(risposte) > 1:
+            esito_ultima = leggi_esito(ultima.get("testo") or "")["esito"]
+            if esito_ultima != "da leggere":
+                esito = {**esito, "esito": esito_ultima}
         incontro = next((r["incontro"] for r in reversed(risposte) if r.get("incontro")), None)
         mano = manuali.get(chiave) or {}
         mano_prima = mano
@@ -414,6 +427,13 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (data letta in automatico: controllala).")
             else:
                 riga["prossimo"] = f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima['esito']}»)."
+        # 09/12: dopo l'esito a mano la struttura ha riscritto (Solatrix, Malè) e la riga restava senza passo.
+        if mano_prima and not mano and not riga.get("prossimo") and ultima:
+            gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+            riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima.get('esito')}»)."
+                                if riga["esito"] == mano_prima.get("esito") else
+                                f"Nuova risposta del {gg(ultima['data'])}, letta in automatico come «{riga['esito']}» "
+                                f"(prima era «{mano_prima.get('esito')}»): leggila e, se serve, correggi l'esito.")
         # 21/11 Casa Laner: «Tocca a te» restava anche dopo la risposta di Michael. Se lui ha scritto dopo
         # che il passo «da fare» è stato deciso (o dopo l'ultima risposta della struttura), ora tocca a loro.
         riferimento = mano.get("aggiornato") if mano else (ultima.get("data") if ultima else None)
