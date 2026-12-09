@@ -1886,5 +1886,41 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+# 09/12 (revisione notte): nel resoconto «38–42 €/h» (Suor Agnese) diventava «42 €/h» e «35–37 €/h» (San Giovanni) «37 €/h»:
+# di una forbice si vedeva solo il numero più alto.
+print("Compenso: una forbice resta forbice")
+verifica("compenso: «38–42 €/h» resta forbice, conta il più basso",
+         estrai.estrai_compenso("Usano P.IVA ogni mese a 38–42 €/h (max 10 h/giorno). Tel. 0461 594166."), ("38–42 €/h", 38.0))
+verifica("compenso: «(35–37 €/h)»", estrai.estrai_compenso("A dicembre hanno 2 infermieri a P.IVA (35–37 €/h), incarichi in scadenza il 31/12."),
+         ("35–37 €/h", 35.0))
+verifica("compenso: «tra 30 e 35 €/h»", estrai.estrai_compenso("Pagano tra 30 e 35 €/h a seconda del turno."), ("30–35 €/h", 30.0))
+verifica("compenso: una data prima non è una forbice", estrai.estrai_compenso("Colloquio dell'1/12 fatto (35 €/h)."), ("35 €/h", 35.0))
+verifica("compenso: importo singolo invariato", estrai.estrai_compenso("Tariffa per liberi professionisti 33 €/h"), ("33 €/h", 33.0))
+
+# 09/12 (revisione notte): Bontempelli aveva nel resoconto «40 €/h», preso da «Tariffe da proporre al telefono: 38/40 €/h + 4%»:
+# erano le tariffe che Michael vuole proporre, non quanto paga la struttura.
+print("Resoconto: le proposte di Michael non sono il compenso")
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:bt": {"esito": "in attesa", "aggiornato": "2026-12-09",
+        "prossimo": "9/12: Holler aspetta la risposta definitiva dei liberi professionisti già in servizio nel 2026, poi saprà quanto gli servi. Tariffe da proporre al telefono: 38/40 €/h + 4%."}}
+    _r_bt = invio.resoconto([{"chiave": "s:bt", "nome": "B"}], {}, {"s:bt": {"inviata_il": "2026-11-17", "risposte": []}}, CFG, date(2026, 12, 10))[0]
+    verifica("resoconto: «tariffe da proporre» non è il compenso", (_r_bt["compenso"], _r_bt["euro_ora"]), (None, None))
+    invio.esiti_manuali = lambda percorso=None: {"s:bt": {"esito": "sì", "aggiornato": "2026-12-09",
+        "prossimo": "Colloquio fatto: pagano 36 €/h. Hai proposto 40 €/h, ci pensano."}}
+    _r_bt = invio.resoconto([{"chiave": "s:bt", "nome": "B"}], {}, {"s:bt": {"inviata_il": "2026-11-17", "risposte": []}}, CFG, date(2026, 12, 10))[0]
+    verifica("resoconto: vale quanto pagano, non quanto hai proposto", (_r_bt["compenso"], _r_bt["euro_ora"]), ("36 €/h", 36.0))
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
+# 09/12 (revisione notte): «Apsp di Primiero» (novità UPIPA), «Apsp Ubaldo Campagnola», «Griesfeld Apsp»: la sigla in minuscolo.
+print("Nomi: le sigle degli enti in maiuscolo")
+verifica("datore: «Apsp di Primiero»", estrai.estrai_datore("Apsp di Primiero - Proroga termini bando Infermiere"), "APSP di Primiero")
+verifica("nome: «Apsp Ubaldo Campagnola»", estrai.nome_da_mostrare("Apsp Ubaldo Campagnola"), "APSP Ubaldo Campagnola")
+verifica("nome: «Griesfeld Apsp»", estrai.nome_da_mostrare("Griesfeld Apsp"), "Griesfeld APSP")
+verifica("nome: «Apsp \"Redenta Floriani\"»", estrai.nome_da_mostrare('Apsp "Redenta Floriani"'), 'APSP "Redenta Floriani"')
+verifica("nome: già giusto resta", estrai.nome_da_mostrare("Casa Mia APSP"), "Casa Mia APSP")
+verifica("nome: «Rsa» dentro una parola non cambia", estrai.nome_da_mostrare("Residenza Orsa Bruna"), "Residenza Orsa Bruna")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

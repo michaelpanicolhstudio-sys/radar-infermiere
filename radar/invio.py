@@ -365,6 +365,18 @@ def incontro_manuale(mano: dict) -> dict | None:
     return None
 
 
+# 09/12 (revisione notte): Bontempelli aveva nel resoconto «40 €/h» da «Tariffe da proporre al telefono: 38/40 €/h + 4%»,
+# cioè quanto Michael vuole chiedere, non quanto paga la struttura. Le frasi con una proposta di Michael non danno il compenso.
+RE_PROPOSTA_MIA = re.compile(r"\b(?:da\s+proporre|da\s+chiedere|propost[oaie]\s+da\s+te|hai\s+propost\w*|ho\s+propost\w*|"
+                             r"tua\s+proposta|(?:vuoi|puoi)\s+(?:proporre|chiedere))\b", re.I)
+
+
+def senza_proposte_mie(passo: str) -> str:
+    """Il passo scritto a mano senza le frasi dove è Michael a proporre una tariffa."""
+    frasi = re.split(r"(?<=[.;!?])\s+", passo)
+    return " ".join(f for f in frasi if not RE_PROPOSTA_MIA.search(f))
+
+
 def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi: date | None = None) -> list[dict]:
     oggi = oggi or date.today()
     nomi = {s["chiave"]: s for s in strutture}
@@ -410,7 +422,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         # spesso è scritto solo nel passo a mano («Tariffa per liberi professionisti 33 €/h», «pagano 38 €/h … per le notti»).
         # Se i campi `compenso`/`euro_ora` mancano, si legge dal passo; solo un importo orario scritto, mai stimato.
         if mano.get("prossimo") and not riga["compenso"] and not riga["euro_ora"]:
-            testo_passo, euro = estrai.estrai_compenso(mano["prossimo"])
+            testo_passo, euro = estrai.estrai_compenso(senza_proposte_mie(mano["prossimo"]))
             if euro:
                 riga["compenso"], riga["euro_ora"] = testo_passo, euro
         # 30/11 Residenza Molino: «va bene giovedì alle 9.00» sospendeva il «sì» scritto con Michael e la riga tornava

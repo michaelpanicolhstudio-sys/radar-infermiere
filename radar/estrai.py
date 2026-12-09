@@ -762,22 +762,42 @@ _RE_PER_MEDICI = re.compile(r"\s*(?:(?:lord|nett|orari|o[mn]nicomprensiv)\w*\s*)
 _RE_INFERMIERE_VICINO = re.compile(r"infermier|krankenpfleg|pflegefach", re.I)
 
 
+# 09/12 (revisione notte): «a 38–42 €/h» (Suor Agnese) diventava «42 €/h», «tra 30 e 35 €/h» «35 €/h»: di una forbice
+# si vedeva solo il numero più alto. Ora resta forbice e per i conti vale il più basso (niente compensi gonfiati).
+_RE_FORBICE = [re.compile(r"(?<![\d/.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|euro)?\s*[-–—/]\s*$", re.I),
+               re.compile(r"\btra\s+(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|euro)?\s+e\s+$", re.I),
+               re.compile(r"\bda\s+(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|euro)?\s+a\s+$", re.I)]
+
+
+def _inizio_forbice(prima: str, valore: float) -> float | None:
+    """Il numero più basso di una forbice scritta subito prima dell'importo, se c'è."""
+    for rx in _RE_FORBICE:
+        m = rx.search(prima[-25:])
+        if m:
+            try:
+                basso = _numero(m.group(1))
+            except ValueError:
+                return None
+            return basso if 8 <= basso < valore and valore - basso <= 30 else None
+    return None
+
+
 def estrai_compenso(testo: str) -> tuple[str | None, float | None]:
     """(testo da mostrare, euro all'ora se indicati).
     Se un avviso riporta più tariffe (es. medici e infermieri) vale quella più vicina alla parola «infermiere»."""
-    trovati: list[tuple[int, float]] = []
+    trovati: list[tuple[int, float, float | None]] = []
     for rx in RE_EURO_ORA:
         for m in rx.finditer(testo):
-            grezzo = next((g for g in m.groups() if g), None)
-            if not grezzo:
+            gruppo = next((i for i, g in enumerate(m.groups(), 1) if g), None)
+            if not gruppo:
                 continue
             try:
-                valore = _numero(grezzo)
+                valore = _numero(m.group(gruppo))
             except ValueError:
                 continue
             # «€ 85,00 per i medici specialisti»: la tariffa dei medici non è quella dell'infermiere.
             if 8 <= valore <= 150 and not _RE_PER_MEDICI.match(testo, m.end()):
-                trovati.append((m.start(), valore))
+                trovati.append((m.start(), valore, _inizio_forbice(testo[:m.start(gruppo)], valore)))
             if rx is RE_EURO_ORA[2]:
                 # «compenso orario … pari a € 85,00 per i medici … e a € 40,00 per gli infermieri» (ASUIT SLP 15/26):
                 # gli importi che seguono nella stessa frase sono anch'essi orari.
@@ -790,14 +810,17 @@ def estrai_compenso(testo: str) -> tuple[str | None, float | None]:
                     except (ValueError, StopIteration):
                         continue
                     if 8 <= v <= 150 and not _RE_PER_MEDICI.match(resto, altro.end()):
-                        trovati.append((m.end() + altro.start(), v))
+                        trovati.append((m.end() + altro.start(), v, None))
     if trovati:
-        trovati.sort()
-        valore = trovati[0][1]
-        if len({v for _, v in trovati}) > 1:
+        trovati.sort(key=lambda t: t[0])
+        scelto = trovati[0]
+        if len({v for _, v, _ in trovati}) > 1:
             citazioni = [m.start() for m in _RE_INFERMIERE_VICINO.finditer(testo)]
             if citazioni:
-                valore = min(trovati, key=lambda t: min(abs(t[0] - c) for c in citazioni))[1]
+                scelto = min(trovati, key=lambda t: min(abs(t[0] - c) for c in citazioni))
+        _, valore, basso = scelto
+        if basso is not None:
+            return f"{basso:g}–{valore:g} €/h".replace(".", ","), basso
         return f"{valore:g} €/h".replace(".", ","), valore
     for rx in (RE_EURO_TURNO, RE_EURO_MESE):
         m = rx.search(testo)
@@ -1023,7 +1046,16 @@ def estrai_datore(titolo: str) -> str | None:
         return None  # "residenza a Trento": è una frase, non un nome ("Residenza per anziani X" invece sì)
     if not re.search(r"[a-zà-ü]", candidato) and len(candidato.split()) >= 3:
         candidato = _minuscole_nome(candidato)  # "RESIDENZA PER ANZIANI ANNENBERG" → "Residenza per anziani Annenberg"
-    return (candidato[0].upper() + candidato[1:])[:80]
+    return sigle_enti(candidato[0].upper() + candidato[1:])[:80]
+
+
+# 09/12 (revisione notte): «Apsp di Primiero» (UPIPA), «Apsp Ubaldo Campagnola», «Griesfeld Apsp» (IPA): la sigla dell'ente
+# scritta come una parola. Solo la forma «Apsp» esatta (non «Orsa», non «apsp-primiero.net»).
+_RE_SIGLA_ENTE = re.compile(r"(?<![\w.@-])(Apsp|Rsa|Rsao|Asuit|Apss|Asdaa|Upipa)(?![\w@-]|\.\w)")
+
+
+def sigle_enti(testo: str | None) -> str | None:
+    return _RE_SIGLA_ENTE.sub(lambda m: m.group(1).upper(), testo) if testo else testo
 
 
 _PAROLE_PICCOLE = {"per", "di", "del", "della", "dei", "delle", "e", "la", "il", "lo", "gli", "in", "anziani", "da"}
@@ -1063,6 +1095,7 @@ def nome_da_mostrare(nome: str | None) -> str | None:
     «Trinita'», «Citta di Riva»). Solo per mostrarlo: chiavi, selezioni e lettere usano il nome originale."""
     if not nome or not re.search(r"[a-zà-ü]", nome):
         return nome_leggibile(nome)
+    nome = sigle_enti(nome)
     parole, aperta = [], False
     for p in nome.split(" "):
         if p.startswith(("'", "’")):
