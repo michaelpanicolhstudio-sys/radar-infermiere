@@ -1,12 +1,27 @@
 {
  "aggiornati": [],
- "attivi": 33,
+ "attivi": 34,
  "attivi_piva": 10,
  "data": "2026-12-09",
  "fonti_lette": 36,
  "fonti_totali": 36,
- "giri": 3,
+ "giri": 4,
  "nuovi": [
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "datore": "Apsp di Primiero",
+   "id": "903ac3fcd073",
+   "minuti": 120,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 27,
+   "scadenza": "2027-01-29",
+   "titolo": "Apsp di Primiero - Proroga termini bando Infermiere",
+   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/Apsp-di-Primiero-Proroga-termini-bando-Infermiere",
+   "zona": "Primiero San Martino di Castrozza"
+  },
   {
    "cambi": [],
    "compenso": null,

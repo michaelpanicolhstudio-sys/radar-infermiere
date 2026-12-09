@@ -1013,6 +1013,18 @@
    ],
    "gia_scartati": [
     [
+     "Pubblica selezione per incarico di Direttore medico di struttura complessa - U.O. di Ortopedia e traumatologia dell'Ospedale di Cles - DAI Ortopedico traumatologico - Servizio Ospedaliero Provinciale",
+     "ruolo diverso (dal titolo)",
+     "https://www.asuit.tn.it/bandi-concorsi/pubblica-selezione-incarico-di-direttore-medico-di-struttura-complessa-uo-di-6",
+     "2026-12-09"
+    ],
+    [
+     "Ricognizione interna al fine dell’acquisizione di disponibilità da parte di dirigenti medici per lo svolgimento di prestazioni orarie aggiuntive nelle attività di ortopedia e traumatologia presso…",
+     "ruolo diverso (dal titolo)",
+     "https://www.asuit.tn.it/bandi-concorsi/ricognizione-interna-al-fine-dellacquisizione-di-disponibilita-da-parte-di-1",
+     "2026-12-09"
+    ],
+    [
      "AVVISO DI SELEZIONE PUBBLICA SELEZIONE PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONALI A LAUREATI IN MEDICINA E CHIRURGIA PER LO SVOLGIMENTO DI ATTIVITÀ SANITARIA PRESSO L’OSPEDALE DI COMUNITÀ…",
      "non riguarda infermieri",
      "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-selezione-il-conferimento-di-incarichi-libero-1",
@@ -1062,18 +1074,7 @@
     }
    ],
    "pdf_scartati": [],
-   "scartati": [
-    [
-     "Pubblica selezione per incarico di Direttore medico di struttura complessa - U.O. di Ortopedia e traumatologia dell'Ospedale di Cles - DAI Ortopedico traumatologico - Servizio Ospedaliero Provinciale",
-     "ruolo diverso (dal titolo)",
-     "https://www.asuit.tn.it/bandi-concorsi/pubblica-selezione-incarico-di-direttore-medico-di-struttura-complessa-uo-di-6"
-    ],
-    [
-     "Ricognizione interna al fine dell’acquisizione di disponibilità da parte di dirigenti medici per lo svolgimento di prestazioni orarie aggiuntive nelle attività di ortopedia e traumatologia presso…",
-     "ruolo diverso (dal titolo)",
-     "https://www.asuit.tn.it/bandi-concorsi/ricognizione-interna-al-fine-dellacquisizione-di-disponibilita-da-parte-di-1"
-    ]
-   ]
+   "scartati": []
   },
   "Altenheim Kaltern (Caldaro) – Karriere": {
    "accettati": [],
@@ -1748,6 +1749,7 @@
   },
   "UPIPA – concorsi delle APSP": {
    "accettati": [
+    "Apsp di Primiero - Proroga termini bando Infermiere",
     "APSP di Lavis - Infermiere - Riapertura termini Bando"
    ],
    "gia_scartati": [
@@ -1760,7 +1762,7 @@
    ],
    "pagine": [
     {
-     "candidati": 2,
+     "candidati": 3,
      "url": "https://www.upipa.tn.it/Bacheca/Concorsi"
     },
     {
@@ -1800,7 +1802,7 @@
    "scartati": []
   }
  },
- "richieste": 102,
+ "richieste": 100,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }

@@ -375,6 +375,16 @@
   ],
   "via": "gmail"
  },
+ "s:5c5468bd319b": {
+  "a": [
+   "info@reginaarco.it"
+  ],
+  "automatica": true,
+  "inviata_il": "2026-12-09",
+  "rif": "R-5c5468bd",
+  "risposte": [],
+  "via": "gmail"
+ },
  "s:5cd8388280d8": {
   "a": [
    "urp@apsp-pergine.it"
@@ -422,6 +432,16 @@
   "automatica": true,
   "inviata_il": "2026-11-17",
   "rif": "R-69ea01f5",
+  "risposte": [],
+  "via": "gmail"
+ },
+ "s:737146f264fe": {
+  "a": [
+   "info@villabiancatrento.it"
+  ],
+  "automatica": true,
+  "inviata_il": "2026-12-09",
+  "rif": "R-737146f2",
   "risposte": [],
   "via": "gmail"
  },
@@ -895,6 +915,16 @@
   "risposte": [],
   "via": "gmail"
  },
+ "s:caa2d43ef889": {
+  "a": [
+   "info@eremoarco.it"
+  ],
+  "automatica": true,
+  "inviata_il": "2026-12-09",
+  "rif": "R-caa2d43e",
+  "risposte": [],
+  "via": "gmail"
+ },
  "s:d3e12fdc37a8": {
   "a": [
    "info.italy@iqvia.com"
@@ -1263,6 +1293,16 @@
     "turni": null
    }
   ],
+  "via": "gmail"
+ },
+ "s:fe4002cbf5e4": {
+  "a": [
+   "direzione.tn@figliesancamillo.it"
+  ],
+  "automatica": true,
+  "inviata_il": "2026-12-09",
+  "rif": "R-fe4002cb",
+  "risposte": [],
   "via": "gmail"
  }
 }

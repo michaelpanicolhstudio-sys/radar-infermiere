@@ -3587,6 +3587,100 @@
   "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-avviso-pubblico/",
   "zona": "Merano"
  },
+ "903ac3fcd073": {
+  "affidabilita": "ufficiale",
+  "avvisi": [],
+  "cambi": [],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 2058,
+   "cita_tedesco": false,
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "email": "segreteria@apsp-primiero.net",
+   "estratto": "…OSTI VACANTI IN FIGURA PROFESSIONALE DI INFERMIERE, AREA 3 FUNZIONARI - LIVELLO BASE - 1^POSIZIONE RETRIBUTIVA. Si informa che sono riaperti i termini per la presentazione delle domande di partecipazione al Concorso pubb…",
+   "euro_ora": null,
+   "indizi_compenso": [],
+   "infermiere": true,
+   "km": 105,
+   "minuti": 120,
+   "pec": "segreteria@pec.apsp-primiero.net",
+   "scadenza": "2027-01-29",
+   "scadenza_frase": "- sezione News, entro e non oltre le ore 12.00 del giorno VENERDI’ 29 GENNAIO 2027 N.B.: Le do",
+   "segnali_turni": {},
+   "turni": null,
+   "v": 10,
+   "zona": "Primiero San Martino di Castrozza"
+  },
+  "data_novita": "2026-12-09",
+  "datore": "Apsp di Primiero",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 120 min d'auto: lontano",
+    "punti": 0,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "36 h/settimana, tempo pieno",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "email": "segreteria@apsp-primiero.net",
+  "estratto": "…psp di Primiero - Proroga termini bando Infermiere Proroga dei termini per la presentazione delle domande del concorso pubblico per esami per la copertura di nr. 2 posti a tempo indeterminato e a tempo pieno 36 h/settima…",
+  "euro_ora": null,
+  "fonte": "UPIPA – concorsi delle APSP",
+  "id": "903ac3fcd073",
+  "impronta": "424e18b5c10d",
+  "in_tedesco": false,
+  "km": 105,
+  "letto_il": "2026-12-09",
+  "minuti": 120,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.upipa.tn.it/content/download/49712/698489/file/Avviso_riapertura_termini_signed.pdf"
+  ],
+  "pec": "segreteria@pec.apsp-primiero.net",
+  "primo_visto": "2026-12-09",
+  "pubblicato": "2026-12-09",
+  "punteggio": 27,
+  "regole": 18,
+  "scadenza": "2027-01-29",
+  "scadenza_frase": "325,97 kB) Termine di presentazione Venerdì, 29 Gennaio 2027 ore 12:00 I",
+  "segnali_turni": {
+   "ore_settimana": 36,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Apsp di Primiero - Proroga termini bando Infermiere",
+  "turni": "36 h/settimana, tempo pieno",
+  "ultimo_visto": "2026-12-09",
+  "url": "https://www.upipa.tn.it/Bacheca/Concorsi/Apsp-di-Primiero-Proroga-termini-bando-Infermiere",
+  "zona": "Primiero San Martino di Castrozza"
+ },
  "903c6d8db71c": {
   "affidabilita": "ufficiale",
   "avvisi": [],
