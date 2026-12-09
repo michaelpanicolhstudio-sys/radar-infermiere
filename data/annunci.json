@@ -122,7 +122,7 @@
   "impronta": "14ecea36cba9",
   "in_tedesco": false,
   "km": 20,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-09",
   "minuti": 25,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -130,7 +130,7 @@
   "primo_visto": "2026-12-05",
   "pubblicato": "2026-12-05",
   "punteggio": 55,
-  "regole": 17,
+  "regole": 18,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -138,7 +138,7 @@
   "tipo_fonte": "rss",
   "titolo": "Infermiere/a libero/a professionista Trentino Alto Adige",
   "turni": null,
-  "ultimo_visto": "2026-12-08",
+  "ultimo_visto": "2026-12-09",
   "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42UWcujWBCG_0tgcjX25740hMEtxsS4xiTmRo4ed48aNcbY9H9ve2aY66EKCt6XWqDg-bF5bb5v8nHshu9fX8X4rWhgksBvcYu-OpAlAH7FdfVX2rdoV7ZRQYJwLQiMcY71CYjHYgJj0TZYMWL6JUwQKOpt2Y_VjsFilBPYGpVAxkRNUV2WszyeYVRCCTEfw4ghGIpIoy1qd_0WwB3GmkEdpZWJi2mKjCQMFg1PeNIz-1hXuaowPmX5oY515x5EBNJEZmNLxhM2cOfF2TPz3hf8OrkcnzyC_j2aIjOIihsTlGxqOY2thC35zI19ZlEPthJ5ST83U1JZwWyiz-MQnAxBTCj5nSEXXpt0ZHt2TJ7KJGm-YV6KWhRs9iHBxaEzCuydaoDj6V5waTBnams-YWKGWPnglCUwm6y8qpYst8WRUlObfqcCA2wUFR1F1w9YQ5WRBZ07mWcZyUYxy-XReDiPyMaMVg9EMr8MyrL_WMtJItWzG1YvTVOf03BQ65AiaUbJY8a2bDGRJDclPg7V8LwKh7uUDSIYNWT5Y1FKPePd1BNwmL0qQ9camM5L1zNbX0nuFsdhs_1oiPDEVNdMWs6eWafvq1A-9oHjTJ46NPHNJ5lJCA3P1E-di5aRa6P-o_MaS58UP8X2DZoM490TtM14RuVw6cH0rif5Zb_pSHMxQQ_yA9z39Bir2d4-Qrz02JkfJH7yqNGztNf9hbAwLRFQ8v7ah1H1bGgb7tFMHu-Zn4a-nD3palRTC4BK5023JTxXDgOaDLEmzkHnH9iFnu355uTCEb2LPaNgchifo0ggsckgdO7tmM0AH3h7YxYf4ZZ7yaN4fJw8FNxyN-0Pj54TEx9CiVm0pXfrlrIu4WQWRSqJhfdmHY9MtSzn1fTyNgSHM2oqTMzb6RhGQ2O0Yotbuoul4scmcnhIlw6MnH8Ob6LuV7IDu1Qxniw1L90d6_XLTVGBmGi0075U3u-lTzPge57KZ__FP58TRfRHRKsxCWIg2sORlob7csXW__WGmkkP3JzI-3JPzkuR4IrsaZlU0Xux7J4u0T77J2_jFSfRWgOIA3_xe7uStEoLTcpPcwOvG_Q5HSVWB_TVIMvUx82DbWY1HcDycMexw9typwuC1SvzgmaB5Sz-QSlrbnu0I7dzFUc7rxVfbHgmo8I5ap9F4TrciJYKytC2t-UAdjxLCdsYoGoHzqphNdgCoRUCUbh0B1e-_Dtx8-cGbb7_2IA4bl_NqMMVRCTFcITA8jyNrzbIsmMb_W0QOEXTgoATDLcacV3E1SXv21eWr-bYv5L_1E-XrNJUJO8VVKv6G12r8H_htXaM1e-F_1CriSqCKXic2Pz8-QscLmLlLAUAAA/lO7RunXOHRj4VvGYAaFX_-t9TdT9Zzd8OKoLLmAbbHg",
   "zona": "Trento"
  },
@@ -1267,6 +1267,78 @@
   "ultimo_visto": "2026-12-09",
   "url": "https://www.opibz.it/study-nurse-bolzano-istituto-per-la-medicina-di-emergenza-in-montagna-eurac-research/",
   "zona": "Bolzano"
+ },
+ "32e21e2f30b7": {
+  "affidabilita": "aggregatore",
+  "avvisi": [
+   "Dall'avviso email del portale: apri il link per i dettagli"
+  ],
+  "cambi": [],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": null,
+  "da_pdf": null,
+  "data_novita": "2026-12-09",
+  "datore": "Life Cure",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "contratto non indicato",
+    "punti": 8,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 25 min d'auto",
+    "punti": 12,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "ore e turni non indicati",
+    "punti": 5,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "aggregatore o avviso di ricerca",
+    "punti": 3,
+    "voce": "Fonte"
+   }
+  ],
+  "email": null,
+  "estratto": "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED) Life Cure Trento, Trentino-Alto Adige",
+  "euro_ora": null,
+  "fonte": "Avvisi email – Indeed",
+  "id": "32e21e2f30b7",
+  "impronta": "7e8303cc62f1",
+  "in_tedesco": false,
+  "km": 20,
+  "letto_il": "2026-12-09",
+  "minuti": 25,
+  "novita": "nuovo",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-12-09",
+  "pubblicato": "2026-12-09",
+  "punteggio": 33,
+  "regole": 18,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "segnali_turni": {},
+  "struttura": "Domiciliare",
+  "tipo_fonte": "rss",
+  "titolo": "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED)",
+  "turni": null,
+  "ultimo_visto": "2026-12-09",
+  "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42UWcujSBSG_0tgvqux273KhjAkJm4xiRo10Rtxi1u5puLW9H-f9AzM9VAHCp6Xc87Fgefn5r35sckx7l4_vn8v8LeiSdI0-Ra39fcuzNIw-R6j6q_n0Nbbso0KOgw-Xx3iOCeGNIxxMYa4aBuiwIRqB2kdFuirHHC15Yi4zini8yohRnmVDtWrpyBJEjGEPIACm4IIhiH7_Krb7fAVJluCv3goelYXcif1sWv4wIcDVrx2egNyDcnczl7U9bLbtSKDSKkpbb4iXWUooejACOlAvqqM5_TpYK1PgWz3bskOx-wKQVPKtNKy9VAq3Un2_XFs81BgkqfgPeJoL6b-fkCmjU3xUJzj8TLrfn7kL1FS8d752AFFu-0CICRKBBgA8urm2XC18vasD2Z4aWyNOeb1fsQ6lc9mLgpEencRmiUZkY0UUCCKrtdo3ov55f4cUXgWOMDMUDQe6ArYpg1355eYWA6mZiTplgDcWHUzx27E-3KV-lLyB-i-r00EienE20sS3l66g3lassq97EzAVnuSe0jjLnnzrk_nVsKIMPf8nYNvJ3ZhB5fxBnMJjECZj65TKk9eK-heuZ_2EUceVf26YBJru_YhzYtyb_NdLZFnn-10maWCTDLI9CzCWj50d-Wqpw8VaO4FtTiIghcrsI-6AYDSXjgjGKkpnhZeL6HECErDJlIzOpk925IHocI2TvEKNFizBsj9dya445l-pKah8Nw0Bu5bjk8ud1hSPuBoIW72ITq0pVlF1ck6NU411mVLAHwnZ-M8BX1MwFwcYcPtE84Cjmziz9HmFsnrGAuu5SKxy_DBsmOte-49eNrPLTweMvH5IOUltrqGoO2yOp5y7YlCnRKsQNFfjsoaKgYQpZJnjjfFv5kz-dwBC5jmuDZYe6YDHRuHyrWk5-uOLLh4M08sB1sNjEslqyrjH0hN9bCJ3EdgsBSginthhBlnWhHiOuNmkgx9698E3yf2GRCOijRS9SSWz8TTvWIUR7w15g6jniKMZWXb2u36G5zi_MwJVsaeV6xYBFdRrLqSeLcYhoxPtbljvZl6z8-SEXyOy9RHUiI46zdF5kAFAzrxp-Wur4N2QeCwG-9S04dh2lBN7JDLqZsmYkLEFOGC4fQ3L8qonwwsnW93SNBcS6M4XJPm4uGLxT_GsDNJ_jSve1-ymax29HWCgav3quL7HlT_YA5fQ72lv-Yqjra3VlT54ExHr1KzJmodfFKN1ioRE8P4Kl_hlqEB9xWHdbUVmaNxWyVkTsIad-dDUby1xfyM-9Tmz029-fFzE8Zx-26wmnzURTMcoAQeQpb8xGGWaW30T0CRDAm4D-Z-BzEq4srOh_ad5Z8QD-_0P7p06QeNRTp91Pahv2X3Af9Xd58OXP1e-K_n-r5oQQFJavPr199Wylu9XgUAAA/KK-0sSzQ5efj-7BhUNPsTWZmVgDbO8TsChsXafbvAsw",
+  "zona": "Trento"
  },
  "36e85170a7c8": {
   "affidabilita": "ufficiale",
@@ -3843,7 +3915,7 @@
   "impronta": "926a1ad77512",
   "in_tedesco": false,
   "km": 20,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-09",
   "minuti": 25,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -3851,7 +3923,7 @@
   "primo_visto": "2026-12-06",
   "pubblicato": "2026-12-06",
   "punteggio": 55,
-  "regole": 17,
+  "regole": 18,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -3859,7 +3931,7 @@
   "tipo_fonte": "rss",
   "titolo": "Infermiere P.IVA (TN) M/F",
   "turni": null,
-  "ultimo_visto": "2026-12-08",
+  "ultimo_visto": "2026-12-09",
   "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42RXY-aQBRA_wtJfSorDKBgYhplV4urLqCu1ZfNfDmMAwzgQNXN_vfO9qFN-tSnm5yTm5vc8260xsjIlKouo36fqwdeEkrJA5ZFv8F9nItvZzF2EcQYEXtouzDAwal3amQxPkvEAXzTo4AKZ2ZDIVa8g4rL0uTKjLZvtIA87ykxtkXgtqSuGCADbll2D6FxDPjVBFZ8pMnt9lxW09gmIoWHSVYHc9PeDPf1KsGN-boLV8tj6rDkftvwen7IqgUtJutyJeR6Wx6E_H6NfScKlwl6MZ_zfBDtL-4qsY_qxrroaUavsEs9OEvX08MT909hEtSvjeCdHVlJ1rH9rjRbD5FoN0dTxh33cefO4wsvJ_k8JLxaeunOey7DczA7rM_cnG42ILxHNcxfZLAH9Af74jz2rgKj8UZOwGC4AkhYLouAHaXWAt0FCUkc95pz9fcVNK-YvPhWZnw1CmP0bugXy7ZUEdFBgOMN7WDg-66lNWRsIdFvYVuW4wEvGA58LXDOsdhmjWxZpqVqWvqH3iqqUcfpTx1I089kGvxvNL2hxOfBf8IZHx-_AOE3eUA0AgAA/XYHrbzvKtYMVTGlCjsNGyx8sMC2BDNbMrftBV5DGxSY",
   "zona": "Trento"
  },

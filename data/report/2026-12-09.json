@@ -1,12 +1,28 @@
 {
  "aggiornati": [],
- "attivi": 32,
+ "attivi": 33,
  "attivi_piva": 10,
  "data": "2026-12-09",
- "fonti_lette": 36,
- "fonti_totali": 36,
- "giri": 1,
- "nuovi": [],
+ "fonti_lette": 47,
+ "fonti_totali": 47,
+ "giri": 2,
+ "nuovi": [
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": null,
+   "datore": "Life Cure",
+   "id": "32e21e2f30b7",
+   "minuti": 25,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 33,
+   "scadenza": null,
+   "titolo": "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED)",
+   "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42UWcujSBSG_0tgvqux273KhjAkJm4xiRo10Rtxi1u5puLW9H-f9AzM9VAHCp6Xc87Fgefn5r35sckx7l4_vn8v8LeiSdI0-Ra39fcuzNIw-R6j6q_n0Nbbso0KOgw-Xx3iOCeGNIxxMYa4aBuiwIRqB2kdFuirHHC15Yi4zini8yohRnmVDtWrpyBJEjGEPIACm4IIhiH7_Krb7fAVJluCv3goelYXcif1sWv4wIcDVrx2egNyDcnczl7U9bLbtSKDSKkpbb4iXWUooejACOlAvqqM5_TpYK1PgWz3bskOx-wKQVPKtNKy9VAq3Un2_XFs81BgkqfgPeJoL6b-fkCmjU3xUJzj8TLrfn7kL1FS8d752AFFu-0CICRKBBgA8urm2XC18vasD2Z4aWyNOeb1fsQ6lc9mLgpEencRmiUZkY0UUCCKrtdo3ov55f4cUXgWOMDMUDQe6ArYpg1355eYWA6mZiTplgDcWHUzx27E-3KV-lLyB-i-r00EienE20sS3l66g3lassq97EzAVnuSe0jjLnnzrk_nVsKIMPf8nYNvJ3ZhB5fxBnMJjECZj65TKk9eK-heuZ_2EUceVf26YBJru_YhzYtyb_NdLZFnn-10maWCTDLI9CzCWj50d-Wqpw8VaO4FtTiIghcrsI-6AYDSXjgjGKkpnhZeL6HECErDJlIzOpk925IHocI2TvEKNFizBsj9dya445l-pKah8Nw0Bu5bjk8ud1hSPuBoIW72ITq0pVlF1ck6NU411mVLAHwnZ-M8BX1MwFwcYcPtE84Cjmziz9HmFsnrGAuu5SKxy_DBsmOte-49eNrPLTweMvH5IOUltrqGoO2yOp5y7YlCnRKsQNFfjsoaKgYQpZJnjjfFv5kz-dwBC5jmuDZYe6YDHRuHyrWk5-uOLLh4M08sB1sNjEslqyrjH0hN9bCJ3EdgsBSginthhBlnWhHiOuNmkgx9698E3yf2GRCOijRS9SSWz8TTvWIUR7w15g6jniKMZWXb2u36G5zi_MwJVsaeV6xYBFdRrLqSeLcYhoxPtbljvZl6z8-SEXyOy9RHUiI46zdF5kAFAzrxp-Wur4N2QeCwG-9S04dh2lBN7JDLqZsmYkLEFOGC4fQ3L8qonwwsnW93SNBcS6M4XJPm4uGLxT_GsDNJ_jSve1-ymax29HWCgav3quL7HlT_YA5fQ72lv-Yqjra3VlT54ExHr1KzJmodfFKN1ioRE8P4Kl_hlqEB9xWHdbUVmaNxWyVkTsIad-dDUby1xfyM-9Tmz029-fFzE8Zx-26wmnzURTMcoAQeQpb8xGGWaW30T0CRDAm4D-Z-BzEq4srOh_ad5Z8QD-_0P7p06QeNRTp91Pahv2X3Af9Xd58OXP1e-K_n-r5oQQFJavPr199Wylu9XgUAAA/KK-0sSzQ5efj-7BhUNPsTWZmVgDbO8TsChsXafbvAsw",
+   "zona": "Trento"
+  }
+ ],
  "problemi": [],
  "scadenze7": [
   {
