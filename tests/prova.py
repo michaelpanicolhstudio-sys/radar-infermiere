@@ -1922,5 +1922,36 @@ verifica("nome: «Apsp \"Redenta Floriani\"»", estrai.nome_da_mostrare('Apsp "R
 verifica("nome: già giusto resta", estrai.nome_da_mostrare("Casa Mia APSP"), "Casa Mia APSP")
 verifica("nome: «Rsa» dentro una parola non cambia", estrai.nome_da_mostrare("Residenza Orsa Bruna"), "Residenza Orsa Bruna")
 
+# 10/12: Città Azzurra ha risposto «La ringrazio per l'invio del curriculum vitae. Saremmo lieti di organizzare un colloquio
+# conoscitivo la prossima settimana. Le chiedo se avrebbe disponibilità per un incontro…», e il resoconto diceva
+# «Ti hanno chiesto il CV … rispondi a questa email con il CV» (il ringraziamento sembrava una richiesta del CV).
+print("Resoconto: un colloquio proposto senza data tocca a Michael")
+verifica("CV: un ringraziamento non è una richiesta", [invio.chiede_cv(t) for t in (
+    "La ringrazio per l'invio del curriculum vitae.", "Grazie per l'invio del CV, lo valutiamo.", "Potrebbe inviarci il curriculum",
+    "chiediamo gentilmente l'invio di un cv.")], [False, False, True, True])
+verifica("disponibilità per il colloquio: frasi", [bool(invio.RE_CHIEDE_DISP.search(t)) for t in (
+    "Le chiedo se avrebbe disponibilità per un incontro, indicativamente di mattina",
+    "Ci può indicare la sua disponibilità per un colloquio?", "Quando potrebbe venire per un colloquio?",
+    "Terremo presente la sua disponibilità.", "La ringrazio per la disponibilità, al momento siamo al completo.")],
+    [True, True, True, False, False])
+_s_ca = {"chiave": "s:ca", "nome": "Città Azzurra Soc. Coop.", "comune": "Bolzano"}
+_c_ca = {"s:ca": {"inviata_il": "2026-11-22", "risposte": [
+    {"data": "2026-11-23", "testo": "Gentile sig. Panico,\npuò inviarci gentilmente un CV per valutare un possibile colloquio\nconoscitivo?"},
+    {"data": "2026-12-10", "testo": "Gentile sig. Panico,\n\nLa ringrazio per l'invio del curriculum vitae.\n\nSaremmo lieti di organizzare un colloquio "
+                                    "conoscitivo la prossima\nsettimana. Le chiedo se avrebbe disponibilità per un incontro,\nindicativamente di mattina o nel primo pomeriggio."}],
+    "mie_risposte": [{"data": "2026-12-09", "a": "x@ca.example", "allegato": "CV_Michael.pdf"}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:ca": {"esito": "in attesa", "aggiornato": "2026-12-09", "prossimo": "9/12: CV inviato."}}
+    _r_ca = invio.resoconto([_s_ca], {}, _c_ca, CFG, date(2026, 12, 10))[0]
+    verifica("resoconto: colloquio proposto senza data → tocca a te, senza CV", (_r_ca["esito"], _r_ca["prossimo"]),
+             ("da fare", "Il 10/12 ti hanno proposto un colloquio e chiedono quando puoi: rispondi alla loro email con giorni e orari."))
+    _c_ca["s:ca"]["mie_risposte"].append({"data": "2026-12-10", "a": "x@ca.example"})
+    _r_ca = invio.resoconto([_s_ca], {}, _c_ca, CFG, date(2026, 12, 11))[0]
+    verifica("resoconto: dopo la tua risposta tocca a loro", (_r_ca["esito"], _r_ca["prossimo"]),
+             ("hai risposto", "Hai risposto il 10/12: ora tocca a loro fissare il colloquio."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

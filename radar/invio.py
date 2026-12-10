@@ -251,6 +251,22 @@ RE_CHIEDE_CV = re.compile(r"(?:\binviar\w*|\binvii\b|\bmandar\w*|\bmandi\b|\btra
 # Chi chiede il numero per sentirsi al telefono aspetta Michael (Residenza Molino 26/11); «può chiamarci al …» no.
 RE_CHIEDE_TEL = re.compile(r"(?:recapito|numero|contatto)\s+(?:di\s+)?telefonic\w*|(?:recapito|numero|contatto)\s+(?:di\s+)?telefono|"
                            r"(?:suo|sua|vostro|un)\s+(?:numero|recapito)\b[^.?!\n]{0,30}?(?:telefon|cellular|sentir)|telefonnummer|handynummer", re.I)
+# 10/12 Città Azzurra: «La ringrazio per l'invio del curriculum vitae» non chiede il CV: lo ringrazia.
+RE_GRAZIE_PRIMA = re.compile(r"grazi\w*|ringrazi\w*|ricevut\w*|per\s+aver\w*|danke|erhalten", re.I)
+
+
+def chiede_cv(testo: str) -> bool:
+    """La risposta chiede il CV (e non ringrazia per averlo ricevuto)."""
+    return any(not RE_GRAZIE_PRIMA.search(testo[max(0, m.start() - 30):m.start()]) for m in RE_CHIEDE_CV.finditer(testo))
+
+
+# 10/12 Città Azzurra: «Saremmo lieti di organizzare un colloquio conoscitivo la prossima settimana. Le chiedo se avrebbe
+# disponibilità per un incontro»: vogliono un colloquio e aspettano che Michael dica quando può.
+RE_CHIEDE_DISP = re.compile(r"(?:chied\w*|indic\w*|comunic\w*|far\w*\s+sapere|segnal\w*)[^.?!\n]{0,40}?disponibilit[àa]"
+                            r"[^.?!\n]{0,40}?(?:colloqui|incontr|vederci|conoscerci)|"
+                            r"(?:quando|quali\s+giorn\w*|che\s+giorn\w*)[^.?!\n]{0,40}?(?:potrebbe|può|sarebbe|preferisce)\b[^.?!\n]{0,40}?"
+                            r"(?:colloqui|incontr|venire|passare)|"
+                            r"wann\s+(?:hätten|haben)\s+sie\s+zeit", re.I)
 RE_COLLABORA_LP = re.compile(r"(?<!non\s)collabor\w*\s+(?:anche\s+|già\s+)?con\s+(?:gli\s+|degli\s+|dei\s+)?(?:infermier\w*|liberi\s+professionist)", re.I)
 
 
@@ -459,8 +475,20 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         # 26/11: lo stesso vale per chi chiede un recapito telefonico (Molino); se il CV era già partito prima
         # verso un altro indirizzo (Avio: info@ il 18/11, poi lo chiede la coordinatrice), il passo lo dice.
         testo_ultima = solo_risposta(ultima.get("testo") or "") if ultima else ""
-        chiede_cv, chiede_tel = bool(RE_CHIEDE_CV.search(testo_ultima)), bool(RE_CHIEDE_TEL.search(testo_ultima))
-        if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and (chiede_cv or chiede_tel):
+        vuole_cv, chiede_tel = chiede_cv(testo_ultima), bool(RE_CHIEDE_TEL.search(testo_ultima))
+        # 10/12 Città Azzurra: propongono un colloquio senza data e chiedono quando può: tocca a Michael.
+        chiede_quando = bool(RE_CHIEDE_DISP.search(testo_ultima)) and not (ultima or {}).get("incontro")
+        if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and chiede_quando:
+            gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+            dopo = [m for m in mie if (m.get("data") or "") >= (ultima.get("data") or "")]
+            if dopo:
+                riga["esito"] = "hai risposto"
+                riga["prossimo"] = f"Hai risposto il {gg(dopo[-1]['data'])}: ora tocca a loro fissare il colloquio."
+            else:
+                riga["esito"] = "da fare"
+                riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio e chiedono quando puoi: "
+                                    f"rispondi alla loro email con giorni e orari.")
+        if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and (vuole_cv or chiede_tel):
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
             dopo = [m for m in mie if (m.get("data") or "") >= (ultima.get("data") or "")]
             cv_prima = [m for m in mie if "cv" in (m.get("allegato") or "").lower() and (m.get("data") or "") < (ultima.get("data") or "")]
@@ -468,7 +496,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 con_cv = any("cv" in (m.get("allegato") or "").lower() for m in dopo)
                 riga["esito"] = "hai risposto"
                 riga["prossimo"] = f"Hai risposto il {gg(dopo[-1]['data'])}{' con il CV' if con_cv else ''}: ora tocca a loro."
-            elif chiede_cv and cv_prima:
+            elif vuole_cv and cv_prima:
                 chi = ultima.get("da")
                 gia = cv_prima[-1]
                 riga["esito"] = "da fare"
@@ -476,9 +504,9 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                     f"{gg(gia['data'])}{' a ' + gia['a'] if gia.get('a') else ''}: rispondi a questa email con il CV.")
             else:
                 riga["esito"] = "da fare"
-                cosa = ("il CV e un recapito telefonico", "con il CV e il tuo numero") if chiede_cv and chiede_tel else \
-                       (("il CV", "con il CV") if chiede_cv else ("un recapito telefonico", "con il tuo numero"))
-                fatto = "mandato" if chiede_cv and not chiede_tel else "fatto"
+                cosa = ("il CV e un recapito telefonico", "con il CV e il tuo numero") if vuole_cv and chiede_tel else \
+                       (("il CV", "con il CV") if vuole_cv else ("un recapito telefonico", "con il tuo numero"))
+                fatto = "mandato" if vuole_cv and not chiede_tel else "fatto"
                 riga["prossimo"] = (f"Ti hanno chiesto {cosa[0]} il {gg(ultima['data'])}: se non l'hai ancora {fatto}, "
                                     f"rispondi alla loro email {cosa[1]}.")
         # 01/12 sera: dopo il colloquio di Cles (1/12 alle 11) il passo scritto il 27/11 diceva ancora «ha fissato il colloquio…
