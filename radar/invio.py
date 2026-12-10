@@ -358,6 +358,8 @@ def esiti_manuali(percorso: Path | None = None) -> dict:
 
 
 _GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
+_MESI_NOMI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
+              "novembre", "dicembre"]
 # 09/12: «proposta una telefonata per definire le condizioni» (Bontempelli) era una proposta di Michael, non fissata;
 # «la coordinatrice ha proposto il colloquio per…» invece è loro e resta.
 RE_PROPOSTA_MIA = re.compile(r"\bhai\s+(?:proposto|chiesto|suggerito)\b|\bproponi\b|\bproporre\b|"
@@ -442,6 +444,20 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga[campo] = mano[campo]
         if incontro_manuale(mano):
             riga["incontro"] = incontro_manuale(mano)
+        # 10/12 sera, Città Azzurra: l'esito a mano del 10/12 («Aspetta data e ora») vinceva sulle risposte arrivate lo stesso
+        # giorno più tardi («Possiamo fare … alle ore 11? Il giorno 16?»): le date non hanno l'ora, quindi non si sa chi viene prima.
+        # Se una risposta dello stesso giorno porta un appuntamento futuro che il passo a mano non nomina, il passo lo dice.
+        elif mano.get("prossimo") and incontro and incontro.get("data", "") >= oggi.isoformat():
+            r_inc = next(r for r in reversed(risposte) if r.get("incontro"))
+            g_inc = date.fromisoformat(incontro["data"])
+            nominato = re.search(rf"(?<!\d)0?{g_inc.day}\s*/\s*0?{g_inc.month}(?!\d)|(?<!\d){g_inc.day}\s+{_MESI_NOMI[g_inc.month - 1]}",
+                                 mano["prossimo"], re.I)
+            if r_inc.get("data") == mano.get("aggiornato") and not nominato:
+                gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+                cosa = "telefonata" if incontro.get("tipo") == "telefonata" else "colloquio"
+                riga["prossimo"] = (f"Risposta del {gg(r_inc['data'])}: {cosa} di {_GIORNI[g_inc.weekday()]} {gg(incontro['data'])}"
+                                    + (f" alle {incontro['ora']}" if incontro.get("ora") else "")
+                                    + f" (letta in automatico: controllala). Passo scritto il {gg(mano['aggiornato'])}: {mano['prossimo']}")
         # 01/12 sera (Michael: «nel resoconto metti anche il prezzo pattuito»): il compenso detto al telefono o al colloquio
         # spesso è scritto solo nel passo a mano («Tariffa per liberi professionisti 33 €/h», «pagano 38 €/h … per le notti»).
         # Se i campi `compenso`/`euro_ora` mancano, si legge dal passo; solo un importo orario scritto, mai stimato.

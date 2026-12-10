@@ -2002,5 +2002,27 @@ verifica("«il giorno 16 dicembre» resta come prima", (posta.trova_incontro("Co
          "2026-12-16")
 verifica("«turno di giorno 12 ore» non è una data", posta.trova_incontro("Il colloquio riguarda il turno di giorno 12 ore.", date(2026, 12, 10)), None)
 
+# 10/12 (revisione sera): l'esito a mano di Città Azzurra (aggiornato 10/12, «Aspetta data e ora») vinceva sulle due risposte
+# arrivate lo stesso giorno più tardi, con la data: il passo restava «Aspetta data e ora» accanto al colloquio del 16/12.
+print("Esiti a mano: risposta dello stesso giorno con un appuntamento")
+_c_ca16 = {"s:ca": {"inviata_il": "2026-11-22", "risposte": [
+    {"data": "2026-12-10", "testo": "Saremmo lieti di organizzare un colloquio conoscitivo la prossima settimana."},
+    {"data": "2026-12-10", "testo": _t_ca16, "incontro": {"data": "2026-12-16", "ora": "11:00"}},
+    {"data": "2026-12-10", "testo": "Possiamo programmare in presenza?"}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:ca": {"esito": "sì", "aggiornato": "2026-12-10",
+                                                          "prossimo": "10/12: propone un colloquio la settimana prossima. Aspetta data e ora."}}
+    _r = invio.resoconto([{"chiave": "s:ca", "nome": "C"}], {}, _c_ca16, CFG, date(2026, 12, 10))[0]
+    verifica("Città Azzurra: il passo dice il colloquio arrivato dopo", (_r["esito"], _r["prossimo"]),
+             ("sì", "Risposta del 10/12: colloquio di mercoledì 16/12 alle 11:00 (letta in automatico: controllala). "
+                    "Passo scritto il 10/12: 10/12: propone un colloquio la settimana prossima. Aspetta data e ora."))
+    invio.esiti_manuali = lambda percorso=None: {"s:ca": {"esito": "sì", "aggiornato": "2026-12-10",
+                                                          "prossimo": "10/12: colloquio mercoledì 16/12 alle 11 in presenza."}}
+    _r = invio.resoconto([{"chiave": "s:ca", "nome": "C"}], {}, _c_ca16, CFG, date(2026, 12, 10))[0]
+    verifica("se il passo a mano ha già la data, resta com'è", _r["prossimo"], "10/12: colloquio mercoledì 16/12 alle 11 in presenza.")
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
