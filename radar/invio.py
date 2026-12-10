@@ -23,11 +23,13 @@ from . import conti, estrai, lettere, motore, posta
 
 ESCLUDI_TIPI = re.compile(r"penitenziar", re.I)
 RE_NO = re.compile(r"non\s+(?:abbiamo|cerchiamo|ricerchiamo|necessitiamo|è\s+previst|sono\s+previst|ci\s+avvaliamo|utilizziamo|collaboriamo)|"
+                   # «In questo momento non siamo alla ricerca di infermieri» (Endrizzi 09/12)
+                   r"non\s+siamo\s+(?:alla|in)\s+(?:ricerca|cerca)|non\s+stiamo\s+(?:cercando|ricercando)|"
                    r"al\s+momento\s+no|non\s+ci\s+sono\s+(?:posizioni|esigenze)|keinen\s+bedarf|derzeit\s+(?:nicht|kein)|"
                    r"leider\s+(?:nicht|kein)|nur\s+(?:angestellt|festangestellt)|"
                    # «Spiacente non poter accogliere la sua richiesta» (Oltradige-Bassa Atesina 27/11)
                    r"spiacent\w*\s+(?:di\s+)?non\s+poter\w*\s+accogliere|non\s+(?:possiamo|potendo)\s+accogliere", re.I)
-RE_SI = re.compile(r"siamo\s+interessat|interessat[oi]\s+a|volentieri|saremmo\s+lieti|ben\s+volentieri|abbiamo\s+bisogno|"
+RE_SI = re.compile(r"(?<!non\s)siamo\s+(?:alla|in)\s+(?:ricerca|cerca)\s+(?:di\s+)?(?:un\w*\s+|nuov\w+\s+)?infermier|siamo\s+interessat|interessat[oi]\s+a|volentieri|saremmo\s+lieti|ben\s+volentieri|abbiamo\s+bisogno|"
                    r"cerchiamo|ricerchiamo|(?<!candidati\s)disponibili\s+a|gerne|interesse\s+an|wir\s+suchen|bedarf\s+besteht|freuen\s+uns", re.I)
 RE_LP = re.compile(r"libera\s+profession|libero\s+professionist|partita\s+iva|p\.\s?iva|freiberuf|mwst", re.I)
 RE_DIP = re.compile(r"assunzion|tempo\s+(?:in)?determinato|dipendente|contratto\s+di\s+lavoro|anstellung|festanstellung|angestellt", re.I)
@@ -227,7 +229,7 @@ def rispondi(contatti: dict, rif: str, testo: str, oggi: date, cfg: dict, regist
 # Lettura dell'esito, tarata sulle risposte vere del 17-19/11 classificate da Michael (data/esiti.json).
 RE_DA_FARE = re.compile(r"compilare\s+(?:l['’]\s*)?(?:apposit[oa]\s+)?(?:modulo|scheda|domanda)|modulo\s+(?:di\s+domanda\s+)?da\s+compilare|"
                         r"formular\s+aus(?:zu)?f[üu]ll", re.I)
-RE_SI_FORTE = re.compile(r"colloqui|vederci|incontrarci|stiamo\s+(?:ancora\s+)?cercando|ancora\s+cercando|"
+RE_SI_FORTE = re.compile(r"colloqui|vederci|incontrarci|(?<!non\s)stiamo\s+(?:ancora\s+)?cercando|(?<!non\s)ancora\s+cercando|"
                          r"difficolt[àa]\s+a\s+(?:reperire|trovare)|vorstellungsgespr[äa]ch|kennenlern", re.I)
 RE_NO_ORA = re.compile(r"non\s+(?:abbiamo|vi\s+è|c['’]\s*è|ci\s+sono|si\s+ravvisa)\s+(?:al\s+momento\s+)?(?:la\s+|alcun[ao]?\s+)?(?:necessit|bisogno|esigenz)|"
                        r"al\s+completo|copert[oi]\s+da\s+personale|non\s+(?:è|e)\s+(?:una\s+struttura\s+)?sanitaria|non\s+sanitari[ao]", re.I)

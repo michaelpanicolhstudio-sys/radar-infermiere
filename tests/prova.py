@@ -1977,5 +1977,13 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+# 10/12: Endrizzi (9/12) «in questo momento non siamo alla ricerca di infermieri, … la contatteremo nel caso avessimo bisogno»
+# era «da leggere»; Michael l'ha classificata «no».
+print("Esiti: «non siamo alla ricerca» è un no")
+verifica("esito: Endrizzi 9/12", invio.leggi_esito("Buongiorno, in questo momento non siamo alla ricerca di infermieri, protocolliamo la sua "
+         "richiesta e la contatteremo nel caso avessimo bisogno di integrare il nostro organico")["esito"], "no")
+verifica("esito: «non stiamo cercando infermieri» è no", invio.leggi_esito("Al momento non stiamo cercando infermieri.")["esito"], "no")
+verifica("esito: «siamo alla ricerca di infermieri» resta sì", invio.leggi_esito("Siamo alla ricerca di infermieri, possiamo sentirci?")["esito"], "sì")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
