@@ -510,7 +510,7 @@
    "url": "https://www.apspcles.it/"
   },
   {
-   "caratteri": 1195,
+   "caratteri": 1203,
    "inizio": "RSA San Bartolomeo Nel 2009 è stata consegnata dal Comune alla APSP Civica di Trento la nuova struttura di “San Bartolomeo”, RSA che va a sostituire la vecchia sede di via San Giovanni Bosco.Per saperne di più, clicca sul link sottostante:... Leggi tutto RSA Stella del Mattino La sede di Gardolo è s",
    "link": [
     [
@@ -1393,17 +1393,8 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [
-    "Lavora con noi"
-   ],
-   "pagine": [
-    {
-     "caratteri": 828,
-     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
-     "pdf": [],
-     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
-    }
-   ],
+   "accettati": [],
+   "pagine": [],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1808,7 +1799,7 @@
    "scartati": []
   }
  },
- "richieste": 107,
+ "richieste": 101,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }
