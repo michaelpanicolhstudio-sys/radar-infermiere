@@ -1985,5 +1985,22 @@ verifica("esito: Endrizzi 9/12", invio.leggi_esito("Buongiorno, in questo moment
 verifica("esito: «non stiamo cercando infermieri» è no", invio.leggi_esito("Al momento non stiamo cercando infermieri.")["esito"], "no")
 verifica("esito: «siamo alla ricerca di infermieri» resta sì", invio.leggi_esito("Siamo alla ricerca di infermieri, possiamo sentirci?")["esito"], "sì")
 
+# 10/12 (revisione sera): Città Azzurra «…verranno discussi direttamente in sede di colloquio.\n\nPossiamo fare settimana
+# prossima alle ore 11? Il giorno 16?» aveva `incontro: null`: il giorno senza mese («il giorno 16») non si leggeva.
+print("Appuntamenti: «il giorno 16» senza mese")
+_t_ca16 = ("Le confermo che stiamo valutando collaborazioni con infermieri in libera professione con partita IVA.\n\n"
+           "I turni saranno diurni, mentre il monte ore previsto, le mansioni e gli altri dettagli operativi verranno discussi "
+           "direttamente in sede di colloquio.\n\nPossiamo fare settimana prossima alle ore 11? Il giorno 16?\nCordiali saluti,\n\n"
+           "Simone Moser\n\n*dr. Simone Moser*\n☏* +39 **346 3035771*")
+_inc = posta.trova_incontro(_t_ca16, date(2026, 12, 10)) or {}
+verifica("Città Azzurra 10/12: colloquio mercoledì 16/12 alle 11", (_inc.get("data"), _inc.get("ora")), ("2026-12-16", "11:00"))
+_inc = posta.trova_incontro("Possiamo fare un colloquio il giorno 3 alle 10?", date(2026, 12, 10)) or {}
+verifica("«il giorno 3» già passato nel mese è del mese dopo", (_inc.get("data"), _inc.get("ora")), ("2027-01-03", "10:00"))
+_inc = posta.trova_incontro("Wir könnten ein Gespräch am 16. um 10 Uhr machen.", date(2026, 12, 10)) or {}
+verifica("«Gespräch am 16. um 10 Uhr»", (_inc.get("data"), _inc.get("ora")), ("2026-12-16", "10:00"))
+verifica("«il giorno 16 dicembre» resta come prima", (posta.trova_incontro("Colloquio il giorno 16 dicembre alle 9", date(2026, 12, 10)) or {}).get("data"),
+         "2026-12-16")
+verifica("«turno di giorno 12 ore» non è una data", posta.trova_incontro("Il colloquio riguarda il turno di giorno 12 ore.", date(2026, 12, 10)), None)
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

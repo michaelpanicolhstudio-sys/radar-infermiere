@@ -42,6 +42,10 @@ RE_GIORNO_MESE = re.compile(r"(?<![\d/.])(\d{1,2})/(\d{1,2})(?![\d/])")
 # «il 3 dicembre», «am 3. Dezember» senza anno (Molino 27/11); non «via 3 Novembre» né il «mai» italiano.
 RE_GIORNO_MESE_PAROLE = re.compile(r"(?<![\d/.])(?<!via\s)(?<!viale\s)(?<!piazza\s)(?<!corso\s)(?<!largo\s)(\d{1,2})(?:\s*°|\.)?\s*("
                                    + "|".join(m for m in estrai.MESI if m != "mai") + r"|(?<=\.)\s*mai|(?<=\.\s)mai)\b(?!\s+\d{4})", re.I)
+# 10/12 Città Azzurra: «Possiamo fare settimana prossima alle ore 11? Il giorno 16?» (giorno senza mese). Solo dopo
+# «il giorno» / «am N.» (non «turno di giorno 12 ore»): è il primo giorno N da oggi in avanti, in questo mese o nel prossimo.
+RE_GIORNO_SOLO = re.compile(r"\b(?:il|lo|del|per\s+il)\s+giorno\s+(\d{1,2})\b(?![./:]\d)(?!\s*(?:ore|h)\b)|"
+                            r"\bam\s+(\d{1,2})\.(?!\d)", re.I)
 # Conferma di un giorno proposto da Michael: la parola e, subito dopo (al massimo «per / allora / il»), giorno e ora.
 RE_CONFERMA = re.compile(r"\b(?:va\s+bene|ok(?:ay)?|perfetto|confermo|confermiamo|d'accordo|benissimo|ottimo|"
                          r"passt|einverstanden)\b[\s,!.:]*(?:(?:per|allora|quindi|anche)\s+)?(?:il\s+|am\s+)?", re.I)
@@ -141,6 +145,16 @@ def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | N
             if g < oggi - timedelta(days=30):
                 g = date(oggi.year + 1, g.month, g.day)
             return g, d
+        except ValueError:
+            pass
+    d = RE_GIORNO_SOLO.search(finestra)
+    if d:
+        n = int(d.group(1) or d.group(2))
+        anno, mese = oggi.year, oggi.month
+        if n < oggi.day:
+            anno, mese = (anno + 1, 1) if mese == 12 else (anno, mese + 1)
+        try:
+            return date(anno, mese, n), d
         except ValueError:
             pass
     d = RE_GIORNO_RELATIVO.search(finestra)
