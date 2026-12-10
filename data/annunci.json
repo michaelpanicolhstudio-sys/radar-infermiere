@@ -334,7 +334,7 @@
    }
   ],
   "email": null,
-  "estratto": "…/d) Stationsarzt/Stationsärztin (m/w/d) Krankenpfleger/Krankenpflegerin (m/w/d) Hausmeister/Hausmeisterin (m/w/d) Aktuell nichts für dich dabei? Initiativbewerbung",
+  "estratto": "…/d) Stationsarzt/Stationsärztin (m/w/d) Krankenpfleger/Krankenpflegerin (m/w/d) Hausmeister/Hausmeisterin (m/w/d) Mitarbeiter/Mitarbeiterin für Marketing & Veranstaltungsmanagement (m/w/d) Aktuell nichts für dich dabei?…",
   "euro_ora": null,
   "fonte": "Martinsbrunn Merano – Job & Karriere",
   "id": "17adcea2170a",
@@ -432,6 +432,108 @@
   "ultimo_visto": "2026-11-12",
   "url": "https://it.indeed.com/q-infermiere-l-trentino-alto-adige-offerte-lavoro.html?nis=5&ch=1",
   "zona": "Bolzano"
+ },
+ "1ecaaab78c3a": {
+  "affidabilita": "struttura",
+  "avvisi": [
+   "Dal PDF allegato: scadenza",
+   "Cita tedesco o bilinguismo"
+  ],
+  "cambi": [],
+  "cita_tedesco": true,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 45484,
+   "cita_tedesco": true,
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "email": "info@sh-eggental.bz.it",
+   "estratto": "…provisorische Besetzung von Stellen als Berufskrankenpfleger/in (Berufsbild Nr. 64) in der VII.ter Funktionsebene in Teilzeit und in Vollzeit für die Seniorenwohnheime Eggental ausgeschrieben ist. che è indetta una proce…",
+   "euro_ora": null,
+   "indizi_compenso": [],
+   "infermiere": true,
+   "km": 60,
+   "minuti": 55,
+   "pec": "peterpaulschrott@legalmail.it",
+   "scadenza": "2027-01-08",
+   "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+   "segnali_turni": {
+    "parziale": true,
+    "pieno": true
+   },
+   "turni": "tempo pieno, part-time",
+   "v": 10,
+   "zona": "Nova Ponente"
+  },
+  "data_novita": "2026-12-10",
+  "datore": "Seniorenwohnheim \"Leoheim\"",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 55 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "tempo pieno, part-time",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "sito della struttura",
+    "punti": 8,
+    "voce": "Fonte"
+   }
+  ],
+  "doppione_di": "21790443e949",
+  "email": "info@sh-eggental.bz.it",
+  "estratto": "…provisorische Besetzung von Stellen als Berufskrankenpfleger/in (Berufsbild Nr. 64) in der VII.ter Funktionsebene in Teilzeit und in Vollzeit für die Seniorenwohnheime Eggental Procedura di selezione per esami per la for…",
+  "euro_ora": null,
+  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
+  "id": "1ecaaab78c3a",
+  "impronta": "952441fad00b",
+  "in_tedesco": false,
+  "km": 62,
+  "letto_il": "2026-12-10",
+  "minuti": 55,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/20261211_kundmachung_berufskrankenpfleger.pdf",
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/20261211_teilnahmegesuch_berufskrankenpfleger.pdf"
+  ],
+  "pec": "peterpaulschrott@legalmail.it",
+  "primo_visto": "2026-12-10",
+  "pubblicato": null,
+  "punteggio": 30,
+  "regole": 18,
+  "scadenza": "2027-01-08",
+  "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+  "segnali_turni": {
+   "parziale": true,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a",
+  "turni": "tempo pieno, part-time",
+  "ultimo_visto": "2026-12-10",
+  "url": "https://www.vds-suedtirol.it/de/swh/521/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-2",
+  "zona": "Nova Levante"
  },
  "21790443e949": {
   "affidabilita": "struttura",
@@ -722,6 +824,109 @@
   "ultimo_visto": "2026-12-10",
   "url": "https://www.vds-suedtirol.it/de/swh/489/job/berufskrankenpfleger-gesucht",
   "zona": "Meltina"
+ },
+ "27ecb992bacb": {
+  "affidabilita": "struttura",
+  "avvisi": [
+   "Dal PDF allegato: scadenza",
+   "Cita tedesco o bilinguismo",
+   "Stesso bando anche per: Seniorenwohnheim \"Peter Paul Schrott\" (Nova Ponente), Seniorenwohnheim \"Leoheim\" (Nova Levante)"
+  ],
+  "cambi": [],
+  "cita_tedesco": true,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 45484,
+   "cita_tedesco": true,
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "email": "info@sh-eggental.bz.it",
+   "estratto": "…provisorische Besetzung von Stellen als Berufskrankenpfleger/in (Berufsbild Nr. 64) in der VII.ter Funktionsebene in Teilzeit und in Vollzeit für die Seniorenwohnheime Eggental ausgeschrieben ist. che è indetta una proce…",
+   "euro_ora": null,
+   "indizi_compenso": [],
+   "infermiere": true,
+   "km": 60,
+   "minuti": 55,
+   "pec": "peterpaulschrott@legalmail.it",
+   "scadenza": "2027-01-08",
+   "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+   "segnali_turni": {
+    "parziale": true,
+    "pieno": true
+   },
+   "turni": "tempo pieno, part-time",
+   "v": 10,
+   "zona": "Nova Ponente"
+  },
+  "data_novita": "2026-12-10",
+  "datore": "Seniorenwohnheim \"Claraheim\"",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 42 min d'auto",
+    "punti": 12,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "tempo pieno, part-time",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "sito della struttura",
+    "punti": 8,
+    "voce": "Fonte"
+   }
+  ],
+  "doppione_di": "21790443e949",
+  "email": "info@sh-eggental.bz.it",
+  "estratto": "…provisorische Besetzung von Stellen als Berufskrankenpfleger/in (Berufsbild Nr. 64) in der VII.ter Funktionsebene in Teilzeit und in Vollzeit für die Seniorenwohnheime Eggental Procedura di selezione per esami per la for…",
+  "euro_ora": null,
+  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
+  "id": "27ecb992bacb",
+  "impronta": "952441fad00b",
+  "in_tedesco": false,
+  "km": 50,
+  "letto_il": "2026-12-10",
+  "minuti": 42,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/20261211_kundmachung_berufskrankenpfleger_0.pdf",
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/20261211_teilnahmegesuch_berufskrankenpfleger_0.pdf"
+  ],
+  "pec": "peterpaulschrott@legalmail.it",
+  "primo_visto": "2026-12-10",
+  "pubblicato": null,
+  "punteggio": 37,
+  "regole": 18,
+  "scadenza": "2027-01-08",
+  "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+  "segnali_turni": {
+   "parziale": true,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a",
+  "turni": "tempo pieno, part-time",
+  "ultimo_visto": "2026-12-10",
+  "url": "https://www.vds-suedtirol.it/de/swh/469/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-3",
+  "zona": "Cornedo all'Isarco"
  },
  "2861dc2b4296": {
   "affidabilita": "struttura",
@@ -1988,7 +2193,7 @@
   "impronta": "3937fb7aa78f",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-09",
+  "letto_il": "2026-12-10",
   "minuti": 35,
   "nota_manuale": "Inserito a mano il 12/11/2026. Contratto non indicato.",
   "novita": null,
@@ -2008,7 +2213,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Infermiere – Casa di Cura e Centro Emodialisi",
   "turni": "36 h/settimana (Centro Emodialisi)",
-  "ultimo_visto": "2026-12-09",
+  "ultimo_visto": "2026-12-10",
   "url": "https://www.gruppobonvicini.it/lavora-con-noi/",
   "zona": "Bolzano"
  },
@@ -2369,6 +2574,108 @@
   "ultimo_visto": "2026-12-02",
   "url": "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-il-conferimento-di-incarichi-libero-professionali-14",
   "zona": "Madonna di Campiglio"
+ },
+ "65eb39c57947": {
+  "affidabilita": "struttura",
+  "avvisi": [
+   "Dal PDF allegato: scadenza",
+   "Cita tedesco o bilinguismo"
+  ],
+  "cambi": [],
+  "cita_tedesco": true,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 45484,
+   "cita_tedesco": true,
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "email": "info@sh-eggental.bz.it",
+   "estratto": "…provisorische Besetzung von Stellen als Berufskrankenpfleger/in (Berufsbild Nr. 64) in der VII.ter Funktionsebene in Teilzeit und in Vollzeit für die Seniorenwohnheime Eggental ausgeschrieben ist. che è indetta una proce…",
+   "euro_ora": null,
+   "indizi_compenso": [],
+   "infermiere": true,
+   "km": 60,
+   "minuti": 55,
+   "pec": "peterpaulschrott@legalmail.it",
+   "scadenza": "2027-01-08",
+   "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+   "segnali_turni": {
+    "parziale": true,
+    "pieno": true
+   },
+   "turni": "tempo pieno, part-time",
+   "v": 10,
+   "zona": "Nova Ponente"
+  },
+  "data_novita": "2026-12-10",
+  "datore": "Seniorenwohnheim \"Peter Paul Schrott\"",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 55 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "tempo pieno, part-time",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "sito della struttura",
+    "punti": 8,
+    "voce": "Fonte"
+   }
+  ],
+  "doppione_di": "21790443e949",
+  "email": "info@sh-eggental.bz.it",
+  "estratto": "…provisorische Besetzung von Stellen als Berufskrankenpfleger/in (Berufsbild Nr. 64) in der VII.ter Funktionsebene in Teilzeit und in Vollzeit für die Seniorenwohnheime Eggental Procedura di selezione per esami per la for…",
+  "euro_ora": null,
+  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
+  "id": "65eb39c57947",
+  "impronta": "952441fad00b",
+  "in_tedesco": false,
+  "km": 60,
+  "letto_il": "2026-12-10",
+  "minuti": 55,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/20261211_kundmachung_berufskrankenpfleger_1.pdf",
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/20261211_teilnahmegesuch_berufskrankenpfleger_1.pdf"
+  ],
+  "pec": "peterpaulschrott@legalmail.it",
+  "primo_visto": "2026-12-10",
+  "pubblicato": null,
+  "punteggio": 30,
+  "regole": 18,
+  "scadenza": "2027-01-08",
+  "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+  "segnali_turni": {
+   "parziale": true,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a",
+  "turni": "tempo pieno, part-time",
+  "ultimo_visto": "2026-12-10",
+  "url": "https://www.vds-suedtirol.it/de/swh/462/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-0",
+  "zona": "Nova Ponente"
  },
  "670aca98057e": {
   "affidabilita": "aggregatore",
