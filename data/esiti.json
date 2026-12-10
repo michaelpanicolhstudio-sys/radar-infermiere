@@ -81,8 +81,8 @@
   },
   "s:ae492b93a78d": {
     "esito": "in attesa",
-    "aggiornato": "2026-12-09",
-    "prossimo": "9/12: sollecito inviato (disponibile dal 5/1/2027, chiesto se hanno turni da coprire). Era senza risposta dalla lettera del 17/11. Tariffa riferita a voce: 33 €/h. Sotto casa: si può passare di persona.",
+    "aggiornato": "2026-12-10",
+    "prossimo": "10/12: telefonata. Le mail si erano perse; passano tutto al direttore che valuta e fa sapere. A voce 33 €/h. Sotto casa.",
     "compenso": "33 €/h (tariffa per liberi professionisti)",
     "euro_ora": 33
   },
@@ -103,8 +103,9 @@
   },
   "s:e230d5086f2b": {
     "esito": "sì",
-    "aggiornato": "2026-12-09",
-    "prossimo": "9/12: promemoria inviato: disponibile dal 5/1/2027, pronto a concordare i turni e a un colloquio. Aspetta la risposta."
+    "aggiornato": "2026-12-10",
+    "prossimo": "Colloquio venerdì 11/12 ore 15 (Fondo). Copertura maternità: proposta indicativa 30-38 ore/settimana. Al colloquio chiedi: a P.IVA o contratto, durata, tipi di turni, data di inizio, tariffa (riferimento 38 €/h giorno, 40 notti/festivi +4% ENPAPI).",
+    "turni": "copertura maternità, 30-38 h/settimana (indicativo)"
   },
   "s:9cee32bc6a1e": {
     "esito": "più avanti",
@@ -115,8 +116,8 @@
   },
   "s:abb9fae4a76a": {
     "esito": "in attesa",
-    "aggiornato": "2026-12-08",
-    "prossimo": "8/12: non hanno ancora confermato. Inviata la tua disponibilità dal 5/1/2027, pronto a concordare i turni. Aspetta la risposta di Laura Fratton.",
+    "aggiornato": "2026-12-10",
+    "prossimo": "10/12: telefonata a Laura Fratton per fissare 8-10 notti di gennaio ancora da chiudere. 10 notti da 9 h a 40 €/h = 3.600 €. Nessun rimborso spostamenti.",
     "da_quando": "gennaio 2027",
     "turni": "soprattutto notti da 9 ore",
     "euro_ora": 40,
@@ -125,18 +126,18 @@
   },
   "36e85170a7c8": {
     "esito": "sì",
-    "aggiornato": "2026-12-08",
+    "aggiornato": "2026-12-10",
     "rapporto": "incarico libero professionale (avviso pubblico)",
     "compenso": "33 €/h",
     "euro_ora": 33,
     "turni": "notti solo dopo un periodo iniziale",
     "da_quando": "si può indicare una data successiva",
-    "prossimo": "8/12: promemoria inviato a Zencher: disponibile dal 5/1/2027, chiesto quali turni e quante ore al mese devono coprire. Aspetta la risposta; tel. 0464 455006."
+    "prossimo": "10/12: telefonata con Zencher, a voce positivo. Per iscritto (mail del 10/12): l'11/12 la commissione valuta il CV e lui ti chiama in giornata. Non è ancora una conferma scritta: aspetta la sua chiamata/mail. Tariffa 33 €/h, sotto il tuo minimo di 35: da discutere."
   },
   "s:d9403e7295d6": {
     "esito": "sì",
-    "aggiornato": "2026-12-09",
-    "prossimo": "9/12: Selene conferma dal 5/1. Le serve di sicuro un SO (6-11) il 30 gennaio; prevede qualche turno di affiancamento. Chiede le tue disponibilità di gennaio, altrimenti ti mette lei i turni. Tocca a te rispondere.",
+    "aggiornato": "2026-12-10",
+    "prossimo": "10/12: mandata a Selene la disponibilità di gennaio: tutti i turni dal 5/1, preferiti quelli lunghi (7 h) o le notti per la strada; confermato SO 30/1 ore 6-11 + affiancamento. Aspetta il piano turni.",
     "compenso": "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12)",
     "euro_ora": 37,
     "turni": "6-11, 6-13:30, pomeriggio, notte da 9 h; 3-6 turni al mese (in media 4-5)",
@@ -179,8 +180,8 @@
   },
   "s:e33293bf5356": {
     "esito": "in attesa",
-    "aggiornato": "2026-12-09",
-    "prossimo": "9/12: sollecito inviato (disponibile dal 5/1/2027, chiesto se hanno turni da coprire). Era senza risposta dalla lettera del 24/11."
+    "aggiornato": "2026-12-10",
+    "prossimo": "10/12: al telefono dicono che le mail non sono mai arrivate (le 3 precedenti erano senza CV). Alle 11:36 rimandata la mail a info@ e coordinatore@ con il CV, chiesta richiamata del direttore. Aspetta la chiamata; tel. 0463 467617."
   },
   "s:5c5468bd319b": {
     "esito": "in attesa",
@@ -213,13 +214,18 @@
     "prossimo": "9/12: lettera inviata: chiesto se servono turni da gennaio, anche a blocchi (es. notti). Usano P.IVA ogni mese a 38–42 €/h (max 10 h/giorno). Tel. 0461 594166."
   },
   "s:6126dd9711f9": {
-    "aggiornato": "2026-12-09",
-    "esito": "in attesa",
-    "prossimo": "9/12: CV inviato a Simone Moser (l'aveva chiesto il 23/11), con la disponibilità dal 5/1 e per un colloquio conoscitivo. Aspetta la risposta."
+    "aggiornato": "2026-12-10",
+    "esito": "sì",
+    "prossimo": "10/12: Simone Moser propone un colloquio conoscitivo la settimana prossima (mattina o primo pomeriggio). Gli hai risposto sì e chiesto se è a P.IVA, servizio, turni e monte ore. Tariffa da chiedere al colloquio. Aspetta data e ora."
   },
   "s:996fa9f6e500": {
-    "aggiornato": "2026-12-09",
+    "aggiornato": "2026-12-10",
+    "esito": "no",
+    "prossimo": "10/12: Enzo Lauria: hanno appena assunto, sono al completo; tengono il CV se cambia qualcosa. Non ricontattare."
+  },
+  "s:99e70ff41cc8": {
     "esito": "in attesa",
-    "prossimo": "9/12: promemoria dopo il CV: disponibile dal 5/1/2027, pronto a concordare turni e a un colloquio. Aspetta la risposta."
+    "prossimo": "10/12: al telefono dicono che le mail non sono mai arrivate (le 3 precedenti erano senza CV). Alle 11:36 rimandata la mail a info@ e coordinatore@ con il CV, chiesta richiamata del direttore. Aspetta la chiamata; tel. 0463 467617.",
+    "aggiornato": "2026-12-10"
   }
 }
