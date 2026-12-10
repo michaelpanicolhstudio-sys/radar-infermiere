@@ -1,5 +1,5 @@
 {
- "data": "2026-12-09",
+ "data": "2026-12-10",
  "esplora": [
   {
    "caratteri": 2918,
@@ -1095,6 +1095,67 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 4,
+   "candidati": 5,
+   "scartati": [
+    [
+     "Registered Nurse Growman Research group Lavoro da casa",
+     "fuori regione",
+     "https://cts.indeed.com/v3/H4sIAAAAAAAA_42RSW-jQBCF_wvScIpj9sUSGjmOg-zYhMXB2BfUNEs3zSZoiO0o_z3tOUykOc2ppPfqqUrv--RGbsEhSrthMZ9j-oibNMvSR9jW8x7OYUV-l8QCBjRlkAEIc0lNcsjnfVtbZZtgCcRs1IBCNOvZAsUToLhtZpjONo"
+    ]
+   ]
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1111,7 +1172,6 @@
   },
   "Case di riposo dell'Alto Adige (VdS) – offerte": {
    "accettati": [
-    "Infermiere/a – tempo pieno",
     "Infermiere/a",
     "Infermiere/a (con altri profili)"
    ],
@@ -1125,7 +1185,7 @@
    ],
    "pagine": [
     {
-     "candidati": 2,
+     "candidati": 1,
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
@@ -1387,17 +1447,8 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [
-    "Lavora con noi"
-   ],
-   "pagine": [
-    {
-     "caratteri": 828,
-     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
-     "pdf": [],
-     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
-    }
-   ],
+   "accettati": [],
+   "pagine": [],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1802,7 +1853,7 @@
    "scartati": []
   }
  },
- "richieste": 98,
+ "richieste": 97,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }
