@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-10 — Risposte: «grazie per l'invio del CV» non è una richiesta; colloquio proposto senza data = tocca a Michael dare giorni e orari; «non siamo alla ricerca» = no; chi annuncia di richiamare a giorni non rimanda (l'esito resta, la chiamata è un appuntamento).
+
 - 2026-12-09 (notte) — Compensi: una forbice («38–42 €/h») resta forbice con `euro_ora` = il più basso; le tariffe che Michael vuole ancora proporre non vanno nei campi del compenso.
 
 - 2026-12-09 (sera) — Esito: decide l'ultima risposta chiara; «ci teniamo in contatto / ci faremo vivi noi» = «più avanti». Disponibilità: anche `profilo.disponibile_dal` (05/01/2027). Appuntamenti: «disponibile dal…» e «proposta una telefonata» non lo sono; dopo una risposta nuova l'esito a mano va riscritto.
