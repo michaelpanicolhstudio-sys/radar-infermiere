@@ -267,6 +267,8 @@ RE_CHIEDE_DISP = re.compile(r"(?:chied\w*|indic\w*|comunic\w*|far\w*\s+sapere|se
                             r"(?:quando|quali\s+giorn\w*|che\s+giorn\w*)[^.?!\n]{0,40}?(?:potrebbe|può|sarebbe|preferisce)\b[^.?!\n]{0,40}?"
                             r"(?:colloqui|incontr|venire|passare)|"
                             r"wann\s+(?:hätten|haben)\s+sie\s+zeit", re.I)
+RE_RICHIAMA_A_GIORNI = re.compile(r"\b(?:contattar|chiamar|richiamar|ricontattar|sentir)\w*[^.?!\n]{0,30}?"
+                                  r"\b(?:oggi|domani|dopodomani|in\s+giornata|a\s+breve|lunedì|martedì|mercoledì|giovedì|venerdì)\b", re.I)
 RE_COLLABORA_LP = re.compile(r"(?<!non\s)collabor\w*\s+(?:anche\s+|già\s+)?con\s+(?:gli\s+|degli\s+|dei\s+)?(?:infermier\w*|liberi\s+professionist)", re.I)
 
 
@@ -289,6 +291,10 @@ def _esito(testo: str, euro_ora) -> str:
         return "no"
     if RE_COLLABORA_LP.search(testo) or RE_SI.search(testo):
         return "sì"
+    # 10/12 Vannetti: «domani si riunirà la commissione per la valutazione del CV. Sarà mia premura contattarla già domani»
+    # diventava «più avanti» per la sola parola «CV». Chi annuncia di richiamare a giorni non rimanda: la risposta va letta.
+    if RE_RICHIAMA_A_GIORNI.search(testo):
+        return "da leggere"
     if RE_PORTA_APERTA.search(testo):
         return "più avanti"
     if RE_CV.search(testo):
@@ -451,14 +457,22 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             if inc and inc.get("data"):
                 giorno = date.fromisoformat(inc["data"])
                 cosa = "Telefonata" if inc.get("tipo") == "telefonata" else "Colloquio"
-                riga["prossimo"] = (f"{gg(ultima['data'])}: {cosa} confermato per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                riga["prossimo"] = (f"{gg(ultima['data'])}: {cosa} {"confermata" if cosa == "Telefonata" else "confermato"} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (data letta in automatico: controllala).")
             else:
                 riga["prossimo"] = f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima['esito']}»)."
         # 09/12: dopo l'esito a mano la struttura ha riscritto (Solatrix, Malè) e la riga restava senza passo.
         if mano_prima and not mano and not riga.get("prossimo") and ultima:
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
-            riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima.get('esito')}»)."
+            inc = ultima.get("incontro") or {}
+            # 10/12 Vannetti: «Sarà mia premura contattarla già domani»: il passo dice quando aspettarsi la chiamata.
+            if riga["esito"] == mano_prima.get("esito") and inc.get("data") and inc["data"] >= oggi.isoformat():
+                giorno = date.fromisoformat(inc["data"])
+                cosa = "telefonata" if inc.get("tipo") == "telefonata" else "colloquio"
+                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {cosa} di {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                                    + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (letta in automatico: controllala).")
+            else:
+                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima.get('esito')}»)."
                                 if riga["esito"] == mano_prima.get("esito") else
                                 f"Nuova risposta del {gg(ultima['data'])}, letta in automatico come «{riga['esito']}» "
                                 f"(prima era «{mano_prima.get('esito')}»): leggila e, se serve, correggi l'esito.")

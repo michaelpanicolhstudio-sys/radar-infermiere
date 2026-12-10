@@ -1953,5 +1953,29 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+# 10/12: Vannetti («domani si riunirà la commissione per la valutazione del CV. Sarà mia premura contattarla già domani in
+# giornata») diventava «più avanti» per la sola parola «CV», e la riga perdeva il «sì» scritto con Michael.
+print("Resoconto: chi annuncia di richiamare a giorni non rimanda")
+_t_va = ("Come da telefonata intercorsa le comunico che domani si riunirà la commissione per la valutazione del CV.\n"
+         "Sarà mia premura contattarla già domani in giornata.\nCordiali saluti\nAZ")
+verifica("esito: «contattarla già domani» non è «più avanti»", invio.leggi_esito(_t_va)["esito"], "da leggere")
+verifica("esito: «ci mandi il CV, la contatteremo in caso di necessità» resta «più avanti»",
+         invio.leggi_esito("Ci mandi il CV, la contatteremo in caso di necessità.")["esito"], "più avanti")
+_c_va = {"s:va": {"inviata_il": "2026-11-17", "risposte": [
+    {"data": "2026-11-19", "testo": "Non c'è un numero minimo di ore. Solitamente prima di fare le notti passa un po' di tempo."},
+    {"data": "2026-12-10", "testo": _t_va, "incontro": {"data": "2026-12-11", "ora": None, "tipo": "telefonata"}}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:va": {"esito": "sì", "aggiornato": "2026-12-08", "prossimo": "8/12: CV inviato."}}
+    _r_va = invio.resoconto([{"chiave": "s:va", "nome": "V"}], {}, _c_va, CFG, date(2026, 12, 10))[0]
+    verifica("resoconto: senza altro di chiaro il «sì» resta («Telefonata confermata», al femminile)", (_r_va["esito"], _r_va["prossimo"]),
+             ("sì", "10/12: Telefonata confermata per venerdì 11/12 (data letta in automatico: controllala)."))
+    _c_va["s:va"]["risposte"][0]["testo"] += " Possiamo fare un colloquio."
+    _r_va = invio.resoconto([{"chiave": "s:va", "nome": "V"}], {}, _c_va, CFG, date(2026, 12, 10))[0]
+    verifica("resoconto: il «sì» resta e il passo dice quando chiamano", (_r_va["esito"], _r_va["prossimo"]),
+             ("sì", "Nuova risposta del 10/12: telefonata di venerdì 11/12 (letta in automatico: controllala)."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
