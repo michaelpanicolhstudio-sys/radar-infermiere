@@ -19,7 +19,12 @@ fino al 13/11/2026. Serve a chiunque (persona o AI) riprenda il lavoro senza la 
 - Lasciare il posto da dipendente e lavorare come **infermiere in partita IVA (regime forfettario)**
   in Trentino-Alto Adige, con una rete di clienti: RSA/APSP, case di cura, cliniche,
   poliambulatori, medicina del lavoro, assistenza domiciliare, ambulatori stagionali.
-- Traguardo: **3.000–3.500 € netti al mese** in modo sostenibile.
+- Traguardo (aggiornato il 09-10/12/2026): **fatturare il più possibile**, minimo **85.000 € l'anno** (Michael indica 100.000 come traguardo massimo).
+  Attenzione: oltre 85.000 € di incassi si esce dal forfettario dall'anno dopo (oltre 100.000 subito), quindi 85.000 è anche il tetto pratico.
+  Prima era 3.000–3.500 € netti al mese.
+- **Disponibilità flessibile** su giorni, durata dei turni e notti, da valutare caso per caso con ogni struttura:
+  nessun limite fisso di ore per turno o di giorni al mese.
+- Le tariffe delle strutture, con la fonte, sono in `data/tariffe.json`.
 - Il Radar serve a non perdere nessun avviso o annuncio adatto, ogni giorno.
 
 ## 3. Modello economico (stime fatte in chat, da confermare con un commercialista)
