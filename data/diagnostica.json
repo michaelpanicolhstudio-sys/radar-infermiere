@@ -2,7 +2,7 @@
  "data": "2026-12-11",
  "esplora": [
   {
-   "caratteri": 3315,
+   "caratteri": 3318,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -28,6 +28,10 @@
     [
      "https://career.bz.it/it/",
      "https://career.bz.it/it/"
+    ],
+    [
+     "Residenza per Anziani Lagundo Mathias Ladurner APSP",
+     "https://www.vds-suedtirol.it/it/swh/445/job/cercasi-infermierea-professionale-7"
     ],
     [
      "Residenza per Anziani \"Leoheim\"",
@@ -64,10 +68,6 @@
     [
      "A.P.S.P. \"Josefsheim\"",
      "https://www.vds-suedtirol.it/it/swh/518/job/befristete-anstellung-als-physiotherapeutin-bzw-ergotherapeutin"
-    ],
-    [
-     "Residenza per Anziani - Fondazione \"Pilsenhof\" APSP",
-     "https://www.vds-suedtirol.it/it/swh/512/job/hilfskochhilfskoechin-teilzeit"
     ],
     [
      "2",
@@ -1119,6 +1119,7 @@
     "Infermiere/a",
     "Infermiere/a",
     "Infermiere/a",
+    "Infermiere/a",
     "Infermiere/a (con altri profili)"
    ],
    "gia_scartati": [
@@ -1131,15 +1132,15 @@
    ],
    "pagine": [
     {
-     "candidati": 3,
+     "candidati": 4,
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
-     "candidati": 3,
+     "candidati": 2,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
-     "candidati": 0,
+     "candidati": 1,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=2"
     },
     {
@@ -1548,11 +1549,6 @@
        "a",
        "Successivo",
        "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/"
-      ],
-      [
-       "a",
-       "Bando Premio di Laurea 2026 – OPI Trento",
-       "https://opi.tn.it/bando-premio-di-laurea-2026-opi-trento/"
       ]
      ],
      "url": "https://opi.tn.it/casa-cura-eremo-arco-tn/"
@@ -1563,11 +1559,6 @@
        "a",
        "https://coopvillamaria.org/collabora-con-noi/lavora-con-noi/",
        "https://coopvillamaria.org/collabora-con-noi/lavora-con-noi/"
-      ],
-      [
-       "a",
-       "Bando Premio di Laurea 2026 – OPI Trento",
-       "https://opi.tn.it/bando-premio-di-laurea-2026-opi-trento/"
       ]
      ],
      "url": "https://opi.tn.it/cooperativa-sociale-villa-maria-onlus-ricerca-di-personale/"
@@ -1809,7 +1800,7 @@
    "scartati": []
   }
  },
- "richieste": 103,
+ "richieste": 104,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }

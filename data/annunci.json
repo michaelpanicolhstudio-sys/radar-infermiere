@@ -2571,6 +2571,113 @@
   "url": "https://www.opibz.it/la-casa-di-riposo-di-silandro-cerca-nuovi-collaboratori-trici/",
   "zona": "Silandro"
  },
+ "602ecbcf6e3a": {
+  "affidabilita": "struttura",
+  "avvisi": [
+   "Dal PDF allegato: scadenza",
+   "Annuncio in tedesco"
+  ],
+  "cambi": [],
+  "cita_tedesco": true,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 8078,
+   "cita_tedesco": true,
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "email": "info@algund.ah-cr.bz.it",
+   "estratto": "…PER L’ASSUNZIONE A TEMPO DETERMINATO DI INFERMIERE/A PROFESSIONALE Das Seniorenheim Algund Mathias Ladurner ÖBPB sucht Berufskrankenpfleger/in in der 7ter. Funktionsebene Arbeitsbeginn: so bald wie möglich Vertragsdauer:…",
+   "euro_ora": null,
+   "indizi_compenso": [
+    "tion ist bei Vollzeitbeschäftigung (36 Wochenstunden) ein Jahresbruttogehalt ab 40.819,54 € (inkl. Aufgabenzulage) vorgesehen. Die tatsächliche Vergütu",
+    "en Provinz Bozen. Per questa posizione, è previsto uno stipendio lordo annuo di 40.819,54 € (incl. indennità d’istituto) per l'impiego a tempo pieno (3"
+   ],
+   "infermiere": true,
+   "km": 74,
+   "minuti": 58,
+   "pec": "algund@pec.it",
+   "scadenza": "2026-12-23",
+   "scadenza_frase": "al presente avviso entro il 23/12/2026 - ore 12.00",
+   "segnali_turni": {
+    "ore_settimana": 36,
+    "parziale": true,
+    "pieno": true
+   },
+   "turni": "36 h/settimana, tempo pieno, part-time",
+   "v": 10,
+   "zona": "Lagundo"
+  },
+  "data_novita": "2026-12-11",
+  "datore": "Seniorenheim Algund Mathias Ladurner ÖBPB",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 58 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "36 h/settimana, tempo pieno, part-time",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "sito della struttura",
+    "punti": 8,
+    "voce": "Fonte"
+   }
+  ],
+  "doppione_di": "2861dc2b4296",
+  "email": "info@algund.ah-cr.bz.it",
+  "estratto": "…ÜR DIE AUFNAHME AUF BEFRISTETE ZEIT FÜR BERUFSKRANKENPFLEGER/IN Das Seniorenheim Algund Mathias Ladurner ÖBPB sucht Berufskrankenpfleger/in in der 7ter. Funktionsebene Arbeitsbeginn: so bald wie möglich Vertragsdauer: Ja…",
+  "euro_ora": null,
+  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
+  "id": "602ecbcf6e3a",
+  "impronta": "b1053a135481",
+  "in_tedesco": true,
+  "km": 74,
+  "letto_il": "2026-12-11",
+  "minuti": 58,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/veroeffentlichung_krankenpfleger_-_bando_infermieri_signed_3.pdf",
+   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/ansuchen_um_aufnahme_30.pdf"
+  ],
+  "pec": "algund@pec.it",
+  "primo_visto": "2026-12-11",
+  "pubblicato": null,
+  "punteggio": 30,
+  "regole": 18,
+  "scadenza": "2026-12-23",
+  "scadenza_frase": "al presente avviso entro il 23/12/2026 - ore 12.00",
+  "segnali_turni": {
+   "ore_settimana": 36,
+   "parziale": true,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a",
+  "turni": "36 h/settimana, tempo pieno, part-time",
+  "ultimo_visto": "2026-12-11",
+  "url": "https://www.vds-suedtirol.it/de/swh/445/job/krankenpflegerin-gesucht-1",
+  "zona": "Lagundo"
+ },
  "6529422d89d3": {
   "affidabilita": "ufficiale",
   "avvisi": [
