@@ -290,7 +290,7 @@
     }).forEach(function (r) {
       // 01/12 sera: dopo un colloquio passato il Radar chiede com'è andato, finché l'esito non è scritto.
       if (r.dopo_incontro) lista.appendChild(attivitaContatto("calendario", "Com'è andato?", r));
-      else lista.appendChild(attivitaContatto("telefono", r.esito === "da fare" ? "Tocca a te" : "Da richiamare", r));
+      else lista.appendChild(attivitaContatto("telefono", etichettaTelefono(r), r));
     });
     (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi) && !incontroFinito(x); }).forEach(function (x) {
       lista.appendChild(el("a", { class: "priorita-riga", href: x.ics },
@@ -1031,6 +1031,17 @@
     if (incontroFinito(r.incontro)) { r.dopo_incontro = true; r.prossimo = r.domanda_dopo; }
     return r;
   }
+
+  // <etichetta-telefono>
+  // 11/12 sera: Vannetti («lui ti chiama in giornata… aspetta la sua chiamata») e Anaunia («chiesta richiamata del direttore.
+  // Aspetta la chiamata») erano «Da richiamare», come se toccasse a Michael telefonare. Se il passo dice che chiamano loro,
+  // la riga resta in «Da fare» come promemoria, ma dice «Aspetta la chiamata».
+  var RE_CHIAMANO_LORO = /\b(?:aspett[ai]\w*\s+(?:la\s+|una\s+)?(?:sua\s+|loro\s+)?(?:chiamata|richiamata|telefonata)|ti\s+(?:ri)?chiam(?:a|ano|er[àa]|eranno)|chiesta\s+(?:la\s+)?richiamata)\b/i;
+  function etichettaTelefono(r) {
+    if (r.esito === "da fare") return "Tocca a te";
+    return RE_CHIAMANO_LORO.test(r.prossimo || "") ? "Aspetta la chiamata" : "Da richiamare";
+  }
+  // </etichetta-telefono>
 
   function attivitaContatto(icona, azione, r) {
     return el("button", { class: "priorita-riga", onclick: function () {

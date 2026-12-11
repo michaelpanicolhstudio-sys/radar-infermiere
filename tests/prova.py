@@ -2102,5 +2102,22 @@ verifica("la loro tariffa di riferimento resta", estrai.estrai_compenso(invio.se
 verifica("San Giovanni: «A voce 33 €/h» resta", estrai.estrai_compenso(invio.senza_proposte_mie(
          "10/12: telefonata. Le mail si erano perse; passano tutto al direttore. A voce 33 €/h. Sotto casa."))[1], 33)
 
+print("Oggi: «Aspetta la chiamata» se chiamano loro, «Da richiamare» se tocca a Michael")
+# 11/12 sera: Vannetti e Anaunia erano «Da richiamare» mentre il passo dice di aspettare la loro chiamata.
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <etichetta-telefono>"):_js.index("// </etichetta-telefono>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([
+  etichettaTelefono({esito: "sì", prossimo: "10/12: telefonata con Zencher, a voce positivo. Per iscritto: l'11/12 la commissione valuta il CV e lui ti chiama in giornata. Non è ancora una conferma scritta: aspetta la sua chiamata/mail."}),
+  etichettaTelefono({esito: "in attesa", prossimo: "10/12: rimandata la mail a info@ e coordinatore@ con il CV, chiesta richiamata del direttore. Aspetta la chiamata; tel. 0463 467617."}),
+  etichettaTelefono({esito: "più avanti", prossimo: "9/12: richiamali a metà gennaio per i turni."}),
+  etichettaTelefono({esito: "da fare", prossimo: "Ti hanno chiesto il numero: chiamali."})]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("Vannetti: aspetta la chiamata", _ris[0], "Aspetta la chiamata")
+    verifica("Anaunia: aspetta la chiamata", _ris[1], "Aspetta la chiamata")
+    verifica("richiamali: tocca a Michael", _ris[2], "Da richiamare")
+    verifica("da fare resta «Tocca a te»", _ris[3], "Tocca a te")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
