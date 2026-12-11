@@ -2091,5 +2091,16 @@ for _p in ("9/12: proposta una telefonata per giovedì 17/12 alle 10.", "9/12: h
 verifica("un colloquio fissato da loro resta", (invio.incontro_manuale({"aggiornato": "2026-12-09",
          "prossimo": "9/12: la coordinatrice ha proposto il colloquio per giovedì 17/12 alle 9."}) or {}).get("data"), "2026-12-17")
 
+print("Compenso dal passo: la tariffa di riferimento di Michael non è la loro")
+# 11/12 sera: Stella Montis «38 €/h» in Contatti e in «Offerte a confronto» dal passo «Al colloquio chiedi: … tariffa
+# (riferimento 38 €/h giorno, 40 notti/festivi +4% ENPAPI)».
+_passo_sm = ("Colloquio venerdì 11/12 ore 15 (Fondo). Copertura maternità: proposta indicativa 30-38 ore/settimana. Al colloquio "
+             "chiedi: a P.IVA o contratto, durata, tipi di turni, data di inizio, tariffa (riferimento 38 €/h giorno, 40 notti/festivi +4% ENPAPI).")
+verifica("Stella Montis: nessun compenso dalla domanda da fare", estrai.estrai_compenso(invio.senza_proposte_mie(_passo_sm))[1], None)
+verifica("la loro tariffa di riferimento resta", estrai.estrai_compenso(invio.senza_proposte_mie(
+         "10/12: telefonata. La loro tariffa di riferimento è 36 €/h."))[1], 36)
+verifica("San Giovanni: «A voce 33 €/h» resta", estrai.estrai_compenso(invio.senza_proposte_mie(
+         "10/12: telefonata. Le mail si erano perse; passano tutto al direttore. A voce 33 €/h. Sotto casa."))[1], 33)
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

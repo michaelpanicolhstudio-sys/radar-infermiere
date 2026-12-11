@@ -395,7 +395,11 @@ def incontro_manuale(mano: dict) -> dict | None:
 
 # 09/12 (revisione notte): Bontempelli aveva nel resoconto «40 €/h» da «Tariffe da proporre al telefono: 38/40 €/h + 4%»,
 # cioè quanto Michael vuole chiedere, non quanto paga la struttura. Le frasi con una proposta di Michael non danno il compenso.
-RE_PROPOSTA_MIA = re.compile(r"\b(?:da\s+proporre|da\s+chiedere|propost[oaie]\s+da\s+te|hai\s+propost\w*|ho\s+propost\w*|"
+# 11/12 sera: Stella Montis era a «38 €/h» in Contatti e in «Offerte a confronto» da «Al colloquio chiedi: … tariffa
+# (riferimento 38 €/h giorno, 40 notti/festivi)»: la tariffa di riferimento di Michael, non la loro. Anche «chiedi» e
+# «riferimento» (non «di riferimento», che può essere della struttura) sono frasi di Michael.
+RE_PROPOSTA_MIA = re.compile(r"\b(?:chiedi(?:gli|le)?|(?<!\bdi\s)riferimento|"
+                             r"da\s+proporre|da\s+chiedere|propost[oaie]\s+da\s+te|hai\s+propost\w*|ho\s+propost\w*|"
                              r"tua\s+proposta|(?:vuoi|puoi)\s+(?:proporre|chiedere))\b", re.I)
 
 
