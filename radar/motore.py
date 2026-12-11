@@ -710,6 +710,20 @@ def _completa(principale: dict, altri: list[dict], campi: dict = CAMPI_DAL_DOPPI
             principale.setdefault("avvisi", []).append(f"{avviso}{altro.get('fonte') or 'n.d.'}: {', '.join(nomi)}")
 
 
+# 11/12: «Infermiere P.IVA (TN) M/F» di «CHC Italy» e «Infermiere P.IVA (TN)» di «CHC Italy (Cerba HealthCare)» erano
+# due offerte: per riconoscere i doppioni il segno di genere nel titolo e la parentesi nel nome del datore non contano.
+_RE_GENERE = re.compile(r"\(?(?<![a-z])[mwfd](?:\s*/\s*[mwfd]){1,2}(?![a-z])\)?", re.I)
+
+
+def _chiave_titolo(titolo: str | None) -> str:
+    return estrai.chiave(_RE_GENERE.sub(" ", titolo or ""))
+
+
+def _chiave_datore(datore: str | None) -> str:
+    senza = estrai.chiave(re.sub(r"\s*\([^()]*\)\s*$", "", datore or ""))
+    return senza if len(senza) >= 6 else estrai.chiave(datore)  # «ASUIT (Trentino)» resta intero
+
+
 def segna_doppioni(memoria: dict, oggi: date) -> list[dict]:
     """Lo stesso annuncio visto su due siti, o ripubblicato: ne resta uno (a mano, poi il più recente).
     Ritorna gli annunci completati con dati presi da un doppione (il punteggio va ricalcolato)."""
@@ -778,7 +792,7 @@ def segna_doppioni(memoria: dict, oggi: date) -> list[dict]:
     for a in memoria.values():
         if a.get("doppione_di") or not a.get("zona"):
             continue
-        datore, titolo = estrai.chiave(a.get("datore")), estrai.chiave(a.get("titolo"))
+        datore, titolo = _chiave_datore(a.get("datore")), _chiave_titolo(a.get("titolo"))
         if len(titolo) >= (8 if datore else 15):
             gruppi.setdefault((datore, titolo, a["zona"], e_piva(a)), []).append(a)
     risolvi(gruppi)
@@ -795,7 +809,7 @@ def segna_doppioni(memoria: dict, oggi: date) -> list[dict]:
     # 4) Stesso datore nella stessa zona, stesso tipo di rapporto, nessuna scadenza aperta.
     gruppi = {}
     for a in memoria.values():
-        datore = estrai.chiave(a.get("datore"))
+        datore = _chiave_datore(a.get("datore"))
         if a.get("doppione_di") or not a.get("zona") or len(datore) < 6:
             continue
         if a.get("scadenza") and not e_scaduto(a, oggi):

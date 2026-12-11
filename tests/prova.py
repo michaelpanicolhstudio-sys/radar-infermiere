@@ -2024,5 +2024,21 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+# 11/12: «Infermiere P.IVA (TN)» di «CHC Italy (Cerba HealthCare)» (a mano, Indeed) e «Infermiere P.IVA (TN) M/F» di «CHC Italy»
+# (avviso Indeed) erano due offerte P.IVA in elenco e nel confronto: è lo stesso annuncio. Il «M/F» e la parentesi
+# nel nome del datore non lo rendono un annuncio diverso.
+print("Doppioni: M/F nel titolo e parentesi nel datore")
+m9 = {"m": {"id": "m", "titolo": "Infermiere P.IVA (TN)", "datore": "CHC Italy (Cerba HealthCare)", "zona": "Trento", "origine": "manuale",
+            "contratto": "P.IVA / libera professione", "pubblicato": "2026-10-28", "punteggio": 55, "primo_visto": "2026-11-12"},
+      "a": {"id": "a", "titolo": "Infermiere P.IVA (TN) M/F", "datore": "CHC Italy", "zona": "Trento",
+            "contratto": "P.IVA / libera professione", "pubblicato": "2026-12-06", "punteggio": 55, "primo_visto": "2026-12-06"},
+      "x": {"id": "x", "titolo": "Infermiere P.IVA (TN)", "datore": "Italiassistenza (Cerba)", "zona": "Trento",
+            "contratto": "P.IVA / libera professione", "pubblicato": "2026-12-01", "punteggio": 55, "primo_visto": "2026-12-01"}}
+motore.segna_doppioni(m9, date(2026, 12, 11))
+verifica("CHC Italy: l'avviso «M/F» è doppione dell'annuncio a mano", (m9["m"].get("doppione_di"), m9["a"].get("doppione_di")), (None, "m"))
+verifica("un altro datore con lo stesso titolo resta a sé", m9["x"].get("doppione_di"), None)
+verifica("il segno di genere si toglie, «libero/a» no", (motore._chiave_titolo("Infermiere/a libero/a professionista M/F M/F"),
+         motore._chiave_titolo("Pflegefachkraft (m/w/d)")), (estrai.chiave("Infermiere/a libero/a professionista"), "pflegefachkraft"))
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
