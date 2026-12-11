@@ -1,15 +1,29 @@
 {
  "aggiornati": [],
  "attivi": 34,
- "attivi_piva": 10,
+ "attivi_piva": 9,
  "data": "2026-12-11",
- "fonti_lette": 35,
+ "fonti_lette": 36,
  "fonti_totali": 36,
- "giri": 2,
- "nuovi": [],
- "problemi": [
-  "Case di riposo dell'Alto Adige (VdS) – offerte: errore di rete (ConnectionError)"
+ "giri": 3,
+ "nuovi": [
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "datore": "APSP di Castello Tesino",
+   "id": "367778ed8084",
+   "minuti": 80,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 32,
+   "scadenza": "2027-01-20",
+   "titolo": "APSP di Castello Tesino - Infermiere - Riapertura termini Bando",
+   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/APSP-di-Castello-Tesino-Infermiere-Riapertura-termini-Bando",
+   "zona": "Castello Tesino"
+  }
  ],
+ "problemi": [],
  "scadenze7": [
   {
    "cambi": [

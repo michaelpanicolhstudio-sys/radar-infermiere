@@ -1545,6 +1545,103 @@
   "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42UWcujSBSG_0tgvqux273KhjAkJm4xiRo10Rtxi1u5puLW9H-f9AzM9VAHCp6Xc87Fgefn5r35sckx7l4_vn8v8LeiSdI0-Ra39fcuzNIw-R6j6q_n0Nbbso0KOgw-Xx3iOCeGNIxxMYa4aBuiwIRqB2kdFuirHHC15Yi4zini8yohRnmVDtWrpyBJEjGEPIACm4IIhiH7_Krb7fAVJluCv3goelYXcif1sWv4wIcDVrx2egNyDcnczl7U9bLbtSKDSKkpbb4iXWUooejACOlAvqqM5_TpYK1PgWz3bskOx-wKQVPKtNKy9VAq3Un2_XFs81BgkqfgPeJoL6b-fkCmjU3xUJzj8TLrfn7kL1FS8d752AFFu-0CICRKBBgA8urm2XC18vasD2Z4aWyNOeb1fsQ6lc9mLgpEencRmiUZkY0UUCCKrtdo3ov55f4cUXgWOMDMUDQe6ArYpg1355eYWA6mZiTplgDcWHUzx27E-3KV-lLyB-i-r00EienE20sS3l66g3lassq97EzAVnuSe0jjLnnzrk_nVsKIMPf8nYNvJ3ZhB5fxBnMJjECZj65TKk9eK-heuZ_2EUceVf26YBJru_YhzYtyb_NdLZFnn-10maWCTDLI9CzCWj50d-Wqpw8VaO4FtTiIghcrsI-6AYDSXjgjGKkpnhZeL6HECErDJlIzOpk925IHocI2TvEKNFizBsj9dya445l-pKah8Nw0Bu5bjk8ud1hSPuBoIW72ITq0pVlF1ck6NU411mVLAHwnZ-M8BX1MwFwcYcPtE84Cjmziz9HmFsnrGAuu5SKxy_DBsmOte-49eNrPLTweMvH5IOUltrqGoO2yOp5y7YlCnRKsQNFfjsoaKgYQpZJnjjfFv5kz-dwBC5jmuDZYe6YDHRuHyrWk5-uOLLh4M08sB1sNjEslqyrjH0hN9bCJ3EdgsBSginthhBlnWhHiOuNmkgx9698E3yf2GRCOijRS9SSWz8TTvWIUR7w15g6jniKMZWXb2u36G5zi_MwJVsaeV6xYBFdRrLqSeLcYhoxPtbljvZl6z8-SEXyOy9RHUiI46zdF5kAFAzrxp-Wur4N2QeCwG-9S04dh2lBN7JDLqZsmYkLEFOGC4fQ3L8qonwwsnW93SNBcS6M4XJPm4uGLxT_GsDNJ_jSve1-ymax29HWCgav3quL7HlT_YA5fQ72lv-Yqjra3VlT54ExHr1KzJmodfFKN1ioRE8P4Kl_hlqEB9xWHdbUVmaNxWyVkTsIad-dDUby1xfyM-9Tmz029-fFzE8Zx-26wmnzURTMcoAQeQpb8xGGWaW30T0CRDAm4D-Z-BzEq4srOh_ad5Z8QD-_0P7p06QeNRTp91Pahv2X3Af9Xd58OXP1e-K_n-r5oQQFJavPr199Wylu9XgUAAA/KK-0sSzQ5efj-7BhUNPsTWZmVgDbO8TsChsXafbvAsw",
   "zona": "Trento"
  },
+ "367778ed8084": {
+  "affidabilita": "ufficiale",
+  "avvisi": [],
+  "cambi": [],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": "Concorso / graduatoria",
+  "da_pdf": {
+   "caratteri": 2285,
+   "cita_tedesco": false,
+   "compenso": null,
+   "contratto": "Concorso / graduatoria",
+   "email": "info@apspsuoragnese.it",
+   "estratto": "…ndeterminato in figura professionale di INFERMIERE Area 3 Funzionari – livello Base – 1^ posizione retributiva di cui nr. 1 posto a tempo pieno (36 ore sett.li) riservato per militari delle forze armate Il Direttore dell…",
+   "euro_ora": null,
+   "indizi_compenso": [],
+   "infermiere": true,
+   "km": 80,
+   "minuti": 80,
+   "pec": "apspsuoragnese@pec.it",
+   "scadenza": "2027-01-20",
+   "scadenza_frase": "del nuovo termine di scadenza del 20.01.2027. Modalità d",
+   "segnali_turni": {
+    "ore_settimana": 36,
+    "pieno": true
+   },
+   "turni": "36 h/settimana, tempo pieno",
+   "v": 10,
+   "zona": "Castello Tesino"
+  },
+  "data_novita": "2026-12-11",
+  "datore": "APSP di Castello Tesino",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 80 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "36 h/settimana, tempo pieno",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "email": "info@apspsuoragnese.it",
+  "estratto": "…nu di sezione APSP di Castello Tesino - Infermiere - Riapertura termini Bando Avviso di riapertura termini bando di concorso pubblico per esami per la copertura di n. 3 posti a tempo pieno 36 ore settimanali - a tempo in…",
+  "euro_ora": null,
+  "fonte": "UPIPA – concorsi delle APSP",
+  "id": "367778ed8084",
+  "impronta": "375c69a318c8",
+  "in_tedesco": false,
+  "km": 80,
+  "letto_il": "2026-12-11",
+  "minuti": 80,
+  "novita": "nuovo",
+  "pdf_letti": [
+   "https://www.upipa.tn.it/content/download/49724/698658/file/Avviso_riapertura_termini_bando_di_concorso_INFERMIERI_2026_.pdf"
+  ],
+  "pec": "apspsuoragnese@pec.it",
+  "primo_visto": "2026-12-11",
+  "pubblicato": "2026-12-11",
+  "punteggio": 32,
+  "regole": 18,
+  "scadenza": "2027-01-20",
+  "scadenza_frase": "145,45 kB) Termine di presentazione Mercoledì, 20 Gennaio 2027 ore 12:00 I",
+  "segnali_turni": {
+   "ore_settimana": 36,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "APSP di Castello Tesino - Infermiere - Riapertura termini Bando",
+  "turni": "36 h/settimana, tempo pieno",
+  "ultimo_visto": "2026-12-11",
+  "url": "https://www.upipa.tn.it/Bacheca/Concorsi/APSP-di-Castello-Tesino-Infermiere-Riapertura-termini-Bando",
+  "zona": "Castello Tesino"
+ },
  "36e85170a7c8": {
   "affidabilita": "ufficiale",
   "avvisi": [
@@ -4309,6 +4406,7 @@
     "voce": "Fonte"
    }
   ],
+  "doppione_di": "507e1f139787",
   "email": null,
   "estratto": "Infermiere P.IVA -(TN) M/F M/F CHC ITALY 38122 Trento",
   "euro_ora": null,
