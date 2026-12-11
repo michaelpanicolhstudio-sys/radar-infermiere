@@ -2040,5 +2040,32 @@ verifica("un altro datore con lo stesso titolo resta a sé", m9["x"].get("doppio
 verifica("il segno di genere si toglie, «libero/a» no", (motore._chiave_titolo("Infermiere/a libero/a professionista M/F M/F"),
          motore._chiave_titolo("Pflegefachkraft (m/w/d)")), (estrai.chiave("Infermiere/a libero/a professionista"), "pflegefachkraft"))
 
+# 11/12: APSP Anaunia compariva tre volte in Contatti e due volte in «Da richiamare» (economo@ il 17/11, info@ e coordinatore@
+# il 24/11): stessa struttura, stesso dominio. Nel resoconto è una riga sola, con gli altri indirizzi a cui si è scritto.
+print("Resoconto: una struttura scritta a più indirizzi è una riga sola")
+_s_an = [{"chiave": "s:a1", "nome": "APSP Anaunia", "comune": "Predaia"}, {"chiave": "s:a2", "nome": "APSP Anaunia (coordinatore)", "comune": "Predaia"},
+         {"chiave": "s:a3", "nome": "APSP Anaunia (info)", "comune": "Predaia"},
+         {"chiave": "s:k1", "nome": "Seniorenwohnheim Benjamin Kofler (Salorno)", "comune": "Salorno"},
+         {"chiave": "s:k2", "nome": "Casa di riposo St. Anna (Termeno)", "comune": "Termeno"}]
+_c_an = {"s:a1": {"inviata_il": "2026-11-17", "a": ["economo@apsptaio.org"], "risposte": []},
+         "s:a2": {"inviata_il": "2026-11-24", "a": ["coordinatore@apsptaio.org"], "risposte": [], "mie_risposte": [{"data": "2026-12-09"}]},
+         "s:a3": {"inviata_il": "2026-11-24", "a": ["info@apsptaio.org"], "risposte": []},
+         "s:k1": {"inviata_il": "2026-11-22", "a": ["info@kofler.it"], "risposte": []},
+         "s:k2": {"inviata_il": "2026-11-22", "a": ["info@bzgue.org"], "risposte": []}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    _passo_an = "10/12: rimandata la mail a info@ e coordinatore@ con il CV. Aspetta la chiamata."
+    invio.esiti_manuali = lambda percorso=None: {k: {"esito": "in attesa", "aggiornato": "2026-12-10", "prossimo": _passo_an} for k in ("s:a2", "s:a3")}
+    _rr = invio.resoconto(_s_an, {}, _c_an, CFG, date(2026, 12, 11))
+    _an = [r for r in _rr if "Anaunia" in r["nome"]]
+    verifica("Anaunia: una riga sola, col passo, il nome senza parentesi e la prima lettera",
+             [(r["nome"], r["prossimo"], r["inviata_il"]) for r in _an], [("APSP Anaunia", _passo_an, "2026-11-17")])
+    verifica("Anaunia: gli altri indirizzi restano a portata di mano", sorted(_an[0].get("anche_a") or []),
+             sorted({"economo@apsptaio.org", "coordinatore@apsptaio.org", "info@apsptaio.org"} - set(_c_an[_an[0]["chiave"]]["a"])))
+    verifica("Anaunia: il sollecito mandato a uno solo degli indirizzi si vede", _an[0]["mia_risposta_il"], "2026-12-09")
+    verifica("strutture diverse con la parentesi restano due righe", len(_rr), 3)
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

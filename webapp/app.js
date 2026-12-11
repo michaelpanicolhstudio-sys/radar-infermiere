@@ -1064,7 +1064,8 @@
     });
     var risposte = contatto.risposte || [];
     var mittente = (risposte[risposte.length - 1] || {}).da;
-    [fonte.email || mittente, fonte.pec].filter(Boolean).forEach(function (indirizzo) {
+    // 11/12: una struttura scritta a più indirizzi (APSP Anaunia: economo@, info@, coordinatore@) è una riga sola.
+    [fonte.email || mittente, fonte.pec].concat(r.anche_a || []).filter(Boolean).forEach(function (indirizzo) {
       var email = String(indirizzo).match(/[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+/);
       if (!email || visti.has(email[0])) return;
       visti.add(email[0]);

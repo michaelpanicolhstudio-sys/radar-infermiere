@@ -568,7 +568,40 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             riga["turni_max_mese"], riga["basta_da_sola"] = calcolo["turni_max_mese"], calcolo["basta_da_sola"]
         righe.append(riga)
     ordine = {"da fare": 0, "sì": 1, "hai risposto": 1.5, "da leggere": 2, "più avanti": 3, "in attesa": 4, "no": 5}
+    righe = _unisci_stessa_struttura(righe, contatti, ordine)
     return sorted(righe, key=lambda r: (ordine.get(r["esito"], 9), -(r["euro_ora"] or 0), r["minuti"] if r["minuti"] is not None else 999))
+
+
+def _unisci_stessa_struttura(righe: list[dict], contatti: dict, ordine: dict) -> list[dict]:
+    """11/12: APSP Anaunia era tre righe (economo@, poi info@ e coordinatore@ su richiesta di Michael) e due volte
+    «Da richiamare». Stesso nome tolta la parentesi finale, stesso comune e stesso dominio email = stessa struttura:
+    resta la riga più avanti (esito, passo scritto a mano, risposta più recente), con la prima lettera e gli altri indirizzi."""
+    def base(nome: str) -> str:
+        return estrai.chiave(re.sub(r"\s*\([^()]*\)\s*$", "", nome or ""))
+
+    def domini(chiave: str) -> set[str]:
+        return {x.split("@")[-1].lower() for x in (contatti.get(chiave) or {}).get("a") or []
+                if "@" in x and not any(p in x.split("@")[-1].lower() for p in posta._POSTA_COMUNE)}
+
+    gruppi: dict[tuple, list[dict]] = {}
+    for r in righe:
+        for dominio in sorted(domini(r["chiave"]))[:1]:
+            gruppi.setdefault((base(r["nome"]), estrai.chiave(r.get("comune")), dominio), []).append(r)
+    via = set()
+    for gruppo in gruppi.values():
+        if len(gruppo) < 2:
+            continue
+        gruppo.sort(key=lambda r: (ordine.get(r["esito"], 9), not r.get("prossimo"), -(date.fromisoformat(r["risposta_il"]).toordinal() if r.get("risposta_il") else 0),
+                                   r["inviata_il"]))
+        capo = gruppo[0]
+        capo["nome"] = re.sub(r"\s*\([^()]*\)\s*$", "", capo["nome"])
+        capo["inviata_il"] = min(r["inviata_il"] for r in gruppo)
+        for campo in ("risposta_il", "mia_risposta_il"):  # il sollecito del 9/12 era andato solo a coordinatore@
+            capo[campo] = max((r[campo] for r in gruppo if r.get(campo)), default=None)
+        propri = set((contatti.get(capo["chiave"]) or {}).get("a") or [])
+        capo["anche_a"] = sorted({x for r in gruppo[1:] for x in (contatti.get(r["chiave"]) or {}).get("a") or []} - propri)
+        via.update(id(r) for r in gruppo[1:])
+    return [r for r in righe if id(r) not in via]
 
 
 def scrivi_resoconto_excel(righe: list[dict], percorso: Path) -> Path:
