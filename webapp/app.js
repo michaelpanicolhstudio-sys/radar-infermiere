@@ -745,15 +745,25 @@
   function daOffrire(iso, mese, oggi, finoAl, dal) {
     return iso.slice(0, 7) === mese && iso >= (oggi || "") && (!finoAl || iso > finoAl) && (!dal || iso >= dal);
   }
-  function notaDipendente(mese, oggi, finoAl, dal) {
-    function gm(iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); }
+  function primoOffribile(finoAl, dal) {
     var primo = "";
     if (finoAl) {
       var dopo = new Date(Date.UTC(+finoAl.slice(0, 4), +finoAl.slice(5, 7) - 1, +finoAl.slice(8, 10) + 1));
       primo = dopo.getUTCFullYear() + "-" + ("0" + (dopo.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + dopo.getUTCDate()).slice(-2);
     }
-    var conDal = !!dal && dal > primo;
-    if (conDal) primo = dal;
+    return dal && dal > primo ? dal : primo;
+  }
+  // 11/12: a dicembre l'Agenda diceva «Nessun giorno da offrire in questo mese senza toccare i giorni liberi»,
+  // ma il motivo era la data (disponibile dal 05/01), non i giorni liberi.
+  function testoNienteDaOffrire(mese, oggi, finoAl, dal) {
+    var primo = primoOffribile(finoAl, dal);
+    if (primo && primo.slice(0, 7) > mese) return "Nessun giorno da offrire in questo mese: puoi offrire turni dal " + primo.slice(8, 10) + "/" + primo.slice(5, 7) + ".";
+    return "Nessun giorno da offrire in questo mese senza toccare i giorni liberi.";
+  }
+  function notaDipendente(mese, oggi, finoAl, dal) {
+    function gm(iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); }
+    var primo = primoOffribile(finoAl, dal);
+    var conDal = !!dal && dal > primoOffribile(finoAl, "");
     if (!primo || primo <= (oggi || "") || primo.slice(0, 7) < mese) return "";
     var dip = finoAl && finoAl >= (oggi || "");
     if (!conDal) return "Fino al " + gm(finoAl) + " sei dipendente: puoi offrire turni solo dal " + gm(primo) + ".";
@@ -856,7 +866,7 @@
       if (turni.length) az.appendChild(el("a", { class: "azione", href: "data:text/calendar;charset=utf-8," + encodeURIComponent(icsTurni(turni)), download: "turni-" + MESE_AGENDA + ".ics", text: "Turni nel calendario" }));
       v.appendChild(az);
       v.appendChild(el("p", { class: "nota", text: "Sono i giorni senza turni che non servono come giorni liberi. Se ne dai via uno, i giorni liberi restano due." }));
-    } else v.appendChild(el("p", { class: "vuoto", text: "Nessun giorno da offrire in questo mese senza toccare i giorni liberi." }));
+    } else v.appendChild(el("p", { class: "vuoto", text: testoNienteDaOffrire(MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al, DATI.disponibile_dal) }));
     v.appendChild(el("button", { class: "collegamento", text: "Scadenze degli annunci", onclick: function () { cambiaVista("scadenze"); } }));
   }
   function icsTurni(turni) {

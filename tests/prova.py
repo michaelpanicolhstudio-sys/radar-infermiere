@@ -2067,5 +2067,20 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+print("Agenda: perché non ci sono giorni da offrire")
+# 11/12: a dicembre l'Agenda diceva «Nessun giorno da offrire in questo mese senza toccare i giorni liberi»:
+# il motivo era la disponibilità dal 05/01, non i giorni liberi.
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <giorni-da-offrire>"):_js.index("// </giorni-da-offrire>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([testoNienteDaOffrire("2026-12", "2026-12-11", "2026-12-30", "2027-01-05"),
+  testoNienteDaOffrire("2027-01", "2026-12-11", "2026-12-30", "2027-01-05"),
+  notaDipendente("2026-12", "2026-12-04", "2026-12-30", "2026-12-31")]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("agenda: a dicembre il motivo è la data", _ris[0], "Nessun giorno da offrire in questo mese: puoi offrire turni dal 05/01.")
+    verifica("agenda: a gennaio il motivo sono i giorni liberi", _ris[1], "Nessun giorno da offrire in questo mese senza toccare i giorni liberi.")
+    verifica("agenda: disponibile dal giorno dopo le dimissioni, nota di prima", _ris[2], "Fino al 30/12 sei dipendente: puoi offrire turni solo dal 31/12.")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
