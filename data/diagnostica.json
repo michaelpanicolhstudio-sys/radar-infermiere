@@ -1,5 +1,5 @@
 {
- "data": "2026-12-10",
+ "data": "2026-12-11",
  "esplora": [
   {
    "caratteri": 3315,
@@ -510,7 +510,7 @@
    "url": "https://www.apspcles.it/"
   },
   {
-   "caratteri": 1203,
+   "caratteri": 1195,
    "inizio": "RSA San Bartolomeo Nel 2009 è stata consegnata dal Comune alla APSP Civica di Trento la nuova struttura di “San Bartolomeo”, RSA che va a sostituire la vecchia sede di via San Giovanni Bosco.Per saperne di più, clicca sul link sottostante:... Leggi tutto RSA Stella del Mattino La sede di Gardolo è s",
    "link": [
     [
@@ -1099,6 +1099,67 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 4,
+   "candidati": 5,
+   "scartati": [
+    [
+     "Registered Nurse Growman Research group Lavoro da casa",
+     "fuori regione",
+     "https://cts.indeed.com/v3/H4sIAAAAAAAA_42RSW-jQBCF_wvScIpj9sUSGjmOg-zYhMXB2BfUNEs3zSZoiO0o_z3tOUykOc2ppPfqqUrv--RGbsEhSrthMZ9j-oibNMvSR9jW8x7OYUV-l8QCBjRlkAEIc0lNcsjnfVtbZZtgCcRs1IBCNOvZAsUToLhtZpjONo"
+    ]
+   ]
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1393,8 +1454,17 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [],
-   "pagine": [],
+   "accettati": [
+    "Lavora con noi"
+   ],
+   "pagine": [
+    {
+     "caratteri": 828,
+     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
+     "pdf": [],
+     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
+    }
+   ],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1799,7 +1869,7 @@
    "scartati": []
   }
  },
- "richieste": 101,
+ "richieste": 100,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }
