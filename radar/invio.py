@@ -362,8 +362,10 @@ _MESI_NOMI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "lug
               "novembre", "dicembre"]
 # 09/12: «proposta una telefonata per definire le condizioni» (Bontempelli) era una proposta di Michael, non fissata;
 # «la coordinatrice ha proposto il colloquio per…» invece è loro e resta.
-RE_PROPOSTA_MIA = re.compile(r"\bhai\s+(?:proposto|chiesto|suggerito)\b|\bproponi\b|\bproporre\b|"
-                             r"(?<!\bha\s)(?<!\bhanno\s)\bpropost[ao]\s+(?:un|una|il|la)\b", re.I)
+# 11/12 sera: questa regola si chiamava come quella del compenso qui sotto (RE_PROPOSTA_MIA) e la seconda la sostituiva:
+# «proposta una telefonata…», «hai chiesto/suggerito un colloquio…» tornavano appuntamenti. Nomi diversi.
+RE_PROPOSTA_INCONTRO = re.compile(r"\bhai\s+(?:proposto|chiesto|suggerito)\b|\bproponi\b|\bproporre\b|"
+                                  r"(?<!\bha\s)(?<!\bhanno\s)\bpropost[ao]\s+(?:un|una|il|la)\b", re.I)
 
 
 def incontro_manuale(mano: dict) -> dict | None:
@@ -378,7 +380,7 @@ def incontro_manuale(mano: dict) -> dict | None:
     if not testo or not mano.get("aggiornato"):
         return None
     for frase in re.split(r"(?<=[^\W_]{2}[.!?])\s+", testo):  # «via E. Chini» non chiude la frase
-        if RE_PROPOSTA_MIA.search(frase):
+        if RE_PROPOSTA_INCONTRO.search(frase):
             continue
         try:
             trovato = posta.trova_incontro(frase, date.fromisoformat(mano["aggiornato"]))

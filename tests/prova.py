@@ -2082,5 +2082,14 @@ console.log(JSON.stringify([testoNienteDaOffrire("2026-12", "2026-12-11", "2026-
     verifica("agenda: a gennaio il motivo sono i giorni liberi", _ris[1], "Nessun giorno da offrire in questo mese senza toccare i giorni liberi.")
     verifica("agenda: disponibile dal giorno dopo le dimissioni, nota di prima", _ris[2], "Fino al 30/12 sei dipendente: puoi offrire turni solo dal 31/12.")
 
+print("Esiti a mano: una proposta di Michael non è un appuntamento")
+# 11/12 sera: due regole con lo stesso nome (RE_PROPOSTA_MIA); la seconda, per il compenso, sostituiva quella degli
+# appuntamenti e «proposta una telefonata per giovedì 17/12 alle 10» tornava in app, calendario ed email.
+for _p in ("9/12: proposta una telefonata per giovedì 17/12 alle 10.", "9/12: hai chiesto un colloquio per giovedì 17/12 alle 9.",
+           "9/12: hai suggerito il colloquio per giovedì 17/12 alle 9."):
+    verifica(f"nessun appuntamento: {_p}", invio.incontro_manuale({"aggiornato": "2026-12-09", "prossimo": _p}), None)
+verifica("un colloquio fissato da loro resta", (invio.incontro_manuale({"aggiornato": "2026-12-09",
+         "prossimo": "9/12: la coordinatrice ha proposto il colloquio per giovedì 17/12 alle 9."}) or {}).get("data"), "2026-12-17")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
