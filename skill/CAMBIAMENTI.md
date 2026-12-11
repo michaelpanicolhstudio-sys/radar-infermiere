@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-11 — Obiettivo aggiornato (85.000 €/anno, disponibilità flessibile, dal 05/01/2027) al posto di 3.000 € netti al mese; tariffe verificate in data/tariffe.json da citare con la fonte; stesso annuncio con «M/F» o datore tra parentesi conta una volta; più indirizzi della stessa struttura = una riga; le mail mandate fuori dal Radar non hanno il Rif. e la risposta va seguita a mano.
+
 - 2026-12-10 (sera) — Appuntamenti: un giorno senza mese («il giorno 16?») vale come data; una risposta dello stesso giorno dell'esito a mano con un appuntamento compare in testa al passo e va confermata con Michael.
 
 - 2026-12-10 — Risposte: «grazie per l'invio del CV» non è una richiesta; colloquio proposto senza data = tocca a Michael dare giorni e orari; «non siamo alla ricerca» = no; chi annuncia di richiamare a giorni non rimanda (l'esito resta, la chiamata è un appuntamento).
