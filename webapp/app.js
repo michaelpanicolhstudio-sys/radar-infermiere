@@ -867,6 +867,7 @@
       v.appendChild(az);
       v.appendChild(el("p", { class: "nota", text: "Sono i giorni senza turni che non servono come giorni liberi. Se ne dai via uno, i giorni liberi restano due." }));
     } else v.appendChild(el("p", { class: "vuoto", text: testoNienteDaOffrire(MESE_AGENDA, DATI.oggi, DATI.dipendente_fino_al, DATI.disponibile_dal) }));
+    v.appendChild(el("button", { class: "collegamento", text: "Settimana tipo tra più strutture", onclick: function () { cambiaVista("piano"); } }));
     v.appendChild(el("button", { class: "collegamento", text: "Scadenze degli annunci", onclick: function () { cambiaVista("scadenze"); } }));
   }
   function icsTurni(turni) {
@@ -908,6 +909,185 @@
     return box;
   }
 
+  // <piano-turni> (funzione pura, provata da tests/prova.py con node)
+  // 12/12: Memo ha fatto in un foglio Google una «settimana tipo» (Stella Montis, Vannetti, Molino): 57 h e circa
+  // 9.000 €/mese. I controlli del foglio guardavano solo «un giorno libero» e «niente mattina dopo la notte», e non il
+  // tetto del forfettario. Qui la settimana tipo (anche A/B alternate) si controlla con le regole di Michael:
+  // due giorni liberi veri (lo smonto non vale), 11 ore di riposo tra un giorno di lavoro e il successivo, tempo di
+  // viaggio nei doppi turni, minimi e massimi di ogni struttura, tetto degli 85.000 € e obiettivo netto.
+  function minutiDi(s) { var p = String(s || "0:0").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+  function oreDi(t) { var a = minutiDi(t.inizio), b = minutiDi(t.fine); if (b <= a) b += 1440; return (b - a) / 60; }
+  function analizzaPiano(piano, strutture, o) {
+    var GG = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"];
+    var sett = piano.alterna ? [piano.A, piano.B] : [piano.A], n = sett.length, avvisi = [], seq = [], i, d;
+    function info(nome) { return strutture[nome] || {}; }
+    function avv(livello, testo) { avvisi.push({ livello: livello, testo: testo }); }
+    function quando(x) { return (n > 1 ? "sett. " + "AB"[x.s] + ", " : "") + GG[x.g]; }
+    var risultato = { settimane: [], strutture: {} };
+    sett.forEach(function (giorni, s) {
+      var ore = 0, fatt = 0;
+      for (d = 0; d < 7; d++) (giorni[d] || []).forEach(function (t) {
+        if (!t.dove || !t.inizio || !t.fine) return;
+        var h = oreDi(t), inf = info(t.dove), base = (s * 7 + d) * 1440 + minutiDi(t.inizio);
+        seq.push({ s: s, g: d, dove: t.dove, inizio: base, fine: base + h * 60, ore: h });
+        ore += h; fatt += h * (inf.tariffa || 0);
+        var r = risultato.strutture[t.dove] = risultato.strutture[t.dove] || { ore: 0, turni: 0, notti: 0, fatturato: 0, km: 0 };
+        r.ore += h / n; r.turni += 1 / n; r.fatturato += h * (inf.tariffa || 0) / n; r.km += 2 * (inf.km || 0) / n;
+        if (minutiDi(t.fine) <= minutiDi(t.inizio)) r.notti += 1 / n;
+      });
+      risultato.settimane.push({ ore: ore, fatturato: fatt });
+      if (ore > o.max_ore_sett) avv("giallo", (n > 1 ? "Settimana " + "AB"[s] + ": " : "") + Math.round(ore) + " ore, sopra il tuo massimo di " + o.max_ore_sett + ".");
+    });
+    seq.sort(function (a, b) { return a.inizio - b.inizio; });
+    var giro = n * 7 * 1440, lavoro = {}, smonto = {};
+    seq.forEach(function (x, k) {
+      lavoro[x.s * 7 + x.g] = (lavoro[x.s * 7 + x.g] || 0) + x.ore;
+      var giornoFine = Math.floor((x.fine - 1) / 1440);
+      if (giornoFine > x.s * 7 + x.g && x.fine % 1440 > 120) smonto[giornoFine % (n * 7)] = 1;
+      if (seq.length < 2) return;
+      var y = seq[(k + 1) % seq.length], inizioY = y.inizio + (k + 1 === seq.length ? giro : 0), pausa = (inizioY - x.fine) / 60;
+      var stessoGiorno = Math.floor(inizioY / 1440) === Math.floor(x.inizio / 1440);
+      if (pausa < 0) avv("rosso", quando(x) + ": " + x.dove + " e " + y.dove + " si sovrappongono.");
+      else if (stessoGiorno) {
+        var viaggio = x.dove === y.dove ? 0 : Math.max(info(x.dove).minuti || 0, info(y.dove).minuti || 0) / 60;
+        if (pausa < viaggio) avv("rosso", quando(x) + ": tra " + x.dove + " e " + y.dove + " hai " + Math.round(pausa * 60) + " minuti, il viaggio ne chiede circa " + Math.round(viaggio * 60) + ".");
+      } else if (pausa < 11) avv("rosso", "Solo " + (Math.round(pausa * 10) / 10).toLocaleString("it-IT") + " ore di riposo tra " + quando(x) + " (" + x.dove + ") e " + quando(y) + " (" + y.dove + "): ne servono almeno 11.");
+    });
+    for (i = 0; i < n * 7; i++) if ((lavoro[i] || 0) > o.max_ore_giorno) avv("giallo", (n > 1 ? "Sett. " + "AB"[Math.floor(i / 7)] + ", " : "") + GG[i % 7] + ": " + (Math.round(lavoro[i] * 10) / 10).toLocaleString("it-IT") + " ore di lavoro in un giorno.");
+    var weekend = false;
+    for (var s2 = 0; s2 < n; s2++) {
+      var liberi = [];
+      for (d = 0; d < 7; d++) { var j = s2 * 7 + d; if (!lavoro[j] && !smonto[j]) liberi.push(d); }
+      risultato.settimane[s2].liberi = liberi.map(function (x) { return GG[x]; });
+      if (liberi.indexOf(5) >= 0 && liberi.indexOf(6) >= 0) weekend = true;
+      if (liberi.length < o.giorni_liberi) avv("rosso", (n > 1 ? "Settimana " + "AB"[s2] + ": " : "") + (liberi.length ? "solo " + liberi.length + " giorno libero" : "nessun giorno libero") + " (lo smonto dopo la notte non conta). Ne vuoi " + o.giorni_liberi + ".");
+    }
+    if (seq.length && !weekend) avv("giallo", "Nessun weekend libero intero.");
+    var SETT_MESE = 52 / 12, ore = 0, fatt = 0, km = 0;
+    Object.keys(risultato.strutture).forEach(function (nome) {
+      var r = risultato.strutture[nome], inf = info(nome);
+      r.ore_mese = r.ore * SETT_MESE; r.turni_mese = r.turni * SETT_MESE; r.notti_mese = r.notti * SETT_MESE; r.fatturato_mese = r.fatturato * SETT_MESE;
+      ore += r.ore_mese; fatt += r.fatturato_mese; km += r.km * SETT_MESE;
+      if (!inf.tariffa) avv("giallo", nome + ": manca la tariffa.");
+      if (inf.min_ore_mese && r.ore_mese < inf.min_ore_mese - 0.5) avv("rosso", nome + ": " + Math.round(r.ore_mese) + " ore al mese, sotto il minimo di " + inf.min_ore_mese + ".");
+      if (inf.max_ore_mese && r.ore_mese > inf.max_ore_mese + 0.5) avv("rosso", nome + ": " + Math.round(r.ore_mese) + " ore al mese, sopra il massimo di " + inf.max_ore_mese + ".");
+      if (inf.max_turni_mese && r.turni_mese > inf.max_turni_mese + 0.2) avv("rosso", nome + ": circa " + Math.round(r.turni_mese) + " turni al mese, ne offre al massimo " + inf.max_turni_mese + ".");
+    });
+    var viaggi = km * o.costo_km, anno = fatt * o.mesi;
+    risultato.ore_sett = ore / SETT_MESE; risultato.ore_mese = ore; risultato.fatturato_mese = fatt; risultato.anno = anno; risultato.viaggi_mese = viaggi;
+    risultato.netto_mese = fatt * o.quota - viaggi - o.spese - o.fondo;
+    if (anno > o.limite_alto) avv("rosso", "Circa " + Math.round(anno / 1000) + ".000 € in " + o.mesi + " mesi: sopra i " + Math.round(o.limite_alto / 1000) + ".000 esci dal forfettario subito, nell'anno stesso.");
+    else if (anno > o.limite) avv("rosso", "Circa " + Math.round(anno / 1000) + ".000 € in " + o.mesi + " mesi: sopra gli " + Math.round(o.limite / 1000) + ".000 esci dal forfettario dall'anno dopo. Parlane col commercialista prima.");
+    if (seq.length && risultato.netto_mese < o.obiettivo) avv("giallo", "Netto stimato sotto il tuo obiettivo di " + Math.round(o.obiettivo) + " € al mese.");
+    // Con due settimane uguali nello stesso punto lo stesso avviso arriva due volte: uno solo, «A e B».
+    var visti = {};
+    risultato.avvisi = avvisi.filter(function (a) {
+      var chiave = a.testo.replace(/(ettimana|ett\.) [AB]/g, "$1 _");
+      if (visti[chiave]) { visti[chiave].testo = visti[chiave].testo.replace(/ettimana A/g, "ettimane A e B").replace(/ett\. A/g, "ett. A e B"); return false; }
+      visti[chiave] = a; return true;
+    });
+    return risultato;
+  }
+  // </piano-turni>
+
+  // ---------- vista: settimana tipo (piano dei turni su più strutture) ----------
+  var PIANO = leggiChiave("radar-piano", null), PIANO_SETT = "A";
+  // Regole note per struttura (12/12): Vannetti minimo 80 h/mese, Molino 3-6 turni, Borgo 10 notti a gennaio,
+  // Stella Montis 30-38 h/settimana. Si cambiano nella vista; qui solo i valori di partenza.
+  var REGOLE_NOTE = [[/vannetti/i, { min_ore_mese: 80 }], [/molino/i, { max_turni_mese: 6 }], [/borgo/i, { max_turni_mese: 10 }], [/stella/i, { min_ore_mese: 130, max_ore_mese: 165 }]];
+  function struttureDelPiano() {
+    var elenco = {};
+    (DATI.resoconto || []).forEach(function (r) {
+      if (r.esito !== "sì") return;
+      var s = { tariffa: r.euro_ora || null, km: r.km || 0, minuti: r.minuti || 0 };
+      REGOLE_NOTE.forEach(function (x) { if (x[0].test(r.nome)) for (var k in x[1]) s[k] = x[1][k]; });
+      elenco[r.nome] = s;
+    });
+    var mie = (PIANO && PIANO.strutture) || {};
+    Object.keys(mie).forEach(function (nome) { elenco[nome] = elenco[nome] || {}; for (var k in mie[nome]) if (mie[nome][k] !== null && mie[nome][k] !== "") elenco[nome][k] = mie[nome][k]; });
+    return elenco;
+  }
+  function nomeCon(parola, elenco) { return Object.keys(elenco).filter(function (n) { return n.toLowerCase().indexOf(parola) >= 0; })[0] || ""; }
+  function pianoDiPartenza(elenco) {
+    // La settimana di Memo del 12/12, così com'era: i controlli dicono cosa non va.
+    var st = nomeCon("stella", elenco), va = nomeCon("vannetti", elenco), mo = nomeCon("molino", elenco);
+    function t(dove, a, b) { return { dove: dove, inizio: a, fine: b }; }
+    var A = [[t(st, "07:00", "15:00")], [t(st, "07:00", "15:00")], [t(st, "07:00", "15:00")], [t(st, "07:00", "15:00")],
+      [t(va, "07:00", "15:00"), t(mo, "21:00", "06:10")], [t(va, "14:00", "22:00")], []];
+    var B = JSON.parse(JSON.stringify(A)); B[3] = [t(va, "07:00", "15:00")];
+    return { alterna: true, A: A, B: B, strutture: {}, giorni_liberi: 2, max_ore_sett: 48, max_ore_giorno: 13, mesi: 11 };
+  }
+  function salvaPiano() { salvaChiave("radar-piano", PIANO); }
+  function vistaPiano(v) {
+    var elenco = struttureDelPiano();
+    if (!PIANO) { PIANO = pianoDiPartenza(elenco); salvaPiano(); }
+    var c = conti();
+    var opz = { giorni_liberi: PIANO.giorni_liberi, max_ore_sett: PIANO.max_ore_sett, max_ore_giorno: PIANO.max_ore_giorno, mesi: PIANO.mesi,
+      limite: c.limite_forfettario || 85000, limite_alto: 100000, quota: c.quota, costo_km: c.costo_km, spese: c.spese_fisse_mese, fondo: c.fondo_pensione_mese, obiettivo: c.obiettivo_netto_mese };
+    var r = analizzaPiano(PIANO, elenco, opz);
+    function cambia() { salvaPiano(); disegna(); }
+    v.appendChild(el("button", { class: "collegamento", text: "‹ Agenda", onclick: function () { cambiaVista("agenda"); } }));
+    v.appendChild(el("h1", { class: "titolo", text: "Settimana tipo" }));
+    v.appendChild(el("p", { class: "sotto-titolo", text: "Prova come dividere la settimana tra le strutture: ore, soldi, riposi e tetto del forfettario si aggiornano da soli." }));
+    v.appendChild(el("div", { class: "cifra" }, el("b", { text: euro(r.netto_mese) }), el("span", { text: "netti al mese stimati, su " + euro(c.obiettivo_netto_mese) + " di obiettivo" })));
+    v.appendChild(el("div", { class: "dati" },
+      dato("Ore", Math.round(r.ore_sett) + " a settimana, " + Math.round(r.ore_mese) + " al mese"),
+      dato("Fatturato", euro(r.fatturato_mese) + " al mese"),
+      dato("In un anno", euro(r.anno) + " (" + PIANO.mesi + " mesi di lavoro)"),
+      dato("Viaggi", euro(r.viaggi_mese) + " al mese"),
+      dato("Giorni liberi", r.settimane.map(function (s, i) { return (r.settimane.length > 1 ? "AB"[i] + ": " : "") + (s.liberi.join(", ") || "nessuno"); }).join(" · "))));
+    if (!r.avvisi.length) v.appendChild(el("p", { class: "avviso", role: "status", text: "Tutto a posto: riposi, giorni liberi, minimi delle strutture e tetto rispettati." }));
+    r.avvisi.forEach(function (a) { v.appendChild(el("p", { class: "avviso" + (a.livello === "rosso" ? " rosso" : ""), text: a.testo })); });
+
+    var barra = el("div", { class: "filtri" });
+    barra.appendChild(el("button", { class: PIANO.alterna ? "pastiglia" : "pastiglia spenta", text: PIANO.alterna ? "Due settimane alternate" : "Una settimana uguale", onclick: function () {
+      PIANO.alterna = !PIANO.alterna; if (PIANO.alterna && !PIANO.B) PIANO.B = JSON.parse(JSON.stringify(PIANO.A)); PIANO_SETT = "A"; cambia(); } }));
+    if (PIANO.alterna) ["A", "B"].forEach(function (k) { barra.appendChild(el("button", { class: PIANO_SETT === k ? "pastiglia" : "pastiglia spenta", text: "Settimana " + k, onclick: function () { PIANO_SETT = k; disegna(); } })); });
+    v.appendChild(barra);
+
+    var nomi = Object.keys(elenco), giorni = PIANO[PIANO.alterna ? PIANO_SETT : "A"];
+    var NOMI_G = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
+    giorni.forEach(function (turni, g) {
+      var box = el("div", { class: "pannello" });
+      box.appendChild(el("h3", { text: NOMI_G[g] + (turni.length ? "" : " · libero") }));
+      turni.forEach(function (t, k) {
+        var sel = el("select", { "aria-label": "Struttura" }, el("option", { value: "", text: "Struttura…" }));
+        nomi.concat(t.dove && nomi.indexOf(t.dove) < 0 ? [t.dove] : []).forEach(function (nm) { var op = el("option", { value: nm, text: nm }); if (nm === t.dove) op.selected = true; sel.appendChild(op); });
+        sel.addEventListener("change", function () { t.dove = sel.value; cambia(); });
+        var a = el("input", { type: "time", value: t.inizio, "aria-label": "Inizio" }), b = el("input", { type: "time", value: t.fine, "aria-label": "Fine" });
+        a.addEventListener("change", function () { t.inizio = a.value; cambia(); });
+        b.addEventListener("change", function () { t.fine = b.value; cambia(); });
+        box.appendChild(el("div", { class: "modulo" }, el("label", { class: "campo largo" }, el("span", { text: "Turno " + (k + 1) + " · " + (Math.round(oreDi(t) * 10) / 10).toLocaleString("it-IT") + " h" }), sel),
+          el("label", { class: "campo" }, el("span", { text: "Dalle" }), a), el("label", { class: "campo" }, el("span", { text: "Alle" }), b)));
+        box.appendChild(el("button", { class: "collegamento", text: "Togli questo turno", onclick: function () { turni.splice(k, 1); cambia(); } }));
+      });
+      if (turni.length < 2) box.appendChild(el("button", { class: "azione", text: turni.length ? "Aggiungi un secondo turno" : "Aggiungi un turno", onclick: function () {
+        turni.push({ dove: nomi[0] || "", inizio: turni.length ? "21:00" : "07:00", fine: turni.length ? "06:00" : "15:00" }); cambia(); } }));
+      v.appendChild(box);
+    });
+
+    v.appendChild(titoloSezione("Strutture", "al mese"));
+    Object.keys(r.strutture).forEach(function (nm) {
+      var x = r.strutture[nm];
+      v.appendChild(el("div", { class: "dati" }, dato(nm, Math.round(x.ore_mese) + " h, " + Math.round(x.turni_mese) + " turni" + (x.notti_mese ? " (" + Math.round(x.notti_mese) + " notti)" : "") + ", " + euro(x.fatturato_mese))));
+    });
+    nomi.forEach(function (nm) {
+      var s = elenco[nm];
+      function campo(chiave, etichetta, passo) {
+        return campoNumero(etichetta, s[chiave], function (val) { PIANO.strutture[nm] = PIANO.strutture[nm] || {}; PIANO.strutture[nm][chiave] = val; cambia(); }, passo);
+      }
+      var d = el("details", { class: "rep" }, el("summary", {}, el("span", { text: nm }), el("small", { text: (s.tariffa ? s.tariffa + " €/h" : "tariffa n.d.") + (s.minuti ? ", " + s.minuti + " min" : "") })));
+      d.appendChild(el("div", { class: "modulo" }, campo("tariffa", "€ all'ora", "0.5"), campo("min_ore_mese", "Minimo ore/mese", "1"), campo("max_ore_mese", "Massimo ore/mese", "1"), campo("max_turni_mese", "Massimo turni/mese", "1")));
+      v.appendChild(d);
+    });
+
+    v.appendChild(titoloSezione("Le tue regole"));
+    function regola(chiave, etichetta) { return campoNumero(etichetta, PIANO[chiave], function (val) { PIANO[chiave] = val === null ? PIANO[chiave] : val; cambia(); }, "1"); }
+    v.appendChild(el("div", { class: "modulo" }, regola("giorni_liberi", "Giorni liberi a settimana"), regola("max_ore_sett", "Massimo ore a settimana"), regola("max_ore_giorno", "Massimo ore in un giorno"), regola("mesi", "Mesi di lavoro all'anno")));
+    v.appendChild(el("div", { class: "azioni" }, el("button", { class: "azione", text: "Ricomincia dalla settimana di Memo", onclick: function () { PIANO = pianoDiPartenza(elenco); PIANO_SETT = "A"; cambia(); } })));
+    v.appendChild(el("p", { class: "nota", text: "Stima: mese = 52/12 settimane; anno = mese × mesi di lavoro. Netto con le regole del forfettario della pagina Conti, meno viaggi, spese e fondo. Il viaggio tra due strutture nello stesso giorno è stimato col tempo da casa della più lontana. Tutto resta solo su questo telefono." }));
+  }
+
   // ---------- vista: conti ----------
   function vistaConti(v) {
     var c = conti(), mese = (DATI.oggi || isoDi(new Date())).slice(0, 7);
@@ -938,6 +1118,7 @@
         dato("Per l'obiettivo", manca <= 0 ? "raggiunto, con " + euro(-manca) + " di margine" : "mancano " + euro(manca) + ", circa " + Math.ceil(manca / nettoTurno) + " turni")));
     } else v.appendChild(el("p", { class: "vuoto", text: "Segna i turni nell'Agenda, anche di strutture diverse: qui li sommo e ti dico quanto manca all'obiettivo." }));
 
+    v.appendChild(el("button", { class: "collegamento", text: "Prova una settimana tipo tra più strutture", onclick: function () { cambiaVista("piano"); } }));
     v.appendChild(titoloSezione("I tuoi numeri"));
     v.appendChild(el("div", { class: "modulo" },
       campoNumero("Obiettivo netto al mese", c.obiettivo_netto_mese, cambia("obiettivo_netto_mese"), "50"),
@@ -1486,10 +1667,10 @@
       return d;
   }
   function vistaDati(v) {
-    v.appendChild(el("p", { class: "sotto-titolo", text: "Stati, appunti, turni, fatture e numeri dei conti vivono solo su questo telefono. Fanne una copia ogni tanto." }));
+    v.appendChild(el("p", { class: "sotto-titolo", text: "Stati, appunti, turni, settimana tipo, fatture e numeri dei conti vivono solo su questo telefono. Fanne una copia ogni tanto." }));
     var area = el("textarea", { class: "appunto", "aria-label": "Copia dei dati", placeholder: "Per ripristinare, incolla qui la copia e tocca Ripristina" });
     var bCopia = el("button", { class: "azione", text: "Copia i miei dati" });
-    bCopia.addEventListener("click", function () { copiaTesto(JSON.stringify({ stati: MIEI, agenda: AGENDA, conti: CONTI_MIEI, fatture: FATTURE, avvio: AVVIO }), bCopia); });
+    bCopia.addEventListener("click", function () { copiaTesto(JSON.stringify({ stati: MIEI, agenda: AGENDA, conti: CONTI_MIEI, fatture: FATTURE, avvio: AVVIO, piano: PIANO }), bCopia); });
     var bRipristina = el("button", { class: "azione", text: "Ripristina", onclick: function () {
       try {
         var d = JSON.parse(area.value);
@@ -1498,6 +1679,7 @@
         if (d.conti) { CONTI_MIEI = d.conti; salvaChiave("radar-conti", CONTI_MIEI); }
         if (d.fatture && d.fatture.elenco) { FATTURE = d.fatture; salvaFatture(); }
         if (d.avvio && d.avvio.fatti) { AVVIO = d.avvio; salvaAvvio(); }
+        if (d.piano && d.piano.A) { PIANO = d.piano; salvaPiano(); }
         area.value = ""; area.placeholder = "Dati ripristinati.";
       } catch (e) { area.value = ""; area.placeholder = "La copia incollata non è valida: copiala di nuovo per intero."; }
     } });
@@ -1506,7 +1688,7 @@
   }
 
   // ---------- navigazione ----------
-  var VISTE = { oggi: vistaOggi, contatti: vistaContatti, offerte: vistaOfferte, agenda: vistaAgenda, conti: vistaConti, altro: vistaAltro, scadenze: vistaScadenze, zone: vistaZone, report: vistaReport };
+  var VISTE = { piano: vistaPiano, oggi: vistaOggi, contatti: vistaContatti, offerte: vistaOfferte, agenda: vistaAgenda, conti: vistaConti, altro: vistaAltro, scadenze: vistaScadenze, zone: vistaZone, report: vistaReport };
   function disegna() {
     var v = document.getElementById("vista");
     v.textContent = "";
@@ -1515,7 +1697,7 @@
   function cambiaVista(nome) {
     VISTA = nome;
     Array.prototype.forEach.call(document.querySelectorAll(".schede button"), function (b) {
-      var att = b.getAttribute("data-vista") === (nome === "scadenze" ? "agenda" : nome);
+      var att = b.getAttribute("data-vista") === (nome === "scadenze" || nome === "piano" ? "agenda" : nome);
       b.className = att ? "attiva" : "";
       if (att) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
@@ -1551,7 +1733,7 @@
     s.textContent = vecchi ? "Dati del " + giornoBreve(d.oggi) + ": riapri l'app con la rete attiva" : "Aggiornato il " + d.generato;
     s.className = "stato-dati" + (vecchi ? " vecchi" : "");
     var m = /^#o=([0-9a-f]+)$/.exec(location.hash);
-    if (/^#(contatti|offerte|agenda|conti|altro|scadenze)$/.test(location.hash)) cambiaVista(location.hash.slice(1)); else disegna();
+    if (/^#(contatti|offerte|agenda|conti|altro|scadenze|piano)$/.test(location.hash)) cambiaVista(location.hash.slice(1)); else disegna();
     if (m) apriScheda(m[1]);
   }
   fetch("dati.json", { cache: "no-store" })

@@ -103,9 +103,11 @@
   },
   "s:e230d5086f2b": {
     "esito": "sì",
-    "aggiornato": "2026-12-10",
-    "prossimo": "Colloquio venerdì 11/12 ore 15 (Fondo). Copertura maternità: proposta indicativa 30-38 ore/settimana. Al colloquio chiedi: a P.IVA o contratto, durata, tipi di turni, data di inizio, tariffa (riferimento 38 €/h giorno, 40 notti/festivi +4% ENPAPI).",
-    "turni": "copertura maternità, 30-38 h/settimana (indicativo)"
+    "aggiornato": "2026-12-12",
+    "prossimo": "11/12 colloquio: 30-38 ore a settimana confermate a voce (copertura maternità), circa 37-38 €/h + 4% ENPAPI. Manca la conferma scritta: chiedila con tariffa, turni e data di inizio.",
+    "turni": "copertura maternità, 30-38 h/settimana",
+    "compenso": "37-38 €/h + 4% ENPAPI (a voce, colloquio dell'11/12)",
+    "euro_ora": 38
   },
   "s:9cee32bc6a1e": {
     "esito": "più avanti",
@@ -126,13 +128,13 @@
   },
   "36e85170a7c8": {
     "esito": "sì",
-    "aggiornato": "2026-12-10",
+    "aggiornato": "2026-12-12",
     "rapporto": "incarico libero professionale (avviso pubblico)",
     "compenso": "33 €/h",
     "euro_ora": 33,
-    "turni": "notti solo dopo un periodo iniziale",
+    "turni": "minimo 80 ore/mese; notti solo dopo un periodo iniziale",
     "da_quando": "si può indicare una data successiva",
-    "prossimo": "10/12: telefonata con Zencher, a voce positivo. Per iscritto (mail del 10/12): l'11/12 la commissione valuta il CV e lui ti chiama in giornata. Non è ancora una conferma scritta: aspetta la sua chiamata/mail. Tariffa 33 €/h, sotto il tuo minimo di 35: da discutere."
+    "prossimo": "11/12: Zencher ha fissato un minimo di 80 ore al mese, aumentabili. CV mandato l'11/12 alle 12:25 per la commissione. Aspetta la sua mail di organizzazione. 33 €/h, sotto il tuo minimo di 35."
   },
   "s:d9403e7295d6": {
     "esito": "sì",
@@ -179,9 +181,9 @@
     "prossimo": "9/12: sollecito inviato (disponibile dal 5/1/2027, chiesto se hanno turni da coprire). Era senza risposta dalla lettera del 17/11."
   },
   "s:e33293bf5356": {
-    "esito": "in attesa",
-    "aggiornato": "2026-12-10",
-    "prossimo": "10/12: al telefono dicono che le mail non sono mai arrivate (le 3 precedenti erano senza CV). Alle 11:36 rimandata la mail a info@ e coordinatore@ con il CV, chiesta richiamata del direttore. Aspetta la chiamata; tel. 0463 467617."
+    "esito": "più avanti",
+    "aggiornato": "2026-12-12",
+    "prossimo": "11/12: il direttore dice che per ora non hanno bisogno: resti come riserva per il futuro. Non contare su di loro per gennaio."
   },
   "s:5c5468bd319b": {
     "esito": "in attesa",
@@ -224,8 +226,8 @@
     "prossimo": "10/12: Enzo Lauria: hanno appena assunto, sono al completo; tengono il CV se cambia qualcosa. Non ricontattare."
   },
   "s:99e70ff41cc8": {
-    "esito": "in attesa",
-    "prossimo": "10/12: al telefono dicono che le mail non sono mai arrivate (le 3 precedenti erano senza CV). Alle 11:36 rimandata la mail a info@ e coordinatore@ con il CV, chiesta richiamata del direttore. Aspetta la chiamata; tel. 0463 467617.",
-    "aggiornato": "2026-12-10"
+    "esito": "più avanti",
+    "prossimo": "11/12: il direttore dice che per ora non hanno bisogno: resti come riserva per il futuro. Non contare su di loro per gennaio.",
+    "aggiornato": "2026-12-12"
   }
 }
