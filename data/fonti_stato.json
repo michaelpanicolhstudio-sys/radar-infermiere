@@ -88,12 +88,12 @@
  },
  "Case di riposo dell'Alto Adige (VdS) – offerte": {
   "giorni_a_zero": 0,
-  "letti": 6,
+  "letti": 0,
   "massimo_candidati": 8,
-  "pertinenti": 6,
+  "pertinenti": 0,
   "regole": 18,
   "riusati": 0,
-  "scartati": 1,
+  "scartati": 0,
   "scarti": {
    "2e8631768b51": {
     "d": "2026-12-08",
@@ -103,6 +103,7 @@
    }
   },
   "ultimi_candidati": 7,
+  "ultimo_errore": "errore di rete (ConnectionError)",
   "ultimo_giro": "2026-12-12",
   "ultimo_ok": "2026-12-12"
  },
