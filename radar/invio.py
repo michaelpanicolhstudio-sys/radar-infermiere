@@ -415,9 +415,27 @@ def senza_proposte_mie(passo: str) -> str:
 RE_TURNI_MESE = re.compile(r"(?<![\d,.])(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+turni\s*(?:al|/|a)\s*mese\b", re.I)
 
 
-def turni_mese_dal_passo(passo: str) -> int | None:
-    m = RE_TURNI_MESE.search(senza_proposte_mie(passo or ""))
-    return int(m.group(2) or m.group(1)) if m else None
+# 12/12 sera: Borgo («fissare 8-10 notti di gennaio») e Stella Montis («30-38 ore a settimana») erano in Conti con
+# «22 turni» e «26 turni», come se da sole bastassero. Valgono anche le notti di un mese («al mese» o col nome del mese)
+# e le ore a settimana (in una forbice la più alta), convertite in turni del mese: ore × 52 / 12 / ore del turno, per difetto.
+# Mai un minimo («minimo/almeno 20 ore a settimana»), mai «10 notti da 9 h» senza mese.
+_MESI = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
+RE_NOTTI_MESE = re.compile(rf"(?<![\d,.])(\d{{1,2}})(?:\s*[-–]\s*(\d{{1,2}}))?\s+notti\s+(?:al\s+mese|/\s*mese|(?:di|a|per)\s+(?:{_MESI}))\b", re.I)
+RE_ORE_SETTIMANA = re.compile(r"(?<![\d,.])(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*(?:ore|h)\s*(?:a|alla|per|/)\s*settimana\b", re.I)
+RE_MINIMO = re.compile(r"\b(?:minimo|almeno|min\.?)(?:\s+(?:di|da))?\s*$", re.I)
+
+
+def turni_mese_dal_passo(passo: str, ore_turno: float = 8) -> int | None:
+    testo = senza_proposte_mie(passo or "")
+    m = RE_TURNI_MESE.search(testo) or RE_NOTTI_MESE.search(testo)
+    if m:
+        return int(m.group(2) or m.group(1))
+    for m in RE_ORE_SETTIMANA.finditer(testo):
+        if RE_MINIMO.search(testo[max(0, m.start() - 15):m.start()]):
+            continue
+        ore = int(m.group(2) or m.group(1))
+        return int(ore * 52 / 12 / (ore_turno or 8)) or None
+    return None
 
 
 # 12/12: in Contatti Città Azzurra diceva «Passo scritto il 10/12: 10/12: Simone Moser…»: la data con cui comincia
@@ -588,7 +606,8 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         if riga["euro_ora"]:
             dal_passo = {}
             if mano.get("prossimo") and not mano.get("turni_max_mese"):
-                dal_passo = {"turni_max_mese": turni_mese_dal_passo(mano["prossimo"])}
+                dal_passo = {"turni_max_mese": turni_mese_dal_passo(mano["prossimo"] + ". " + str(mano.get("turni") or ""),
+                                                                   float(mano.get("ore_turno") or par["ore_turno"]))}
             calcolo = conti.conto_offerta({"euro_ora": riga["euro_ora"], "km": riga["km"] or 0, "minuti": riga["minuti"] or 0,
                                            **{k: v for k, v in dal_passo.items() if v},
                                            **{k: mano[k] for k in ("ore_turno", "ore_pagate", "turni_max_mese") if mano.get(k)}}, par)

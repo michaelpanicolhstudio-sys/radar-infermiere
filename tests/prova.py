@@ -2171,6 +2171,29 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+print("Resoconto: notti del mese e ore a settimana scritte nel passo valgono come massimo")
+# 12/12 sera: in Conti → «Offerte a confronto» Borgo («fissare 8-10 notti di gennaio») diceva «22 turni» e Stella Montis
+# («30-38 ore a settimana», circa 165 h al mese, 20 turni da 8 h) «26 turni», come se da sole bastassero.
+_vecchi_manuali = invio.esiti_manuali
+try:
+    _passi = {"s:bo": ("10/12: telefonata a Laura Fratton per fissare 8-10 notti di gennaio ancora da chiudere. 10 notti da 9 h a 40 €/h = 3.600 €.", None, 9),
+              "s:sm": ("11/12 colloquio: 30-38 ore a settimana confermate a voce (copertura maternità), circa 37-38 €/h.", None, None),
+              "s:tu": ("Colloquio fatto. 37 €/h.", "copertura maternità, 30-38 h/settimana", None),
+              "s:mi": ("Chiedono minimo 20 ore a settimana a 35 €/h.", None, None),
+              "s:no": ("10 notti da 9 h a 40 €/h = 3.600 €.", None, 9)}
+    invio.esiti_manuali = lambda percorso=None: {k: {"esito": "sì", "aggiornato": "2026-12-10", "prossimo": v[0],
+                                                     **({"turni": v[1]} if v[1] else {}), **({"ore_turno": v[2]} if v[2] else {})}
+                                                 for k, v in _passi.items()}
+    _cc = {k: {"inviata_il": "2026-11-17", "risposte": []} for k in _passi}
+    _rr = {r["chiave"]: r for r in invio.resoconto([{"chiave": k, "nome": k, "km": 10, "minuti": 10} for k in _passi], {}, _cc, CFG, date(2026, 12, 12))}
+    verifica("Borgo: 8-10 notti di gennaio = massimo 10", (_rr["s:bo"]["turni_max_mese"], _rr["s:bo"]["basta_da_sola"]), (10, False))
+    verifica("Stella Montis: 38 ore a settimana = 20 turni da 8 h", (_rr["s:sm"]["turni_max_mese"], _rr["s:sm"]["basta_da_sola"]), (20, False))
+    verifica("ore a settimana anche dal campo turni", _rr["s:tu"]["turni_max_mese"], 20)
+    verifica("un minimo di ore a settimana non è un massimo", _rr["s:mi"]["turni_max_mese"], None)
+    verifica("«10 notti da 9 h» senza mese non è un massimo", _rr["s:no"]["turni_max_mese"], None)
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("Planner: consigli su riposi, giorni liberi, minimi, obiettivo e tetto")
 # 12/12: Michael vuole un planner dove segna i turni giorno per giorno e riceve consigli. Prova con la settimana di
 # Memo (ven Vannetti + notte Molino, sab pomeriggio Vannetti) ripetuta su gennaio 2027.
