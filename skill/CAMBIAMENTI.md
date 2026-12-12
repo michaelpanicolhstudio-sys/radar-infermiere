@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-12 (sera) — Il massimo offerto da una struttura si può scrivere anche come «N notti al mese / di gennaio» o «N ore a settimana»; di una forbice scritta a mano i conti usano sempre il numero più basso.
+
 - 2026-12-12 — Nei passi a mano un compito di Michael per adesso va all'imperativo («chiedila», «Tocca a te: …») così compare in Oggi come «Tocca a te»; i compiti futuri vanno con la data; i turni al mese massimi in `turni_max_mese` o come «N turni al mese» nel passo.
 
 - 2026-12-11 (sera) — Nei passi a mano anche «chiedi… (riferimento 38 €/h)» è una tariffa di Michael, non un compenso; «hai chiesto / suggerito un colloquio» non è un appuntamento; nel passo va scritto chiaro chi telefona («aspetta la chiamata» → «Aspetta la chiamata», «richiamali» → «Da richiamare»).
