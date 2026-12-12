@@ -5,10 +5,10 @@
  "data": "2026-12-12",
  "fonti_lette": 35,
  "fonti_totali": 36,
- "giri": 2,
+ "giri": 3,
  "nuovi": [],
  "problemi": [
-  "Gruppo Bonvicini – lavora con noi: risposta HTTP 202"
+  "Case di riposo dell'Alto Adige (VdS) – offerte: errore di rete (ConnectionError)"
  ],
  "scadenze7": [
   {
