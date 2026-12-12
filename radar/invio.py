@@ -485,6 +485,12 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         for campo in ("da_quando", "turni", "rapporto", "compenso", "euro_ora", "comune", "km", "minuti"):
             if mano.get(campo):
                 riga[campo] = mano[campo]
+        # 12/12 sera: Stella Montis aveva «37-38 €/h» ma `euro_ora` 38 scritto a mano, e Conti e Planner contavano 38.
+        # Se il compenso scritto a mano è una forbice, per i conti vale il numero più basso (regola del 09/12).
+        if mano.get("compenso") and mano.get("euro_ora"):
+            mostra, basso = estrai.estrai_compenso(senza_proposte_mie(str(mano["compenso"])))
+            if basso and "–" in (mostra or "") and basso < float(mano["euro_ora"]):
+                riga["euro_ora"] = basso
         if incontro_manuale(mano):
             riga["incontro"] = incontro_manuale(mano)
         # 10/12 sera, Città Azzurra: l'esito a mano del 10/12 («Aspetta data e ora») vinceva sulle risposte arrivate lo stesso

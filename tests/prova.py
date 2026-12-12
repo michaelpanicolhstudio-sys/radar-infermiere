@@ -2194,6 +2194,24 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+print("Resoconto: una forbice scritta a mano vale nei conti col numero più basso")
+# 12/12 sera: Stella Montis aveva compenso «37-38 €/h + 4% ENPAPI» ma `euro_ora` 38 scritto a mano: Conti e Planner
+# contavano 38, contro la regola del 09/12 (di una forbice per i conti vale il più basso).
+_vecchi_manuali = invio.esiti_manuali
+try:
+    _man = {"s:sm": {"compenso": "37-38 €/h + 4% ENPAPI (a voce, colloquio dell'11/12)", "euro_ora": 38},
+            "s:bo": {"compenso": "40 €/h proposti da te (loro di media danno 35)", "euro_ora": 40},
+            "s:mo": {"compenso": "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12)", "euro_ora": 37}}
+    invio.esiti_manuali = lambda percorso=None: {k: {"esito": "sì", "aggiornato": "2026-12-12", "prossimo": "Colloquio fatto.", **v}
+                                                 for k, v in _man.items()}
+    _cc = {k: {"inviata_il": "2026-11-17", "risposte": []} for k in _man}
+    _rr = {r["chiave"]: r for r in invio.resoconto([{"chiave": k, "nome": k, "km": 10, "minuti": 10} for k in _man], {}, _cc, CFG, date(2026, 12, 12))}
+    verifica("Stella Montis: 37-38 €/h conta 37", (_rr["s:sm"]["euro_ora"], _rr["s:sm"]["compenso"].startswith("37-38")), (37.0, True))
+    verifica("Borgo: 40 proposti da te resta 40 (non è una forbice)", _rr["s:bo"]["euro_ora"], 40)
+    verifica("Molino: 37 resta 37", _rr["s:mo"]["euro_ora"], 37)
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("Planner: consigli su riposi, giorni liberi, minimi, obiettivo e tetto")
 # 12/12: Michael vuole un planner dove segna i turni giorno per giorno e riceve consigli. Prova con la settimana di
 # Memo (ven Vannetti + notte Molino, sab pomeriggio Vannetti) ripetuta su gennaio 2027.
