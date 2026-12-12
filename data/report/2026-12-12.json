@@ -3,12 +3,13 @@
  "attivi": 33,
  "attivi_piva": 9,
  "data": "2026-12-12",
- "fonti_lette": 35,
+ "fonti_lette": 34,
  "fonti_totali": 36,
- "giri": 3,
+ "giri": 4,
  "nuovi": [],
  "problemi": [
-  "Case di riposo dell'Alto Adige (VdS) – offerte: errore di rete (ConnectionError)"
+  "OPI Bolzano – offerte di lavoro: pagina di controllo anti-robot al posto dell'elenco (passeggero): annunci tenuti dall'ultima lettura buona",
+  "Gruppo Bonvicini – lavora con noi: risposta HTTP 202"
  ],
  "scadenze7": [
   {
