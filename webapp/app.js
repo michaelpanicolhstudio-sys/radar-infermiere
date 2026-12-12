@@ -1091,6 +1091,15 @@
     });
     salvaChiave("radar-agenda", AGENDA);
   }
+  // Sigla del tipo di turno sul calendario (12/12): il nome scelto (SO, M, P, SP, N, Mattina…) o, se l'orario è
+  // scritto a mano, dall'orario: notte se passa la mezzanotte, giornata da 11 ore in su, mattina o pomeriggio.
+  function tipoTurno(t) {
+    if (t.tipo) return ({ Mattina: "M", Pomeriggio: "P", Notte: "N", Giornata: "G" })[t.tipo] || t.tipo;
+    var a = minutiDi(t.inizio), b = minutiDi(t.fine);
+    if (b <= a) return "N";
+    if (oreDi(t) >= 11) return "G";
+    return a < 720 ? "M" : "P";
+  }
   function siglaStr(nome) { var parole = String(nome || "?").replace(/[«»"().,]/g, " ").trim().split(/\s+/); return parole[parole.length - 1].slice(0, 3); }
   function opzioniPlanner(mese) {
     var c = conti(), r = PLANNER.regole, anno = mese.slice(0, 4), altri = 0, el2 = strutturePlanner();
@@ -1123,12 +1132,19 @@
     else {
       ries.appendChild(el("div", { class: "due-cifre" },
         el("div", {}, el("small", { text: "Fatturi alle strutture" }), el("b", { text: euro(r.fatturato) })),
-        el("div", {}, el("small", { text: "Ti restano in tasca" }), el("b", { class: "accento", text: euro(r.netto) }))));
+        el("div", {}, el("small", { text: "Ti restano, tolto tutto" }), el("b", { class: "accento", text: euro(r.netto) }))));
       var quota = Math.max(0, Math.min(1, r.netto / Math.max(1, c.obiettivo_netto_mese)));
       ries.appendChild(el("div", { class: "barra-obiettivo", role: "img", "aria-label": Math.round(quota * 100) + "% dell'obiettivo" }, el("i", { style: "width:" + Math.round(quota * 100) + "%" })));
       var diff = r.netto - c.obiettivo_netto_mese;
       ries.appendChild(el("p", { class: diff >= 0 ? "esito-pl ok" : "esito-pl", text: diff >= 0 ? "Obiettivo di " + euro(c.obiettivo_netto_mese) + " raggiunto, con " + euro(diff) + " in più." : "Al tuo obiettivo di " + euro(c.obiettivo_netto_mese) + " al mese mancano " + euro(-diff) + "." }));
-      ries.appendChild(el("p", { class: "nota", text: "Ti restano = " + euro(r.fatturato) + " fatturati − " + euro(tasse) + " di tasse e contributi ENPAPI − " + euro(r.viaggi) + " di benzina e auto − " + euro(c.spese_fisse_mese) + " di spese fisse − " + euro(c.fondo_pensione_mese) + " messi da parte nel fondo. L'obiettivo e le spese si cambiano nella pagina Conti." }));
+      ries.appendChild(el("div", { class: "dati conto-pl" },
+        dato("Fatturato", euro(r.fatturato)),
+        dato("− Tasse e ENPAPI", euro(tasse) + " (forfettario, imposta al " + Math.round(c.imposta * 100) + "%)"),
+        dato("− Auto", euro(r.viaggi) + " (andata e ritorno a " + String(c.costo_km).replace(".", ",") + " €/km)"),
+        dato("− Spese fisse", euro(c.spese_fisse_mese) + " (assicurazione, OPI, commercialista, formazione)"),
+        dato("− Fondo", euro(c.fondo_pensione_mese) + " (risparmio tuo, non una spesa)"),
+        dato("= Ti restano", euro(r.netto))));
+      ries.appendChild(el("p", { class: "nota", text: "Senza mettere da parte il fondo avresti " + euro(r.netto + c.fondo_pensione_mese) + " al mese. Tasse e contributi si pagano l'anno dopo: tienili da parte. Obiettivo, spese, €/km e imposta si cambiano nella pagina Conti." }));
     }
     v.appendChild(ries);
 
@@ -1142,13 +1158,14 @@
         if (turni.length) classi += " turno"; else if (s.riposi.indexOf(iso) >= 0) classi += " riposo"; else if (r.smonto.indexOf(iso) >= 0) classi += " smonto";
         if (iso === GIORNO_PL) classi += " scelto";
         if (iso === DATI.oggi) classi += " oggi";
-        var sigla = turni.length ? turni.map(function (t) { return siglaStr(t.dove); }).join("+") : r.smonto.indexOf(iso) >= 0 ? "sm" : s.riposi.indexOf(iso) >= 0 ? "lib" : "";
-        griglia.appendChild(el("button", { class: classi, "aria-label": etichettaGiorno(iso) + (turni.length ? ", " + turni.map(function (t) { return t.dove + " " + t.inizio + "-" + t.fine; }).join(", ") : ""), onclick: function () { GIORNO_PL = GIORNO_PL === iso ? null : iso; MODIFICA_PL = -1; disegna(); var p = document.getElementById("giorno-planner"); if (p) p.scrollIntoView({ block: "start", behavior: "smooth" }); } },
-          el("b", { text: String(Number(iso.slice(8))) }), el("small", { text: sigla }), r.problemi[iso] ? el("i", { class: "punto" }) : null));
+        var sigla = turni.length ? turni.map(tipoTurno).join("+") : r.smonto.indexOf(iso) >= 0 ? "sm" : s.riposi.indexOf(iso) >= 0 ? "lib" : "";
+        var dove = turni.length ? turni.map(function (t) { return siglaStr(t.dove); }).join("·") : "";
+        griglia.appendChild(el("button", { class: classi, "aria-label": etichettaGiorno(iso) + (turni.length ? ", " + turni.map(function (t) { return tipoTurno(t) + " " + t.dove + " " + t.inizio + "-" + t.fine; }).join(", ") : ""), onclick: function () { GIORNO_PL = GIORNO_PL === iso ? null : iso; MODIFICA_PL = -1; disegna(); var p = document.getElementById("giorno-planner"); if (p) p.scrollIntoView({ block: "start", behavior: "smooth" }); } },
+          el("b", { text: String(Number(iso.slice(8))) }), el("small", { class: turni.length ? "tipo-pl" : "", text: sigla }), dove ? el("small", { class: "dove-pl", text: dove }) : null, r.problemi[iso] ? el("i", { class: "punto" }) : null));
       })(piu(s.lun, d));
     });
     v.appendChild(griglia);
-    v.appendChild(el("div", { class: "legenda" }, el("span", {}, el("i", { class: "piva" }), "Turno"), el("span", {}, el("i", { class: "lib" }), "Libero"), el("span", {}, el("i", {}), "Da sistemare")));
+    v.appendChild(el("div", { class: "legenda" }, el("span", {}, el("i", { class: "piva" }), "M mattina · P pomeriggio · N notte · G giornata"), el("span", {}, el("i", { class: "lib" }), "Libero"), el("span", {}, el("i", {}), "Da sistemare")));
     if (GIORNO_PL) v.appendChild(pannelloGiornoPL(GIORNO_PL, nomi, el2, r));
 
     // Consigli
@@ -1245,7 +1262,7 @@
     turni.forEach(function (t, k) {
       var soldi = oreDi(t) * ((el2[t.dove] || {}).tariffa || 0);
       var riga = el("div", { class: "turno-pl" },
-        el("div", {}, el("b", { text: t.dove || "Struttura da scegliere" }), el("small", { text: t.inizio + "–" + t.fine + " · " + ore1(oreDi(t)) + " ore" + (soldi ? " · " + euro(soldi) : "") })),
+        el("div", {}, el("b", { text: tipoTurno(t) + " · " + (t.dove || "Struttura da scegliere") }), el("small", { text: t.inizio + "–" + t.fine + " · " + ore1(oreDi(t)) + " ore" + ((el2[t.dove] || {}).tariffa ? " × " + (el2[t.dove] || {}).tariffa + " €/h = " + euro(soldi) : " · tariffa da inserire") })),
         el("button", { class: "collegamento", text: MODIFICA_PL === k ? "Fatto" : "Modifica", onclick: function () { MODIFICA_PL = MODIFICA_PL === k ? -1 : k; disegna(); } }),
         el("button", { class: "collegamento rosso", text: "Togli", onclick: function () { turni.splice(k, 1); MODIFICA_PL = -1; cambia(); } }));
       box.appendChild(riga);
@@ -1254,11 +1271,11 @@
         nomi.forEach(function (nm) { var op = el("option", { value: nm, text: nm }); if (nm === t.dove) op.selected = true; sel.appendChild(op); });
         sel.addEventListener("change", function () { t.dove = sel.value; cambia(); });
         var a = el("input", { type: "time", value: t.inizio, "aria-label": "Inizio" }), b = el("input", { type: "time", value: t.fine, "aria-label": "Fine" });
-        a.addEventListener("change", function () { t.inizio = a.value; cambia(); });
-        b.addEventListener("change", function () { t.fine = b.value; cambia(); });
+        a.addEventListener("change", function () { t.inizio = a.value; t.tipo = ""; cambia(); });
+        b.addEventListener("change", function () { t.fine = b.value; t.tipo = ""; cambia(); });
         box.appendChild(el("div", { class: "modulo" }, el("label", { class: "campo largo" }, el("span", { text: "Struttura" }), sel),
           el("label", { class: "campo" }, el("span", { text: "Dalle" }), a), el("label", { class: "campo" }, el("span", { text: "Alle" }), b)));
-        box.appendChild(sceltaOrari(t.dove, t, function (o) { t.inizio = o[1]; t.fine = o[2]; cambia(); }));
+        box.appendChild(sceltaOrari(t.dove, t, function (o) { t.inizio = o[1]; t.fine = o[2]; t.tipo = o[0]; cambia(); }));
       }
     });
     // Nuovo turno: sempre visibile, decidi tu struttura e tipo
@@ -1266,10 +1283,14 @@
       box.appendChild(el("h3", { class: "sotto", text: turni.length ? "Aggiungi un altro turno" : "Aggiungi un turno" }));
       if (NUOVO_PL.dove && nomi.indexOf(NUOVO_PL.dove) < 0) NUOVO_PL.dove = "";
       var selN = el("select", { "aria-label": "Struttura del nuovo turno" }, el("option", { value: "", text: "Scegli la struttura…" }));
-      nomi.forEach(function (nm) { var op = el("option", { value: nm, text: nm }); if (nm === NUOVO_PL.dove) op.selected = true; selN.appendChild(op); });
+      nomi.forEach(function (nm) { var op = el("option", { value: nm, text: nm + ((el2[nm] || {}).tariffa ? " · " + el2[nm].tariffa + " €/h" : " · tariffa?") }); if (nm === NUOVO_PL.dove) op.selected = true; selN.appendChild(op); });
       selN.addEventListener("change", function () { NUOVO_PL.dove = selN.value; NUOVO_PL.inizio = NUOVO_PL.fine = NUOVO_PL.nome = ""; disegna(); });
       box.appendChild(el("div", { class: "modulo" }, el("label", { class: "campo largo" }, el("span", { text: "1. Struttura" }), selN)));
       if (NUOVO_PL.dove) {
+        var nmN = NUOVO_PL.dove;
+        box.appendChild(el("div", { class: "modulo" }, campoNumero("Tariffa (€/h)", (el2[nmN] || {}).tariffa, function (val) {
+          PLANNER.strutture[nmN] = PLANNER.strutture[nmN] || {}; PLANNER.strutture[nmN].tariffa = val; salvaPlanner(); disegna(); }, "0.5"),
+          el("div", { class: "campo" }, el("span", { text: "Rende netto circa" }), el("b", { class: "netto-ora", text: (el2[nmN] || {}).tariffa ? (Math.round((el2[nmN].tariffa * conti().quota) * 10) / 10).toLocaleString("it-IT") + " €/h" : "—" }))));
         box.appendChild(el("p", { class: "nota", text: "2. Tipo di turno" }));
         box.appendChild(sceltaOrari(NUOVO_PL.dove, NUOVO_PL, function (o) { NUOVO_PL.nome = o[0]; NUOVO_PL.inizio = o[1]; NUOVO_PL.fine = o[2]; disegna(); }));
         var aN = el("input", { type: "time", value: NUOVO_PL.inizio, "aria-label": "Inizio" }), bN = el("input", { type: "time", value: NUOVO_PL.fine, "aria-label": "Fine" });
@@ -1278,11 +1299,12 @@
         box.appendChild(el("div", { class: "modulo" }, el("label", { class: "campo" }, el("span", { text: "oppure dalle" }), aN), el("label", { class: "campo" }, el("span", { text: "alle" }), bN)));
       }
       var pronto = NUOVO_PL.dove && NUOVO_PL.inizio && NUOVO_PL.fine;
-      var anteprima = pronto ? NUOVO_PL.dove + ", " + NUOVO_PL.inizio + "–" + NUOVO_PL.fine + " (" + ore1(oreDi(NUOVO_PL)) + " ore)" : "";
+      var tarN = pronto ? (el2[NUOVO_PL.dove] || {}).tariffa || 0 : 0;
+      var anteprima = pronto ? (NUOVO_PL.nome ? NUOVO_PL.nome + " " : "") + NUOVO_PL.inizio + "–" + NUOVO_PL.fine + ", " + ore1(oreDi(NUOVO_PL)) + " ore" + (tarN ? " = " + euro(oreDi(NUOVO_PL) * tarN) : "") : "";
       box.appendChild(el("div", { class: "azioni" },
         el("button", { class: "azione principale", text: pronto ? "Aggiungi: " + anteprima : "Scegli struttura e tipo di turno", disabled: pronto ? null : "disabled", onclick: function () {
           if (!pronto) return;
-          turni.push({ dove: NUOVO_PL.dove, inizio: NUOVO_PL.inizio, fine: NUOVO_PL.fine }); PLANNER.giorni[iso] = turni; NUOVO_PL.inizio = NUOVO_PL.fine = NUOVO_PL.nome = ""; cambia(); } })));
+          turni.push({ dove: NUOVO_PL.dove, inizio: NUOVO_PL.inizio, fine: NUOVO_PL.fine, tipo: NUOVO_PL.nome || "" }); PLANNER.giorni[iso] = turni; NUOVO_PL.inizio = NUOVO_PL.fine = NUOVO_PL.nome = ""; cambia(); } })));
     }
     var az = el("div", { class: "azioni" });
     var ieri = PLANNER.giorni[piu(iso, -1)];
