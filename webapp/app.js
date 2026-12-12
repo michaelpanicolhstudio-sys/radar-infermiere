@@ -286,11 +286,11 @@
     var righe = (DATI.resoconto || []).map(passatoIncontro);
     righe.filter(function (r) {
       return r.esito === "da fare" || r.dopo_incontro || (r.esito !== "no" && r.esito !== "hai risposto" &&
-        /\b(?:richiam[a-z]*|telefonare|chiamare|chiamalo|chiamala|chiama)\b/i.test(r.prossimo || ""));
+        (/\b(?:richiam[a-z]*|telefonare|chiamare|chiamalo|chiamala|chiama)\b/i.test(r.prossimo || "") || passoToccaATe(r.prossimo)));
     }).forEach(function (r) {
       // 01/12 sera: dopo un colloquio passato il Radar chiede com'è andato, finché l'esito non è scritto.
       if (r.dopo_incontro) lista.appendChild(attivitaContatto("calendario", "Com'è andato?", r));
-      else lista.appendChild(attivitaContatto("telefono", etichettaTelefono(r), r));
+      else lista.appendChild(attivitaContatto(r.esito !== "da fare" && passoToccaATe(r.prossimo) ? "posta" : "telefono", etichettaTelefono(r), r));
     });
     (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi) && !incontroFinito(x); }).forEach(function (x) {
       lista.appendChild(el("a", { class: "priorita-riga", href: x.ics },
@@ -1433,8 +1433,16 @@
   // Aspetta la chiamata») erano «Da richiamare», come se toccasse a Michael telefonare. Se il passo dice che chiamano loro,
   // la riga resta in «Da fare» come promemoria, ma dice «Aspetta la chiamata».
   var RE_CHIAMANO_LORO = /\b(?:aspett[ai]\w*\s+(?:la\s+|una\s+)?(?:sua\s+|loro\s+)?(?:chiamata|richiamata|telefonata)|ti\s+(?:ri)?chiam(?:a|ano|er[àa]|eranno)|chiesta\s+(?:la\s+)?richiamata)\b/i;
+  // 12/12: Stella Montis («Manca la conferma scritta: chiedila con tariffa, turni e data di inizio») non era in «Da fare»:
+  // la lista guardava solo le parole del telefono. Un imperativo per adesso («chiedila», «scrivi», «tocca a te») è un
+  // compito di Michael; non lo è se la frase è per il colloquio, per più avanti, condizionale o in negativo.
+  var RE_IMPERATIVO = /\b(?:(?:chiedi|richiedi|scrivi|rispondi|manda|invia)(?:gli|le|la|lo|li)?|tocca\s+a\s+te)\b/i;
+  var RE_NON_ADESSO = /\b(?:al\s+colloquio|al\s+telefono|se|quando|dopo|appena|a\s+metà|a\s+(?:gennaio|febbraio|marzo)|entro|non)\b/i;
+  function passoToccaATe(testo) {
+    return String(testo || "").split(/(?<=[.;!?])\s+/).some(function (f) { return RE_IMPERATIVO.test(f) && !RE_NON_ADESSO.test(f); });
+  }
   function etichettaTelefono(r) {
-    if (r.esito === "da fare") return "Tocca a te";
+    if (r.esito === "da fare" || passoToccaATe(r.prossimo)) return "Tocca a te";
     return RE_CHIAMANO_LORO.test(r.prossimo || "") ? "Aspetta la chiamata" : "Da richiamare";
   }
   // </etichetta-telefono>

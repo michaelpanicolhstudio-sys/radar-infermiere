@@ -2119,6 +2119,33 @@ console.log(JSON.stringify([
     verifica("richiamali: tocca a Michael", _ris[2], "Da richiamare")
     verifica("da fare resta «Tocca a te»", _ris[3], "Tocca a te")
 
+print("Oggi: «Tocca a te» quando il passo chiede a Michael di fare qualcosa adesso")
+# 12/12: Stella Montis («Manca la conferma scritta: chiedila con tariffa, turni e data di inizio») non era in «Da fare»:
+# la lista guardava solo le parole del telefono. Un imperativo per adesso è un compito; non se è per il colloquio,
+# per più avanti o in negativo.
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <etichetta-telefono>"):_js.index("// </etichetta-telefono>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([
+  passoToccaATe("11/12 colloquio: 30-38 ore a settimana confermate a voce (copertura maternità), circa 37-38 €/h + 4% ENPAPI. Manca la conferma scritta: chiedila con tariffa, turni e data di inizio."),
+  passoToccaATe("9/12: Selene conferma dal 5/1. Chiede le tue disponibilità di gennaio, altrimenti ti mette lei i turni. Tocca a te rispondere."),
+  passoToccaATe("Colloquio venerdì 11/12 ore 15 (Fondo). Al colloquio chiedi: a P.IVA o contratto, durata, tariffa."),
+  passoToccaATe("9/12: si faranno vivi loro. Non sollecitare: ricontatta a metà gennaio 2027."),
+  passoToccaATe("A.P.S.P. Casa Laner: se serve il modulo, lo compili. Manca la conferma scritta."),
+  passoToccaATe("10/12: Gli hai risposto sì e chiesto se è a P.IVA. Tariffa da chiedere al colloquio. Aspetta data e ora."),
+  passoToccaATe("Niente da fare: non chiamarli."),
+  etichettaTelefono({esito: "sì", prossimo: "Manca la conferma scritta: chiedila con tariffa, turni e data di inizio."})]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("Stella Montis: chiedila = tocca a te", _ris[0], True)
+    verifica("Molino: «Tocca a te rispondere»", _ris[1], True)
+    verifica("«Al colloquio chiedi» non è per adesso", _ris[2], False)
+    verifica("«ricontatta a metà gennaio» non è per adesso", _ris[3], False)
+    verifica("«la conferma» (nome) non è un imperativo", _ris[4], False)
+    verifica("«da chiedere al colloquio» non è un imperativo", _ris[5], False)
+    verifica("«non chiamarli» non è un compito", _ris[6], False)
+    verifica("etichetta: Tocca a te", _ris[7], "Tocca a te")
+
 print("Planner: consigli su riposi, giorni liberi, minimi, obiettivo e tetto")
 # 12/12: Michael vuole un planner dove segna i turni giorno per giorno e riceve consigli. Prova con la settimana di
 # Memo (ven Vannetti + notte Molino, sab pomeriggio Vannetti) ripetuta su gennaio 2027.
