@@ -2119,37 +2119,43 @@ console.log(JSON.stringify([
     verifica("richiamali: tocca a Michael", _ris[2], "Da richiamare")
     verifica("da fare resta «Tocca a te»", _ris[3], "Tocca a te")
 
-print("Settimana tipo: i controlli trovano i problemi della settimana di Memo del 12/12")
-# 12/12: il foglio di Memo dava «OK» su giorni liberi e riposo, ma la settimana aveva un solo giorno libero,
-# 7,8 ore di riposo tra la notte a Molino e il pomeriggio a Vannetti, e circa 98.000 € l'anno (sopra gli 85.000).
+print("Planner: consigli su riposi, giorni liberi, minimi, obiettivo e tetto")
+# 12/12: Michael vuole un planner dove segna i turni giorno per giorno e riceve consigli. Prova con la settimana di
+# Memo (ven Vannetti + notte Molino, sab pomeriggio Vannetti) ripetuta su gennaio 2027.
 if shutil.which("node"):
     _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
-    _pezzo = _js[_js.index("// <piano-turni>"):_js.index("// </piano-turni>")]
+    _pezzo = _js[_js.index("// <planner>"):_js.index("// </planner>")]
     _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
 function t(d, a, b) { return { dove: d, inizio: a, fine: b }; }
-var A = [[t("Stella", "07:00", "15:00")], [t("Stella", "07:00", "15:00")], [t("Stella", "07:00", "15:00")], [t("Stella", "07:00", "15:00")],
-  [t("Vannetti", "07:00", "15:00"), t("Molino", "21:00", "06:10")], [t("Vannetti", "14:00", "22:00")], []];
-var B = JSON.parse(JSON.stringify(A)); B[3] = [t("Vannetti", "07:00", "15:00")];
+var G = {}, n, iso;
+for (n = numGiorno("2027-01-04"); n <= numGiorno("2027-01-31"); n++) {
+  iso = isoDaNum(n); var dow = (n + 3) % 7;
+  if (dow <= 3) G[iso] = [t("Stella", "07:00", "15:00")];
+  if (dow === 4) G[iso] = [t("Vannetti", "07:00", "15:00"), t("Molino", "21:00", "06:10")];
+  if (dow === 5) G[iso] = [t("Vannetti", "14:00", "22:00")];
+}
 var S = { Stella: { tariffa: 38, km: 35, minuti: 45, min_ore_mese: 130 }, Vannetti: { tariffa: 33, km: 45, minuti: 40, min_ore_mese: 80 }, Molino: { tariffa: 37, km: 55, minuti: 50, max_turni_mese: 6 } };
-var O = { giorni_liberi: 2, max_ore_sett: 48, max_ore_giorno: 13, mesi: 11, limite: 85000, limite_alto: 100000, quota: 0.842, costo_km: 0.25, spese: 250, fondo: 500, obiettivo: 5200 };
-var r = analizzaPiano({ alterna: true, A: A, B: B }, S, O);
-var buona = analizzaPiano({ alterna: false, A: [[t("Stella", "07:00", "15:00")], [t("Stella", "07:00", "15:00")], [t("Stella", "07:00", "15:00")], [t("Stella", "07:00", "15:00")], [t("Molino", "06:00", "13:30")], [], []] },
-  { Stella: { tariffa: 38, km: 35, minuti: 45 }, Molino: { tariffa: 37, km: 55, minuti: 50, max_turni_mese: 6 } }, O);
-var doppio = analizzaPiano({ alterna: false, A: [[t("Stella", "07:00", "15:00"), t("Molino", "15:20", "21:10")], [], [], [], [], [], []] }, S, O);
-console.log(JSON.stringify({ avvisi: r.avvisi.map(function (a) { return a.testo; }), anno: Math.round(r.anno), liberiA: r.settimane[0].liberi,
-  buona: buona.avvisi.map(function (a) { return a.livello; }), liberiBuona: buona.settimane[0].liberi, doppio: doppio.avvisi.map(function (a) { return a.testo; }) }));
+var O = { giorni_liberi: 2, max_ore_sett: 48, max_ore_giorno: 13, mesi: 11, limite: 85000, limite_alto: 100000, quota: 0.842, costo_km: 0.25, spese: 250, fondo: 500, obiettivo: 5200, dal: "2027-01-05" };
+var r = analizzaMese(G, "2027-01", S, O);
+var leggero = {}; leggero["2027-01-05"] = [t("Stella", "07:00", "15:00")]; leggero["2027-01-07"] = [t("Stella", "07:00", "15:00"), t("Molino", "15:10", "21:10")];
+var r2 = analizzaMese(leggero, "2027-01", S, O);
+console.log(JSON.stringify({ avvisi: r.avvisi.map(function (a) { return a.livello + "|" + a.testo; }), turni: r.turni, ore: r.ore, problemi: r.problemi["2027-01-09"],
+  liberi: r.settimane[1].liberi, settimane: r.settimane.length, avvisi2: r2.avvisi.map(function (a) { return a.livello + "|" + a.testo; }), offribili: r2.offribili.slice(0, 3) }));
 """], capture_output=True, text=True, check=True).stdout)
-    _testi = " | ".join(_ris["avvisi"])
-    verifica("riposo corto dopo la notte a Molino", "Solo 7,8 ore di riposo tra sett. A e B, venerdì (Molino) e sett. A e B, sabato (Vannetti)" in _testi, True)
-    verifica("un solo giorno libero", "Settimane A e B: solo 1 giorno libero (lo smonto dopo la notte non conta). Ne vuoi 2." in _testi, True)
-    verifica("sopra gli 85.000 €", "esci dal forfettario dall'anno dopo" in _testi, True)
-    verifica("Stella sotto il minimo", "Stella: 121 ore al mese, sotto il minimo di 130." in _testi, True)
-    verifica("venerdì da 17 ore", "Sett. A e B, venerdì: 17,2 ore di lavoro in un giorno." in _testi, True)
-    verifica("anno stimato", 97000 < _ris["anno"] < 99500, True)
-    verifica("giorni liberi della settimana A", _ris["liberiA"], ["domenica"])
-    verifica("settimana sostenibile: solo l'avviso sul netto", _ris["buona"], ["giallo"])
-    verifica("settimana sostenibile: sabato e domenica liberi", _ris["liberiBuona"], ["sabato", "domenica"])
-    verifica("doppio turno senza tempo per il viaggio", any("il viaggio ne chiede circa 50" in x for x in _ris["doppio"]), True)
+    _t = " || ".join(_ris["avvisi"])
+    verifica("planner: riposo corto sabato dopo la notte", "rosso|Solo 7,8 ore di riposo tra Molino e Vannetti il sab 9 gen, sab 16 gen, sab 23 gen e sab 30 gen: ne servono almeno 11." in _t, True)
+    verifica("planner: il sabato è segnato da sistemare", _ris["problemi"], ["meno di 11 ore di riposo"])
+    verifica("planner: un solo giorno libero", "rosso|Settimane dal lun 4 gen, dal lun 11 gen, dal lun 18 gen e dal lun 25 gen: solo 1 giorno libero (lo smonto non conta). Ne vuoi 2." in _t, True)
+    verifica("planner: venerdì troppo lungo", "giallo|17,2 ore di lavoro in un giorno: ven 8 gen, ven 15 gen, ven 22 gen e ven 29 gen." in _t, True)
+    verifica("planner: Vannetti sotto il minimo", "giallo|Vannetti: 64 ore su 80 di minimo, mancano 16 ore (circa 2 turni da 8)." in _t, True)
+    verifica("planner: ritmo sopra il tetto", "sopra gli 85.000 €" in _t, True)
+    verifica("planner: i rossi vengono prima", _ris["avvisi"][0].startswith("rosso|"), True)
+    verifica("planner: liberi della seconda settimana di lavoro", _ris["liberi"], ["2027-01-10"])
+    verifica("planner: settimane di gennaio 2027", _ris["settimane"], 5)
+    _t2 = " || ".join(_ris["avvisi2"])
+    verifica("planner: doppio senza tempo di viaggio", "rosso|gio 7 gen: tra Stella e Molino hai 10 minuti, il viaggio ne chiede circa 50." in _t2, True)
+    verifica("planner: obiettivo con giorni da offrire", "Al tuo obiettivo mancano" in _t2 and "Giorni liberi da offrire" in _t2, True)
+    verifica("planner: non offre prima del 5/1 né i riposi", _ris["offribili"], ["2027-01-06", "2027-01-11", "2027-01-12"])
 
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -198,7 +198,7 @@ main > div:has(> .riga), main > div:has(> .zona-riga), main > div:has(> details.
 /* Barra delle schede, traslucida */
 .schede {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
   background: color-mix(in srgb, var(--carta) 82%, transparent);
   backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-top: .5px solid var(--filo);
