@@ -2016,7 +2016,12 @@ try:
     _r = invio.resoconto([{"chiave": "s:ca", "nome": "C"}], {}, _c_ca16, CFG, date(2026, 12, 10))[0]
     verifica("Città Azzurra: il passo dice il colloquio arrivato dopo", (_r["esito"], _r["prossimo"]),
              ("sì", "Risposta del 10/12: colloquio di mercoledì 16/12 alle 11:00 (letta in automatico: controllala). "
-                    "Passo scritto il 10/12: 10/12: propone un colloquio la settimana prossima. Aspetta data e ora."))
+                    "Passo scritto il 10/12: propone un colloquio la settimana prossima. Aspetta data e ora."))
+    # 12/12: «Passo scritto il 10/12: 10/12: Simone Moser…» in Contatti: la data uguale all'inizio del passo si scrive una volta.
+    verifica("passo: la stessa data non si ripete", invio.passo_scritto("2026-12-10", "10/12: propone un colloquio."),
+             "Passo scritto il 10/12: propone un colloquio.")
+    verifica("passo: una data diversa all'inizio resta", invio.passo_scritto("2026-12-10", "9/12: lettera inviata."),
+             "Passo scritto il 10/12: 9/12: lettera inviata.")
     invio.esiti_manuali = lambda percorso=None: {"s:ca": {"esito": "sì", "aggiornato": "2026-12-10",
                                                           "prossimo": "10/12: colloquio mercoledì 16/12 alle 11 in presenza."}}
     _r = invio.resoconto([{"chiave": "s:ca", "nome": "C"}], {}, _c_ca16, CFG, date(2026, 12, 10))[0]

@@ -420,6 +420,14 @@ def turni_mese_dal_passo(passo: str) -> int | None:
     return int(m.group(2) or m.group(1)) if m else None
 
 
+# 12/12: in Contatti Città Azzurra diceva «Passo scritto il 10/12: 10/12: Simone Moser…»: la data con cui comincia
+# il passo, se è la stessa, si scrive una volta.
+def passo_scritto(giorno_iso: str, testo: str) -> str:
+    g, m = int(giorno_iso[8:10]), int(giorno_iso[5:7])
+    testo = re.sub(rf"^0?{g}\s*/\s*0?{m}(?:\s*/\s*(?:20)?\d\d)?\s*:\s*", "", testo or "")
+    return f"Passo scritto il {giorno_iso[8:10]}/{giorno_iso[5:7]}: {testo}"
+
+
 def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi: date | None = None) -> list[dict]:
     oggi = oggi or date.today()
     nomi = {s["chiave"]: s for s in strutture}
@@ -474,7 +482,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 cosa = "telefonata" if incontro.get("tipo") == "telefonata" else "colloquio"
                 riga["prossimo"] = (f"Risposta del {gg(r_inc['data'])}: {cosa} di {_GIORNI[g_inc.weekday()]} {gg(incontro['data'])}"
                                     + (f" alle {incontro['ora']}" if incontro.get("ora") else "")
-                                    + f" (letta in automatico: controllala). Passo scritto il {gg(mano['aggiornato'])}: {mano['prossimo']}")
+                                    + f" (letta in automatico: controllala). {passo_scritto(mano['aggiornato'], mano['prossimo'])}")
         # 01/12 sera (Michael: «nel resoconto metti anche il prezzo pattuito»): il compenso detto al telefono o al colloquio
         # spesso è scritto solo nel passo a mano («Tariffa per liberi professionisti 33 €/h», «pagano 38 €/h … per le notti»).
         # Se i campi `compenso`/`euro_ora` mancano, si legge dal passo; solo un importo orario scritto, mai stimato.
@@ -518,7 +526,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
             riga["esito"] = "hai risposto"
             riga["prossimo"] = f"Hai risposto il {gg(riga['mia_risposta_il'])}: ora tocca a loro." + (
-                f" Passo scritto il {gg(riferimento)}: {riga['prossimo']}" if riga.get("prossimo") else "")
+                " " + passo_scritto(riferimento, riga["prossimo"]) if riga.get("prossimo") else "")
         # 24/11: chi chiede il CV aspetta Michael. Senza un esito scritto a mano: «Tocca a te» finché lui non risponde,
         # poi «Hai risposto» (le sue risposte partono sempre sull'ultima email della struttura, anche lo stesso giorno).
         # 26/11: lo stesso vale per chi chiede un recapito telefonico (Molino); se il CV era già partito prima
