@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-12 — Nei passi a mano un compito di Michael per adesso va all'imperativo («chiedila», «Tocca a te: …») così compare in Oggi come «Tocca a te»; i compiti futuri vanno con la data; i turni al mese massimi in `turni_max_mese` o come «N turni al mese» nel passo.
+
 - 2026-12-11 (sera) — Nei passi a mano anche «chiedi… (riferimento 38 €/h)» è una tariffa di Michael, non un compenso; «hai chiesto / suggerito un colloquio» non è un appuntamento; nel passo va scritto chiaro chi telefona («aspetta la chiamata» → «Aspetta la chiamata», «richiamali» → «Da richiamare»).
 
 - 2026-12-11 — Obiettivo aggiornato (85.000 €/anno, disponibilità flessibile, dal 05/01/2027) al posto di 3.000 € netti al mese; tariffe verificate in data/tariffe.json da citare con la fonte; stesso annuncio con «M/F» o datore tra parentesi conta una volta; più indirizzi della stessa struttura = una riga; le mail mandate fuori dal Radar non hanno il Rif. e la risposta va seguita a mano.
