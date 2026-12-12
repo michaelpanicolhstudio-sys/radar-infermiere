@@ -363,3 +363,21 @@ details.rep .azioni { margin-top: 8px; }
 @media (min-width: 720px) {
   .titolo { font-size: 40px; }
 }
+
+/* Planner (12/12) */
+.riepilogo-pl .due-cifre { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.riepilogo-pl .due-cifre small { display: block; font-size: 13px; color: var(--testo-2); }
+.riepilogo-pl .due-cifre b { font: 700 28px/1.1 var(--font-titolo); font-variant-numeric: tabular-nums; }
+.riepilogo-pl .due-cifre b.accento { color: var(--accento); }
+.barra-obiettivo { height: 8px; border-radius: 4px; background: var(--carta-2); margin-top: 12px; overflow: hidden; }
+.barra-obiettivo i { display: block; height: 100%; background: var(--accento); border-radius: 4px; }
+.esito-pl { font-size: 15px; margin-top: 8px; color: var(--arancio); font-weight: 500; }
+.esito-pl.ok { color: var(--accento); }
+.turno-pl { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: .5px solid var(--filo); }
+.turno-pl b { display: block; font-weight: 600; font-size: 15px; }
+.turno-pl small { color: var(--testo-2); font-size: 13px; }
+.collegamento.rosso { color: var(--rosso); }
+.pannello h3.sotto { margin-top: 16px; font-size: 15px; }
+.pannello .mese-nav { margin: 0 0 6px; }
+button[disabled] { opacity: .5; }
+.turno-pl .collegamento { width: auto; margin: 0; padding: 6px 4px; background: none; font-size: 15px; }
