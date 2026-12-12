@@ -409,6 +409,17 @@ def senza_proposte_mie(passo: str) -> str:
     return " ".join(f for f in frasi if not RE_PROPOSTA_MIA.search(f))
 
 
+# 12/12: Cristani - de Luca era prima in «Offerte a confronto» con «35 €/h · 26 turni», come se da sola bastasse, ma il passo
+# dice «budget per circa 8 turni al mese». Se `turni_max_mese` non è scritto, vale il numero di turni al mese del passo
+# (in una forbice il più alto); mai le ore al mese, mai una proposta di Michael.
+RE_TURNI_MESE = re.compile(r"(?<![\d,.])(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+turni\s*(?:al|/|a)\s*mese\b", re.I)
+
+
+def turni_mese_dal_passo(passo: str) -> int | None:
+    m = RE_TURNI_MESE.search(senza_proposte_mie(passo or ""))
+    return int(m.group(2) or m.group(1)) if m else None
+
+
 def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, oggi: date | None = None) -> list[dict]:
     oggi = oggi or date.today()
     nomi = {s["chiave"]: s for s in strutture}
@@ -567,7 +578,11 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             else:
                 riga["domanda_dopo"] = domanda
         if riga["euro_ora"]:
+            dal_passo = {}
+            if mano.get("prossimo") and not mano.get("turni_max_mese"):
+                dal_passo = {"turni_max_mese": turni_mese_dal_passo(mano["prossimo"])}
             calcolo = conti.conto_offerta({"euro_ora": riga["euro_ora"], "km": riga["km"] or 0, "minuti": riga["minuti"] or 0,
+                                           **{k: v for k, v in dal_passo.items() if v},
                                            **{k: mano[k] for k in ("ore_turno", "ore_pagate", "turni_max_mese") if mano.get(k)}}, par)
             riga["netto_ora"], riga["turni_obiettivo"] = calcolo["netto_ora_porta_a_porta"], calcolo["turni_per_obiettivo"]
             riga["ore_turno"], riga["ore_pagate"] = calcolo["ore_turno"], calcolo["ore_pagate"]

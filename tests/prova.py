@@ -2146,6 +2146,26 @@ console.log(JSON.stringify([
     verifica("«non chiamarli» non è un compito", _ris[6], False)
     verifica("etichetta: Tocca a te", _ris[7], "Tocca a te")
 
+print("Resoconto: i turni al mese scritti nel passo valgono come massimo")
+# 12/12: in Conti → «Offerte a confronto» APSP Cristani - de Luca era prima con «35 €/h · 26 turni», come se da sola bastasse,
+# mentre il passo dice «hanno un budget per circa 8 turni al mese a 35 €/h». Molino lo diceva solo perché `turni_max_mese`
+# era scritto a mano. Se il campo manca, il resoconto legge dal passo «N turni al mese» (in una forbice il più alto).
+_vecchi_manuali = invio.esiti_manuali
+try:
+    _passi = {"s:cd": "9/12: comunicata la disponibilità dal 5/1/2027. Secondo Memo hanno un budget per circa 8 turni al mese a 35 €/h.",
+              "s:ma": "Collaborano con P.IVA (7–15 turni/mese da 8 h) a 35 €/h.",
+              "s:va": "11/12: minimo di 80 ore al mese, aumentabili. 33 €/h.",
+              "s:pr": "Tariffe a 35 €/h. Hai proposto 12 turni al mese."}
+    invio.esiti_manuali = lambda percorso=None: {k: {"esito": "più avanti", "aggiornato": "2026-12-09", "prossimo": v} for k, v in _passi.items()}
+    _cc = {k: {"inviata_il": "2026-11-17", "risposte": []} for k in _passi}
+    _rr = {r["chiave"]: r for r in invio.resoconto([{"chiave": k, "nome": k, "km": 10, "minuti": 10} for k in _passi], {}, _cc, CFG, date(2026, 12, 12))}
+    verifica("Cristani: circa 8 turni al mese = massimo 8", (_rr["s:cd"]["euro_ora"], _rr["s:cd"]["turni_max_mese"], _rr["s:cd"]["basta_da_sola"]), (35, 8, False))
+    verifica("forbice 7–15 turni/mese: il più alto", _rr["s:ma"]["turni_max_mese"], 15)
+    verifica("80 ore al mese non sono turni", _rr["s:va"]["turni_max_mese"], None)
+    verifica("una proposta di Michael non è il loro massimo", _rr["s:pr"]["turni_max_mese"], None)
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("Planner: consigli su riposi, giorni liberi, minimi, obiettivo e tetto")
 # 12/12: Michael vuole un planner dove segna i turni giorno per giorno e riceve consigli. Prova con la settimana di
 # Memo (ven Vannetti + notte Molino, sab pomeriggio Vannetti) ripetuta su gennaio 2027.
