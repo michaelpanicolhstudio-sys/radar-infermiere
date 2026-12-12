@@ -1,5 +1,5 @@
 {
- "data": "2026-12-11",
+ "data": "2026-12-12",
  "esplora": [
   {
    "caratteri": 3318,
@@ -1099,6 +1099,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 4,
+   "candidati": 4,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1492,7 +1547,6 @@
    "accettati": [
     "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
     "Casa di cura Eremo – Arco TN",
-    "A.P.S.P. C. Vannetti – Rovereto – Selezione per liberi professionisti – Proroga Termini",
     "Cooperativa Sociale Villa Maria Onlus – ricerca di personale"
    ],
    "gia_scartati": [
@@ -1800,7 +1854,7 @@
    "scartati": []
   }
  },
- "richieste": 104,
+ "richieste": 101,
  "strutture": {
   "saltato": "aggiornato il 2026-12-06"
  }
