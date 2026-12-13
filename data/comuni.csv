@@ -13,6 +13,7 @@ Ville d'Anaunia,18,24,46.330,11.023,Tuenno|Tassullo,TN
 Trento,20,25,46.067,11.121,Cognola|Povo|Gardolo|Mattarello|Villazzano,TN
 Cles,22,28,46.365,11.033,,TN
 Cembra Lisignago,22,28,46.175,11.221,Cembra|Lisignago,TN
+Fai della Paganella,16,24,46.178,11.067,,TN
 Andalo,22,28,46.166,11.004,,TN
 Molveno,27,35,46.142,10.963,,TN
 Civezzano,28,32,46.090,11.185,,TN
@@ -66,6 +67,7 @@ Ledro,72,75,45.889,10.732,,TN
 Sèn Jan di Fassa,75,85,46.430,11.685,San Giovanni di Fassa|Pozza di Fassa|Vigo di Fassa|Sen Jan,TN
 Pieve di Bono-Prezzo,75,78,45.942,10.640,Pieve di Bono,TN
 Castello Tesino,80,80,46.064,11.633,,TN
+Pieve Tesino,78,78,46.069,11.611,,TN
 Borgo Chiese,80,85,45.889,10.603,Condino,TN
 Storo,88,92,45.849,10.578,,TN
 Canazei,88,100,46.477,11.770,,TN
@@ -129,7 +131,7 @@ Monguelfo-Tesido,133,105,46.757,12.105,Monguelfo|Welsberg,BZ
 Dobbiaco,143,115,46.735,12.222,Toblach,BZ
 San Candido,148,120,46.733,12.282,Innichen,BZ
 San Pancrazio,72,65,46.586,11.086,St. Pankraz|Sankt Pankraz,BZ
-Val d'Ultimo,84,80,46.548,11.003,Ulten|St. Walburg|Santa Valburga,BZ
+Val d'Ultimo,84,80,46.548,11.003,Ulten|St. Walburg|Santa Valburga|Ultimo,BZ
 Tesimo,60,55,46.563,11.170,Tisens,BZ
 Lasa,113,98,46.617,10.700,Laas,BZ
 Sluderno,122,110,46.665,10.585,Schluderns,BZ

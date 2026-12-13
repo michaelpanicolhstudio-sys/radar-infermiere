@@ -360,6 +360,15 @@ def incontro_ics(nome: str, incontro: dict, uid: str, adesso: datetime, luogo: s
 # Contatti: strutture sempreverdi, proposte del giorno, risposte
 # --------------------------------------------------------------------------
 
+def _comune(nome: str | None, comuni: list[dict]) -> dict | None:
+    """Il comune della struttura, anche se scritto con un altro nome (13/12: l'IPA dice «Ultimo», la tabella «Val d'Ultimo»)."""
+    nome = (nome or "").strip().lower()
+    if not nome:
+        return None
+    return (next((c for c in comuni if c["nome"].lower() == nome), None)
+            or next((c for c in comuni if any(n.lower() == nome for n in c.get("nomi") or [])), None))
+
+
 def leggi_strutture(comuni: list[dict]) -> list[dict]:
     if not FILE_STRUTTURE.exists():
         return []
@@ -369,7 +378,7 @@ def leggi_strutture(comuni: list[dict]) -> list[dict]:
             if not (r.get("nome") or "").strip():
                 continue
             sid = estrai.id_annuncio("struttura:" + r["nome"].strip())
-            c = next((c for c in comuni if c["nome"] == (r.get("comune") or "").strip()), None)
+            c = _comune(r.get("comune"), comuni)
             strutture.append({"id": sid, "chiave": "s:" + sid, "rif": posta.rif(sid),
                               **{k: (r.get(k) or "").strip() or None for k in ("nome", "tipo", "comune", "email", "pec", "sito", "note")},
                               "provincia": (r.get("provincia") or "").strip() or (c.get("provincia") if c else None),
@@ -389,7 +398,7 @@ def leggi_strutture(comuni: list[dict]) -> list[dict]:
             continue
         viste |= strutture_auto.chiavi(r)
         sid = estrai.id_annuncio("struttura:" + r["nome"])
-        c = next((c for c in comuni if c["nome"] == r.get("comune")), None)
+        c = _comune(r.get("comune"), comuni)
         strutture.append({"id": sid, "chiave": "s:" + sid, "rif": posta.rif(sid),
                           **{k: r.get(k) for k in ("nome", "tipo", "comune", "email", "pec", "sito")},
                           "provincia": r.get("provincia") or (c.get("provincia") if c else None),

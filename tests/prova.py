@@ -2267,5 +2267,16 @@ console.log(JSON.stringify({ avvisi: r.avvisi.map(function (a) { return a.livell
     verifica("planner: obiettivo con giorni da offrire", "Al tuo obiettivo mancano" in _t2 and "Giorni liberi da offrire" in _t2, True)
     verifica("planner: non offre prima del 5/1 né i riposi", _ris["offribili"], ["2027-01-06", "2027-01-11", "2027-01-12"])
 
+print("Strutture: ogni comune ha la sua distanza")
+# 13/12: in Altro → Strutture («dalla più vicina») APSP Piccolo Spedale (Pieve Tesino), APSP S. Valburga (Ultimo) e
+# SOLEA (Fai della Paganella, sopra Mezzolombardo) erano in fondo senza minuti: due comuni mancavano dalla tabella e
+# l'IPA scrive «Ultimo» dove la tabella ha «Val d'Ultimo» (con Ulten e St. Walburg come altri nomi, non letti qui).
+_senza = [(s["nome"], s["comune"]) for s in uscite.leggi_strutture(COMUNI) if s.get("comune") and s.get("minuti") is None]
+verifica("strutture: nessuna struttura con il comune ma senza minuti", _senza, [])
+verifica("comuni: «Ultimo» nel titolo senza provincia non è Val d'Ultimo",
+         (estrai.trova_comune("Ultimo giorno per candidarsi: infermiere a Trento", "", COMUNI) or {}).get("nome"), "Trento")
+verifica("comuni: «Ultimo (BZ)» è Val d'Ultimo",
+         (estrai.trova_comune("Infermiere/a – Ultimo (BZ)", "", COMUNI) or {}).get("nome"), "Val d'Ultimo")
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

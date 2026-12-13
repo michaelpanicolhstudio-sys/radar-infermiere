@@ -552,7 +552,7 @@ def leggi_feed(xml: str) -> list[dict]:
 _NOMI_AMBIGUI = {"Chiusa", "Mori", "Nomi", "Lana", "Arco", "Badia", "Avio", "Fondo", "Comano", "Scena", "Postal",
                  "Renon", "Funes", "Riva", "Novella", "Tirolo", "Wiesen", "Brenner", "Varna", "La Villa"}
 # Nomi troppo comuni: valgono solo con la provincia accanto.
-_NOMI_STRETTI = {"Ala", "Ora", "Auer", "Ton", "Dro", "Prad"}
+_NOMI_STRETTI = {"Ala", "Ora", "Auer", "Ton", "Dro", "Prad", "Ultimo"}  # «Ultimo» (IPA, 13/12): anche «ultimo giorno»
 _PROVINCIA = r"\s*[\(\-–,]?\s*(?:TN|BZ|Tn|Bz|Trento\)|Bolzano\))(?![a-zà-ù])"
 
 
