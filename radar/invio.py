@@ -479,7 +479,8 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 "esito": esito.get("esito") or "in attesa", "rapporto": esito.get("rapporto"),
                 "compenso": esito.get("compenso"), "euro_ora": esito.get("euro_ora"), "turni": esito.get("turni"),
                 "da_quando": esito.get("da_quando"), "incontro": incontro, "netto_ora": None, "turni_obiettivo": None,
-                "mia_risposta_il": mie[-1].get("data") if mie else None, "prossimo": mano.get("prossimo")}
+                "mia_risposta_il": mie[-1].get("data") if mie else None, "prossimo": mano.get("prossimo"),
+                "aggiornato": mano_prima.get("aggiornato")}
         if mano.get("esito"):
             riga["esito"] = mano["esito"]
         for campo in ("da_quando", "turni", "rapporto", "compenso", "euro_ora", "comune", "km", "minuti"):

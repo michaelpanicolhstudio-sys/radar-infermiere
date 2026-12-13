@@ -1525,11 +1525,22 @@
     return azioni.childElementCount ? azioni : el("p", { class: "nota", text: "Recapiti non disponibili." });
   }
 
+  // <ultimo-fatto>
+  // 13/12 sera: in Contatti Stella Montis diceva «Risposta 19/11» anche dopo il colloquio dell'11/12 (esito a mano del 12/12),
+  // e «Più recenti» non guardava gli esiti a mano. La riga mostra il fatto più recente: a pari giorno vince la risposta.
+  function ultimoFatto(r) {
+    var scelto = null;
+    [["Risposta", r.risposta_il], ["Hai risposto", r.mia_risposta_il], ["Invio", r.inviata_il], ["Aggiornato", r.aggiornato]]
+      .forEach(function (f) { if (f[1] && (!scelto || f[1] > scelto.data)) scelto = { etichetta: f[0], data: f[1] }; });
+    return scelto;
+  }
+  // </ultimo-fatto>
+
   function schedaContatto(r) {
     var d = el("details", { class: "contatto " + (ESITI_CONTATTI[r.esito] || "attesa"), id: "contatto-" + r.chiave });
     var distanza = r.minuti != null ? r.minuti + " min" : (r.km != null ? r.km + " km" : "");
     var dove = [r.comune, distanza].filter(Boolean).join(" · ");
-    var ultimo = r.risposta_il ? "Risposta " + giorno(r.risposta_il) : (r.inviata_il ? "Invio " + giorno(r.inviata_il) : "");
+    var fatto = ultimoFatto(r), ultimo = fatto ? fatto.etichetta + " " + giorno(fatto.data) : "";
     d.appendChild(el("summary", {},
       el("span", { class: "contatto-testo" },
         el("span", { class: "esito", text: ETICHETTE_ESITO[r.esito] || r.esito || "Esito non disponibile" }),
@@ -1587,9 +1598,7 @@
         return (a.minuti == null ? Infinity : a.minuti) - (b.minuti == null ? Infinity : b.minuti);
       });
       if (ORDINE_CONTATTI === "data") {
-        function ultimaAttivita(r) {
-          return [r.inviata_il, r.risposta_il, r.mia_risposta_il].filter(Boolean).sort().pop() || "";
-        }
+        function ultimaAttivita(r) { return (ultimoFatto(r) || {}).data || ""; }
         visibili.sort(function (a, b) { return ultimaAttivita(b).localeCompare(ultimaAttivita(a)); });
       }
       conta.textContent = plurale(visibili.length, "contatto", "contatti");

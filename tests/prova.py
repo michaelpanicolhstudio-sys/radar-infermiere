@@ -2278,5 +2278,29 @@ verifica("comuni: «Ultimo» nel titolo senza provincia non è Val d'Ultimo",
 verifica("comuni: «Ultimo (BZ)» è Val d'Ultimo",
          (estrai.trova_comune("Infermiere/a – Ultimo (BZ)", "", COMUNI) or {}).get("nome"), "Val d'Ultimo")
 
+print("Contatti: la riga dice il fatto più recente")
+# 13/12 sera: in Contatti Stella Montis diceva «Risposta 19/11» anche dopo il colloquio dell'11/12 scritto a mano
+# il 12/12, e «Più recenti» non guardava gli esiti a mano. Il resoconto porta `aggiornato`, l'app sceglie il più recente.
+_tm.write_text('{"s:a": {"esito": "sì", "aggiornato": "2026-12-12", "prossimo": "11/12 colloquio: 30-38 ore a settimana."}}', encoding="utf-8")
+_c = {"s:a": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-11-19", "testo": "Siamo interessati"}], "mie_risposte": [{"data": "2026-12-09"}]}}
+_inv.esiti_manuali = lambda percorso=None: _orig(_tm)
+verifica("resoconto: c'è il giorno dell'esito a mano",
+         _inv.resoconto([{"chiave": "s:a", "nome": "A"}], {}, _c, CFG)[0]["aggiornato"], "2026-12-12")
+_inv.esiti_manuali = _orig
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <ultimo-fatto>"):_js.index("// </ultimo-fatto>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([
+  ultimoFatto({inviata_il: "2026-11-17", risposta_il: "2026-11-19", mia_risposta_il: "2026-12-09", aggiornato: "2026-12-12"}),
+  ultimoFatto({inviata_il: "2026-11-17", risposta_il: "2026-11-17", mia_risposta_il: "2026-11-17", aggiornato: "2026-11-18"}),
+  ultimoFatto({inviata_il: "2026-12-09", risposta_il: null, mia_risposta_il: null, aggiornato: "2026-12-09"}),
+  ultimoFatto({inviata_il: "2026-11-17", risposta_il: "2026-11-24", mia_risposta_il: "2026-12-09", aggiornato: "2026-12-09"}),
+  ultimoFatto({inviata_il: "2026-11-22", risposta_il: "2026-12-10", mia_risposta_il: "2026-12-09", aggiornato: "2026-12-10"})]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("contatti: il fatto più recente, a pari giorno la risposta", [(x["etichetta"], x["data"]) for x in _ris],
+             [("Aggiornato", "2026-12-12"), ("Aggiornato", "2026-11-18"), ("Invio", "2026-12-09"),
+              ("Hai risposto", "2026-12-09"), ("Risposta", "2026-12-10")])
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
