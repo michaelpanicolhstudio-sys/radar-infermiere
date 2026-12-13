@@ -216,6 +216,77 @@
   "url": "https://melittaklinik.com/lavora-con-noi/",
   "zona": "Bolzano"
  },
+ "1116ceba8ea1": {
+  "affidabilita": "ufficiale",
+  "avvisi": [],
+  "cambi": [],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": "P.IVA / libera professione",
+  "da_pdf": null,
+  "data_novita": "2026-12-13",
+  "datore": "Hotel Palace Merano",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "libera professione / P.IVA",
+    "punti": 30,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 55 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "ore e turni non indicati",
+    "punti": 5,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "doppione_di": "c833b99cef99",
+  "email": "ufficio.personale@palace.it",
+  "estratto": "Ricerca infermiere professionale — Hotel Palace Merano Hotel Palace di Merano ricerca laureati in Infermieristica/Scienze Infermieristiche, per attività di collaborazione professionale presso la propria struttura. Rappre…",
+  "euro_ora": null,
+  "fonte": "OPI Bolzano – offerte di lavoro",
+  "id": "1116ceba8ea1",
+  "impronta": "8a80d5aef408",
+  "in_tedesco": false,
+  "km": 70,
+  "letto_il": "2026-12-13",
+  "minuti": 55,
+  "novita": "nuovo",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-12-13",
+  "pubblicato": "2026-12-13",
+  "punteggio": 55,
+  "regole": 18,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "segnali_turni": {},
+  "struttura": "Stagionale o turistico",
+  "tipo_fonte": "elenco",
+  "titolo": "Ricerca infermiere professionale — Hotel Palace Merano",
+  "turni": null,
+  "ultimo_visto": "2026-12-13",
+  "url": "https://www.opibz.it/ricerca-infermiere-professionale-hotel-palace-merano-professionelle-pflegekraft-gesucht-hotel-palace-meran/",
+  "zona": "Merano"
+ },
  "122658c12669": {
   "affidabilita": "ufficiale",
   "avvisi": [

@@ -3,9 +3,9 @@
  "attivi": 34,
  "attivi_piva": 9,
  "data": "2026-12-13",
- "fonti_lette": 35,
+ "fonti_lette": 36,
  "fonti_totali": 36,
- "giri": 2,
+ "giri": 3,
  "nuovi": [
   {
    "cambi": [],
@@ -23,9 +23,7 @@
    "zona": "Trento"
   }
  ],
- "problemi": [
-  "Gruppo Bonvicini – lavora con noi: tempo scaduto"
- ],
+ "problemi": [],
  "scadenze7": [
   {
    "cambi": [],
