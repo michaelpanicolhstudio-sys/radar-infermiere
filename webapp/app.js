@@ -1396,14 +1396,18 @@
         nome: (o.datore || o.titolo) + (o.zona ? ", " + o.zona : ""),
         nota: (o.conti.tariffa_stimata ? "compenso non dichiarato, stimo " : "") + o.conti.tariffa + " €/h, " + (o.conti.turni_per_obiettivo || "n.d.") + " turni" };
     });
+    // 13/12: Malè («al momento non abbiamo necessità»), Cristani - de Luca e Solatrix (riorganizzano i reparti) hanno
+    // esito «più avanti», ma stavano in cima al confronto con «26 turni», come offerte da prendere per gennaio.
+    // Un «più avanti» resta visibile col suo compenso, ma lo dice e va dopo le offerte aperte.
     proposte.forEach(function (r) {
-      var turni = !r.turni_obiettivo ? "" : r.basta_da_sola === false
+      var dopo = r.esito === "più avanti";
+      var turni = dopo ? "più avanti: per ora non contarci" : !r.turni_obiettivo ? "" : r.basta_da_sola === false
         ? "da sola non basta: servirebbero " + r.turni_obiettivo + " turni, ne offre al massimo " + r.turni_max_mese
         : r.turni_obiettivo + " turni";
       righe.push({ tipo: "contatto", id: r.chiave, netto: r.netto_ora, nome: r.nome + (r.comune ? ", " + r.comune : ""),
-        nota: [r.compenso || r.euro_ora + " €/h", turni].filter(Boolean).join(" · ") });
+        nota: [r.compenso || r.euro_ora + " €/h", turni].filter(Boolean).join(" · "), dopo: dopo });
     });
-    return righe.sort(function (a, b) { return b.netto - a.netto; });
+    return righe.sort(function (a, b) { return (a.dopo ? 1 : 0) - (b.dopo ? 1 : 0) || b.netto - a.netto; });
   }
   // </confronto-offerte>
 

@@ -1660,6 +1660,23 @@ console.log(JSON.stringify(r.map(function (x) { return [x.tipo, x.nome, Math.rou
     verifica("conti: la proposta dice da dove viene il compenso e se basta da sola", _ris[2][3],
              "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12) · da sola non basta: servirebbero 17 turni, ne offre al massimo 6")
     verifica("conti: l'annuncio stimato resta com'era", _ris[0][3], "compenso non dichiarato, stimo 35 €/h, 17 turni")
+    # 13/12: Malè (9/12 «al momento non abbiamo necessità», esito «più avanti», 38 €/h) stava sopra Cles, Stella Montis
+    # e Molino con «26 turni», come un'offerta aperta per gennaio; Cristani - de Luca («più avanti») era addirittura primo.
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+var offerte = [{ id: "a1", datore: "CHC Italy", zona: "Trento", conti: { netto_ora_porta_a_porta: 26.1, tariffa: 35, tariffa_stimata: true, turni_per_obiettivo: 27 } }];
+var resoconto = [
+  { chiave: "s:male", nome: "Malè A.P.S.P.", comune: "Malè", esito: "più avanti", euro_ora: 38, netto_ora: 25.3,
+    compenso: "38 €/h (quanto pagano a un loro collaboratore per le notti)", turni_obiettivo: 26 },
+  { chiave: "s:cri", nome: "APSP Cristani - de Luca", comune: "Mezzocorona", esito: "più avanti", euro_ora: 35, netto_ora: 29.1,
+    compenso: "35 €/h", turni_obiettivo: 26, turni_max_mese: 8, basta_da_sola: false },
+  { chiave: "s:sm", nome: "Stella Montis", comune: "Borgo d'Anaunia", esito: "sì", euro_ora: 37, netto_ora: 24.3,
+    compenso: "37-38 €/h", turni_obiettivo: 26, turni_max_mese: 20, basta_da_sola: false }];
+console.log(JSON.stringify(confrontoOfferte(offerte, resoconto).map(function (x) { return [x.nome, x.nota]; })));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("conti: i «più avanti» vanno dopo le offerte aperte", [x[0] for x in _ris],
+             ["CHC Italy, Trento", "Stella Montis, Borgo d'Anaunia", "APSP Cristani - de Luca, Mezzocorona", "Malè A.P.S.P., Malè"])
+    verifica("conti: un «più avanti» lo dice al posto dei turni", _ris[3][1],
+             "38 €/h (quanto pagano a un loro collaboratore per le notti) · più avanti: per ora non contarci")
 
 print("Avvisi email: «Registered Nurse» e «Krankenschwester» sono infermieri")
 # 04/12: l'avviso Indeed «Registered Nurse presso Growman Research group – Lavoro da casa» era tra gli scarti con
