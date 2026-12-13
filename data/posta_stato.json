@@ -26,23 +26,23 @@
     "Centro di supporto",
     "Visualizza annuncio",
     "Non adatto al mio profilo",
+    "Persona addetta all´ amministrazione (m/f)",
     "Scopri di più",
-    "Modifica profilo",
-    "Metti in pausa queste email"
+    "Modifica profilo"
    ],
    "annunci": 4,
    "email": 8,
    "esempi": [
-    "Infermiere/a libero/a professionista Trentino Alto Adige PHD Lifescience Srl Trento, Trentino-Alto Adige",
     "Infermiere P.IVA -(TN) M/F M/F CHC ITALY 38122 Trento",
-    "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED) Life Cure Trento, Trentino-Alto Adige"
+    "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED) Life Cure Trento, Trentino-Alto Adige",
+    "INFERMIERA/E Anffas Trentino Onlus Cognola, Trentino-Alto Adige"
    ],
    "oggetti": [
-    "Infermiere/a libero/a professionista Trentino Alto Adige presso PHD Lifescience Srl",
     "Infermiere P.IVA -(TN) M/F M/F presso CHC ITALY",
     "Persona addetta all´ amministrazione (m/f) presso VOG PRODUCTS",
     "Collaboratrice presso Studio dietologico",
-    "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED) presso "
+    "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED) presso ",
+    "INFERMIERA/E presso Anffas Trentino Onlus"
    ]
   },
   "InfoJobs": {
@@ -86,7 +86,7 @@
    "esempi": []
   }
  },
- "data": "2026-12-12",
+ "data": "2026-12-13",
  "note": [
   "• Posta: 54 contatti inviati, 0 risposte nuove",
   "• Avvisi di Indeed: 4 annunci per infermieri nelle email degli ultimi giorni",
