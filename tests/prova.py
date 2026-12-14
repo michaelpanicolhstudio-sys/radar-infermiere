@@ -2302,5 +2302,34 @@ console.log(JSON.stringify([
              [("Aggiornato", "2026-12-12"), ("Aggiornato", "2026-11-18"), ("Invio", "2026-12-09"),
               ("Hai risposto", "2026-12-09"), ("Risposta", "2026-12-10")])
 
+print("Offerte di una struttura a cui hai detto no")
+# 14/12: «Infermiere P.IVA (TN)» di CHC Italy (Cerba HealthCare) era ogni mattina tra le 5 migliori dell'email e tra
+# le «più adatte» dell'app, anche se l'8/12 Michael ha detto no a Cerba (esito a mano). Legame preciso: il campo
+# `annunci` dell'esito a mano; i doppioni seguono l'annuncio. Restano visibili, fuori dalle migliori e dalle proposte.
+_mem = {"a1": {"id": "a1"}, "a2": {"id": "a2", "doppione_di": "a1"}, "a3": {"id": "a3"}, "a4": {"id": "a4"}}
+_es = {"_nota": "x", "s:x": {"esito": "no", "aggiornato": "2026-12-08", "annunci": ["a1"]},
+       "s:y": {"esito": "sì", "annunci": ["a3"]}, "s:z": {"esito": "no", "aggiornato": "2026-12-01"}}
+_no = motore.annunci_con_no(_mem, _es)
+verifica("no: l'annuncio legato e il suo doppione", sorted(_no), ["a1", "a2"])
+verifica("no: giorno e struttura", _no["a2"], {"data": "2026-12-08", "chiave": "s:x"})
+_att = [{"id": i, "titolo": i, "punteggio": 60 - n} for n, i in enumerate(["a1", "a3", "a4", "a5", "a6", "a7", "a8"])]
+verifica("no: fuori dalle 5 migliori", [r["id"] for r in motore.cinque_migliori(_att, _no)], ["a3", "a4", "a5", "a6", "a7"])
+_mem2 = {"c1": {"id": "c1", "titolo": "Infermiere P.IVA", "datore": "Cerba", "email": "x@cerba.it", "punteggio": 60,
+                "contratto": "P.IVA / libera professione", "primo_visto": "2026-11-10", "ultimo_visto": "2026-11-12"},
+         "c2": {"id": "c2", "titolo": "Infermiere P.IVA", "datore": "Altra", "email": "y@altra.it", "punteggio": 50,
+                "contratto": "P.IVA / libera professione", "primo_visto": "2026-11-10", "ultimo_visto": "2026-11-12"}}
+verifica("no: non si propone di scrivere a chi hai detto no",
+         [a["id"] for a in uscite.scegli_da_contattare(_mem2, {}, CFG, OGGI, esiti={"s:x": {"esito": "no", "annunci": ["c1"]}})], ["c2"])
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <da-proporre>"):_js.index("// </da-proporre>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([daProporre({id: "a"}), daProporre({id: "b", struttura_no: {data: "2026-12-08"}}),
+  notaStrutturaNo({struttura_no: {data: "2026-12-08", nome: "Cerba HealthCare"}}), notaStrutturaNo({})]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("app: chi ha avuto un no non è tra le più adatte né nel confronto", _ris[:2], [True, False])
+    verifica("app: la scheda dice perché", _ris[2:],
+             ["Con Cerba HealthCare l'esito è «no» dal 08/12 (vedi Contatti): l'offerta resta qui per memoria, ma non è tra le più adatte né nel confronto.", None])
+
 print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -871,6 +871,26 @@ def provincia_senza_comune(a: dict) -> str | None:
     return None
 
 
+def annunci_con_no(memoria: dict, esiti: dict) -> dict:
+    """Annunci di strutture a cui Michael ha detto no (esito a mano «no» con il campo `annunci`), doppioni compresi.
+    14/12: l'offerta P.IVA di CHC Italy (Cerba) restava tra le 5 migliori dopo il no a Cerba dell'08/12.
+    Il legame è scritto a mano, mai indovinato dal nome."""
+    no = {}
+    for chiave, e in (esiti or {}).items():
+        if chiave.startswith("_") or not isinstance(e, dict) or e.get("esito") != "no":
+            continue
+        for i in e.get("annunci") or []:
+            no[i] = {"data": e.get("aggiornato"), "chiave": chiave}
+    for a in (memoria or {}).values():
+        if a.get("doppione_di") in no and a.get("id") not in no:
+            no[a["id"]] = no[a["doppione_di"]]
+    return no
+
+
+def cinque_migliori(attivi: list[dict], no: dict) -> list[dict]:
+    return [_riga(a) for a in attivi if a["id"] not in no][:5]
+
+
 def _riga(a: dict) -> dict:
     riga = {k: a.get(k) for k in ("id", "titolo", "datore", "contratto", "compenso", "zona", "minuti",
                                   "scadenza", "punteggio", "url", "cambi")}
@@ -975,7 +995,7 @@ def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
         "attivi_piva": sum(1 for a in attivi if e_piva(a)),
         "nuovi": nuovi,
         "aggiornati": aggiornati,
-        "top5": [_riga(a) for a in attivi[:5]],
+        "top5": cinque_migliori(attivi, annunci_con_no(memoria, leggi_json(RADICE / "data" / "esiti.json", {}))),
         "scadenze7": [_riga(a) for a in scadenze],
         "problemi": problemi,
         "fonti_lette": len(fonti_lette),

@@ -413,9 +413,11 @@ def chiavi_rif(memoria: dict, strutture: list[dict]) -> dict[str, str]:
     return chiavi
 
 
-def scegli_da_contattare(memoria: dict, contatti: dict, cfg: dict, oggi: date) -> list[dict]:
+def scegli_da_contattare(memoria: dict, contatti: dict, cfg: dict, oggi: date, esiti: dict | None = None) -> list[dict]:
     """Le offerte migliori a cui non si è ancora scritto. Mai due volte la stessa offerta o lo stesso indirizzo."""
     regole = cfg.get("contatti") or {}
+    # 14/12: mai proporre di scrivere per un'offerta di una struttura a cui Michael ha detto no.
+    no = motore.annunci_con_no(memoria, invio.esiti_manuali() if esiti is None else esiti)
     gia_scritti = {x for c in contatti.values() if c.get("inviata_il") for x in c.get("a", [])}
     # Strutture a cui Michael scrive da sé (config: invio.escludi), come la Vannetti per il suo avviso.
     escluse = [x.lower() for x in ((cfg.get("invio") or {}).get("escludi") or []) if x]
@@ -425,7 +427,7 @@ def scegli_da_contattare(memoria: dict, contatti: dict, cfg: dict, oggi: date) -
         indirizzo = (a.get("email") or "").lower()
         if not indirizzo or indirizzo in gia_scritti or indirizzo in indirizzi or contatti.get(a["id"], {}).get("inviata_il"):
             continue
-        if not motore.aperto(a, oggi, cfg) or motore.sparito(a, oggi):
+        if not motore.aperto(a, oggi, cfg) or motore.sparito(a, oggi) or a["id"] in no:
             continue
         if any(x in f"{a.get('datore') or ''} {a.get('titolo') or ''}".lower() for x in escluse):
             continue
@@ -500,6 +502,8 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
     strutture = leggi_strutture(comuni_tutti)
     parametri = conti.parametri(cfg)
     proposte = {a["id"] for a in scegli_da_contattare(memoria, contatti, cfg, oggi)}
+    esiti = invio.esiti_manuali()
+    con_no = motore.annunci_con_no(memoria, esiti)
     incontri = []
     altri_nomi = {c["nome"]: c.get("nomi") or [] for c in comuni_tutti}  # Laion/Lajen: la risposta può usare il nome tedesco
     offerte = []
@@ -526,6 +530,11 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
         o["rif"] = posta.rif(a["id"])
         o["contatto"] = _contatto_per_app(contatti.get(a["id"]))
         o["da_contattare"] = a["id"] in proposte
+        if a["id"] in con_no:
+            # 14/12: Cerba (no dell'08/12) restava tra le «più adatte»: l'app la toglie e lo dice nella scheda.
+            st = con_no[a["id"]]
+            nome = next((x["nome"] for x in strutture if x["chiave"] == st["chiave"]), None)
+            o["struttura_no"] = {"data": st["data"], "nome": estrai.nome_da_mostrare(nome) if nome else None}
         o["conti"] = conti.conto_offerta(a, parametri) if (o["piva"] or o["contatto"]) else None
         risposte = (contatti.get(a["id"]) or {}).get("risposte", [])
         tariffa = next((r["euro_ora"] for r in reversed(risposte) if r.get("euro_ora")), None)

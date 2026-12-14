@@ -354,7 +354,7 @@
     v.appendChild(titoloSezione("Scadono entro 7 giorni"));
     elenco(v, scadono, { conData: true }, "Nessuna scadenza nei prossimi 7 giorni.");
 
-    var migliori = piva.filter(function (o) { return novita.indexOf(o) < 0; }).slice(0, 3);
+    var migliori = piva.filter(function (o) { return novita.indexOf(o) < 0 && daProporre(o); }).slice(0, 3);
     v.appendChild(titoloSezione("Libera professione, le più adatte"));
     elenco(v, migliori, {}, "Nessuna offerta in libera professione attiva al momento.");
     v.appendChild(el("button", { class: "collegamento", text: "Vedi tutte le offerte in libera professione", onclick: function () { FILTRI = copia(FILTRI_BASE); FILTRI.contratto = "piva"; cambiaVista("offerte"); } }));
@@ -610,6 +610,7 @@
     if (o.cambi && o.cambi.length && eNuovo(o)) corpo.appendChild(el("p", { class: "avviso", text: "Aggiornato il " + giorno(o.data_novita) + ": " + o.cambi.join("; ") }));
     (o.avvisi || []).forEach(function (a) { corpo.appendChild(el("p", { class: "avviso", text: a })); });
     if (o.nota_manuale) corpo.appendChild(el("p", { class: "avviso", text: o.nota_manuale }));
+    if (notaStrutturaNo(o)) corpo.appendChild(el("p", { class: "avviso", text: notaStrutturaNo(o) }));
 
     var azioni = el("div", { class: "azioni" });
     azioni.appendChild(el("a", { class: "azione principale", href: linkSicuro(o.url), target: "_blank", rel: "noopener noreferrer", text: "Apri l'annuncio originale" }));
@@ -1366,7 +1367,7 @@
       campoNumero("Imposta (0,05 o 0,15)", c.imposta, cambia("imposta"), "0.01")));
     v.appendChild(el("p", { class: "nota", text: "Stima per il regime forfettario: reddito al 78% del fatturato, ENPAPI 16% del reddito, imposta sul reddito tolti i contributi. Il 4% integrativo lo paga il cliente. Fai controllare i numeri al commercialista prima di decidere." }));
 
-    var confronto = confrontoOfferte(DATI.offerte.filter(function (o) { return o.conti && eAttiva(o); }), DATI.resoconto || []);
+    var confronto = confrontoOfferte(DATI.offerte.filter(function (o) { return o.conti && eAttiva(o) && daProporre(o); }), DATI.resoconto || []);
     v.appendChild(titoloSezione("Offerte a confronto", "netto all'ora, viaggio compreso"));
     if (!confronto.length) v.appendChild(el("p", { class: "vuoto", text: "Nessuna offerta in libera professione attiva." }));
     confronto.forEach(function (x) {
@@ -1382,6 +1383,18 @@
         el("small", { text: x.nota })));
     });
   }
+
+  // <da-proporre> (funzioni pure, provate da tests/prova.py con node)
+  // 14/12: «Infermiere P.IVA (TN)» di CHC Italy (Cerba) era tra le «più adatte» e nel confronto, anche se l'8/12
+  // Michael ha detto no a Cerba. Il legame è scritto a mano in esiti.json (campo «annunci»), il Radar lo porta qui.
+  function daProporre(o) { return !o.struttura_no; }
+  function notaStrutturaNo(o) {
+    if (!o.struttura_no) return null;
+    var d = o.struttura_no.data;
+    return "Con " + (o.struttura_no.nome || "questa struttura") + " l'esito è «no»" + (d ? " dal " + d.slice(8, 10) + "/" + d.slice(5, 7) : "") +
+      " (vedi Contatti): l'offerta resta qui per memoria, ma non è tra le più adatte né nel confronto.";
+  }
+  // </da-proporre>
 
   // <confronto-offerte> (funzione pura, provata da tests/prova.py con node)
   // 03/12 sera: dopo il colloquio di Molino il confronto mostrava solo gli annunci (quasi tutti «stimo 35 €/h»),
