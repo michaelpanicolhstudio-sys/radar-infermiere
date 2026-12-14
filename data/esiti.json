@@ -10,7 +10,9 @@
   "s:afdcfc298516": {
     "esito": "no",
     "aggiornato": "2026-12-08",
-    "annunci": ["507e1f139787"],
+    "annunci": [
+      "507e1f139787"
+    ],
     "prossimo": "8/12: hai declinato tu: le loro mattine non si conciliano con i turni nelle altre strutture. Ringraziati per l'opportunità.",
     "ore_turno": 3,
     "ore_pagate": 4,
@@ -129,13 +131,13 @@
   },
   "36e85170a7c8": {
     "esito": "sì",
-    "aggiornato": "2026-12-12",
+    "aggiornato": "2026-12-14",
     "rapporto": "incarico libero professionale (avviso pubblico)",
     "compenso": "33 €/h",
     "euro_ora": 33,
     "turni": "minimo 80 ore/mese; notti solo dopo un periodo iniziale",
     "da_quando": "si può indicare una data successiva",
-    "prossimo": "11/12: Zencher ha fissato un minimo di 80 ore al mese, aumentabili. CV mandato l'11/12 alle 12:25 per la commissione. Aspetta la sua mail di organizzazione. 33 €/h, sotto il tuo minimo di 35."
+    "prossimo": "14/12: Vannetti ha chiamato: fissati i turni di affiancamento (sono nel calendario). Portare entro il 16/12 codice fiscale, attestato di laurea e assicurazione RC professionale (promemoria mar 15/12 alle 9)."
   },
   "s:d9403e7295d6": {
     "esito": "sì",
