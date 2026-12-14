@@ -2331,5 +2331,30 @@ console.log(JSON.stringify([daProporre({id: "a"}), daProporre({id: "b", struttur
     verifica("app: la scheda dice perché", _ris[2:],
              ["Con Cerba HealthCare l'esito è «no» dal 08/12 (vedi Contatti): l'offerta resta qui per memoria, ma non è tra le più adatte né nel confronto.", None])
 
-print("\n" + ("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
+print("Oggi: un compito con una scadenza («Portare entro il 16/12…») è in «Da fare»")
+# 14/12 sera: Vannetti «Portare entro il 16/12 codice fiscale, attestato di laurea e assicurazione RC» non era in «Da fare»:
+# «Portare» (infinito) non era tra i verbi di un compito e «entro» contava come «non adesso». Una scadenza con la data
+# è un compito; «entro gennaio / entro fine mese» resta per più avanti.
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <etichetta-telefono>"):_js.index("// </etichetta-telefono>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([
+  passoToccaATe("14/12: Vannetti ha chiamato: fissati i turni di affiancamento (sono nel calendario). Portare entro il 16/12 codice fiscale, attestato di laurea e assicurazione RC professionale (promemoria mar 15/12 alle 9)."),
+  passoToccaATe("Consegna entro il 20/12 il modulo firmato."),
+  passoToccaATe("Rispondi entro gennaio con le disponibilità."),
+  passoToccaATe("Manda entro fine mese la fattura."),
+  passoToccaATe("Porta il CV al colloquio."),
+  passoToccaATe("Non portare nulla: ci pensano loro."),
+  etichettaTelefono({esito: "sì", prossimo: "14/12: Vannetti ha chiamato. Portare entro il 16/12 codice fiscale."})]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("Vannetti: portare i documenti entro il 16/12 = tocca a te", _ris[0], True)
+    verifica("«Consegna entro il 20/12» = tocca a te", _ris[1], True)
+    verifica("«entro gennaio» resta per più avanti", _ris[2], False)
+    verifica("«entro fine mese» resta per più avanti", _ris[3], False)
+    verifica("«al colloquio» non è per adesso", _ris[4], False)
+    verifica("«Non portare» non è un compito", _ris[5], False)
+    verifica("Vannetti: etichetta «Tocca a te», non «Da richiamare»", _ris[6], "Tocca a te")
+
+print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -1475,8 +1475,11 @@
   // 12/12: Stella Montis («Manca la conferma scritta: chiedila con tariffa, turni e data di inizio») non era in «Da fare»:
   // la lista guardava solo le parole del telefono. Un imperativo per adesso («chiedila», «scrivi», «tocca a te») è un
   // compito di Michael; non lo è se la frase è per il colloquio, per più avanti, condizionale o in negativo.
-  var RE_IMPERATIVO = /\b(?:(?:chiedi|richiedi|scrivi|rispondi|manda|invia)(?:gli|le|la|lo|li)?|tocca\s+a\s+te)\b/i;
-  var RE_NON_ADESSO = /\b(?:al\s+colloquio|al\s+telefono|se|quando|dopo|appena|a\s+metà|a\s+(?:gennaio|febbraio|marzo)|entro|non)\b/i;
+  // 14/12 sera: Vannetti «Portare entro il 16/12 codice fiscale, attestato di laurea e assicurazione» non era in «Da fare»:
+  // «portare/consegnare» non erano verbi di un compito ed «entro» contava come «non adesso». Una scadenza con la data
+  // («entro il 16/12») è un compito di adesso; «entro gennaio», «entro fine mese» restano per più avanti.
+  var RE_IMPERATIVO = /\b(?:(?:chiedi|richiedi|scrivi|rispondi|manda|invia|porta(?:re)?|consegna(?:re)?)(?:gli|le|la|lo|li)?|tocca\s+a\s+te)\b/i;
+  var RE_NON_ADESSO = /\b(?:al\s+colloquio|al\s+telefono|se|quando|dopo|appena|a\s+metà|a\s+(?:gennaio|febbraio|marzo)|entro\s+(?!(?:il\s+|l')?\d)|non)\b/i;
   function passoToccaATe(testo) {
     return String(testo || "").split(/(?<=[.;!?])\s+/).some(function (f) { return RE_IMPERATIVO.test(f) && !RE_NON_ADESSO.test(f); });
   }
