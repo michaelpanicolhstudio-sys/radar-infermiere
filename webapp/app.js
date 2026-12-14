@@ -281,6 +281,8 @@
     var attivita = el("section", { class: "oggi-attivita", "aria-labelledby": "priorita" });
     attivita.appendChild(el("h1", { class: "titolo", text: "Oggi" }));
     attivita.appendChild(el("p", { class: "oggi-data", text: new Intl.DateTimeFormat("it-IT", { dateStyle: "full" }).format(oggi) }));
+    var fermo = avvisoPosta(DATI.posta_letta, new Date());
+    if (fermo) attivita.appendChild(el("p", { class: "avviso", role: "status", text: fermo }));
     attivita.appendChild(el("h2", { id: "priorita", text: "Da fare" }));
     var lista = el("div", { class: "priorita" });
     var righe = (DATI.resoconto || []).map(passatoIncontro);
@@ -1466,6 +1468,19 @@
     if (incontroFinito(r.incontro)) { r.dopo_incontro = true; r.prossimo = r.domanda_dopo; }
     return r;
   }
+
+  // <avviso-posta>
+  // 14/12 sera: GitHub non faceva partire i giri pianificati dal 13/12; l'app diceva «Aggiornato il 14/12» (giro di prova)
+  // ma le risposte delle strutture non erano state lette dal 13/12. Se la posta è ferma, Oggi lo dice e spiega cosa fare.
+  function avvisoPosta(postaLetta, adesso) {
+    if (!postaLetta) return null;
+    function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    var oggiIso = iso(adesso), ieri = new Date(adesso.getFullYear(), adesso.getMonth(), adesso.getDate() - 1);
+    if (postaLetta >= oggiIso || (postaLetta >= iso(ieri) && adesso.getHours() < 11)) return null;
+    return "Risposte delle strutture controllate l'ultima volta il " + postaLetta.slice(8, 10) + "/" + postaLetta.slice(5, 7) +
+      ": il Radar non sta girando. Guarda tu la casella di lavoro, oppure avvialo da GitHub (Actions → Radar giornaliero → Run workflow, con «Solo controllo delle risposte»).";
+  }
+  // </avviso-posta>
 
   // <etichetta-telefono>
   // 11/12 sera: Vannetti («lui ti chiama in giornata… aspetta la sua chiamata») e Anaunia («chiesta richiamata del direttore.

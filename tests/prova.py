@@ -2356,5 +2356,31 @@ console.log(JSON.stringify([
     verifica("«Non portare» non è un compito", _ris[5], False)
     verifica("Vannetti: etichetta «Tocca a te», non «Da richiamare»", _ris[6], "Tocca a te")
 
+print("App: avviso quando la posta delle strutture non viene letta da più di un giorno")
+# 14/12 sera: GitHub non faceva partire i giri pianificati dal 13/12 mattina; il giro di prova del 14/12 aveva aggiornato
+# l'app («Aggiornato il 14/12 11:53»), ma la posta era ferma al 13/12 e l'app non lo diceva: Michael poteva credere che
+# nessuna struttura avesse risposto. Il sito porta il giorno dell'ultima lettura (`posta_letta`) e l'app avvisa.
+with tempfile.TemporaryDirectory() as _t:
+    uscite.costruisci_sito(CFG, OGGI, Path(_t))
+    _dati = _json.loads((Path(_t) / "dati.json").read_text(encoding="utf-8"))
+    verifica("sito: c'è il giorno dell'ultima lettura della posta",
+             _dati.get("posta_letta") == (motore.leggi_json(RADICE / "data" / "posta_stato.json", {}).get("data") or None), True)
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <avviso-posta>"):_js.index("// </avviso-posta>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([
+  avvisoPosta("2026-12-13", new Date(2026, 11, 14, 21, 45)),
+  avvisoPosta("2026-12-13", new Date(2026, 11, 14, 9, 0)),
+  avvisoPosta("2026-12-14", new Date(2026, 11, 14, 21, 45)),
+  avvisoPosta("2026-12-10", new Date(2026, 11, 14, 7, 0)),
+  avvisoPosta(null, new Date(2026, 11, 14, 21, 45))]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("posta del 13/12, sera del 14/12: avviso", (_ris[0] or "").startswith("Risposte delle strutture controllate l'ultima volta il 13/12"), True)
+    verifica("posta del 13/12, mattina presto del 14/12: ancora niente avviso", _ris[1], None)
+    verifica("posta di oggi: niente avviso", _ris[2], None)
+    verifica("posta ferma da giorni: avviso anche al mattino", (_ris[3] or "").startswith("Risposte delle strutture controllate l'ultima volta il 10/12"), True)
+    verifica("posta non configurata: niente avviso", _ris[4], None)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
