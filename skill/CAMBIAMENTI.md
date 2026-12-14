@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-14 — Gli annunci di una struttura con esito «no» si legano a mano nel campo `annunci` del suo esito: email e app li tolgono da sole dalle migliori (prima andava detto in chat).
+
 - 2026-12-13 (sera) — Nel report le offerte delle strutture con esito «no» (es. Cerba) non si ripropongono tra le migliori; lo stato di una struttura si dice con il fatto più recente e la sua data.
 
 - 2026-12-13 — Nel confronto delle offerte le strutture «più avanti» vanno dopo quelle aperte con «per ora non contarci»; aggiungendo una struttura, il suo comune deve esistere in data/comuni.csv (nome o altri nomi), altrimenti resta senza distanza.
