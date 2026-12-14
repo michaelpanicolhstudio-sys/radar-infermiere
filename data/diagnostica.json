@@ -1,8 +1,8 @@
 {
- "data": "2026-12-13",
+ "data": "2026-12-14",
  "esplora": [
   {
-   "caratteri": 3318,
+   "caratteri": 3328,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -28,6 +28,14 @@
     [
      "https://career.bz.it/it/",
      "https://career.bz.it/it/"
+    ],
+    [
+     "Fondazione Casa di Riposo Santa Valburga A.P.S.P.",
+     "https://www.vds-suedtirol.it/it/swh/509/job/avviso-pubblico-fisioterapista-viiter-qf-terapista-occupazionale-viiter-qf"
+    ],
+    [
+     "Fondazione Casa di Riposo Santa Valburga A.P.S.P.",
+     "https://www.vds-suedtirol.it/it/swh/509/job/avviso-pubblico-infermiere-infermiera-viiter-qf"
     ],
     [
      "Residenza per Anziani Lagundo Mathias Ladurner APSP",
@@ -62,16 +70,12 @@
      "https://www.vds-suedtirol.it/it/swh/521/job/koch-koechin-berufsbild-nr-19-der-iv-funktionsebene-cuocoa-profilo-professionale-ndeg--1"
     ],
     [
-     "APSP Fondo Ospedale della Santissima Trinità Residenza per Anziani Ann",
-     "https://www.vds-suedtirol.it/it/swh/479/job/inserviente-il-reparto-cucina-tempo-parziale"
-    ],
-    [
-     "A.P.S.P. \"Josefsheim\"",
-     "https://www.vds-suedtirol.it/it/swh/518/job/befristete-anstellung-als-physiotherapeutin-bzw-ergotherapeutin"
-    ],
-    [
      "2",
      "https://www.vds-suedtirol.it/it/jobs?page=1"
+    ],
+    [
+     "3",
+     "https://www.vds-suedtirol.it/it/jobs?page=2"
     ],
     [
      "Request new password",
@@ -1120,6 +1124,7 @@
     "Infermiere/a",
     "Infermiere/a",
     "Infermiere/a",
+    "Infermiere/a",
     "Infermiere/a (con altri profili)"
    ],
    "gia_scartati": [
@@ -1132,15 +1137,15 @@
    ],
    "pagine": [
     {
-     "candidati": 4,
+     "candidati": 5,
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
-     "candidati": 2,
+     "candidati": 1,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
-     "candidati": 1,
+     "candidati": 2,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=2"
     },
     {
@@ -1754,11 +1759,11 @@
    ],
    "pagine": [
     {
-     "candidati": 4,
+     "candidati": 3,
      "url": "https://www.upipa.tn.it/Bacheca/Concorsi"
     },
     {
-     "candidati": 0,
+     "candidati": 1,
      "url": "https://www.upipa.tn.it/Bacheca/Concorsi/(offset)/10"
     }
    ],
@@ -1794,7 +1799,7 @@
    "scartati": []
   }
  },
- "richieste": 102,
+ "richieste": 107,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
