@@ -2,7 +2,7 @@
  "data": "2026-12-14",
  "esplora": [
   {
-   "caratteri": 3328,
+   "caratteri": 3294,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -28,6 +28,10 @@
     [
      "https://career.bz.it/it/",
      "https://career.bz.it/it/"
+    ],
+    [
+     "Residenza per Anziani Lagundo Mathias Ladurner APSP",
+     "https://www.vds-suedtirol.it/it/swh/445/job/bando-di-concorso-pubblico-assistente-amministrativo-mfd-part-time-50"
     ],
     [
      "Fondazione Casa di Riposo Santa Valburga A.P.S.P.",
@@ -64,10 +68,6 @@
     [
      "Residenza per Anziani \"Leoheim\"",
      "https://www.vds-suedtirol.it/it/swh/521/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-2"
-    ],
-    [
-     "Residenza per Anziani \"Leoheim\"",
-     "https://www.vds-suedtirol.it/it/swh/521/job/koch-koechin-berufsbild-nr-19-der-iv-funktionsebene-cuocoa-profilo-professionale-ndeg--1"
     ],
     [
      "2",
@@ -1799,7 +1799,7 @@
    "scartati": []
   }
  },
- "richieste": 107,
+ "richieste": 103,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
