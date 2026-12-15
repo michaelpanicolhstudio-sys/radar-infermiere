@@ -2086,6 +2086,20 @@ try:
              sorted({"economo@apsptaio.org", "coordinatore@apsptaio.org", "info@apsptaio.org"} - set(_c_an[_an[0]["chiave"]]["a"])))
     verifica("Anaunia: il sollecito mandato a uno solo degli indirizzi si vede", _an[0]["mia_risposta_il"], "2026-12-09")
     verifica("strutture diverse con la parentesi restano due righe", len(_rr), 3)
+    # 15/12: in Altro → Strutture (e tra i luoghi del Planner) APSP Anaunia era ancora tre schede, ognuna con la sua lettera
+    # «già inviata». Le schede seguono la stessa unione del resoconto: una scheda col nome senza parentesi e gli altri indirizzi.
+    _s_app = [{**s, "email": (_c_an[s["chiave"]]["a"] or [None])[0], "note": "Sede a Taio" if s["chiave"] == "s:a1" else None,
+               "contatto": {"inviata_il": _c_an[s["chiave"]]["inviata_il"], "via": "gmail",
+                            "risposte": [{"data": "2026-12-01", "testo": "ok"}] if s["chiave"] == "s:a1" else []}} for s in _s_an]
+    _su = invio.strutture_unite(_s_app, _rr)
+    _an_s = [s for s in _su if "Anaunia" in s["nome"]]
+    verifica("Strutture: Anaunia una scheda sola, con il nome senza parentesi", [(s["chiave"], s["nome"]) for s in _an_s],
+             [(_an[0]["chiave"], "APSP Anaunia")])
+    verifica("Strutture: la scheda dice la prima lettera e tiene le risposte arrivate agli altri indirizzi",
+             (_an_s[0]["contatto"]["inviata_il"], [r["data"] for r in _an_s[0]["contatto"]["risposte"]]), ("2026-11-17", ["2026-12-01"]))
+    verifica("Strutture: gli altri indirizzi sono nella nota", all(x in (_an_s[0]["note"] or "") for x in _an[0]["anche_a"]), True)
+    verifica("Strutture: le altre strutture restano", len(_su), 3)
+    verifica("Strutture: l'elenco di partenza non cambia", (len(_s_app), _s_app[1]["nome"]), (5, "APSP Anaunia (coordinatore)"))
 finally:
     invio.esiti_manuali = _vecchi_manuali
 

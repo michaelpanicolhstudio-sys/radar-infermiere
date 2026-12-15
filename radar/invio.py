@@ -659,6 +659,38 @@ def _unisci_stessa_struttura(righe: list[dict], contatti: dict, ordine: dict) ->
     return [r for r in righe if id(r) not in via]
 
 
+def strutture_unite(strutture: list[dict], righe: list[dict]) -> list[dict]:
+    """15/12: in Altro → Strutture e tra i luoghi del Planner APSP Anaunia era ancora tre schede (economo@, info@, coordinatore@),
+    anche se nel resoconto è una riga sola dall'11/12. Le schede seguono la stessa unione del resoconto (`anche_a`):
+    resta la scheda della riga del resoconto, col nome senza parentesi, la prima lettera, tutte le risposte e gli altri
+    indirizzi nella nota. L'elenco di partenza non si tocca (chiavi e selezioni restano quelle di sempre)."""
+    def base(nome: str) -> str:
+        return estrai.chiave(re.sub(r"\s*\([^()]*\)\s*$", "", nome or ""))
+
+    per_chiave = {s["chiave"]: s for s in strutture}
+    nuove: dict[str, dict] = {}
+    via: set[str] = set()
+    for r in righe:
+        altri = set(r.get("anche_a") or [])
+        capo = per_chiave.get(r.get("chiave"))
+        if not altri or not capo:
+            continue
+        compagne = [s for s in strutture if s is not capo and base(s["nome"]) == base(r["nome"])
+                    and estrai.chiave(s.get("comune")) == estrai.chiave(r.get("comune"))
+                    and ({s.get("email"), s.get("pec")} & altri)]
+        if not compagne:
+            continue
+        contatto = dict(capo.get("contatto") or {})
+        risposte = [x for s in [capo] + compagne for x in ((s.get("contatto") or {}).get("risposte") or [])]
+        contatto["risposte"] = sorted(risposte, key=lambda x: x.get("data") or "")
+        contatto["inviata_il"] = r.get("inviata_il") or contatto.get("inviata_il")
+        nota = "Lettere mandate anche a: " + ", ".join(sorted(altri))
+        nuove[capo["chiave"]] = {**capo, "nome": re.sub(r"\s*\([^()]*\)\s*$", "", capo["nome"]), "contatto": contatto,
+                                 "note": ". ".join(x.rstrip(" .") for x in (capo.get("note"), nota) if x), "anche_a": sorted(altri)}
+        via.update(s["chiave"] for s in compagne)
+    return [nuove.get(s["chiave"], s) for s in strutture if s["chiave"] not in via]
+
+
 def scrivi_resoconto_excel(righe: list[dict], percorso: Path) -> Path:
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill

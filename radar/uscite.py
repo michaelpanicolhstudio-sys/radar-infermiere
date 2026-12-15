@@ -610,7 +610,8 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             "posta_letta": motore.leggi_json(RADICE / "data" / "posta_stato.json", {}).get("data") or None,
             "offerte": offerte, "report": report, "comuni": comuni,
             # Nomi da mostrare leggibili (03/12: «SUOR FILIPPINA», «Male'»); le chiavi restano quelle di sempre.
-            "strutture": [{**s, "nome": estrai.nome_da_mostrare(s["nome"])} for s in strutture],
+            # 15/12: una struttura scritta a più indirizzi (Anaunia) è una scheda sola, come nel resoconto.
+            "strutture": [{**s, "nome": estrai.nome_da_mostrare(s["nome"])} for s in invio.strutture_unite(strutture, righe_resoconto)],
             "incontri": sorted(({**i, "nome": estrai.nome_da_mostrare(i["nome"])} for i in incontri), key=lambda x: x["data"]),
             "lettere": [{**v, "nome": estrai.nome_da_mostrare(v["nome"])} for v in lettere_app], "resoconto": righe_resoconto, "invio": invio_info,
             "conti": {**parametri, "quota_netta": round(conti.quota_netta(parametri), 5)}}
