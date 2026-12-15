@@ -4,10 +4,11 @@ on:
   schedule:
     # GitHub usa l'ora UTC. Due orari per coprire ora solare e ora legale:
     # il programma parte solo al primo passaggio dopo le 7:00 di Roma.
-    - cron: "7 5 * * *"
-    - cron: "7 6 * * *"
+    # 15/12: orari riscritti (minuti 7→13, 37→43) perché GitHub dal 13/12 non faceva più partire quelli vecchi.
+    - cron: "13 5 * * *"
+    - cron: "13 6 * * *"
     # Ogni 2 ore (8-22 di Roma) solo il controllo delle risposte delle strutture: email solo se ne arriva una.
-    - cron: "37 7-21/2 * * *"
+    - cron: "43 7-21/2 * * *"
   workflow_dispatch:      # avvio a mano dal pulsante "Run workflow" (manda anche l'email)
     inputs:
       solo_posta:
@@ -81,7 +82,7 @@ jobs:
         env:
           RISPOSTA_TESTO: ${{ inputs.rispondi_testo }}
           RISPOSTA_ALLEGATO: ${{ inputs.rispondi_allegato }}
-        run: python -m radar ${{ inputs.rispondi_rif && format('--rispondi {0}', inputs.rispondi_rif) || '' }} ${{ (github.event.schedule == '37 7-21/2 * * *' || inputs.solo_posta) && '--solo-posta' || (github.event_name == 'schedule' && '--pianificato' || '') }} ${{ github.event_name == 'push' && '--senza-email' || '' }}
+        run: python -m radar ${{ inputs.rispondi_rif && format('--rispondi {0}', inputs.rispondi_rif) || '' }} ${{ (github.event.schedule == '43 7-21/2 * * *' || inputs.solo_posta) && '--solo-posta' || (github.event_name == 'schedule' && '--pianificato' || '') }} ${{ github.event_name == 'push' && '--senza-email' || '' }}
 
       - name: Salva la memoria nel repository
         if: steps.giro.outputs.eseguito == 'true'

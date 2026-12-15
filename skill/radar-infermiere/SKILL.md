@@ -23,9 +23,9 @@ Repository privato `michaelpanicolhstudio-sys/radar-infermiere` (branch main). A
 - Avvio a mano del workflow (gh workflow run fallisce per un errore GraphQL): `gh api -X POST repos/michaelpanicolhstudio-sys/radar-infermiere/actions/workflows/radar.yml/dispatches --input file.json` con `{"ref":"main","inputs":{...}}`. Input: solo_posta, rispondi_rif, rispondi_testo, rispondi_allegato.
 
 ## Workflow radar.yml
-- 7:07 `--pianificato` (report sulla mail di lavoro); ogni 2 ore 7-21 a :37 `--solo-posta` (email solo se ci sono novità, attivo 8-22); su push `--senza-email` (NON legge la posta).
+- 7:13 `--pianificato` (report sulla mail di lavoro); ogni 2 ore 7-21 a :43 `--solo-posta` (email solo se ci sono novità, attivo 8-22); su push `--senza-email` (NON legge la posta).
 - Salvataggio con `git pull --rebase -X theirs`.
-- Un commit che tocca solo data/esiti.json non fa partire il giro su push: l'app mostra l'esito al giro successivo. Se GitHub non avvia i giri pianificati (controlla con `gh api repos/michaelpanicolhstudio-sys/radar-infermiere/actions/runs`), la posta resta ferma e l'app in Oggi lo dice («Risposte delle strutture controllate l'ultima volta il …»): dillo a Michael e, se lo chiede, avvia il dispatch con `solo_posta: true`. Prima di dire «nessuna risposta» guarda la data in data/posta_stato.json.
+- Un commit che tocca solo data/esiti.json non fa partire il giro su push: l'app mostra l'esito al giro successivo. Se GitHub non avvia i giri pianificati (il 13–15/12 è successo: spegni/riaccendi non è bastato, si sono riscritti i minuti delle righe `cron`; controlla con `gh api repos/michaelpanicolhstudio-sys/radar-infermiere/actions/runs`), la posta resta ferma e l'app in Oggi lo dice («Risposte delle strutture controllate l'ultima volta il …»): dillo a Michael e, se lo chiede, avvia il dispatch con `solo_posta: true`. Prima di dire «nessuna risposta» guarda la data in data/posta_stato.json.
 
 ## Inviare lettere (solo dopo «invia»)
 Prima di tutto: «preparami / prepariamo» NON è «invia». Prepara la lettera, mostrala e aspetta.
