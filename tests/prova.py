@@ -2382,5 +2382,25 @@ console.log(JSON.stringify([
     verifica("posta ferma da giorni: avviso anche al mattino", (_ris[3] or "").startswith("Risposte delle strutture controllate l'ultima volta il 10/12"), True)
     verifica("posta non configurata: niente avviso", _ris[4], None)
 
+print("Incontro proposto con «ti proporrei / ha proposto» + giorno e ora, senza la parola colloquio")
+# 15/12: Vannetti (14/12) «Ti proporrei il giorno 17/12 ad ore 11.00 qui in ufficio da me così ti diamo anche la divisa e
+# badge» e il passo a mano «Grott ha proposto giovedì 17/12 alle 11 nel suo ufficio» non davano nessun appuntamento:
+# mancava la parola «colloquio/incontro». In app, calendario ed email restava la vecchia telefonata dell'11/12.
+_vt = ("Buongiorno Michael,\nho sentito la coordinatrice Gretel.\nTi proporrei il giorno 17/12 ad ore 11.00 qui in ufficio da me "
+       "così ti diamo anche la divisa e badge e successivamente vai in RSA Fontana dalla Coordinatrice.")
+verifica("Vannetti: «ti proporrei il giorno 17/12 ad ore 11.00» è un appuntamento",
+         {k: v for k, v in (posta.trova_incontro(_vt, date(2026, 12, 14)) or {}).items() if k != "frase"}, {"data": "2026-12-17", "ora": "11:00"})
+verifica("Vannetti: passo a mano «ha proposto giovedì 17/12 alle 11»",
+         {k: v for k, v in (invio.incontro_manuale({"aggiornato": "2026-12-14", "prossimo": "14/12: Grott (Risorse umane) ha proposto giovedì 17/12 alle 11 nel suo ufficio (via Vannetti 6, Rovereto) per divisa e badge. Hai già risposto tu (14/12)."}) or {}).items() if k != "frase"},
+         {"data": "2026-12-17", "ora": "11:00"})
+verifica("proposta di Michael («hai proposto giovedì 17/12 alle 11») resta no",
+         invio.incontro_manuale({"aggiornato": "2026-12-14", "prossimo": "14/12: hai proposto giovedì 17/12 alle 11. Aspetta la conferma."}), None)
+verifica("«proponiamo 35 €/h dal 5/1» non è un appuntamento", posta.trova_incontro("Le proponiamo 35 €/h a partire dal 5/1 alle stesse condizioni.", date(2026, 12, 14)), None)
+verifica("«proponiamo un compenso … il 20/12 le faremo sapere» no",
+         posta.trova_incontro("Le proponiamo un compenso di 35 €/h; entro il 20/12 alle 12 le faremo sapere.", date(2026, 12, 14)), None)
+verifica("«propongo sabato 19/12 alle 9» della struttura sì",
+         (posta.trova_incontro("Le propongo sabato 19/12 alle 9 in struttura per conoscerci.", date(2026, 12, 14)) or {}).get("data"), "2026-12-19")
+verifica("proposta senza ora no", posta.trova_incontro("Ti proporrei il giorno 17/12, fammi sapere.", date(2026, 12, 14)), None)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

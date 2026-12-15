@@ -49,6 +49,11 @@ RE_GIORNO_SOLO = re.compile(r"\b(?:il|lo|del|per\s+il)\s+giorno\s+(\d{1,2})\b(?!
 # Conferma di un giorno proposto da Michael: la parola e, subito dopo (al massimo «per / allora / il»), giorno e ora.
 RE_CONFERMA = re.compile(r"\b(?:va\s+bene|ok(?:ay)?|perfetto|confermo|confermiamo|d'accordo|benissimo|ottimo|"
                          r"passt|einverstanden)\b[\s,!.:]*(?:(?:per|allora|quindi|anche)\s+)?(?:il\s+|am\s+)?", re.I)
+# 15/12 Vannetti: «Ti proporrei il giorno 17/12 ad ore 11.00 qui in ufficio da me» (e nel passo a mano «Grott ha proposto
+# giovedì 17/12 alle 11») non dava nessun appuntamento: manca la parola «colloquio». Una proposta della struttura seguita
+# subito da giorno e ora è un appuntamento, come una conferma. «hai proposto» (Michael) non c'è: «(?<!hai )».
+RE_PROPOSTA_GIORNO = re.compile(r"(?<!\bhai\s)(?<!\bho\s)\b(?:(?:ti|le|vi|gli)\s+)?(?:propo(?:rrei|rremmo|ngo|niamo)|"
+                                r"(?:ha|hanno|abbiamo)\s+(?:propost[oa]|fissat[oa]))\b[\s,:]*(?:(?:per|allora)\s+)?", re.I)
 RE_ORA = re.compile(r"(?:ore|alle|um|h\.?)\s*(\d{1,2})(?:[:.,](\d{2}))?|\b(\d{1,2})[:.](\d{2})\s*(?:uhr)?", re.I)
 
 
@@ -213,14 +218,14 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
     # colloquio proposto da Michael senza ripetere la parola. Una conferma seguita subito da giorno e ora è un appuntamento.
     # La conferma di Michael citata sotto («perfetto, domani alle 10») non conta: `testo` è già senza citazione.
     proprio = testo
-    for m in RE_CONFERMA.finditer(proprio):
+    for m in sorted(list(RE_CONFERMA.finditer(proprio)) + list(RE_PROPOSTA_GIORNO.finditer(proprio)), key=lambda x: x.start()):
         dopo = proprio[m.end(): m.end() + 80]
         giorno, d = _giorno_vicino(dopo, oggi)
-        # Davanti alla data può esserci solo il giorno della settimana («giovedì 3/12 alle 9»).
-        if not d or not re.fullmatch(r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\w*[\s,]+)?(?:il\s+|am\s+)?", dopo[:d.start()], re.I) \
+        # Davanti alla data può esserci solo il giorno della settimana («giovedì 3/12 alle 9») o «il giorno».
+        if not d or not re.fullmatch(r"(?:il\s+giorno\s+|il\s+)?(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\w*[\s,]+)?(?:il\s+|am\s+)?", dopo[:d.start()], re.I) \
                 or not (0 <= (giorno - oggi).days <= 120):
             continue
-        resto = dopo[d.end():].lstrip(" ,")
+        resto = re.sub(r"^ad?\s+(?=ore\b)", "", dopo[d.end():].lstrip(" ,"), flags=re.I)  # «17/12 ad ore 11.00»
         o = RE_ORA.match(resto)
         if not o:
             # «va bene martedì per le 09.00?» (Borgo Valsugana, 20/11): l'ora dopo «per le» / «verso le».
