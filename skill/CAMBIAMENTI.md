@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-15 (sera) — Una struttura scritta a più indirizzi dello stesso dominio («APSP Anaunia (info)») è una scheda sola anche in Altro → Strutture e nel Planner, non solo in Contatti.
+
 - 2026-12-15 — Una proposta della struttura con giorno e ora («ti proporrei il giorno 17/12 ad ore 11 in ufficio») conta come appuntamento anche senza la parola «colloquio» (va in esiti, calendario e report).
 
 - 2026-12-14 (sera) — Nei passi a mano un compito con scadenza si scrive con verbo e data («Portare entro il 16/12…») ed entra in «Da fare»; se GitHub non avvia i giri, prima di dire «nessuna risposta» si guarda la data di posta_stato.json (l'app ora avvisa in Oggi).
