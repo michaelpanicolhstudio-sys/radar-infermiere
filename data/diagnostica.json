@@ -1107,61 +1107,6 @@
     ]
    ]
   },
-  "Avvisi email – Adecco": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Etjca": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Gi Group": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Indeed": {
-   "accettati": 4,
-   "candidati": 4,
-   "scartati": []
-  },
-  "Avvisi email – InfoJobs": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Jobrapido": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – LinkedIn": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Manpower": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Openjobmetis": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Randstad": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Umana": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1411,6 +1356,14 @@
   },
   "Google Alerts 6": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
+     "notizia, non un'offerta di lavoro",
+     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028",
+     "2026-12-15"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1419,15 +1372,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
-     "notizia, non un'offerta di lavoro",
-     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028"
-    ]
-   ],
-   "senza_pdf": []
+   "scartati": []
   },
   "Google Alerts 7": {
    "accettati": [],
@@ -1455,6 +1400,20 @@
   },
   "Google Alerts 9": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
+     "notizia, non un'offerta di lavoro",
+     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028",
+     "2026-12-15"
+    ],
+    [
+     "Ccnl Aiop Rsa : l'aumento che rischia di non arrivare - Nurse Times",
+     "notizia, non un'offerta di lavoro",
+     "https://nursetimes.org/ccnl-aiop-rsa-laumento-che-rischia-di-non-arrivare",
+     "2026-12-15"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 2,
@@ -1463,24 +1422,20 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
-     "notizia, non un'offerta di lavoro",
-     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028"
-    ],
-    [
-     "Ccnl Aiop Rsa : l'aumento che rischia di non arrivare - Nurse Times",
-     "notizia, non un'offerta di lavoro",
-     "https://nursetimes.org/ccnl-aiop-rsa-laumento-che-rischia-di-non-arrivare"
-    ]
-   ],
-   "senza_pdf": []
+   "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [],
-   "pagine": [],
+   "accettati": [
+    "Lavora con noi"
+   ],
+   "pagine": [
+    {
+     "caratteri": 828,
+     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
+     "pdf": [],
+     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
+    }
+   ],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1870,7 +1825,7 @@
    "scartati": []
   }
  },
- "richieste": 108,
+ "richieste": 104,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
