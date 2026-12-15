@@ -1,5 +1,5 @@
 {
- "data": "2026-12-14",
+ "data": "2026-12-15",
  "esplora": [
   {
    "caratteri": 3294,
@@ -642,9 +642,13 @@
    "url": "https://www.civicatnapsp.it/"
   },
   {
-   "caratteri": 2126,
+   "caratteri": 2159,
    "inizio": "S. Spirito - Fondazione Montel dal curare al prendersi cura Tutti i servizi Contatti Azienda Pubblica di Servizi alla Persona Orientiamo la nostra attività al rispetto della dignità della persona e alla garanzia del principio di riservatezza. Garantiamo adeguatezza, flessibilità e personalizzazione ",
    "link": [
+    [
+     "AVVISO DI CONSULTAZIONE PUBBLICA",
+     "https://www.apsp-pergine.it/news/piano-triennale-di-prevenzione-della-corruzione-procedura-di-consultazione"
+    ],
     [
      "Albo online",
      "https://www.apsp-pergine.it/albo/pubblicita_legale/"
@@ -1354,13 +1358,21 @@
    "accettati": [],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 432,
+     "candidati": 1,
+     "caratteri": 1394,
      "titolo_feed": "Google Alert - infermieri \"libera professione\" OR \"partita IVA\" RSA",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
+     "notizia, non un'offerta di lavoro",
+     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028"
+    ]
+   ],
+   "senza_pdf": []
   },
   "Google Alerts 7": {
    "accettati": [],
@@ -1390,26 +1402,30 @@
    "accettati": [],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 447,
+     "candidati": 2,
+     "caratteri": 2068,
      "titolo_feed": "Google Alert - infermiere APSP OR RSA OR \"casa di riposo\" Trentino OR \"Alto Adige\"",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
+     "notizia, non un'offerta di lavoro",
+     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028"
+    ],
+    [
+     "Ccnl Aiop Rsa : l'aumento che rischia di non arrivare - Nurse Times",
+     "notizia, non un'offerta di lavoro",
+     "https://nursetimes.org/ccnl-aiop-rsa-laumento-che-rischia-di-non-arrivare"
+    ]
+   ],
+   "senza_pdf": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [
-    "Lavora con noi"
-   ],
-   "pagine": [
-    {
-     "caratteri": 828,
-     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
-     "pdf": [],
-     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
-    }
-   ],
+   "accettati": [],
+   "pagine": [],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1799,7 +1815,7 @@
    "scartati": []
   }
  },
- "richieste": 103,
+ "richieste": 108,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
