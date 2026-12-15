@@ -7,7 +7,8 @@ from urllib.parse import urlparse
 
 import requests
 
-_ERRORI_PASSEGGERI = (502, 503, 504, 520, 522, 524)
+# 15/12: Gruppo Bonvicini risponde ogni tanto «202» (accettata, pagina vuota) e poco dopo 200: si riprova come per i 5xx.
+_ERRORI_PASSEGGERI = (202, 502, 503, 504, 520, 522, 524)
 
 
 class Rete:

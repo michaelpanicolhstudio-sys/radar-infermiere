@@ -303,7 +303,7 @@ def _passeggero(errore: str) -> bool:
     if errore.startswith(("tempo scaduto", "errore di rete")):
         return True
     m = re.match(r"risposta HTTP (\d+)", errore)
-    return bool(m) and (m.group(1) == "429" or m.group(1).startswith("5"))
+    return bool(m) and (m.group(1) in ("202", "429") or m.group(1).startswith("5"))
 
 
 def _dettaglio(cand: dict, fonte: dict, rete, cfg: dict, comuni: list[dict], oggi: date,

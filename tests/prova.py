@@ -2402,5 +2402,30 @@ verifica("«propongo sabato 19/12 alle 9» della struttura sì",
          (posta.trova_incontro("Le propongo sabato 19/12 alle 9 in struttura per conoscerci.", date(2026, 12, 14)) or {}).get("data"), "2026-12-19")
 verifica("proposta senza ora no", posta.trova_incontro("Ti proporrei il giorno 17/12, fammi sapere.", date(2026, 12, 14)), None)
 
+print("Rete: «HTTP 202» (Gruppo Bonvicini) è passeggero, si riprova")
+# 15/12: Gruppo Bonvicini risponde ogni tanto «HTTP 202» (pagina accettata ma vuota) e un minuto dopo 200: 3 volte in 4 giorni
+# il report e l'email dicevano «Problemi con le fonti: Gruppo Bonvicini – risposta HTTP 202», un falso allarme. Si riprova una
+# volta come per i 5xx; se resta 202 l'annuncio già noto non viene dato per sparito né riletto male.
+from radar import rete as _rete
+class _Risp:
+    def __init__(self, codice): self.status_code, self.headers, self.text, self.encoding = codice, {"Content-Type": "text/html"}, "<html>ok</html>", "utf-8"
+    def close(self): pass
+class _Sess:
+    def __init__(self, codici): self.codici, self.headers = list(codici), {}
+    def get(self, *a, **k): return _Risp(self.codici.pop(0))
+_r = _rete.Rete({"pausa_secondi": 0})
+_r.permesso = lambda url: True
+_r.sessione = _Sess([202, 200])
+_orig_sleep = _rete.time.sleep
+_rete.time.sleep = lambda s: None
+verifica("202 poi 200: la pagina si legge", _r.get("https://www.gruppobonvicini.it/lavora-con-noi/"), ("<html>ok</html>", None))
+_r.sessione = _Sess([202, 202])
+verifica("202 due volte: errore", _r.get("https://www.gruppobonvicini.it/lavora-con-noi/")[1], "risposta HTTP 202")
+_r.sessione = _Sess([404, 200])
+verifica("404: niente secondo tentativo", _r.get("https://example.org/x")[1], "risposta HTTP 404")
+_rete.time.sleep = _orig_sleep
+verifica("202 passeggero per la memoria degli annunci", motore._passeggero("risposta HTTP 202"), True)
+verifica("404 non passeggero", motore._passeggero("risposta HTTP 404"), False)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
