@@ -1,15 +1,29 @@
 {
  "aggiornati": [],
- "attivi": 35,
+ "attivi": 36,
  "attivi_piva": 9,
  "data": "2026-12-15",
- "fonti_lette": 35,
- "fonti_totali": 36,
+ "fonti_lette": 47,
+ "fonti_totali": 47,
  "giri": 1,
- "nuovi": [],
- "problemi": [
-  "Gruppo Bonvicini – lavora con noi: risposta HTTP 202"
+ "nuovi": [
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": null,
+   "datore": "QuiCare",
+   "id": "1bb2435faa8b",
+   "minuti": 25,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 33,
+   "scadenza": null,
+   "titolo": "Infermiere a Domicilio Trento e Provincia",
+   "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42RzY7aMBhF3yVSWTVDQn6NFFUDDBDKb4qAYRPFjokdJ3EwTgYymncfTxet1FVXn3TuvZvvvGuNNtSIlPVt2O9T-USrFOP0CfGyL1AfFexHzgLoW6k1sACAwLYNaPYugpdBziEdJLE6ZSIR0QVOkKRtIimvdCr1cB_jMqFFT7LAZKAmqLqgGhPuG2YPwkA0aZdX55NLgL5_-K_xafGGZfmTeq51Gx1xNxgdc5fRiGX5Y0GXa2Ma3Qh68U3oZUVy6xKKF-wFEC5Gu2j-mKzv-hyzdr4Or51kHbPZSs5tQsO4qsbxEi3Nx5RFMU7qwjmz4xivJvlI7pbTcE7Jq7hf7Et4ySbrw82rFsgR0W5M2mIFrUOUO_vrebuZzcTmuXu2CM8Ppx1o4cbL1WT3zZr07gzB4Bcfn1xvNYDOFSw3UTk6GzPYsXScbrc9kdd_X2GRumWNbxjad63Uhu9aghBvKhmmSsjAcjwTuL5vf8VJli04_B0A4JmOCXzXVxwVFLE9EbzJiMqkaPAf-qixQi3Fb8qPol_GFPhfZ2ohmer_6037-PgEQVu8LTMCAAA/Lee8OBfLhaOprNYlm1tZLbdJjea8evBb3e6W6zdB1WY",
+   "zona": "Trento"
+  }
  ],
+ "problemi": [],
  "scadenze7": [
   {
    "cambi": [],

@@ -390,6 +390,80 @@
  },
  "Gruppo Bonvicini – lavora con noi": {
   "giorni_a_zero": 0,
+  "letti": 1,
+  "massimo_candidati": 1,
+  "pertinenti": 0,
+  "regole": 18,
+  "riusati": 0,
+  "scartati": 1,
+  "scarti": {
+   "04b5802872db": {
+    "d": "2026-12-15",
+    "m": "notizia, non un'offerta di lavoro",
+    "t": "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regim",
+    "tl": "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
+    "u": "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028"
+   }
+  },
+  "ultimi_candidati": 1,
+  "ultimo_giro": "2026-12-15",
+  "ultimo_ok": "2026-12-15"
+ },
+ "Google Alerts 7": {
+  "giorni_a_zero": 175,
+  "letti": 0,
+  "massimo_candidati": 0,
+  "pertinenti": 0,
+  "regole": 18,
+  "riusati": 0,
+  "scartati": 0,
+  "scarti": {},
+  "ultimi_candidati": 0,
+  "ultimo_giro": "2026-12-15",
+  "ultimo_ok": "2026-12-15"
+ },
+ "Google Alerts 8": {
+  "giorni_a_zero": 175,
+  "letti": 0,
+  "massimo_candidati": 0,
+  "pertinenti": 0,
+  "regole": 18,
+  "riusati": 0,
+  "scartati": 0,
+  "scarti": {},
+  "ultimi_candidati": 0,
+  "ultimo_giro": "2026-12-15",
+  "ultimo_ok": "2026-12-15"
+ },
+ "Google Alerts 9": {
+  "giorni_a_zero": 0,
+  "letti": 2,
+  "massimo_candidati": 2,
+  "pertinenti": 0,
+  "regole": 18,
+  "riusati": 0,
+  "scartati": 2,
+  "scarti": {
+   "04b5802872db": {
+    "d": "2026-12-15",
+    "m": "notizia, non un'offerta di lavoro",
+    "t": "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regim",
+    "tl": "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
+    "u": "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028"
+   },
+   "50c121d24ab3": {
+    "d": "2026-12-15",
+    "m": "notizia, non un'offerta di lavoro",
+    "t": "Ccnl Aiop Rsa : l'aumento che rischia di non arrivare - Nurse Times",
+    "u": "https://nursetimes.org/ccnl-aiop-rsa-laumento-che-rischia-di-non-arrivare"
+   }
+  },
+  "ultimi_candidati": 2,
+  "ultimo_giro": "2026-12-15",
+  "ultimo_ok": "2026-12-15"
+ },
+ "Gruppo Bonvicini – lavora con noi": {
+  "giorni_a_zero": 0,
   "letti": 0,
   "massimo_candidati": 1,
   "pertinenti": 0,
@@ -398,9 +472,8 @@
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
-  "ultimo_errore": "risposta HTTP 202",
   "ultimo_giro": "2026-12-15",
-  "ultimo_ok": "2026-12-14"
+  "ultimo_ok": "2026-12-15"
  },
  "Martinsbrunn Merano – Job & Karriere": {
   "giorni_a_zero": 0,
