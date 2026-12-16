@@ -1,12 +1,27 @@
 {
  "aggiornati": [],
- "attivi": 36,
+ "attivi": 37,
  "attivi_piva": 9,
  "data": "2026-12-16",
- "fonti_lette": 45,
- "fonti_totali": 47,
- "giri": 2,
+ "fonti_lette": 36,
+ "fonti_totali": 36,
+ "giri": 3,
  "nuovi": [
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": null,
+   "datore": null,
+   "id": "6403a216beff",
+   "minuti": null,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 30,
+   "scadenza": null,
+   "titolo": "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salvarlo",
+   "url": "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro",
+   "zona": null
+  },
   {
    "cambi": [],
    "compenso": null,
@@ -38,10 +53,7 @@
    "zona": "Funes"
   }
  ],
- "problemi": [
-  "OPI Bolzano – offerte di lavoro: tempo scaduto",
-  "Gruppo Bonvicini – lavora con noi: risposta HTTP 202"
- ],
+ "problemi": [],
  "scadenze7": [],
  "top5": [
   {
