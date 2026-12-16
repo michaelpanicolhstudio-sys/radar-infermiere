@@ -1,5 +1,5 @@
 {
- "data": "2026-12-15",
+ "data": "2026-12-16",
  "esplora": [
   {
    "caratteri": 3294,
@@ -72,10 +72,6 @@
     [
      "2",
      "https://www.vds-suedtirol.it/it/jobs?page=1"
-    ],
-    [
-     "3",
-     "https://www.vds-suedtirol.it/it/jobs?page=2"
     ],
     [
      "Request new password",
@@ -154,7 +150,7 @@
    "url": "https://www.vds-suedtirol.it/it/jobs"
   },
   {
-   "caratteri": 2841,
+   "caratteri": 2914,
    "inizio": "Die Stiftung St. Elisabeth ist mehr als eine Pflegeinstitution. Mit 5 Seniorenwohnheimen, 2 Privatkliniken, einem Bildungs- & Tagungszentrum, einem Mehrgenerationenhaus und einer Kita bieten wir an 7 Standorten im ganzen Land Raum für verschiedenste Talente und Qualifikationen. 7 Standorte 700 Mitar",
    "link": [
     [
@@ -212,6 +208,10 @@
     [
      "Mitarbeiter/Mitarbeiterin für Marketing & Veranstaltungsmanagement (m/",
      "https://stiftung-st-elisabeth.onboard.org/de/jobs/54WXb5G9"
+    ],
+    [
+     "Krankenpfleger/Krankenpflegerin (m/w/d) für die Instrumentarpflege im ",
+     "https://stiftung-st-elisabeth.onboard.org/de/jobs/KeNNrqeq"
     ],
     [
      "Initiativbewerbung",
@@ -1129,15 +1129,7 @@
     "Infermiere/a",
     "Infermiere/a",
     "Infermiere/a",
-    "Infermiere/a (con altri profili)"
-   ],
-   "gia_scartati": [
-    [
-     "Seniorenheim Partschins Johann Nepomuk Schöpf - Ö.B.P.B.",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://www.vds-suedtirol.it/de/seniorenheim-partschins/job/mobilitaet-zwischen-den-koerperschaften-berufskrankenpflegerinnen-4",
-     "2026-12-08"
-    ]
+    "Infermiere/a"
    ],
    "pagine": [
     {
@@ -1145,11 +1137,11 @@
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
-     "candidati": 1,
+     "candidati": 2,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
-     "candidati": 2,
+     "candidati": 0,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=2"
     },
     {
@@ -1164,12 +1156,13 @@
    "pdf_scartati": [
     {
      "lasciati": [
-      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/gesuch_domanda_d_amissione_krankenpfleger_sozialbetreuer_pflegehelfer_0.pdf"
+      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/ansuchen_provisorische_aufnahme-domanda_ass._provv_1.pdf",
+      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/260813_km_krankenpfleger.pdfp500040047.pdf"
      ],
      "presi": [
-      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/kundmachung_avviso_pubblico_krankenpfleger_sozialbetreuer_pflegehelfer-signed.pdf"
+      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/260813_km_krankenpfleger.pdfp500040047.pdf"
      ],
-     "url": "https://www.vds-suedtirol.it/de/seniorenheim-partschins/job/berufskrankenpflegerinnen-sozialbetreuerinnen-und-pflegehelferinnen-4"
+     "url": "https://www.vds-suedtirol.it/de/swh/519/job/berufskrankenpflegerin"
     }
    ],
    "scartati": []
@@ -1356,18 +1349,10 @@
   },
   "Google Alerts 6": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
-     "notizia, non un'offerta di lavoro",
-     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028",
-     "2026-12-15"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1394,
+     "candidati": 0,
+     "caratteri": 432,
      "titolo_feed": "Google Alert - infermieri \"libera professione\" OR \"partita IVA\" RSA",
      "url": "feed"
     }
@@ -1400,24 +1385,10 @@
   },
   "Google Alerts 9": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "Rsa , il Contratto Aiop si firma senza Cgil, Cisl e Uil. Agli infermieri 175 euro: a regime nel 2028",
-     "notizia, non un'offerta di lavoro",
-     "https://nursetimes.org/rsa-il-contratto-aiop-si-firma-senza-cgil-cisl-e-uil-agli-infermieri-175-euro-a-regime-nel-2028",
-     "2026-12-15"
-    ],
-    [
-     "Ccnl Aiop Rsa : l'aumento che rischia di non arrivare - Nurse Times",
-     "notizia, non un'offerta di lavoro",
-     "https://nursetimes.org/ccnl-aiop-rsa-laumento-che-rischia-di-non-arrivare",
-     "2026-12-15"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 2,
-     "caratteri": 2068,
+     "candidati": 0,
+     "caratteri": 447,
      "titolo_feed": "Google Alert - infermiere APSP OR RSA OR \"casa di riposo\" Trentino OR \"Alto Adige\"",
      "url": "feed"
     }
@@ -1425,17 +1396,8 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [
-    "Lavora con noi"
-   ],
-   "pagine": [
-    {
-     "caratteri": 828,
-     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
-     "pdf": [],
-     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
-    }
-   ],
+   "accettati": [],
+   "pagine": [],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1444,7 +1406,7 @@
    ],
    "pagine": [
     {
-     "caratteri": 2841,
+     "caratteri": 2914,
      "inizio": "Die Stiftung St. Elisabeth ist mehr als eine Pflegeinstitution. Mit 5 Seniorenwohnheimen, 2 Privatkliniken, einem Bildungs- & Tagungszentrum, einem Mehrgenerationenhaus und einer Kita bieten wir an 7 Standorten im ganzen Land Raum für verschiedenste Talente und Qualifikationen. 7 Standorte 700 Mitarbeitende Unsere Einrichtungen 1 Freyenthurn Mühlbach 2 Grieserhof Bozen 3 Jesuheim Girlan 4 Lebensrä",
      "pdf": [],
      "url": "https://www.martinsbrunn.it/job-karriere/"
@@ -1467,52 +1429,18 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [
-    "Ricerca infermiere professionale — Hotel Palace Merano",
-    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
-    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
-   ],
-   "gia_scartati": [
-    [
-     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
-     "2026-12-08"
-    ],
-    [
-     "Infermiere a Caorle",
-     "fuori regione",
-     "https://www.opibz.it/infermiere-a-caorle/",
-     "2026-12-08"
-    ],
-    [
-     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
-     "2026-12-08"
-    ],
-    [
-     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
-     "2026-12-08"
-    ],
-    [
-     "INPS – Ricerca infermiere/a",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://www.opibz.it/inps-ricerca-infermiere-a/",
-     "2026-12-08"
-    ]
-   ],
+   "accettati": [],
    "pagine": [
     {
-     "candidati": 20,
+     "candidati": 0,
+     "caratteri": 12201,
+     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
+     "link_in_pagina": [],
+     "titolo": "Un momento, per favore…",
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [],
-   "senza_pdf": []
+   "scartati": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1771,6 +1699,7 @@
   },
   "UPIPA – concorsi delle APSP": {
    "accettati": [
+    "APSP di Pergine - APSP di Levico - APSP di Folgaria- Infermiere",
     "APSP di Castello Tesino - Infermiere - Riapertura termini Bando",
     "Apsp di Primiero - Proroga termini bando Infermiere",
     "APSP di Lavis - Infermiere - Riapertura termini Bando"
@@ -1785,7 +1714,7 @@
    ],
    "pagine": [
     {
-     "candidati": 3,
+     "candidati": 4,
      "url": "https://www.upipa.tn.it/Bacheca/Concorsi"
     },
     {
@@ -1825,7 +1754,7 @@
    "scartati": []
   }
  },
- "richieste": 103,
+ "richieste": 104,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
