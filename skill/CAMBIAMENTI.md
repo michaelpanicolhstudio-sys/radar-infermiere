@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-16 — Orari del workflow corretti (05:13/06:13 UTC e :43); se GitHub ritarda gli avvii, il primo controllo della posta dopo le 7 fa il giro del mattino con l'email; un avvio a mano «solo posta» resta solo posta.
+
 - 2026-12-15 (sera) — Una struttura scritta a più indirizzi dello stesso dominio («APSP Anaunia (info)») è una scheda sola anche in Altro → Strutture e nel Planner, non solo in Contatti.
 
 - 2026-12-15 — Una proposta della struttura con giorno e ora («ti proporrei il giorno 17/12 ad ore 11 in ufficio») conta come appuntamento anche senza la parola «colloquio» (va in esiti, calendario e report).
