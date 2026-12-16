@@ -238,13 +238,18 @@ RE_NO_DEFINITIVO = re.compile(r"non\s+sanitari[ao]|non\s+(?:è|e)\s+(?:una\s+str
                               r"non\s+(?:hanno|abbiamo|prevediamo|prevedono|attiviamo|utilizziamo)\s+(?:attualmente\s+|al\s+momento\s+)?"
                               r"(?:questo|questa|tale|tali|questi|queste)\s+(?:tipo|tipi|tipologi\w+|form\w)\s+(?:di\s+)?(?:rapport|collaborazion|contratt|incaric)|"
                               r"non\s+(?:ci\s+avvaliamo|utilizziamo)\s+(?:di\s+)?(?:liberi|libero|infermieri)", re.I)
+# 16/12 Borgo: rifiuto dopo il colloquio.
+RE_RIFIUTO = re.compile(r"\bmi\s+dispiace\s+(?:informar|comunicar|dover\w*\s+comunicar)\w*|\bsiamo\s+spiacenti\s+di\s+(?:informar|comunicar)|"
+                        r"\bnon\s+(?:sarà|sara|è|e|risulta)\s+(?:al\s+momento\s+)?possibile\s+(?:avviare|attivare|instaurare|iniziare|procedere\s+con)"
+                        r"[^.!?\n]{0,30}?(?:collaborazion|rapport|incaric)", re.I)
 # «Terremo (in debita considerazione / presente) la Sua disponibilità / candidatura» (Cristani 24/11).
 RE_TERREMO = re.compile(r"\bterr(?:emo|ò|o)\s+(?:comunque\s+)?(?:in\s+(?:debita\s+|dovuta\s+)?considerazione|presente|conto)[^.!?\n]{0,40}?"
                         r"(?:disponibilit|candidatur|propost|curricul|nominativ)", re.I)
 RE_CV = re.compile(r"curricul|\bcv\b|lebenslauf", re.I)
 # 09/12: «Ci faremo vivi noi in caso di necessità» (Solatrix), «non abbiamo necessità, ma ci teniamo in contatto» (Malè):
 # ora no, ma la porta resta aperta.
-RE_PORTA_APERTA = re.compile(r"\bci\s+faremo\s+viv[io]|\b(?:ci\s+)?(?:teniamo|terremo|restiamo|rimaniamo)\s+in\s+contatto|"
+RE_PORTA_APERTA = re.compile(r"\bci\s+faremo\s+viv[io]|\bnon\s+esiter\w*\s+a\s+(?:ri)?contattar|"
+                             r"\bqualora\s+(?:in\s+futuro\s+)?(?:dovessero|dovesse)\s+(?:presentarsi|esserci|nascere)|\b(?:ci\s+)?(?:teniamo|terremo|restiamo|rimaniamo)\s+in\s+contatto|"
                              r"\b(?:la|vi|ti)\s+(?:ri)?contatter(?:emo|ò)\s+(?:noi\s+)?(?:in\s+caso\s+di|se|qualora|appena)|"
                              r"\bin\s+caso\s+di\s+(?:future\s+)?(?:necessit|bisogno|esigenz)|\bmelden\s+uns\b", re.I)
 # Una richiesta del CV è un passo per Michael (Città Azzurra, Griesfeld 23/11); «averci inviato il CV» no.
@@ -280,6 +285,10 @@ def _esito(testo: str, euro_ora) -> str:
         return "da fare"
     if RE_NO_DEFINITIVO.search(testo):
         return "no"
+    # 16/12 Borgo: «mi dispiace informarLa che… non sarà possibile avviare una collaborazione. La ringrazio per essere venuto
+    # al colloquio»: un rifiuto detto chiaro vale più della parola «colloquio» (già fatto).
+    if RE_RIFIUTO.search(testo):
+        return "più avanti" if (RE_PORTA_APERTA.search(testo) or RE_TERREMO.search(testo)) else "no"
     if RE_SI_FORTE.search(testo) or euro_ora:
         return "sì"
     no_ora = RE_NO_ORA.search(testo) or RE_NO.search(testo)

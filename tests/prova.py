@@ -2457,5 +2457,20 @@ verifica("mattino pianificato già fatto → salta", decidi_giro(False, True, "s
 verifica("mattino pianificato alle 7 → mattino", decidi_giro(False, True, "schedule", 7, False), "mattino")
 verifica("giro di prova (push) → normale", decidi_giro(False, False, "push", 11, False), "normale")
 
+print("Esiti: un no dopo il colloquio non è un sì")
+# 16/12: Borgo, dopo il colloquio del 24/11, scrive «mi dispiace informarLa che al momento non sarà possibile avviare una
+# collaborazione. La ringrazio comunque per essere venuto al colloquio… Qualora in futuro dovessero presentarsi esigenze,
+# non esiterò a ricontattarti»: il Radar lo leggeva «sì» per la sola parola «colloquio» (già fatto, non proposto).
+from radar import invio as _inv
+_borgo = ("Buongiorno,\ndopo essermi confrontata con il Direttore, mi dispiace informarLa che al momento non sarà possibile "
+          "avviare una collaborazione.\nLa ringrazio comunque per essere venuto al colloquio e per la disponibilità dimostrata. "
+          "Qualora in futuro dovessero presentarsi esigenze, non esiterò a ricontattarti.\nLe auguro una buona giornata")
+verifica("Borgo 16/12: no per ora, porta aperta → più avanti", _inv.leggi_esito(_borgo)["esito"], "più avanti")
+verifica("no dopo il colloquio senza porta aperta → no",
+         _inv.leggi_esito("Mi dispiace comunicarLe che non sarà possibile avviare una collaborazione. Grazie per il colloquio.")["esito"], "no")
+verifica("colloquio proposto resta sì", _inv.leggi_esito("Saremmo lieti di fissare un colloquio la prossima settimana.")["esito"], "sì")
+verifica("«purtroppo non è possibile» il turno, ma colloquio → resta sì",
+         _inv.leggi_esito("Possiamo fissare un colloquio? Purtroppo non è possibile il sabato.")["esito"], "sì")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
