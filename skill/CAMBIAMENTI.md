@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-16 (sera) — Un rifiuto chiaro dopo il colloquio è «più avanti»/«no», non «sì»; più date proposte a scelta non sono un appuntamento finché Michael non sceglie; i turni assegnati si riportano giorno per giorno; niente appuntamenti già passati nel report.
+
 - 2026-12-16 — Orari del workflow corretti (05:13/06:13 UTC e :43); se GitHub ritarda gli avvii, il primo controllo della posta dopo le 7 fa il giro del mattino con l'email; un avvio a mano «solo posta» resta solo posta.
 
 - 2026-12-15 (sera) — Una struttura scritta a più indirizzi dello stesso dominio («APSP Anaunia (info)») è una scheda sola anche in Altro → Strutture e nel Planner, non solo in Contatti.
