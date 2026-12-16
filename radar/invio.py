@@ -331,7 +331,7 @@ def leggi_esito(testo: str) -> dict:
     """Cosa dice una risposta: esito, tipo di rapporto, compenso, turni, quando."""
     testo = solo_risposta(testo)
     compenso, euro_ora = estrai.estrai_compenso(testo)
-    turni, _ = estrai.estrai_turni(testo)
+    turni = posta.testo_turni_assegnati(posta.turni_assegnati(testo)) or estrai.estrai_turni(testo)[0]
     if not turni:
         parole = []
         for rx, nome in ((r"mattin|frühdienst|früh", "mattina"), (r"pomerigg|spätdienst|spät", "pomeriggio"), (r"nott|nachtdienst|nacht", "notte"),
@@ -536,6 +536,10 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 cosa = "Telefonata" if inc.get("tipo") == "telefonata" else "Colloquio"
                 riga["prossimo"] = (f"{gg(ultima['data'])}: {cosa} {"confermata" if cosa == "Telefonata" else "confermato"} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (data letta in automatico: controllala).")
+            elif posta.turni_assegnati(ultima.get("testo") or ""):
+                riga["prossimo"] = (f"{gg(ultima['data'])}: ti hanno mandato i turni: "
+                                    f"{', '.join(posta.turni_assegnati(ultima.get('testo') or ''))}. "
+                                    f"Segnali nel calendario e controlla che non si sovrappongano agli altri.")
             else:
                 riga["prossimo"] = f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima['esito']}»)."
         # 09/12: dopo l'esito a mano la struttura ha riscritto (Solatrix, Malè) e la riga restava senza passo.

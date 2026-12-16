@@ -285,6 +285,28 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
     return None
 
 
+# 16/12 Molino: «ti comunico i turni di gennaio! 6 gennaio: sp / 7 gennaio: p / 17 gennaio: notte / …». Era letto «notti»
+# (per la sola parola «notte») e l'email diceva «Residenza Molino: notti»: i primi turni veri di Michael, nascosti.
+RE_TURNO_ASSEGNATO = re.compile(r"^[\s*•\-–]*(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+)?(\d{1,2})"
+                                r"(?:\s*/\s*(\d{1,2})|\s+(" + _MESI_OPZ + r"))\s*[:\-–]\s*"
+                                r"([a-zà-ü]{1,12}(?:\s+[a-zà-ü]{1,12})?|\d{1,2}[.:]?\d{0,2}\s*[-–]\s*\d{1,2}[.:]?\d{0,2})\s*$", re.I | re.M)
+
+
+def turni_assegnati(testo: str) -> list[str]:
+    """I turni già messi in calendario dalla struttura, uno per riga («6 gennaio: sp») → ["6/1 SP", …]; vuota se meno di due."""
+    turni = []
+    for m in RE_TURNO_ASSEGNATO.finditer(taglia_citazione(testo or "")):
+        mese = int(m.group(2)) if m.group(2) else estrai.MESI[m.group(3).lower()]
+        sigla = m.group(4).strip()
+        sigla = sigla.upper() if len(sigla) <= 3 else sigla.lower()
+        turni.append(f"{int(m.group(1))}/{mese} {sigla}")
+    return turni if len(turni) >= 2 else []
+
+
+def testo_turni_assegnati(turni: list[str]) -> str | None:
+    return f"{len(turni)} turni assegnati: " + ", ".join(turni) if turni else None
+
+
 def leggi_risposta(msg, oggi: date) -> dict:
     testo, _ = testo_messaggio(msg)
     try:
@@ -292,7 +314,7 @@ def leggi_risposta(msg, oggi: date) -> dict:
     except Exception:
         quando = oggi.isoformat()
     compenso, euro_ora = estrai.estrai_compenso(testo)
-    turni, _ = estrai.estrai_turni(testo)
+    turni = testo_turni_assegnati(turni_assegnati(testo)) or estrai.estrai_turni(testo)[0]
     return {"mid": (msg.get("Message-ID") or "").strip(), "data": quando,
             "da": (getaddresses([_intestazione(msg.get("From"))]) or [("", "")])[0][1].lower(),
             "oggetto": _intestazione(msg.get("Subject"))[:160], "testo": testo[:4000],

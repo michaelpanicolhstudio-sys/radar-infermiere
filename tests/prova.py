@@ -2501,5 +2501,25 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 
+print("Risposte: i turni assegnati dalla struttura si leggono uno per uno")
+# 16/12: Molino manda «ti comunico i turni di gennaio! 6 gennaio: sp / 7 gennaio: p / 17 gennaio: notte …»; email e app
+# dicevano solo «notti» e «leggila».
+_molino = ("Buona sera,\nti comunico i turni di gennaio!\n\n6 gennaio: sp\n7 gennaio: p\n17 gennaio: notte\n22 gennaio: m\n"
+           "23 gennaio: so\n30 gennaio: so\n\nBuona serata\n\nSelene")
+verifica("Molino: sei turni", _po.turni_assegnati(_molino), ["6/1 SP", "7/1 P", "17/1 notte", "22/1 M", "23/1 SO", "30/1 SO"])
+verifica("Molino: turni della risposta", _inv.leggi_esito(_molino)["turni"],
+         "6 turni assegnati: 6/1 SP, 7/1 P, 17/1 notte, 22/1 M, 23/1 SO, 30/1 SO")
+verifica("una data sola non è un elenco di turni", _po.turni_assegnati("Va bene dal 5 gennaio.\n30 gennaio: so"), [])
+verifica("orari del turno senza data: niente elenco", _po.turni_assegnati("M: 6.00-13.30\nN: 21.00-6.10"), [])
+_c_mo = {"s:mo": {"inviata_il": "2026-11-18", "risposte": [{"data": "2026-12-16", "testo": _molino}], "mie_risposte": []}}
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:mo": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "Aspetta i turni di gennaio."}}
+    _r_mo = invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino", "comune": "Dro"}], {}, _c_mo, CFG, date(2026, 12, 16))[0]
+    verifica("Molino: il passo elenca i turni", (_r_mo["esito"], _r_mo["prossimo"]),
+             ("sì", "16/12: ti hanno mandato i turni: 6/1 SP, 7/1 P, 17/1 notte, 22/1 M, 23/1 SO, 30/1 SO. "
+                    "Segnali nel calendario e controlla che non si sovrappongano agli altri."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
