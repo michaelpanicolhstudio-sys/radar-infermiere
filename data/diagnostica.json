@@ -1107,6 +1107,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 4,
+   "candidati": 4,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1432,11 +1487,7 @@
    "accettati": [],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 12201,
-     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
-     "link_in_pagina": [],
-     "titolo": "Un momento, per favore…",
+     "errore": "tempo scaduto",
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
@@ -1754,7 +1805,7 @@
    "scartati": []
   }
  },
- "richieste": 104,
+ "richieste": 103,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }

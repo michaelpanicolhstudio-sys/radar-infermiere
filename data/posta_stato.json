@@ -19,7 +19,6 @@
    "altri_link": [
     "Visualizza annuncio",
     "Non adatto al mio profilo",
-    "Collaboratrice",
     "Scopri di più",
     "Modifica profilo",
     "Metti in pausa queste email",
@@ -28,7 +27,8 @@
     "Visualizza annuncio",
     "Non adatto al mio profilo",
     "Scopri di più",
-    "Modifica profilo"
+    "Modifica profilo",
+    "Metti in pausa queste email"
    ],
    "annunci": 4,
    "email": 7,
@@ -38,11 +38,11 @@
     "Infermiere/a professionale Ali Professional Trento, Trentino-Alto Adige"
    ],
    "oggetti": [
-    "Collaboratrice presso Studio dietologico",
     "Infermiere, preferibilmente esperto in nutrizione artificiale (per servizio domiciliare NED) presso ",
     "INFERMIERA/E presso Anffas Trentino Onlus",
     "Collaborazione professionale presso Medea Salute Società tra professionisti",
-    "Odontoiatra presso Poliambulatorio Locarno"
+    "Odontoiatra presso Poliambulatorio Locarno",
+    "Infermiere/a professionale presso Ali Professional"
    ]
   },
   "InfoJobs": {
@@ -86,9 +86,9 @@
    "esempi": []
   }
  },
- "data": "2026-12-15",
+ "data": "2026-12-16",
  "note": [
-  "• Posta: 54 contatti inviati, 0 risposte nuove",
+  "• Posta: 54 contatti inviati, 3 risposte nuove",
   "• Avvisi di Indeed: 4 annunci per infermieri nelle email degli ultimi giorni",
   "• Avvisi di LinkedIn: 0 annunci per infermieri nelle email degli ultimi giorni",
   "• Avvisi di InfoJobs: 0 annunci per infermieri nelle email degli ultimi giorni",
