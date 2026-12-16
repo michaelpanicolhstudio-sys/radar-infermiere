@@ -31,6 +31,20 @@ def _segnala_a_github(eseguito: bool) -> None:
             f.write(f"eseguito={'true' if eseguito else 'false'}\n")
 
 
+def decidi_giro(solo_posta: bool, pianificato: bool, evento: str, ora: int, gia_fatto: bool) -> str:
+    """Che giro fare: «mattino», «posta», «salta» o «normale» (a mano o di prova).
+    GitHub può far partire gli avvii pianificati con ore di ritardo o saltarli (14-16/12): un controllo della posta
+    pianificato che arriva tra le 7 e le 22 quando il giro del mattino di oggi non c'è ancora diventa il giro del mattino.
+    Quelli avviati a mano restano come sono."""
+    if solo_posta:
+        if evento == "schedule" and 7 <= ora <= 22 and not gia_fatto:
+            return "mattino"
+        return "posta"
+    if pianificato:
+        return "salta" if ora < 7 or gia_fatto else "mattino"
+    return "normale"
+
+
 def controlla_risposte(cfg: dict, oggi, adesso) -> int:
     """Controllo leggero: solo le risposte alle lettere. Non legge i siti, non tocca i report.
     Se non c'è niente di nuovo non salva e non pubblica nulla."""
@@ -99,15 +113,17 @@ def main() -> int:
         _segnala_a_github(fatto)
         return 0 if fatto else 1
 
-    if args.solo_posta:
+    gia_fatto = FILE_ULTIMO.exists() and FILE_ULTIMO.read_text().strip() == oggi.isoformat()
+    modo = decidi_giro(args.solo_posta, args.pianificato, os.environ.get("GITHUB_EVENT_NAME", ""), adesso.hour, gia_fatto)
+    if modo == "posta":
         return controlla_risposte(cfg, oggi, adesso)
-
-    if args.pianificato:
-        gia_fatto = FILE_ULTIMO.exists() and FILE_ULTIMO.read_text().strip() == oggi.isoformat()
-        if adesso.hour < 7 or gia_fatto:
-            print(f"Salto: a Roma sono le {adesso:%H:%M}" + (" e il giro del mattino è già stato fatto." if gia_fatto else "."))
-            _segnala_a_github(False)
-            return 0
+    if modo == "salta":
+        print(f"Salto: a Roma sono le {adesso:%H:%M}" + (" e il giro del mattino è già stato fatto." if gia_fatto else "."))
+        _segnala_a_github(False)
+        return 0
+    if modo == "mattino" and args.solo_posta:
+        print(f"Il giro del mattino di oggi non c'è ancora (avvii pianificati in ritardo): lo faccio ora, alle {adesso:%H:%M}.")
+        args.solo_posta, args.pianificato = False, True
 
     print(f"Radar Infermiere P.IVA – giro del {oggi:%d/%m/%Y}")
     try:

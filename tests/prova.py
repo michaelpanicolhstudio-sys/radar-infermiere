@@ -2441,5 +2441,21 @@ _rete.time.sleep = _orig_sleep
 verifica("202 passeggero per la memoria degli annunci", motore._passeggero("risposta HTTP 202"), True)
 verifica("404 non passeggero", motore._passeggero("risposta HTTP 404"), False)
 
+print("Avvio: un controllo della posta pianificato fa il giro del mattino se oggi manca")
+# 16/12: dal 14/12 GitHub fa partire gli avvii pianificati con ore di ritardo o per niente. Il controllo della posta delle
+# 21:43 UTC del 15/12 è partito alle 04:31 UTC del 16/12 ed è stato saltato; i giri del mattino (05:13 e 06:13 UTC) alle 11:45
+# di Roma non erano ancora partiti: niente email del mattino per il terzo giorno, proprio il giorno del colloquio di Città
+# Azzurra. Ogni avvio pianificato che arriva dopo le 7 deve poter fare il giro del mattino, se oggi non è ancora stato fatto.
+from radar.__main__ import decidi_giro
+verifica("posta pianificata alle 11:45, mattino non fatto → mattino", decidi_giro(True, False, "schedule", 11, False), "mattino")
+verifica("posta pianificata alle 11:45, mattino già fatto → posta", decidi_giro(True, False, "schedule", 11, True), "posta")
+verifica("posta pianificata alle 05:31 → posta (si salta dopo)", decidi_giro(True, False, "schedule", 5, False), "posta")
+verifica("posta pianificata alle 23 → posta (niente email del mattino di notte)", decidi_giro(True, False, "schedule", 23, False), "posta")
+verifica("posta avviata a mano resta posta", decidi_giro(True, False, "workflow_dispatch", 11, False), "posta")
+verifica("mattino pianificato alle 6 → salta", decidi_giro(False, True, "schedule", 6, False), "salta")
+verifica("mattino pianificato già fatto → salta", decidi_giro(False, True, "schedule", 9, True), "salta")
+verifica("mattino pianificato alle 7 → mattino", decidi_giro(False, True, "schedule", 7, False), "mattino")
+verifica("giro di prova (push) → normale", decidi_giro(False, False, "push", 11, False), "normale")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
