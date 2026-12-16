@@ -239,7 +239,7 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
             testo.append("- " + riga)
             corpo.append(f"<p style='margin:0 0 10px;font-size:14px'><b>{html.escape(r.get('nome') or r.get('da') or '')}</b><br>"
                          f"<span style='color:#5B6873'>{html.escape(', '.join(fatti) if fatti else 'Leggi la risposta nella scheda dell’app')}</span></p>")
-        nota_allegati = "In allegato: il foglio Excel costi-benefici" + (" e l'invito da aggiungere al calendario." if any(r.get("incontro") for r in risposte) else ".")
+        nota_allegati = "In allegato: il foglio Excel costi-benefici." + (" Gli appuntamenti li segna la Sentinella nel calendario di lavoro: non aggiungerli a mano." if any(r.get("incontro") for r in risposte) else "")
         testo.append(nota_allegati)
         corpo.append(f"<p style='margin:0 0 6px;font-size:13px;color:#5B6873'>{nota_allegati}</p>")
     inviate_oggi = report.get("lettere_inviate") or []

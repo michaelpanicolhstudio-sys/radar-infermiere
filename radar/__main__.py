@@ -188,7 +188,9 @@ def main() -> int:
         allegati.append(dest / "report" / "resoconto-contatti.xlsx")
     for r in risposte_nuove:
         sid = r["chiave"].split(":")[-1]
-        allegati += [f for f in (dest / "report" / f"{sid}.xlsx", dest / "ics" / f"incontro-{sid}.ics") if f.exists() and f not in allegati]
+        # 16/12: niente più invito .ics degli incontri nell'email: gli appuntamenti li mette la Sentinella nel calendario
+        # di lavoro, e un invito toccato in più creava doppioni tra i calendari (regola di Michael: nessuna confusione).
+        allegati += [f for f in (dest / "report" / f"{sid}.xlsx",) if f.exists() and f not in allegati]
 
     url_app = os.environ.get("APP_URL", "").strip() or (cfg.get("app_url") or "").strip() or None
     oggetto, testo, pagina = uscite.componi_email(report, url_app)
