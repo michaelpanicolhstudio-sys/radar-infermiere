@@ -176,12 +176,56 @@ def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | N
     return None, None
 
 
+# 16/12 Campagnola (Avio): «Propongo alcune date: * Giovedì 17 ore 14 * Lunedì 21 ore 10.30». Due date a scelta non sono
+# un appuntamento: il Radar metteva «domani alle 14:00 – colloquio» in app, email e calendario, mentre Michael doveva ancora scegliere.
+_MESI_OPZ = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
+RE_OPZIONE_DATA = re.compile(r"(?:\b(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+(?:il\s+)?)?"
+                             r"\b(\d{1,2})(?:\s*/\s*(\d{1,2})(?:\s*/\s*\d{2,4})?|\s+(" + _MESI_OPZ + r"))?"
+                             r"\s*,?\s*(?:ore|alle(?:\s+ore)?|h\.?)\s*(\d{1,2})(?:[:.](\d{2}))?\b", re.I)
+RE_DATE_A_SCELTA = re.compile(r"alcune\s+date|(?:le\s+)?seguenti\s+date|pi[uù]\s+date|date\s+possibili|in\s+alternativa|"
+                              r"\boppure\b|a\s+scelta|quale\s+(?:data|giorno)\s+(?:preferisce|le\s+va)|folgende\s+termine", re.I)
+
+
+def date_proposte(testo: str, oggi: date) -> list[dict]:
+    """Le date (con l'ora) che la struttura propone a scelta; vuota se non sono almeno due o se non c'è una parola di scelta.
+    Vale solo una data con il giorno della settimana o il mese accanto («Giovedì 17 ore 14», «21/12 alle 10.30»)."""
+    testo = taglia_citazione(testo or "")
+    if not RE_DATE_A_SCELTA.search(testo):
+        return []
+    viste = []
+    for m in RE_OPZIONE_DATA.finditer(testo):
+        if not (m.group(2) or m.group(3) or re.match(r"[a-zà-ü]", m.group(0), re.I)):
+            continue
+        n = int(m.group(1))
+        mese = int(m.group(2)) if m.group(2) else (estrai.MESI[m.group(3).lower()] if m.group(3) else None)
+        anno = oggi.year
+        if mese is None:
+            mese = oggi.month
+            if n < oggi.day:
+                anno, mese = (anno + 1, 1) if mese == 12 else (anno, mese + 1)
+        elif mese < oggi.month - 1:
+            anno += 1
+        h, minuti = int(m.group(4)), int(m.group(5) or 0)
+        try:
+            giorno = date(anno, mese, n)
+        except ValueError:
+            continue
+        if not (6 <= h <= 21 and minuti < 60) or not (0 <= (giorno - oggi).days <= 120):
+            continue
+        voce = {"data": giorno.isoformat(), "ora": f"{h:02d}:{minuti:02d}"}
+        if voce not in viste:
+            viste.append(voce)
+    return viste if len(viste) >= 2 else []
+
+
 def trova_incontro(testo: str, oggi: date) -> dict | None:
     """Se la risposta propone un incontro o una telefonata con un giorno, la restituisce (con l'ora, se c'è).
     `oggi` è il giorno della risposta: «domani» e «venerdì» si contano da lì."""
     # Solo il testo della struttura: la proposta di Michael citata sotto («Sarei disponibile martedì 24 novembre»)
     # dava a Borgo Valsugana (20/11) un colloquio senza ora al posto della loro conferma (01/12).
     testo = taglia_citazione(testo)
+    if date_proposte(testo, oggi):
+        return None  # date a scelta: tocca a Michael sceglierne una (resoconto → «da fare»)
     trovati = sorted([(m, "incontro") for m in RE_INCONTRO.finditer(testo)] + [(m, "telefonata") for m in RE_TELEFONATA.finditer(testo)],
                      key=lambda x: x[0].start())
     for m, tipo in trovati:

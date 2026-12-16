@@ -2472,5 +2472,34 @@ verifica("colloquio proposto resta sì", _inv.leggi_esito("Saremmo lieti di fiss
 verifica("«purtroppo non è possibile» il turno, ma colloquio → resta sì",
          _inv.leggi_esito("Possiamo fissare un colloquio? Purtroppo non è possibile il sabato.")["esito"], "sì")
 
+print("Appuntamenti: due date a scelta non sono un colloquio fissato")
+# 16/12: Campagnola (Avio) scrive «Propongo alcune date: * Giovedì 17 ore 14 * Lunedì 21 ore 10.30»; app, email e calendario
+# dicevano «domani alle 14:00 – colloquio», ma Michael doveva ancora scegliere.
+from radar import posta as _po
+_avio = ("Ringrazio per il messaggio.\n\nMi farebbe piacere poterla incontrare personalmente per approfondire insieme la proposta.\n\n"
+         "Resto volentieri in attesa di un riscontro per concordare un appuntamento.\n\nPropongo alcune date:\n\n"
+         "*\tGiovedì 17 ore 14\n*\tLunedì 21 ore 10.30\n\nGrazie\n\nMorena")
+verifica("Avio: due date a scelta", _po.date_proposte(_avio, date(2026, 12, 16)),
+         [{"data": "2026-12-17", "ora": "14:00"}, {"data": "2026-12-21", "ora": "10:30"}])
+verifica("Avio: nessun appuntamento fissato", _po.trova_incontro(_avio, date(2026, 12, 16)), None)
+verifica("una sola data proposta resta un appuntamento",
+         _po.trova_incontro("Ti proporrei il giorno 17/12 ad ore 11.00 qui in ufficio da me.", date(2026, 12, 14))["data"], "2026-12-17")
+verifica("due date senza parola di scelta: nessuna scelta",
+         _po.date_proposte("Colloquio giovedì 17 ore 14, affiancamento lunedì 21 ore 7.", date(2026, 12, 16)), [])
+_c_av = {"s:av": {"inviata_il": "2026-11-18", "risposte": [{"data": "2026-12-16", "testo": _avio, "incontro": None}], "mie_risposte": []}}
+_vecchi_manuali2 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:av": {"esito": "in attesa", "aggiornato": "2026-12-09", "prossimo": "9/12: promemoria."}}
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av, CFG, date(2026, 12, 16))[0]
+    verifica("Avio: tocca a te scegliere la data", (_r_av["esito"], _r_av["prossimo"]),
+             ("da fare", "Il 16/12 ti hanno proposto un colloquio a scelta: giovedì 17/12 alle 14:00 o lunedì 21/12 alle 10:30. "
+                         "Scegline una e rispondi alla loro email (non è ancora fissato)."))
+    _c_av["s:av"]["mie_risposte"] = [{"data": "2026-12-17", "a": "m@apspavio.example"}]
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av, CFG, date(2026, 12, 17))[0]
+    verifica("Avio: dopo la tua risposta tocca a loro confermare", (_r_av["esito"], _r_av["prossimo"]),
+             ("hai risposto", "Hai risposto il 17/12: ora tocca a loro confermare il colloquio."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

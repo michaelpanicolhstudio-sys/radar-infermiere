@@ -568,13 +568,22 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         testo_ultima = solo_risposta(ultima.get("testo") or "") if ultima else ""
         vuole_cv, chiede_tel = chiede_cv(testo_ultima), bool(RE_CHIEDE_TEL.search(testo_ultima))
         # 10/12 Città Azzurra: propongono un colloquio senza data e chiedono quando può: tocca a Michael.
-        chiede_quando = bool(RE_CHIEDE_DISP.search(testo_ultima)) and not (ultima or {}).get("incontro")
+        # 16/12 Campagnola: «Propongo alcune date: Giovedì 17 ore 14, Lunedì 21 ore 10.30»: tocca a Michael sceglierne una.
+        a_scelta = [p for p in posta.date_proposte(testo_ultima, date.fromisoformat(ultima["data"])) if p["data"] >= oggi.isoformat()] \
+            if ultima and ultima.get("data") else []
+        chiede_quando = (bool(RE_CHIEDE_DISP.search(testo_ultima)) or bool(a_scelta)) and not (ultima or {}).get("incontro")
         if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and chiede_quando:
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
             dopo = [m for m in mie if (m.get("data") or "") >= (ultima.get("data") or "")]
             if dopo:
                 riga["esito"] = "hai risposto"
-                riga["prossimo"] = f"Hai risposto il {gg(dopo[-1]['data'])}: ora tocca a loro fissare il colloquio."
+                riga["prossimo"] = (f"Hai risposto il {gg(dopo[-1]['data'])}: ora tocca a loro "
+                                    f"{'confermare' if a_scelta else 'fissare'} il colloquio.")
+            elif a_scelta:
+                date_txt = " o ".join(f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])} alle {p['ora']}" for p in a_scelta)
+                riga["esito"] = "da fare"
+                riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio a scelta: {date_txt}. "
+                                    f"Scegline una e rispondi alla loro email (non è ancora fissato).")
             else:
                 riga["esito"] = "da fare"
                 riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio e chiedono quando puoi: "
