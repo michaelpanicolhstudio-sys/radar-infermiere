@@ -1107,6 +1107,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 3,
+   "candidati": 3,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1253,6 +1308,14 @@
   },
   "Google Alerts 16": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "La tragedia in galleria: la vittima è il 27enne Riccardo Fabricci. E' morto nell'ospedale in cui ...",
+     "notizia, non un'offerta di lavoro",
+     "https://www.ildolomiti.it/cronaca/2026/la-tragedia-in-galleria-la-vittima-e-il-27enne-riccardo-fabricci-e-morto-nellospedale-in-cui-lavorava-come-infermiere",
+     "2026-12-17"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1261,15 +1324,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "La tragedia in galleria: la vittima è il 27enne Riccardo Fabricci. E' morto nell'ospedale in cui ...",
-     "notizia, non un'offerta di lavoro",
-     "https://www.ildolomiti.it/cronaca/2026/la-tragedia-in-galleria-la-vittima-e-il-27enne-riccardo-fabricci-e-morto-nellospedale-in-cui-lavorava-come-infermiere"
-    ]
-   ],
-   "senza_pdf": []
+   "scartati": []
   },
   "Google Alerts 17": {
    "accettati": [],
@@ -1345,6 +1400,14 @@
   },
   "Google Alerts 5": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salvarlo",
+     "notizia, non un'offerta di lavoro",
+     "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro",
+     "2026-12-17"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1353,31 +1416,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salvarlo",
-     "notizia, non un'offerta di lavoro",
-     "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro"
-    ]
-   ],
-   "senza_pdf": [
-    {
-     "link": [
-      [
-       "a",
-       "tiktok",
-       "https://www.tiktok.com/@nordest24"
-      ],
-      [
-       "a",
-       "",
-       "https://www.threads.com/@nordest24.it"
-      ]
-     ],
-     "url": "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro"
-    }
-   ]
+   "scartati": []
   },
   "Google Alerts 6": {
    "accettati": [],
@@ -1428,8 +1467,17 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [],
-   "pagine": [],
+   "accettati": [
+    "Lavora con noi"
+   ],
+   "pagine": [
+    {
+     "caratteri": 828,
+     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
+     "pdf": [],
+     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
+    }
+   ],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1819,7 +1867,7 @@
    "scartati": []
   }
  },
- "richieste": 108,
+ "richieste": 103,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }

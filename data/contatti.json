@@ -1226,6 +1226,17 @@
     "oggetto": "R: R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
     "testo": "Buona sera,\nti comunico i turni di gennaio!\n\n6 gennaio: sp\n7 gennaio: p\n17 gennaio: notte\n22 gennaio: m\n23 gennaio: so\n30 gennaio: so\n\nBuona serata\n\nSelene",
     "turni": "6 turni assegnati: 6/1 SP, 7/1 P, 17/1 notte, 22/1 M, 23/1 SO, 30/1 SO"
+   },
+   {
+    "compenso": null,
+    "da": "selene.rossi@residenzamolino.it",
+    "data": "2026-12-17",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<PAWPR10MB47561876F9FC2243D3729207FEF85D2@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
+    "oggetto": "R: R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
+    "testo": "Buongiorno,\nda turnistica ho già inserito 5 turni di affiancamento all’interno delle date che ho comunicato.\nCi sarà da fare la visita del medico competente: appena mi danno le disponibilità comunico la data!\n\nBuona giornata\n\nSelene Rossi",
+    "turni": null
    }
   ],
   "via": "gmail"
