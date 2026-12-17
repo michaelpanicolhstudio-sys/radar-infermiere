@@ -2555,5 +2555,26 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 
+print("Appuntamenti: le date a scelta già passate escono dal passo")
+# 17/12: il giorno dopo la proposta di Campagnola il passo diceva «a scelta: lunedì 21/12 alle 10:30. Scegline una»
+# (una data sola), e passate tutte e due la riga tornava «sì», «leggila e, se serve, correggi l'esito».
+_c_av2 = {"s:av": {"inviata_il": "2026-11-18", "risposte": [{"data": "2026-12-16", "testo": _avio, "incontro": None}], "mie_risposte": []}}
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:av": {"esito": "in attesa", "aggiornato": "2026-12-09", "prossimo": "9/12: promemoria."}}
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG, date(2026, 12, 18))[0]
+    verifica("Avio il 18/12: resta una data", (_r_av["esito"], _r_av["prossimo"]),
+             ("da fare", "Il 16/12 ti hanno proposto 2 date per il colloquio: resta lunedì 21/12 alle 10:30 (l'altra è passata). "
+                         "Rispondi alla loro email per confermarla (non è ancora fissato)."))
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG, date(2026, 12, 22))[0]
+    verifica("Avio il 22/12: date tutte passate", (_r_av["esito"], _r_av["prossimo"]),
+             ("da fare", "Le date proposte il 16/12 per il colloquio (giovedì 17/12 alle 14:00, lunedì 21/12 alle 10:30) "
+                         "sono passate senza risposta: scrivi alla loro email per fissarne un'altra."))
+    _c_av2["s:av"]["mie_risposte"] = [{"data": "2026-12-18", "a": "m@apspavio.example"}]
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG, date(2026, 12, 22))[0]
+    verifica("Avio: con la tua risposta resta «tocca a loro»", (_r_av["esito"], _r_av["prossimo"]),
+             ("hai risposto", "Hai risposto il 18/12: ora tocca a loro confermare il colloquio."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

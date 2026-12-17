@@ -573,21 +573,34 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         vuole_cv, chiede_tel = chiede_cv(testo_ultima), bool(RE_CHIEDE_TEL.search(testo_ultima))
         # 10/12 Città Azzurra: propongono un colloquio senza data e chiedono quando può: tocca a Michael.
         # 16/12 Campagnola: «Propongo alcune date: Giovedì 17 ore 14, Lunedì 21 ore 10.30»: tocca a Michael sceglierne una.
-        a_scelta = [p for p in posta.date_proposte(testo_ultima, date.fromisoformat(ultima["data"])) if p["data"] >= oggi.isoformat()] \
-            if ultima and ultima.get("data") else []
-        chiede_quando = (bool(RE_CHIEDE_DISP.search(testo_ultima)) or bool(a_scelta)) and not (ultima or {}).get("incontro")
+        # 17/12 Campagnola: il giorno dopo restava «a scelta: lunedì 21/12 alle 10:30. Scegline una» (una data sola), e passate
+        # tutte le date la riga tornava «sì», «leggila». Le date passate escono, e il passo dice quante ne restano.
+        proposte = posta.date_proposte(testo_ultima, date.fromisoformat(ultima["data"])) if ultima and ultima.get("data") else []
+        a_scelta = [p for p in proposte if p["data"] >= oggi.isoformat()]
+        chiede_quando = (bool(RE_CHIEDE_DISP.search(testo_ultima)) or bool(proposte)) and not (ultima or {}).get("incontro")
         if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and chiede_quando:
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
             dopo = [m for m in mie if (m.get("data") or "") >= (ultima.get("data") or "")]
             if dopo:
                 riga["esito"] = "hai risposto"
                 riga["prossimo"] = (f"Hai risposto il {gg(dopo[-1]['data'])}: ora tocca a loro "
-                                    f"{'confermare' if a_scelta else 'fissare'} il colloquio.")
-            elif a_scelta:
-                date_txt = " o ".join(f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])} alle {p['ora']}" for p in a_scelta)
+                                    f"{'confermare' if proposte else 'fissare'} il colloquio.")
+            elif proposte:
+                quando = lambda p: f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])} alle {p['ora']}"
                 riga["esito"] = "da fare"
-                riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio a scelta: {date_txt}. "
-                                    f"Scegline una e rispondi alla loro email (non è ancora fissato).")
+                if len(a_scelta) >= 2:
+                    riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio a scelta: "
+                                        f"{' o '.join(quando(p) for p in a_scelta)}. "
+                                        f"Scegline una e rispondi alla loro email (non è ancora fissato).")
+                elif a_scelta:
+                    passate = "l'altra è passata" if len(proposte) == 2 else "le altre sono passate"
+                    riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto {len(proposte)} date per il colloquio: "
+                                        f"resta {quando(a_scelta[0])} ({passate}). "
+                                        f"Rispondi alla loro email per confermarla (non è ancora fissato).")
+                else:
+                    riga["prossimo"] = (f"Le date proposte il {gg(ultima['data'])} per il colloquio "
+                                        f"({', '.join(quando(p) for p in proposte)}) sono passate senza risposta: "
+                                        f"scrivi alla loro email per fissarne un'altra.")
             else:
                 riga["esito"] = "da fare"
                 riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio e chiedono quando puoi: "
