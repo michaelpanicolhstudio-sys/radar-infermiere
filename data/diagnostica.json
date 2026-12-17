@@ -1,5 +1,5 @@
 {
- "data": "2026-12-16",
+ "data": "2026-12-17",
  "esplora": [
   {
    "caratteri": 3294,
@@ -414,12 +414,12 @@
      "https://www.apspcles.it/Lavora-con-noi"
     ],
     [
-     "Concorso Operatore dei servizi ausiliari base servizio lavanderia: gra",
-     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-Operatore-dei-servizi-ausiliari-base-servizio-lavanderia-graduatoria-finale"
+     "Concorso addetto ai servizi ausiliari livello ingresso-ammessi proveor",
+     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-addetto-ai-servizi-ausiliari-livello-ingresso-ammessi-proveorali-dd.-17-12-2026"
     ],
     [
-     "Concorso addetto ai servizi ausiliari livello ingresso-comunicazione c",
-     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-addetto-ai-servizi-ausiliari-livello-ingresso-comunicazione-calendario-e-criteri-prove-di-esame-dd.-17-12-2026"
+     "Concorso Operatore dei servizi ausiliari base servizio lavanderia: gra",
+     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-Operatore-dei-servizi-ausiliari-base-servizio-lavanderia-graduatoria-finale"
     ],
     [
      "Dichiarazioni di accessibilità",
@@ -1255,13 +1255,21 @@
    "accettati": [],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 439,
+     "candidati": 1,
+     "caratteri": 1392,
      "titolo_feed": "Google Alert - infermiere lavoro Rovereto OR Riva OR Arco OR Pergine OR Cles",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "La tragedia in galleria: la vittima è il 27enne Riccardo Fabricci. E' morto nell'ospedale in cui ...",
+     "notizia, non un'offerta di lavoro",
+     "https://www.ildolomiti.it/cronaca/2026/la-tragedia-in-galleria-la-vittima-e-il-27enne-riccardo-fabricci-e-morto-nellospedale-in-cui-lavorava-come-infermiere"
+    ]
+   ],
+   "senza_pdf": []
   },
   "Google Alerts 17": {
    "accettati": [],
@@ -1336,9 +1344,7 @@
    "scartati": []
   },
   "Google Alerts 5": {
-   "accettati": [
-    "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salv"
-   ],
+   "accettati": [],
    "pagine": [
     {
      "candidati": 1,
@@ -1348,7 +1354,13 @@
     }
    ],
    "pdf_scartati": [],
-   "scartati": [],
+   "scartati": [
+    [
+     "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salvarlo",
+     "notizia, non un'offerta di lavoro",
+     "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro"
+    ]
+   ],
    "senza_pdf": [
     {
      "link": [
@@ -1416,17 +1428,8 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [
-    "Lavora con noi"
-   ],
-   "pagine": [
-    {
-     "caratteri": 828,
-     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
-     "pdf": [],
-     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
-    }
-   ],
+   "accettati": [],
+   "pagine": [],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1602,7 +1605,7 @@
    "pagine": [
     {
      "caratteri": 345,
-     "inizio": "Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer Projektarbeit 17.11.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wiesen-Pfitsch Personalabteilung +39 0472 765179 info@schlossmoos.it +39 0472 765179 info@schlossmoos.it Zum Arbeitgeber Profil",
+     "inizio": "Freiberufliche Tätigkeit in der Pflege Sozialgenossenschaft Zum Heiligen Vinzenz Wiesen, Pfitsch Vollzeit Teilzeit Freelancer Projektarbeit 17.12.2026 Sozialgenossenschaft Zum Heiligen Vinzenz Traustonstr. 190 , 39049 Wiesen-Pfitsch Personalabteilung +39 0472 765179 info@schlossmoos.it +39 0472 765179 info@schlossmoos.it Zum Arbeitgeber Profil",
      "pdf": [],
      "url": "https://www.suedtirolerjobs.it/jobs/freiberufliche-taetigkeit-in-der-pflege,115073"
     }
@@ -1764,8 +1767,7 @@
    "accettati": [
     "APSP di Pergine - APSP di Levico - APSP di Folgaria- Infermiere",
     "APSP di Castello Tesino - Infermiere - Riapertura termini Bando",
-    "Apsp di Primiero - Proroga termini bando Infermiere",
-    "APSP di Lavis - Infermiere - Riapertura termini Bando"
+    "Apsp di Primiero - Proroga termini bando Infermiere"
    ],
    "gia_scartati": [
     [
@@ -1777,7 +1779,7 @@
    ],
    "pagine": [
     {
-     "candidati": 4,
+     "candidati": 3,
      "url": "https://www.upipa.tn.it/Bacheca/Concorsi"
     },
     {
@@ -1817,7 +1819,7 @@
    "scartati": []
   }
  },
- "richieste": 107,
+ "richieste": 108,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
