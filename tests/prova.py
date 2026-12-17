@@ -2576,5 +2576,28 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 
+print("Risposte: affiancamento e visita medica annunciati dalla struttura vanno nel passo")
+# 17/12: Molino scrive «ho già inserito 5 turni di affiancamento… Ci sarà da fare la visita del medico competente: appena mi
+# danno le disponibilità comunico la data!» e Contatti diceva solo «Nuova risposta del 17/12: leggila (prima era «sì»)».
+_molino2 = ("Buongiorno,\nda turnistica ho già inserito 5 turni di affiancamento all\u2019interno delle date che ho comunicato.\n"
+            "Ci sarà da fare la visita del medico competente: appena mi danno le disponibilità comunico la data!\n\n"
+            "Buona giornata\n\nSelene Rossi")
+verifica("Molino 17/12: cose annunciate", _po.cose_annunciate(_molino2),
+         ["5 turni di affiancamento", "visita dal medico competente da fare (la data te la comunicano loro)"])
+verifica("affiancamento a parole", _po.cose_annunciate("Faremo due giorni di affiancamento a gennaio."), ["2 turni di affiancamento"])
+verifica("niente annunci: lista vuota", _po.cose_annunciate("Le comunico che al momento non abbiamo necessità."), [])
+verifica("«non comunicheremo la data»: nessuna data da loro",
+         _po.cose_annunciate("Serve la visita medica. Non comunicheremo la data prima di gennaio."), ["visita medica da fare"])
+_c_mo2 = {"s:mo": {"inviata_il": "2026-11-18", "risposte": [{"data": "2026-12-16", "testo": _molino},
+                                                             {"data": "2026-12-17", "testo": _molino2}], "mie_risposte": []}}
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:mo": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "Aspetta i turni di gennaio."}}
+    _r_mo = invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino", "comune": "Dro"}], {}, _c_mo2, CFG, date(2026, 12, 17))[0]
+    verifica("Molino 17/12: il passo dice cosa è arrivato", (_r_mo["esito"], _r_mo["prossimo"]),
+             ("sì", "Nuova risposta del 17/12: 5 turni di affiancamento; visita dal medico competente da fare "
+                    "(la data te la comunicano loro). Resta «sì» (letta in automatico: controllala)."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

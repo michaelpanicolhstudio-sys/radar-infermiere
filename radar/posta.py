@@ -303,6 +303,38 @@ def turni_assegnati(testo: str) -> list[str]:
     return turni if len(turni) >= 2 else []
 
 
+# 17/12 Molino: «ho già inserito 5 turni di affiancamento… Ci sarà da fare la visita del medico competente: appena mi danno
+# le disponibilità comunico la data!» diventava «Nuova risposta: leggila». Le cose pratiche che la struttura annuncia
+# (affiancamento, visita medica, una data che manderanno loro) vanno dette nel passo.
+_NUMERI = {"un": 1, "uno": 1, "due": 2, "tre": 3, "quattro": 4, "cinque": 5, "sei": 6, "sette": 7, "otto": 8, "nove": 9, "dieci": 10}
+RE_AFFIANCAMENTO = re.compile(r"\b(\d{1,2}|un|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\s+"
+                              r"(?:turni|giorni|giornate)\s+(?:di\s+)?affiancamento", re.I)
+RE_VISITA_MEDICA = re.compile(r"visita\s+(?:(?:del|dal|con\s+il)\s+)?medic[oa]\s+(?:competente|del\s+lavoro)|visita\s+medica|"
+                              r"visita\s+(?:di\s+)?idoneit|betriebsarzt|arbeitsmedizin", re.I)
+RE_DATA_DA_LORO = re.compile(r"(?<!non\s)(?:le\s+|ti\s+|vi\s+)?(?:comunic|far\w*\s+sapere|mand|invi|dar)\w*\s+(?:io\s+|noi\s+)?"
+                             r"(?:la\s+|le\s+)?(?:data|date|giorno|appuntamento)\b", re.I)
+
+
+def cose_annunciate(testo: str) -> list[str]:
+    """Le cose pratiche annunciate dalla struttura, in breve: ["5 turni di affiancamento", "visita dal medico competente
+    da fare (la data te la comunicano loro)"]; vuota se non ce ne sono."""
+    testo = taglia_citazione(testo or "")
+    cose = []
+    m = RE_AFFIANCAMENTO.search(testo)
+    if m:
+        n = _NUMERI.get(m.group(1).lower()) or int(m.group(1))
+        cose.append(f"{n} {'turno' if n == 1 else 'turni'} di affiancamento")
+    data_loro = bool(RE_DATA_DA_LORO.search(testo))
+    v = RE_VISITA_MEDICA.search(testo)
+    if v:
+        cosa = "visita dal medico competente" if re.search(r"competente|del\s+lavoro|betriebsarzt|arbeitsmedizin", v.group(0), re.I) \
+            else "visita medica"
+        cose.append(f"{cosa} da fare" + (" (la data te la comunicano loro)" if data_loro else ""))
+    elif data_loro and cose:
+        cose.append("la data te la comunicano loro")
+    return cose
+
+
 def testo_turni_assegnati(turni: list[str]) -> str | None:
     return f"{len(turni)} turni assegnati: " + ", ".join(turni) if turni else None
 

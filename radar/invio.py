@@ -540,6 +540,9 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga["prossimo"] = (f"{gg(ultima['data'])}: ti hanno mandato i turni: "
                                     f"{', '.join(posta.turni_assegnati(ultima.get('testo') or ''))}. "
                                     f"Segnali nel calendario e controlla che non si sovrappongano agli altri.")
+            elif posta.cose_annunciate(ultima.get("testo") or ""):
+                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {'; '.join(posta.cose_annunciate(ultima.get('testo') or ''))}. "
+                                    f"Resta «{mano_prima['esito']}» (letta in automatico: controllala).")
             else:
                 riga["prossimo"] = f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima['esito']}»)."
         # 09/12: dopo l'esito a mano la struttura ha riscritto (Solatrix, Malè) e la riga restava senza passo.
@@ -552,6 +555,9 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 cosa = "telefonata" if inc.get("tipo") == "telefonata" else "colloquio"
                 riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {cosa} di {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (letta in automatico: controllala).")
+            elif riga["esito"] == mano_prima.get("esito") and posta.cose_annunciate(ultima.get("testo") or ""):
+                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {'; '.join(posta.cose_annunciate(ultima.get('testo') or ''))}. "
+                                    f"Resta «{riga['esito']}» (letta in automatico: controllala).")
             else:
                 riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima.get('esito')}»)."
                                 if riga["esito"] == mano_prima.get("esito") else
