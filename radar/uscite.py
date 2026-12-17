@@ -57,13 +57,17 @@ def data_lunga(d: date) -> str:
     return f"{GIORNI[d.weekday()]} {d.day} {MESI[d.month - 1]}"
 
 
-def appuntamenti_vicini(incontri: list[dict], oggi: date, giorni: int = 7) -> list[dict]:
+def appuntamenti_vicini(incontri: list[dict], oggi: date, giorni: int = 7, adesso: datetime | None = None) -> list[dict]:
     """Colloqui e telefonate da oggi ai prossimi `giorni` giorni, uno per struttura e ora, in ordine di data
-    (28/11: il colloquio di Cles dell'1/12 era solo nell'app, l'email del mattino non lo diceva)."""
+    (28/11: il colloquio di Cles dell'1/12 era solo nell'app, l'email del mattino non lo diceva).
+    Con `adesso` quelli di oggi con l'ora già passata restano fuori (16/12: email delle 17:04 con «oggi alle 11:00»)."""
     fine, visti, vicini = (oggi + timedelta(days=giorni)).isoformat(), set(), []
+    ora_adesso = f"{adesso:%H:%M}" if adesso else None
     for inc in sorted(incontri, key=lambda x: (x.get("data") or "", x.get("ora") or "")):
         chiave = (inc.get("nome"), inc.get("data"), inc.get("ora"))
         if not inc.get("data") or not (oggi.isoformat() <= inc["data"] <= fine) or chiave in visti:
+            continue
+        if ora_adesso and inc["data"] == oggi.isoformat() and inc.get("ora") and inc["ora"] < ora_adesso:
             continue
         visti.add(chiave)
         vicini.append({k: inc.get(k) for k in ("nome", "comune", "luogo", "data", "ora", "tipo")})

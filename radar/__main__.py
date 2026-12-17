@@ -177,7 +177,7 @@ def main() -> int:
     report["risposte_nuove"] = risposte_nuove
     try:  # gli appuntamenti sono già calcolati per l'app: l'email li ripete (28/11, colloquio di Cles)
         incontri = json.loads((dest / "dati.json").read_text(encoding="utf-8")).get("incontri") or []
-        report["appuntamenti"] = uscite.appuntamenti_vicini(incontri, oggi)
+        report["appuntamenti"] = uscite.appuntamenti_vicini(incontri, oggi, adesso=datetime.now(uscite.ROMA))
     except (OSError, ValueError):
         report["appuntamenti"] = []
     report["lettere_inviate"] = [v["nome"] for v in inviate]

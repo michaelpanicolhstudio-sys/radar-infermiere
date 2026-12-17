@@ -1326,6 +1326,17 @@ verifica("email: l'appuntamento è nell'oggetto e nel testo",
 _o, _t, _h = uscite.componi_email({**_vuoto, "appuntamenti": [{"nome": "Molino", "data": "2026-11-28", "ora": "15:00", "tipo": "telefonata"}]}, None)
 verifica("email: telefonata di oggi", "oggi alle 15:00 – telefonata: Molino" in _t, True)
 verifica("email: senza appuntamenti resta «niente di nuovo»", uscite.componi_email(_vuoto, None)[0], "Radar 28/11: niente di nuovo")
+# 16/12: il giro del mattino recuperato alle 17:04 di Roma mandava «oggi alle 11:00 – colloquio: Città Azzurra», già passato.
+_inc16 = [{"nome": "Città Azzurra", "data": "2026-12-16", "ora": "11:00"},
+          {"nome": "Senza ora", "data": "2026-12-16"},
+          {"nome": "Più tardi", "data": "2026-12-16", "ora": "18:30", "tipo": "telefonata"},
+          {"nome": "Vannetti", "data": "2026-12-17", "ora": "11:00"}]
+verifica("email partita tardi: niente appuntamenti di oggi con l'ora già passata",
+         [x["nome"] for x in uscite.appuntamenti_vicini(_inc16, date(2026, 12, 16), adesso=datetime(2026, 12, 16, 17, 4))],
+         ["Senza ora", "Più tardi", "Vannetti"])
+verifica("email del mattino: l'appuntamento delle 11 di oggi resta",
+         [x["nome"] for x in uscite.appuntamenti_vicini(_inc16, date(2026, 12, 16), adesso=datetime(2026, 12, 16, 7, 10))],
+         ["Senza ora", "Città Azzurra", "Più tardi", "Vannetti"])
 # 28/11: nel giro di prova delle 10:47 OPI Bolzano ha mandato al posto dell'elenco una pagina di controllo anti-robot
 # («Un momento, per favore… Attendi che la tua richiesta venga verificata», 12.092 caratteri, zero link) e l'email
 # avrebbe detto «Il sito potrebbe aver cambiato struttura». È un blocco passeggero: va detto così (gli annunci restano).
