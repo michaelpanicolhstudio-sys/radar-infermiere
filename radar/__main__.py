@@ -41,7 +41,11 @@ def decidi_giro(solo_posta: bool, pianificato: bool, evento: str, ora: int, gia_
             return "mattino"
         return "posta"
     if pianificato:
-        return "salta" if ora < 7 or gia_fatto else "mattino"
+        # 16/12: l'avvio delle 06:13 UTC arrivato alle 17:14 UTC, col mattino già fatto, si fermava senza leggere la posta.
+        # Ogni avvio pianificato fa almeno il lavoro utile che resta (controlla_risposte salta da sé fuori dalle 8-22).
+        if gia_fatto:
+            return "posta"
+        return "salta" if ora < 7 else "mattino"
     return "normale"
 
 

@@ -2485,7 +2485,9 @@ verifica("posta pianificata alle 05:31 → posta (si salta dopo)", decidi_giro(T
 verifica("posta pianificata alle 23 → posta (niente email del mattino di notte)", decidi_giro(True, False, "schedule", 23, False), "posta")
 verifica("posta avviata a mano resta posta", decidi_giro(True, False, "workflow_dispatch", 11, False), "posta")
 verifica("mattino pianificato alle 6 → salta", decidi_giro(False, True, "schedule", 6, False), "salta")
-verifica("mattino pianificato già fatto → salta", decidi_giro(False, True, "schedule", 9, True), "salta")
+# 16/12: l'avvio delle 06:13 UTC arrivato alle 17:14 UTC, col giro del mattino già fatto, si fermava senza leggere la posta.
+verifica("mattino pianificato già fatto → posta (le risposte si leggono comunque)", decidi_giro(False, True, "schedule", 18, True), "posta")
+verifica("mattino pianificato già fatto alle 6 → posta (poi si salta per l'ora)", decidi_giro(False, True, "schedule", 6, True), "posta")
 verifica("mattino pianificato alle 7 → mattino", decidi_giro(False, True, "schedule", 7, False), "mattino")
 verifica("giro di prova (push) → normale", decidi_giro(False, False, "push", 11, False), "normale")
 
