@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-17 — Anche le notizie di incidenti e morti («muore l'infermiere…») non sono offerte; un avvio del mattino in ritardo a giro già fatto legge la posta; se a metà mattina il giro di oggi manca, dirlo a Michael con il modo di avviarlo a mano.
+
 - 2026-12-16 (sera) — Un rifiuto chiaro dopo il colloquio è «più avanti»/«no», non «sì»; più date proposte a scelta non sono un appuntamento finché Michael non sceglie; i turni assegnati si riportano giorno per giorno; niente appuntamenti già passati nel report.
 
 - 2026-12-16 — Orari del workflow corretti (05:13/06:13 UTC e :43); se GitHub ritarda gli avvii, il primo controllo della posta dopo le 7 fa il giro del mattino con l'email; un avvio a mano «solo posta» resta solo posta.
