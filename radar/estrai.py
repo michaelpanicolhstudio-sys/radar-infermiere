@@ -1290,7 +1290,9 @@ _RE_TITOLO_NOTIZIA = re.compile(
     r"carenza\s+di\s+(?:personale|infermieri)|mancano\s+(?:gli\s+)?infermieri|polemica|"
     r"licenziat|mobbing|ricors[oi]\b|sentenz|cassazione|\btar\b|giudice|diritto\s+del\s+lavoro|"
     # 08/12 napolitan.it «Napoli Est piange Gennaro Muscetti»: necrologi e lutti.
-    r"\bpiang[eo]\b|\blutto\b|\baddio\s+a(?:l|lla|d)?\b|scompars[oaie]\b|\bfunerali?\b|necrolog|cordoglio", re.I)
+    r"\bpiang[eo]\b|\blutto\b|\baddio\s+a(?:l|lla|d)?\b|scompars[oaie]\b|\bfunerali?\b|necrolog|cordoglio|"
+    # 16/12 nordest24 «Schianto in moto, muore l' infermiere 27enne…» (Trieste): morti e incidenti.
+    r"\bmuor[eio]\w*|\bschiant|\bpers[oa]\s+la\s+vita|\bperde\s+la\s+vita|senza\s+vita|\btragedi|\bmortal[ei]\b|travolt", re.I)
 # Segnali di un'offerta vera: se ci sono, l'articolo (o l'annuncio sul giornale) resta.
 _RE_SEGNALE_OFFERTA = re.compile(
     r"\bcerc[ahoi]|\bricerc[ah]|selezion|avviso\s+pubblico|\bbando|concors|assum|assunzion|incaric|"

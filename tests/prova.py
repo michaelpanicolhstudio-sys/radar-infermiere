@@ -299,7 +299,28 @@ verifica("notizie di lutto dal titolo",
              "Addio a Mario Rossi, infermiere di Cles", "Lutto a Rovereto: è scomparso l'infermiere Luca",
              "Trento piange la sua infermiera", "APSP di Arco cerca infermieri")],
          [True, True, True, False])
-_m2 = motore._costruisci({"titolo": "Infermiere a Napoli, turni in RSA", "url": "https://x.it/annuncio-9"},
+# Giro del 16/12: Google Alerts 5 ha portato «Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci» (Trieste)
+# come novità: «muore» e «schianto» non erano parole da notizia, e la pagina nominava il Trentino nei menu.
+_m4 = motore._costruisci({"titolo": "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salvarlo",
+                          "url": "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro",
+                          "sommario": "Incidente mortale a Trieste. Riccardo Fabricci, infermiere di 27 anni, perde la vita dopo lo schianto in moto in via Carnaro."},
+                         "Friuli Venezia Giulia Veneto Trentino Alto Adige. Incidente mortale a Trieste. Riccardo Fabricci, infermiere "
+                         "di 27 anni, lavorava di notte in ospedale.", None, _fa, CFG, COMUNI, OGGI, [])
+verifica("feed: la morte di un infermiere in un incidente non è un'offerta", (_m4[0], _m4[1]), (None, "notizia, non un'offerta di lavoro"))
+verifica("notizie di morte e incidenti dal titolo",
+         [estrai.e_notizia(t, "https://x.it/a") for t in (
+             "Muore infermiera di 40 anni travolta da un'auto", "Schianto sulla statale, ferito un infermiere",
+             "Infermiere perde la vita in montagna", "Tragedia a Bolzano: infermiere trovato senza vita",
+             "Infermieri per RSA, turni di notte: si muore dalla voglia di lavorare? Candidatura aperta",
+             "Infermiere a Mori, ambulatorio diurno")],
+         [True, True, True, True, False, False])
+_mem2 = {"f": {"id": "f", "titolo": "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salvarlo",
+               "url": "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro",
+               "tipo_fonte": "rss", "fonte": "Google Alerts 5", "estratto": "Incidente mortale a Trieste.",
+               "ultimo_visto": "2026-11-12", "primo_visto": "2026-11-12", "scadenza": None}}
+motore.aggiorna_memoria(_mem2, [], set(), set(), set(), OGGI, CFG)
+verifica("memoria: la notizia dell'incidente già salvata viene tolta", "f" in _mem2, False)
+_m2 =motore._costruisci({"titolo": "Infermiere a Napoli, turni in RSA", "url": "https://x.it/annuncio-9"},
                          "Cerchiamo infermiere. Sede vicino ad Arco Felice. Arco Felice è servita dai mezzi.",
                          None, _fa, CFG, COMUNI, OGGI, [])
 _m3 = motore._costruisci({"titolo": "Infermieri tra Verona e Rovereto", "url": "https://x.it/annuncio-10"},
