@@ -1,7 +1,7 @@
 /* Service worker: tiene una copia dell'app e degli ultimi dati, così funziona anche senza rete.
    Strategia: prima la rete (dati freschi), se manca si usa l'ultima copia salvata. */
 const CACHE = "radar-__VERSIONE__";
-const BASE = ["./", "index.html", "style.css", "app.js", "dati.json", "manifest.webmanifest",
+const BASE = ["./", "index.html", "style.css", "app.js", "qr.js", "jsqr.js", "dati.json", "manifest.webmanifest",
               "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

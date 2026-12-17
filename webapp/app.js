@@ -1,4 +1,4 @@
-/* Radar Infermiere P.IVA – web app. Nessuna libreria esterna.
+/* Radar Infermiere P.IVA – web app. Unica libreria esterna: jsQR (jsqr.js, Apache-2.0) per leggere i QR del Planner.
    I testi degli annunci arrivano da siti esterni: si scrivono sempre con textContent, mai come HTML. */
 (function () {
   "use strict";
@@ -1238,6 +1238,17 @@
     v.appendChild(titoloSezione("Le tue regole"));
     function regola(chiave, etichetta) { return campoNumero(etichetta, PLANNER.regole[chiave], function (val) { if (val !== null) PLANNER.regole[chiave] = val; cambia(); }, "1"); }
     v.appendChild(el("div", { class: "modulo" }, regola("giorni_liberi", "Giorni liberi a settimana"), regola("max_ore_sett", "Massimo ore a settimana"), regola("max_ore_giorno", "Massimo ore in un giorno"), regola("mesi", "Mesi di lavoro all'anno")));
+
+    // 17/12: passaggio dei turni con l'app del PC tramite codice QR (qr.js, uguale nelle due app): dallo schermo
+    // alla fotocamera, senza internet. Chi invia comanda dal mese corrente in avanti; chi riceve chiede conferma.
+    v.appendChild(titoloSezione("Passa i turni tra iPhone e PC"));
+    var adesso = new Date(), meseOra = adesso.getFullYear() + "-" + ("0" + (adesso.getMonth() + 1)).slice(-2);
+    v.appendChild(el("p", { class: "nota", text: "Con un codice QR, senza internet e senza lasciare copie in giro. Chi invia comanda da " + MESI_LUNGHI[+meseOra.slice(5, 7) - 1] + " in avanti: chi riceve sostituisce i suoi turni da quel mese in poi, dopo averti chiesto conferma. I mesi prima restano." }));
+    if (window.RadarQR) {
+      v.appendChild(el("div", { class: "azioni" },
+        el("button", { class: "azione principale", text: "Ricevi dal PC", onclick: function () { RadarQR.ricevi(PLANNER, "il PC", function () { salvaPlanner(); disegna(); }); } }),
+        el("button", { class: "azione", text: "Mostra QR per il PC", onclick: function () { RadarQR.mostra(PLANNER, meseOra, "il PC"); } })));
+    } else v.appendChild(el("p", { class: "nota", text: "Il lettore di QR non è ancora arrivato: chiudi e riapri l'app." }));
     v.appendChild(el("p", { class: "nota", text: "Netto stimato con le regole del forfettario della pagina Conti (obiettivo, spese e fondo si cambiano lì), meno i viaggi. Il viaggio tra due strutture nello stesso giorno è stimato col tempo da casa della più lontana. I turni finiscono anche nell'Agenda. Tutto resta solo su questo telefono: fanne una copia da Altro → I miei dati." }));
   }
   // 12/12: Michael vuole scegliere sempre lui struttura e tipo di turno prima di aggiungerlo (prima «Aggiungi»
