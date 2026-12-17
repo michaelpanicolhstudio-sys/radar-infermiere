@@ -2,7 +2,7 @@
  "data": "2026-12-17",
  "esplora": [
   {
-   "caratteri": 3294,
+   "caratteri": 3235,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -28,6 +28,10 @@
     [
      "https://career.bz.it/it/",
      "https://career.bz.it/it/"
+    ],
+    [
+     "Fondazione Martinsheim.",
+     "https://www.vds-suedtirol.it/it/swh/470/job/sozialbetreuerin-auswahlverfahren-operatoreopertrice-socio-assistenziale-procedura-di"
     ],
     [
      "Residenza per Anziani Lagundo Mathias Ladurner APSP",
@@ -64,10 +68,6 @@
     [
      "Residenza per Anziani \"Claraheim\"",
      "https://www.vds-suedtirol.it/it/swh/469/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-3"
-    ],
-    [
-     "Residenza per Anziani \"Leoheim\"",
-     "https://www.vds-suedtirol.it/it/swh/521/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-2"
     ],
     [
      "2",
@@ -414,8 +414,8 @@
      "https://www.apspcles.it/Lavora-con-noi"
     ],
     [
-     "Concorso addetto ai servizi ausiliari livello ingresso-ammessi proveor",
-     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-addetto-ai-servizi-ausiliari-livello-ingresso-ammessi-proveorali-dd.-17-12-2026"
+     "Concorso addetto ai servizi ausiliari livello ingresso-risultati prove",
+     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-addetto-ai-servizi-ausiliari-livello-ingresso-risultati-prove-orali-dd.-17-12-2026"
     ],
     [
      "Concorso Operatore dei servizi ausiliari base servizio lavanderia: gra",
@@ -1107,61 +1107,6 @@
     ]
    ]
   },
-  "Avvisi email – Adecco": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Etjca": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Gi Group": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Indeed": {
-   "accettati": 3,
-   "candidati": 3,
-   "scartati": []
-  },
-  "Avvisi email – InfoJobs": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Jobrapido": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – LinkedIn": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Manpower": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Openjobmetis": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Randstad": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Umana": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1188,7 +1133,7 @@
    ],
    "pagine": [
     {
-     "candidati": 5,
+     "candidati": 4,
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
@@ -1196,7 +1141,7 @@
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
-     "candidati": 0,
+     "candidati": 1,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=2"
     },
     {
@@ -1400,18 +1345,10 @@
   },
   "Google Alerts 5": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "Schianto in moto, muore l' infermiere 27enne Riccardo Fabricci. I colleghi tentano di salvarlo",
-     "notizia, non un'offerta di lavoro",
-     "https://www.nordest24.it/trieste-riccardo-fabricci-infermiere-morto-incidente-moto-via-carnaro",
-     "2026-12-17"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1319,
+     "candidati": 0,
+     "caratteri": 421,
      "titolo_feed": "Google Alert - infermiere Bolzano OR \"Alto Adige\" lavoro",
      "url": "feed"
     }
@@ -1467,17 +1404,8 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [
-    "Lavora con noi"
-   ],
-   "pagine": [
-    {
-     "caratteri": 828,
-     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
-     "pdf": [],
-     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
-    }
-   ],
+   "accettati": [],
+   "pagine": [],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1509,52 +1437,18 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [
-    "Ricerca infermiere professionale — Hotel Palace Merano",
-    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
-    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
-   ],
-   "gia_scartati": [
-    [
-     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
-     "2026-12-08"
-    ],
-    [
-     "Infermiere a Caorle",
-     "fuori regione",
-     "https://www.opibz.it/infermiere-a-caorle/",
-     "2026-12-08"
-    ],
-    [
-     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
-     "2026-12-08"
-    ],
-    [
-     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
-     "2026-12-08"
-    ],
-    [
-     "INPS – Ricerca infermiere/a",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://www.opibz.it/inps-ricerca-infermiere-a/",
-     "2026-12-08"
-    ]
-   ],
+   "accettati": [],
    "pagine": [
     {
-     "candidati": 20,
+     "candidati": 0,
+     "caratteri": 11946,
+     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
+     "link_in_pagina": [],
+     "titolo": "Un momento, per favore…",
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [],
-   "senza_pdf": []
+   "scartati": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1867,7 +1761,7 @@
    "scartati": []
   }
  },
- "richieste": 103,
+ "richieste": 101,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
