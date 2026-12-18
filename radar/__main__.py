@@ -180,10 +180,12 @@ def main() -> int:
     contatti = motore.leggi_json(uscite.FILE_CONTATTI, {})
     report["risposte_nuove"] = risposte_nuove
     try:  # gli appuntamenti sono già calcolati per l'app: l'email li ripete (28/11, colloquio di Cles)
-        incontri = json.loads((dest / "dati.json").read_text(encoding="utf-8")).get("incontri") or []
-        report["appuntamenti"] = uscite.appuntamenti_vicini(incontri, oggi, adesso=datetime.now(uscite.ROMA))
+        dati_app = json.loads((dest / "dati.json").read_text(encoding="utf-8"))
+        report["appuntamenti"] = uscite.appuntamenti_vicini(dati_app.get("incontri") or [], oggi, adesso=datetime.now(uscite.ROMA))
+        # 18/12: le risposte che aspettano Michael («Tocca a te» in app) vanno anche nell'email (Campagnola, date proposte).
+        report["da_fare"] = uscite.da_fare_email(dati_app.get("resoconto") or [])
     except (OSError, ValueError):
-        report["appuntamenti"] = []
+        report["appuntamenti"], report["da_fare"] = [], []
     report["lettere_inviate"] = [v["nome"] for v in inviate]
     report["da_contattare"] = [{"id": a["id"], "titolo": a["titolo"], "datore": a.get("datore")}
                                for a in uscite.scegli_da_contattare(memoria, contatti, cfg, oggi)]

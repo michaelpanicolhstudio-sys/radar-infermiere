@@ -2626,5 +2626,22 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 
+print("Email del mattino: le risposte che aspettano Michael")
+# 18/12: Campagnola aspetta che Michael confermi lunedì 21/12 alle 10:30 (in app «Tocca a te»), ma l'email del mattino
+# diceva «Radar 17/12: niente di nuovo»: Michael legge l'email ogni mattina, l'app non sempre.
+_res_df = [{"nome": "APSP Ubaldo Campagnola", "esito": "da fare", "prossimo": "Il 16/12 ti hanno proposto 2 date per il colloquio: "
+            "resta lunedì 21/12 alle 10:30 (l'altra è passata). Rispondi alla loro email per confermarla (non è ancora fissato)."},
+           {"nome": "Stella Montis", "esito": "sì", "prossimo": "Da definire la divisione."},
+           {"nome": "Casa Laner", "esito": "hai risposto", "prossimo": "Hai risposto il 21/11: ora tocca a loro."},
+           {"nome": "Senza passo", "esito": "da fare", "prossimo": None}]
+verifica("email: da fare solo le righe «da fare»", [x["nome"] for x in uscite.da_fare_email(_res_df)],
+         ["APSP Ubaldo Campagnola", "Senza passo"])
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-18", "da_fare": uscite.da_fare_email(_res_df)}, None)
+verifica("email: una risposta che aspetta te non è «niente di nuovo»",
+         (_o, "TOCCA A TE" in _t, "- APSP Ubaldo Campagnola: Il 16/12 ti hanno proposto 2 date per il colloquio: resta lunedì 21/12 "
+          "alle 10:30 (l'altra è passata). Rispondi alla loro email per confermarla (non è ancora fissato)." in _t,
+          "- Senza passo: apri la scheda nell'app" in _t, "Tocca a te" in _h),
+         ("Radar 18/12: 2 risposte da dare", True, True, True, True))
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

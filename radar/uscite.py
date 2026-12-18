@@ -163,6 +163,11 @@ def _riga_html(r: dict, url_app: str | None, extra: str = "", oggi: date | None 
         "</td></tr></table>")
 
 
+def da_fare_email(resoconto: list[dict]) -> list[dict]:
+    """18/12 Campagnola: le strutture che aspettano una risposta di Michael («da fare» nel resoconto dell'app), per l'email."""
+    return [{"nome": r.get("nome"), "prossimo": r.get("prossimo")} for r in resoconto or [] if r.get("esito") == "da fare"]
+
+
 def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
     """Ritorna (oggetto, testo semplice, HTML)."""
     giorno = date.fromisoformat(report["data"])
@@ -175,7 +180,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
 
     risposte, proposte = report.get("risposte_nuove") or [], report.get("da_contattare") or []
     appuntamenti = report.get("appuntamenti") or []
-    if not (n or s or p or aggiornati or risposte or appuntamenti):
+    da_fare = report.get("da_fare") or []
+    if not (n or s or p or aggiornati or risposte or appuntamenti or da_fare):
         oggetto = f"Radar {breve}: niente di nuovo"
         riga = f"Niente di nuovo oggi. {stato[0].upper() + stato[1:]}."
         if url_app:
@@ -187,6 +193,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
         parti.append(_conta(len(appuntamenti), "appuntamento", "appuntamenti"))
     if risposte:
         parti.append(_conta(len(risposte), "risposta arrivata", "risposte arrivate"))
+    if da_fare:
+        parti.append(_conta(len(da_fare), "risposta da dare", "risposte da dare"))
     if n:
         parti.append(_conta(n, "novità", "novità") + (f" ({len(nuovi_piva)} in libera professione)" if nuovi_piva else ""))
     if aggiornati:
@@ -233,6 +241,14 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
             testo.append(f"- {_quando(inc, giorno)} – {cosa}: {chi}")
             corpo.append(f"<p style='margin:0 0 8px;font-size:14px'><b>{html.escape(_quando(inc, giorno))}</b> – "
                          f"{cosa}: {html.escape(chi)}</p>")
+    if da_fare:
+        testo += ["", "TOCCA A TE"]
+        corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Tocca a te</h2>")
+        for r in da_fare:
+            passo = r.get("prossimo") or "apri la scheda nell'app"
+            testo.append(f"- {r.get('nome') or 'n.d.'}: {passo}")
+            corpo.append(f"<p style='margin:0 0 10px;font-size:14px'><b>{html.escape(r.get('nome') or 'n.d.')}</b><br>"
+                         f"<span style='color:#5B6873'>{html.escape(passo)}</span></p>")
     if risposte:
         testo += ["", "RISPOSTE ARRIVATE"]
         corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Risposte arrivate</h2>")
