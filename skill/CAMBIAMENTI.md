@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-18 (sera, dopo la correzione di Michael) — Una data spostata da Michael nella sua email vale su quella letta nella risposta della struttura: si scrive nel campo `incontro` di data/esiti.json, senza inventare l'ora.
+
 - 2026-12-18 (sera) — Turni assegnati riconosciuti anche senza i due punti («14/01 primo», «il 26/01 e 27/01 con il primo»); legenda degli orari e saluti («buon weekend») non sono turni; con più risposte nuove si riassume quella che porta qualcosa, non l'ultimo «grazie»; la visita dal medico competente con data e ora è un appuntamento a sé, nel luogo scritto dalla struttura.
 
 - 2026-12-18 — Un no o «più avanti» letto in automatico si riporta con le parole della struttura tra virgolette, mai solo «leggila»; nel report, dopo gli appuntamenti, le strutture che aspettano una risposta di Michael («Tocca a te»), come fa ora l'email del mattino; lo stesso bando ripubblicato su un altro sito non è una novità.
