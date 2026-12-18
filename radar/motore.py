@@ -724,6 +724,27 @@ def _chiave_datore(datore: str | None) -> str:
     return senza if len(senza) >= 6 else estrai.chiave(datore)  # «ASUIT (Trentino)» resta intero
 
 
+def togli_copie_gia_viste(nuovi: list[dict], memoria: dict, oggi: date) -> list[dict]:
+    """18/12: il concorso Pergine-Levico-Folgaria visto su UPIPA il 16/12 è uscito anche su OPI Trento; la pagina OPI, più
+    recente, diventava quella visibile e il giro la dava tra le novità. Un annuncio nuovo che ha come doppione un annuncio
+    visto nei giorni prima è lo stesso bando: non è una novità e tiene la novità della prima volta."""
+    oggi_s = oggi.isoformat()
+    vecchi: dict[str, dict] = {}
+    for x in memoria.values():
+        if x.get("doppione_di") and (x.get("primo_visto") or oggi_s) < oggi_s:
+            prima = vecchi.get(x["doppione_di"])
+            if prima is None or (x.get("primo_visto") or "") < (prima.get("primo_visto") or ""):
+                vecchi[x["doppione_di"]] = x
+    tenuti = []
+    for a in nuovi:
+        vecchio = vecchi.get(a.get("id"))
+        if vecchio is None:
+            tenuti.append(a)
+        else:
+            a.update(novita=vecchio.get("novita"), data_novita=vecchio.get("data_novita"))
+    return tenuti
+
+
 def segna_doppioni(memoria: dict, oggi: date) -> list[dict]:
     """Lo stesso annuncio visto su due siti, o ripubblicato: ne resta uno (a mano, poi il più recente).
     Ritorna gli annunci completati con dati presi da un doppione (il punteggio va ricalcolato)."""
@@ -981,6 +1002,7 @@ def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
     novita = aggiorna_memoria(memoria, list(trovati.values()), fonti_lette, fonti_attive, scartati, oggi, cfg)
     for a in segna_doppioni(memoria, oggi):
         a["punteggio"], a["dettaglio_punteggio"] = punteggio.calcola(a, cfg)
+    novita["nuovi"] = togli_copie_gia_viste(novita["nuovi"], memoria, oggi)
 
     attivi = [a for a in memoria.values() if aperto(a, oggi, cfg) and not sparito(a, oggi)]
     attivi.sort(key=lambda a: -a["punteggio"])

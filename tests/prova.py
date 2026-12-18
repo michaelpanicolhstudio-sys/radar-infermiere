@@ -2643,5 +2643,19 @@ verifica("email: una risposta che aspetta te non è «niente di nuovo»",
           "- Senza passo: apri la scheda nell'app" in _t, "Tocca a te" in _h),
          ("Radar 18/12: 2 risposte da dare", True, True, True, True))
 
+print("Novità: lo stesso bando ripubblicato su un altro sito non è nuovo")
+# 18/12: il concorso Pergine-Levico-Folgaria (UPIPA, visto il 16/12, scade il 14/01/2027) è uscito anche su OPI Trento;
+# la pagina OPI, più recente, è diventata quella visibile e il report del giro la dava tra le novità.
+_mem_cp = {"up": {"id": "up", "titolo": "APSP di Pergine - Infermiere", "primo_visto": "2026-12-16", "novita": "nuovo",
+                  "data_novita": "2026-12-16", "doppione_di": "opi"},
+           "opi": {"id": "opi", "titolo": "A.P.S.P. S. Spirito … bando di concorso", "primo_visto": "2026-12-18", "novita": "nuovo",
+                   "data_novita": "2026-12-18"},
+           "vero": {"id": "vero", "titolo": "Altro bando", "primo_visto": "2026-12-18", "novita": "nuovo", "data_novita": "2026-12-18"},
+           "copia_oggi": {"id": "copia_oggi", "titolo": "Copia di oggi", "primo_visto": "2026-12-18", "doppione_di": "vero"}}
+_nuovi_cp = motore.togli_copie_gia_viste([_mem_cp["opi"], _mem_cp["vero"]], _mem_cp, date(2026, 12, 18))
+verifica("copia di un bando già visto: fuori dalle novità", [a["id"] for a in _nuovi_cp], ["vero"])
+verifica("copia di un bando già visto: prende la novità della prima volta",
+         (_mem_cp["opi"]["novita"], _mem_cp["opi"]["data_novita"]), ("nuovo", "2026-12-16"))
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
