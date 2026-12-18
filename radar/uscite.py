@@ -81,7 +81,10 @@ _RE_VIA = re.compile(
 
 
 def luogo_incontro(incontro: dict, comune: str | None, altri_nomi: list[str] | None = None) -> str | None:
-    """Via e paese dell'incontro se la risposta li scrive entrambi, altrimenti il solo paese."""
+    """Via e paese dell'incontro se la risposta li scrive entrambi, altrimenti il solo paese.
+    18/12: la visita dal medico competente (Molino) si fa altrove: vale solo il luogo scritto nella risposta."""
+    if incontro.get("tipo") == "visita medica":
+        return incontro.get("luogo")
     if not comune:
         return None
     frase = incontro.get("frase") or ""
@@ -234,7 +237,7 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
         testo += ["", "APPUNTAMENTI DEI PROSSIMI GIORNI"]
         corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Appuntamenti dei prossimi giorni</h2>")
         for inc in appuntamenti:
-            cosa = "telefonata" if inc.get("tipo") == "telefonata" else "colloquio"
+            cosa = invio.cosa_incontro(inc)
             # 01/12: senza il paese l'email non diceva dove andare (Cles).
             dove = inc.get("luogo") or inc.get("comune")  # 02/12: la via, se la risposta la scrive (Molino)
             chi = (inc.get("nome") or "n.d.") + (f" ({dove})" if dove else "")
@@ -358,6 +361,7 @@ def evento_ics(a: dict, adesso: datetime) -> str:
 
 def incontro_ics(nome: str, incontro: dict, uid: str, adesso: datetime, luogo: str | None = None) -> str:
     tel = incontro.get("tipo") == "telefonata"
+    visita = incontro.get("tipo") == "visita medica"
     giorno = date.fromisoformat(incontro["data"])
     if incontro.get("ora"):
         h, m = (int(x) for x in incontro["ora"].split(":"))
@@ -367,11 +371,11 @@ def incontro_ics(nome: str, incontro: dict, uid: str, adesso: datetime, luogo: s
         quando = [f"DTSTART;VALUE=DATE:{giorno:%Y%m%d}", f"DTEND;VALUE=DATE:{giorno + timedelta(days=1):%Y%m%d}"]
     righe = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar Infermiere//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
              "BEGIN:VEVENT", f"UID:incontro-{uid}@radar-infermiere", f"DTSTAMP:{adesso.astimezone(timezone.utc):%Y%m%dT%H%M%SZ}",
-             *quando, f"SUMMARY:{_ics_testo(('Telefonata: ' if tel else 'Incontro: ') + nome)}",
+             *quando, f"SUMMARY:{_ics_testo(('Telefonata: ' if tel else 'Visita medica: ' if visita else 'Incontro: ') + nome)}",
              f"DESCRIPTION:{_ics_testo('Dalla risposta: ' + (incontro.get('frase') or '') + ' (data letta in automatico: controllala)')}",
              *([f"LOCATION:{_ics_testo(luogo)}"] if luogo and not tel else []),
              "BEGIN:VALARM", "TRIGGER:-PT15M" if tel else "TRIGGER:-P1D", "ACTION:DISPLAY",
-             "DESCRIPTION:Telefonata tra 15 minuti" if tel else "DESCRIPTION:Incontro domani", "END:VALARM",
+             "DESCRIPTION:Telefonata tra 15 minuti" if tel else "DESCRIPTION:Visita medica domani" if visita else "DESCRIPTION:Incontro domani", "END:VALARM",
              "END:VEVENT", "END:VCALENDAR"]
     return "\r\n".join(_ics_piega(r) for r in righe) + "\r\n"
 

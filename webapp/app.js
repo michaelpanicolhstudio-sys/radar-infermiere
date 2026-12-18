@@ -297,7 +297,7 @@
     (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi) && !incontroFinito(x); }).forEach(function (x) {
       lista.appendChild(el("a", { class: "priorita-riga", href: x.ics },
         iconaPriorita(x.tipo === "telefonata" ? "telefono" : "calendario"),
-        el("span", {}, el("small", { text: (x.tipo === "telefonata" ? "Telefonata · " : "Colloquio · ") + giornoBreve(x.data) + (x.ora ? " · " + x.ora : "") + ((x.luogo || x.comune) ? " · " + (x.luogo || x.comune) : "") }),
+        el("span", {}, el("small", { text: tipoIncontro(x, "Colloquio") + " · " + giornoBreve(x.data) + (x.ora ? " · " + x.ora : "") + (luogoIncontro(x) ? " · " + luogoIncontro(x) : "") }),
           el("strong", { text: x.nome }), el("span", { text: "Aggiungi al calendario" })),
         el("span", { "aria-hidden": "true", text: "›" })));
     });
@@ -887,7 +887,7 @@
   function schedaGiorno(iso, scadenze, incontri) {
     var t = AGENDA.giorni[iso] || {}, c = conti(), box = el("div", { class: "pannello" });
     box.appendChild(el("h3", { text: nomeGiorno(iso) + " " + MESI_LUNGHI[+iso.slice(5, 7) - 1] }));
-    if (incontri[iso]) box.appendChild(el("p", { class: "avviso", text: (incontri[iso].tipo === "telefonata" ? "Telefonata con " : "Incontro con ") + incontri[iso].nome + (incontri[iso].ora ? " alle " + incontri[iso].ora : "") }));
+    if (incontri[iso]) box.appendChild(el("p", { class: "avviso", text: (tipoIncontro(incontri[iso], "Incontro") + " con ") + incontri[iso].nome + (incontri[iso].ora ? " alle " + incontri[iso].ora : "") }));
     if (scadenze[iso]) box.appendChild(el("p", { class: "nota", text: plurale(scadenze[iso], "annuncio scade", "annunci scadono") + " in questo giorno." }));
     var tipo = el("select", { "aria-label": "Tipo di turno" });
     Object.keys(TIPI_TURNO).forEach(function (k) { var o = el("option", { value: k, text: TIPI_TURNO[k][0] }); if ((t.tipo || "M") === k) o.selected = true; tipo.appendChild(o); });
@@ -1468,7 +1468,15 @@
   // 01/12 sera: la sera del colloquio la domanda «Com'è andato?» non usciva, perché il sito era stato costruito
   // la mattina. Quando l'orologio del telefono supera l'ora dell'appuntamento (o la fine del giorno, se manca l'ora),
   // la riga mostra la domanda preparata dal Radar.
-  function incontroFinito(x) {
+  // 18/12: la visita dal medico competente (Molino) è un appuntamento a sé: si chiama così e si fa dove dice la risposta,
+// non nel paese della struttura.
+function tipoIncontro(x, altrimenti) {
+  return x.tipo === "telefonata" ? "Telefonata" : x.tipo === "visita medica" ? "Visita medica" : altrimenti;
+}
+function luogoIncontro(x) {
+  return x.tipo === "visita medica" ? x.luogo : (x.luogo || x.comune);
+}
+function incontroFinito(x) {
     var p = x.data.split("-"), h = String(x.ora || "23:59").split(":");
     var fine = new Date(+p[0], +p[1] - 1, +p[2], +h[0], +(h[1] || 0));
     if (x.ora) fine.setHours(fine.getHours() + 1);
@@ -1604,7 +1612,7 @@
       dato("Per l'obiettivo", !r.turni_obiettivo ? null : r.basta_da_sola === false
         ? "da sola non basta: servirebbero " + r.turni_obiettivo + " turni al mese, ne offre al massimo " + r.turni_max_mese
         : r.turni_obiettivo + " turni al mese"),
-      dato(r.incontro && r.incontro.tipo === "telefonata" ? "Telefonata" : "Incontro", r.incontro ? giorno(r.incontro.data) + (r.incontro.ora ? " alle " + r.incontro.ora : "") : null)));
+      dato(tipoIncontro(r.incontro || {}, "Incontro"), r.incontro ? giorno(r.incontro.data) + (r.incontro.ora ? " alle " + r.incontro.ora : "") + (r.incontro.luogo ? " (" + r.incontro.luogo + ")" : "") : null)));
     bloccoRisposte(corpo, (o || st || {}).contatto);
     if (o) corpo.appendChild(el("button", { class: "collegamento", text: "Apri l'offerta", onclick: function () { apriScheda(o.id); } }));
     d.appendChild(corpo);
@@ -1911,7 +1919,7 @@
     if (!contatto) return;
     (contatto.risposte || []).forEach(function (r) {
       contenitore.appendChild(titoloSezione("Risposta del " + giorno(r.data)));
-      var fatti = [r.compenso, r.turni, r.incontro ? (r.incontro.tipo === "telefonata" ? "telefonata il " : "incontro proposto il ") + giorno(r.incontro.data) + (r.incontro.ora ? " alle " + r.incontro.ora : "") : null].filter(Boolean);
+      var fatti = [r.compenso, r.turni, r.incontro ? (r.incontro.tipo === "telefonata" ? "telefonata il " : r.incontro.tipo === "visita medica" ? "visita medica il " : "incontro proposto il ") + giorno(r.incontro.data) + (r.incontro.ora ? " alle " + r.incontro.ora : "") : null].filter(Boolean);
       if (fatti.length) contenitore.appendChild(el("p", { class: "avviso", text: "Ho letto: " + fatti.join(", ") + ". Controlla nel testo." }));
       contenitore.appendChild(el("p", { class: "estratto", text: r.testo }));
     });

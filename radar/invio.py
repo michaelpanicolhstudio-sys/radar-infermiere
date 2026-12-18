@@ -464,6 +464,11 @@ def turni_mese_dal_passo(passo: str, ore_turno: float = 8) -> int | None:
 
 # 12/12: in Contatti Città Azzurra diceva «Passo scritto il 10/12: 10/12: Simone Moser…»: la data con cui comincia
 # il passo, se è la stessa, si scrive una volta.
+def cosa_incontro(inc: dict) -> str:
+    """«telefonata», «visita medica» o «colloquio» (18/12: la visita dal medico competente di Molino)."""
+    return inc.get("tipo") if inc.get("tipo") in ("telefonata", "visita medica") else "colloquio"
+
+
 def passo_scritto(giorno_iso: str, testo: str) -> str:
     g, m = int(giorno_iso[8:10]), int(giorno_iso[5:7])
     testo = re.sub(rf"^0?{g}\s*/\s*0?{m}(?:\s*/\s*(?:20)?\d\d)?\s*:\s*", "", testo or "")
@@ -528,7 +533,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                  mano["prossimo"], re.I)
             if r_inc.get("data") == mano.get("aggiornato") and not nominato:
                 gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
-                cosa = "telefonata" if incontro.get("tipo") == "telefonata" else "colloquio"
+                cosa = cosa_incontro(incontro)
                 riga["prossimo"] = (f"Risposta del {gg(r_inc['data'])}: {cosa} di {_GIORNI[g_inc.weekday()]} {gg(incontro['data'])}"
                                     + (f" alle {incontro['ora']}" if incontro.get("ora") else "")
                                     + f" (letta in automatico: controllala). {passo_scritto(mano['aggiornato'], mano['prossimo'])}")
@@ -542,36 +547,50 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         # 30/11 Residenza Molino: «va bene giovedì alle 9.00» sospendeva il «sì» scritto con Michael e la riga tornava
         # «da leggere», senza passo. Se la risposta nuova non dice niente di chiaro, il «sì» / «più avanti» resta
         # e il passo dice cosa è arrivato (l'appuntamento, se c'è).
+        # 18/12: Vannetti ha mandato i turni e subito dopo «Benissimo grazie mille»; Molino la data della visita medica e poi
+        # «Ho contattato la ditta…». Il passo guardava solo l'ultima risposta e diceva «leggila». Tra le risposte arrivate
+        # dopo l'esito a mano vale la più recente che porta qualcosa (appuntamento futuro, turni, cose annunciate).
+        utile = ultima
+        if mano_prima and not mano and ultima:
+            nuove = [r for r in risposte if (r.get("data") or "") > (mano_prima.get("aggiornato") or "")]
+            utile = next((r for r in reversed(nuove)
+                          if ((r.get("incontro") or {}).get("data") or "") >= oggi.isoformat()
+                          or posta.turni_assegnati(r.get("testo") or "") or posta.cose_annunciate(r.get("testo") or "")), ultima)
         if mano_prima and not mano and riga["esito"] == "da leggere" and mano_prima.get("esito") in ("sì", "più avanti"):
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
             riga["esito"] = mano_prima["esito"]
-            inc = ultima.get("incontro")
+            inc = utile.get("incontro")
             if inc and inc.get("data"):
                 giorno = date.fromisoformat(inc["data"])
-                cosa = "Telefonata" if inc.get("tipo") == "telefonata" else "Colloquio"
-                riga["prossimo"] = (f"{gg(ultima['data'])}: {cosa} {"confermata" if cosa == "Telefonata" else "confermato"} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
-                                    + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (data letta in automatico: controllala).")
-            elif posta.turni_assegnati(ultima.get("testo") or ""):
-                riga["prossimo"] = (f"{gg(ultima['data'])}: ti hanno mandato i turni: "
-                                    f"{', '.join(posta.turni_assegnati(ultima.get('testo') or ''))}. "
+                cosa = cosa_incontro(inc).capitalize()
+                riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} {'confermato' if cosa == 'Colloquio' else 'fissata' if cosa == 'Visita medica' else 'confermata'} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                                    + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
+                                    + " (data letta in automatico: controllala).")
+            elif posta.turni_assegnati(utile.get("testo") or ""):
+                riga["prossimo"] = (f"{gg(utile['data'])}: ti hanno mandato i turni: "
+                                    f"{', '.join(posta.turni_assegnati(utile.get('testo') or ''))}. "
                                     f"Segnali nel calendario e controlla che non si sovrappongano agli altri.")
-            elif posta.cose_annunciate(ultima.get("testo") or ""):
-                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {'; '.join(posta.cose_annunciate(ultima.get('testo') or ''))}. "
+            elif posta.cose_annunciate(utile.get("testo") or ""):
+                riga["prossimo"] = (f"Nuova risposta del {gg(utile['data'])}: {'; '.join(posta.cose_annunciate(utile.get('testo') or ''))}. "
                                     f"Resta «{mano_prima['esito']}» (letta in automatico: controllala).")
             else:
                 riga["prossimo"] = f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima['esito']}»)."
         # 09/12: dopo l'esito a mano la struttura ha riscritto (Solatrix, Malè) e la riga restava senza passo.
         if mano_prima and not mano and not riga.get("prossimo") and ultima:
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
-            inc = ultima.get("incontro") or {}
+            inc = utile.get("incontro") or {}
             # 10/12 Vannetti: «Sarà mia premura contattarla già domani»: il passo dice quando aspettarsi la chiamata.
             if riga["esito"] == mano_prima.get("esito") and inc.get("data") and inc["data"] >= oggi.isoformat():
                 giorno = date.fromisoformat(inc["data"])
-                cosa = "telefonata" if inc.get("tipo") == "telefonata" else "colloquio"
-                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {cosa} di {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
-                                    + (f" alle {inc['ora']}" if inc.get("ora") else "") + " (letta in automatico: controllala).")
-            elif riga["esito"] == mano_prima.get("esito") and posta.cose_annunciate(ultima.get("testo") or ""):
-                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {'; '.join(posta.cose_annunciate(ultima.get('testo') or ''))}. "
+                riga["prossimo"] = (f"Nuova risposta del {gg(utile['data'])}: {cosa_incontro(inc)} di {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                                    + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
+                                    + " (letta in automatico: controllala).")
+            elif riga["esito"] == mano_prima.get("esito") and posta.turni_assegnati(utile.get("testo") or ""):
+                riga["prossimo"] = (f"{gg(utile['data'])}: ti hanno mandato i turni: "
+                                    f"{', '.join(posta.turni_assegnati(utile.get('testo') or ''))}. "
+                                    f"Segnali nel calendario e controlla che non si sovrappongano agli altri.")
+            elif riga["esito"] == mano_prima.get("esito") and posta.cose_annunciate(utile.get("testo") or ""):
+                riga["prossimo"] = (f"Nuova risposta del {gg(utile['data'])}: {'; '.join(posta.cose_annunciate(utile.get('testo') or ''))}. "
                                     f"Resta «{riga['esito']}» (letta in automatico: controllala).")
             elif riga["esito"] in ("no", "più avanti") and riga["esito"] != mano_prima.get("esito") \
                     and frasi_del_no(ultima.get("testo") or ""):
@@ -666,10 +685,12 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 and not (mano and (mano.get("aggiornato") or "") >= inc["data"])
                 and not (ultima and (ultima.get("data") or "") > inc["data"])):
             giorno = date.fromisoformat(inc["data"])
-            cosa, o = ("La telefonata", "a") if inc.get("tipo") == "telefonata" else ("Il colloquio", "o")
+            cosa, o = {"telefonata": ("La telefonata", "a"), "visita medica": ("La visita medica", "a")}.get(cosa_incontro(inc), ("Il colloquio", "o"))
+            # 18/12: dopo la visita dal medico competente non si chiedono compenso e turni, ma come è andata.
+            cosa_scrivere = "idoneità, inizio dei turni" if cosa_incontro(inc) == "visita medica" else "turni, ore al mese, compenso, da quando"
             domanda = (f"{cosa} di {_GIORNI[giorno.weekday()]} {inc['data'][8:10]}/{inc['data'][5:7]}"
                        + (f" alle {inc['ora']}" if inc.get("ora") else "")
-                       + f" è passat{o}: com'è andat{o}? Scrivi con Claude l'esito (turni, ore al mese, compenso, da quando).")
+                       + f" è passat{o}: com'è andat{o}? Scrivi con Claude l'esito ({cosa_scrivere}).")
             if inc["data"] < oggi.isoformat():
                 riga["dopo_incontro"], riga["prossimo"] = True, domanda
             else:

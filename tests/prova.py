@@ -2668,5 +2668,73 @@ verifica("«buone festività», «buona notte», «schönes Wochenende»: niente
 verifica("weekend e notti veri restano", estrai.estrai_turni("Cerchiamo copertura per notti, weekend e festivi.")[0],
          "notti, weekend/festivi")
 
+print("Turni: date con il turno accanto, anche senza i due punti")
+# 18/12 Vannetti (coordinatrice Gretel): «Ti propongo questi giorni in affiancamento: * 14/01 primo * 15/01 primo
+# * 16/01 secondo * 17/01 secondo. Confermo il 26/01 e 27/01 con il primo, il 30/01 con il secondo.» era letto «notti»
+# (dalla legenda «notte: dalle 22.00 alle 06.00») e Contatti diceva solo «Nuova risposta del 18/12: leggila».
+_vannetti_t = ("Buongiorno Michael,\ngrazie per le disponibilità e per la mail.\nTi propongo questi giorni in affiancamento:\n\n"
+               "  *   14/01 primo\n  *   15/01 primo\n  *   16/01 secondo\n  *   17/01 secondo\n  *\n"
+               "Confermo il 26/01 e 27/01 con il primo, il 30/01 con il secondo.\n\nL\u2019orario dei turni è:\n"
+               "primo: dalle 06.00 alle 14.00\nsecondo: dalle 14.00 alle 22.00\nnotte: dalle 22.00 alle 06.00\n\n"
+               "Attendi tuo riscontro.\n\nGrazie\nGG\n\nDott.ssa Gretel Giordano\nCoordinatore dei servizi")
+verifica("Vannetti 18/12: sette turni", _po.turni_assegnati(_vannetti_t),
+         ["14/1 primo", "15/1 primo", "16/1 secondo", "17/1 secondo", "26/1 primo", "27/1 primo", "30/1 secondo"])
+verifica("Vannetti 18/12: turni della risposta",
+         invio.leggi_esito(_vannetti_t)["turni"],
+         "7 turni assegnati: 14/1 primo, 15/1 primo, 16/1 secondo, 17/1 secondo, 26/1 primo, 27/1 primo, 30/1 secondo")
+verifica("«con il direttore», una data sola o una riga senza turno: niente elenco",
+         [_po.turni_assegnati(t) for t in ("Confermo il 26/01 con il direttore e il 27/01 con la coordinatrice.",
+                                           "14/01 primo\nGrazie", "17/12 ore 11\n18/12 ore 9")], [[], [], []])
+_vannetti_ok = "Benissimo grazie mille\nA presto\n\nGG\n\nDott.ssa Gretel Giordano\nCoordinatore dei servizi"
+_c_va = {"s:va": {"inviata_il": "2026-11-18", "risposte": [{"data": "2026-12-14", "testo": "Ti proporrei il giorno 17/12 ad ore 11.00 qui in ufficio."},
+                                                            {"data": "2026-12-18", "testo": _vannetti_t},
+                                                            {"data": "2026-12-18", "testo": _vannetti_ok}], "mie_risposte": []}}
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:va": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: divisa e badge il 17/12."}}
+    _r_va = invio.resoconto([{"chiave": "s:va", "nome": "APSP «Clementino Vannetti»", "comune": "Rovereto"}], {}, _c_va, CFG, date(2026, 12, 18))[0]
+    verifica("Vannetti 18/12: il passo dice i turni anche se l'ultima risposta è un grazie", (_r_va["esito"], _r_va["prossimo"]),
+             ("sì", "18/12: ti hanno mandato i turni: 14/1 primo, 15/1 primo, 16/1 secondo, 17/1 secondo, 26/1 primo, 27/1 primo, "
+                    "30/1 secondo. Segnali nel calendario e controlla che non si sovrappongano agli altri."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+
+print("Appuntamenti: la visita dal medico competente con data e ora")
+# 18/12 Molino: «La visita del medico competente è: 28/12/2026 ore 13:30 amb TN, VIA VITTIME DELLE FOIBE 30.» non dava
+# nessun appuntamento (app, calendario, email) e il passo diceva «Nuova risposta del 18/12: leggila (prima era «sì»)».
+_molino_v = "Buongiorno.\nLa visita del medico competente è: 28/12/2026 ore 13:30 amb TN, VIA VITTIME DELLE FOIBE 30.\n\nBuona giornata\n\nSelene"
+_molino_d = "Ho contattato la ditta.\nAppena mi danno la disponibilità ti faccio sapere!\n\nBuon weekend\n\nSelene"
+_iv = _po.trova_incontro(_molino_v, date(2026, 12, 18)) or {}
+verifica("Molino 18/12: visita medica", {k: _iv.get(k) for k in ("data", "ora", "tipo", "luogo")},
+         {"data": "2026-12-28", "ora": "13:30", "tipo": "visita medica", "luogo": "amb TN, via Vittime delle Foibe 30"})
+verifica("visita annunciata senza data: niente appuntamento", _po.trova_incontro(_molino2, date(2026, 12, 17)), None)
+verifica("visita con data ma senza via: niente luogo",
+         {k: v for k, v in (_po.trova_incontro("La visita medica sarà lunedì 11/01 alle 9.", date(2026, 12, 18)) or {}).items() if k != "frase"},
+         {"data": "2027-01-11", "ora": "09:00", "tipo": "visita medica"})
+verifica("luogo della visita: quello scritto, non il paese della struttura",
+         (uscite.luogo_incontro(_iv, "Dro"), uscite.luogo_incontro({"data": "2027-01-11", "tipo": "visita medica"}, "Dro")),
+         ("amb TN, via Vittime delle Foibe 30", None))
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-18", "appuntamenti": [
+    {"nome": "A.P.S.P. Residenza Molino", "comune": "Dro", "luogo": "amb TN, via Vittime delle Foibe 30", **_iv}]}, None)
+verifica("email: visita medica con il suo luogo",
+         "- lunedì 28 dicembre alle 13:30 – visita medica: A.P.S.P. Residenza Molino (amb TN, via Vittime delle Foibe 30)" in _t, True)
+verifica("calendario: «Visita medica» e luogo",
+         [r for r in uscite.incontro_ics("Residenza Molino", _iv, "x", datetime(2026, 12, 18, 12, 0), "amb TN, via Vittime delle Foibe 30").split("\r\n")
+          if r.startswith(("SUMMARY", "LOCATION"))],
+         ["SUMMARY:Visita medica: Residenza Molino", "LOCATION:amb TN\\, via Vittime delle Foibe 30"])
+_c_mv = {"s:mo": {"inviata_il": "2026-11-18", "risposte": [{"data": "2026-12-16", "testo": _molino}, {"data": "2026-12-17", "testo": _molino2},
+                                                            {"data": "2026-12-18", "testo": _molino_v, "incontro": _iv},
+                                                            {"data": "2026-12-18", "testo": _molino_d}], "mie_risposte": []}}
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:mo": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "Aspetta i turni di gennaio."}}
+    _r_mv = invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino", "comune": "Dro"}], {}, _c_mv, CFG, date(2026, 12, 18))[0]
+    verifica("Molino 18/12: il passo dice la visita", (_r_mv["esito"], _r_mv["prossimo"]),
+             ("sì", "18/12: Visita medica fissata per lunedì 28/12 alle 13:30 (amb TN, via Vittime delle Foibe 30) "
+                    "(data letta in automatico: controllala)."))
+    _r_mv = invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino", "comune": "Dro"}], {}, _c_mv, CFG, date(2026, 12, 29))[0]
+    verifica("Molino 29/12: dopo la visita la domanda giusta", _r_mv["prossimo"],
+             "La visita medica di lunedì 28/12 alle 13:30 è passata: com'è andata? Scrivi con Claude l'esito (idoneità, inizio dei turni).")
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

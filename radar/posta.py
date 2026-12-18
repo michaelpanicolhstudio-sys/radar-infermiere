@@ -55,6 +55,7 @@ RE_CONFERMA = re.compile(r"\b(?:va\s+bene|ok(?:ay)?|perfetto|confermo|confermiam
 RE_PROPOSTA_GIORNO = re.compile(r"(?<!\bhai\s)(?<!\bho\s)\b(?:(?:ti|le|vi|gli)\s+)?(?:propo(?:rrei|rremmo|ngo|niamo)|"
                                 r"(?:ha|hanno|abbiamo)\s+(?:propost[oa]|fissat[oa]))\b[\s,:]*(?:(?:per|allora)\s+)?", re.I)
 RE_ORA = re.compile(r"(?:ore|alle|um|h\.?)\s*(\d{1,2})(?:[:.,](\d{2}))?|\b(\d{1,2})[:.](\d{2})\s*(?:uhr)?", re.I)
+RE_VIA_VISITA = re.compile(r"\b(?:via|viale|piazza|corso|strada|località)\s+[^\d\n,]{3,50}?\s*,?\s*\d{1,4}(?:/?[a-z])?\b", re.I)
 
 
 def rif(id_annuncio: str) -> str:
@@ -226,6 +227,30 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
     testo = taglia_citazione(testo)
     if date_proposte(testo, oggi):
         return None  # date a scelta: tocca a Michael sceglierne una (resoconto → «da fare»)
+    # 18/12 Molino: «La visita del medico competente è: 28/12/2026 ore 13:30 amb TN, VIA VITTIME DELLE FOIBE 30.» non era un
+    # appuntamento (mancano «colloquio» e «telefonata»). Per la visita vale solo la data scritta dopo, e il luogo è quello
+    # scritto nella risposta (di solito non è la struttura): mai il paese della struttura.
+    for m in RE_VISITA_MEDICA.finditer(testo):
+        dopo = testo[m.start(): m.end() + 120]
+        giorno, d = _giorno_vicino(dopo, oggi)
+        if not giorno or not (0 <= (giorno - oggi).days <= 120):
+            continue
+        trovato = {"data": giorno.isoformat(), "ora": None, "frase": estrai.pulisci(testo[max(0, m.start() - 20): m.end() + 160])[:200],
+                   "tipo": "visita medica"}
+        o = RE_ORA.search(dopo[d.end():d.end() + 30])
+        if o:
+            h, minuti = int(o.group(1) or o.group(3)), int(o.group(2) or o.group(4) or 0)
+            if 6 <= h <= 21 and minuti < 60:
+                trovato["ora"] = f"{h:02d}:{minuti:02d}"
+        resto = re.split(r"\n|\.(?:\s|$)", dopo[(d.end() + o.end()) if o else d.end():], maxsplit=1)[0]
+        via = RE_VIA_VISITA.search(resto)
+        if via:
+            indirizzo = via.group(0)
+            if indirizzo.isupper():  # «VIA VITTIME DELLE FOIBE 30» → «via Vittime delle Foibe 30»
+                indirizzo = estrai.nome_leggibile(indirizzo) or indirizzo
+                indirizzo = indirizzo[0].lower() + indirizzo[1:]
+            trovato["luogo"] = (resto[: via.start()] + indirizzo).strip(" ,:;-–")
+        return trovato
     trovati = sorted([(m, "incontro") for m in RE_INCONTRO.finditer(testo)] + [(m, "telefonata") for m in RE_TELEFONATA.finditer(testo)],
                      key=lambda x: x[0].start())
     for m, tipo in trovati:
@@ -290,16 +315,35 @@ def trova_incontro(testo: str, oggi: date) -> dict | None:
 RE_TURNO_ASSEGNATO = re.compile(r"^[\s*•\-–]*(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+)?(\d{1,2})"
                                 r"(?:\s*/\s*(\d{1,2})|\s+(" + _MESI_OPZ + r"))\s*[:\-–]\s*"
                                 r"([a-zà-ü]{1,12}(?:\s+[a-zà-ü]{1,12})?|\d{1,2}[.:]?\d{0,2}\s*[-–]\s*\d{1,2}[.:]?\d{0,2})\s*$", re.I | re.M)
+# 18/12 Vannetti: «* 14/01 primo / * 15/01 primo / * 16/01 secondo» (senza i due punti) e «Confermo il 26/01 e 27/01 con il
+# primo, il 30/01 con il secondo» erano letti «notti» (dalla legenda degli orari). Senza i due punti vale solo il nome di un turno.
+_NOMI_TURNO = r"(primo|secondo|terzo|notte|mattina|mattino|pomeriggio|giornata|lungo|frühdienst|spätdienst|nachtdienst)"
+RE_TURNO_RIGA = re.compile(r"^[\s*•\-–]*(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+)?(\d{1,2})\s*/\s*(\d{1,2})"
+                           r"\s+(?:turno\s+(?:di\s+)?)?" + _NOMI_TURNO + r"\s*[.;,]?\s*$", re.I | re.M)
+RE_TURNI_IN_FRASE = re.compile(r"(?<![\d/])(\d{1,2}\s*/\s*\d{1,2}(?:\s*(?:,|e|ed)\s*(?:il\s+)?\d{1,2}\s*/\s*\d{1,2})*)"
+                               r"\s+con\s+il\s+(?:turno\s+(?:di\s+)?)?" + _NOMI_TURNO + r"\b", re.I)
 
 
 def turni_assegnati(testo: str) -> list[str]:
-    """I turni già messi in calendario dalla struttura, uno per riga («6 gennaio: sp») → ["6/1 SP", …]; vuota se meno di due."""
-    turni = []
-    for m in RE_TURNO_ASSEGNATO.finditer(taglia_citazione(testo or "")):
+    """I turni già messi in calendario dalla struttura, uno per riga («6 gennaio: sp», «14/01 primo») o in una frase
+    («il 26/01 e 27/01 con il primo») → ["6/1 SP", …]; vuota se meno di due."""
+    testo = taglia_citazione(testo or "")
+    trovati = []  # (posizione, turno): nell'ordine del testo
+    for m in RE_TURNO_ASSEGNATO.finditer(testo):
         mese = int(m.group(2)) if m.group(2) else estrai.MESI[m.group(3).lower()]
         sigla = m.group(4).strip()
         sigla = sigla.upper() if len(sigla) <= 3 else sigla.lower()
-        turni.append(f"{int(m.group(1))}/{mese} {sigla}")
+        trovati.append((m.start(), f"{int(m.group(1))}/{mese} {sigla}"))
+    for m in RE_TURNO_RIGA.finditer(testo):
+        trovati.append((m.start(), f"{int(m.group(1))}/{int(m.group(2))} {m.group(3).lower()}"))
+    for m in RE_TURNI_IN_FRASE.finditer(testo):
+        for g, me in re.findall(r"(\d{1,2})\s*/\s*(\d{1,2})", m.group(1)):
+            trovati.append((m.start(), f"{int(g)}/{int(me)} {m.group(2).lower()}"))
+    turni = []
+    for _, t in sorted(trovati, key=lambda x: x[0]):
+        g, me = (int(x) for x in t.split(" ")[0].split("/"))
+        if 1 <= g <= 31 and 1 <= me <= 12 and t not in turni:
+            turni.append(t)
     return turni if len(turni) >= 2 else []
 
 
