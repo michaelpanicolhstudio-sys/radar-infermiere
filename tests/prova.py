@@ -2599,5 +2599,32 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 
+print("Risposte: un no letto in automatico dice cosa hanno scritto")
+# 18/12: Borgo ha scritto il 16/12 «mi dispiace informarLa che al momento non sarà possibile avviare una collaborazione…
+# Qualora in futuro dovessero presentarsi esigenze, non esiterò a ricontattarti» e Contatti diceva solo «letta in automatico
+# come «più avanti» (prima era «in attesa»): leggila e, se serve, correggi l'esito», senza dire che era un no.
+_borgo = ("Buongiorno,\ndopo essermi confrontata con il Direttore, mi dispiace informarLa che al momento non sarà possibile avviare "
+          "una collaborazione.\nLa ringrazio comunque per essere venuto al colloquio e per la disponibilità dimostrata. Qualora in "
+          "futuro dovessero presentarsi esigenze, non esiterò a ricontattarti.\nLe auguro una buona giornata\n\nLaura Fratton\n"
+          "Coordinatrice dei Servizi Sanitari\nPartita IVA 00988390225")
+verifica("Borgo 16/12: frasi del no", invio.frasi_del_no(_borgo),
+         ["dopo essermi confrontata con il Direttore, mi dispiace informarLa che al momento non sarà possibile avviare una collaborazione",
+          "Qualora in futuro dovessero presentarsi esigenze, non esiterò a ricontattarti"])
+verifica("Endrizzi: no senza porta aperta", invio.frasi_del_no("Buongiorno, in questo momento non siamo alla ricerca di infermieri. Cordiali saluti"),
+         ["Buongiorno, in questo momento non siamo alla ricerca di infermieri"])
+verifica("un sì non ha frasi del no", invio.frasi_del_no("Siamo interessati, possiamo fissare un colloquio?"), [])
+_c_bo = {"s:bo": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-12-16", "testo": _borgo}], "mie_risposte": []}}
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:bo": {"esito": "in attesa", "aggiornato": "2026-12-10", "prossimo": "Notti di gennaio da fissare."}}
+    _r_bo = invio.resoconto([{"chiave": "s:bo", "nome": "APSP S.Lorenzo e S.Maria della Misericordia", "comune": "Borgo Valsugana"}],
+                            {}, _c_bo, CFG, date(2026, 12, 18))[0]
+    verifica("Borgo: il passo dice il no con le loro parole", (_r_bo["esito"], _r_bo["prossimo"]),
+             ("più avanti", "Nuova risposta del 16/12, letta in automatico come «più avanti» (prima era «in attesa»): "
+                            "«dopo essermi confrontata con il Direttore, mi dispiace informarLa che al momento non sarà possibile "
+                            "avviare una collaborazione»; «Qualora in futuro dovessero presentarsi "
+                            "esigenze, non esiterò a ricontattarti». Per ora non contarci; se serve, correggi l'esito."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

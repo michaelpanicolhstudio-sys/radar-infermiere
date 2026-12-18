@@ -327,6 +327,21 @@ def solo_risposta(testo: str) -> str:
     return "\n\n".join(p for p in tenuti if p.strip())
 
 
+def frasi_del_no(testo: str) -> list[str]:
+    """18/12 Borgo: le frasi con cui la struttura dice di no (e, se c'è, quella della porta aperta), così come le ha scritte,
+    per il passo di un no letto in automatico. Vuota se nessuna frase dice di no."""
+    frasi = [f.strip().rstrip(".!").strip() for f in re.split(r"(?<=[.!?])\s+|\n+", solo_risposta(testo)) if f.strip()]
+    no = next((f for f in frasi if RE_RIFIUTO.search(f) or RE_NO_DEFINITIVO.search(f) or RE_NO_ORA.search(f) or RE_NO.search(f)), None)
+    if not no:
+        return []
+    porta = next((f for f in frasi if f != no and (RE_PORTA_APERTA.search(f) or RE_TERREMO.search(f))), None)
+    return [_corta(f) for f in (no, porta) if f]
+
+
+def _corta(frase: str, n: int = 200) -> str:
+    return frase if len(frase) <= n else frase[:n].rsplit(" ", 1)[0] + "…"
+
+
 def leggi_esito(testo: str) -> dict:
     """Cosa dice una risposta: esito, tipo di rapporto, compenso, turni, quando."""
     testo = solo_risposta(testo)
@@ -558,6 +573,14 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             elif riga["esito"] == mano_prima.get("esito") and posta.cose_annunciate(ultima.get("testo") or ""):
                 riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: {'; '.join(posta.cose_annunciate(ultima.get('testo') or ''))}. "
                                     f"Resta «{riga['esito']}» (letta in automatico: controllala).")
+            elif riga["esito"] in ("no", "più avanti") and riga["esito"] != mano_prima.get("esito") \
+                    and frasi_del_no(ultima.get("testo") or ""):
+                # 18/12 Borgo: un no letto in automatico diceva solo «leggila»: il passo riporta le loro parole.
+                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}, letta in automatico come «{riga['esito']}» "
+                                    f"(prima era «{mano_prima.get('esito')}»): "
+                                    + "; ".join(f"«{f}»" for f in frasi_del_no(ultima.get("testo") or "")) + ". "
+                                    + ("Per ora non contarci; se serve, correggi l'esito." if riga["esito"] == "più avanti"
+                                       else "Se serve, correggi l'esito."))
             else:
                 riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: leggila (prima era «{mano_prima.get('esito')}»)."
                                 if riga["esito"] == mano_prima.get("esito") else
