@@ -142,14 +142,14 @@
   "s:d9403e7295d6": {
     "esito": "sì",
     "aggiornato": "2026-12-18",
-    "prossimo": "18/12: visita dal medico competente martedì 29/12 (giorno detto da Michael nella sua email; Selene aveva scritto 28/12 alle 13:30), amb TN, via Vittime delle Foibe 30; ora da confermare. Turni di gennaio: 6/1 SP, 7/1 P, 17/1 notte, 22/1 M, 23/1 SO, 30/1 SO, più 5 turni di affiancamento. Selene ha contattato «la ditta» e farà sapere.",
+    "prossimo": "18/12: visita dal medico competente martedì 29/12 alle 11:30 (giorno detto da Michael nella sua email; Selene aveva scritto 28/12 alle 13:30), amb TN, via Vittime delle Foibe 30. Turni di gennaio: 6/1 SP, 7/1 P, 17/1 notte, 22/1 M, 23/1 SO, 30/1 SO, più 5 turni di affiancamento. Selene ha contattato «la ditta» e farà sapere.",
     "compenso": "37 €/h + 4% ENPAPI (offerto al colloquio del 3/12)",
     "euro_ora": 37,
     "turni": "6-11, 6-13:30, pomeriggio, notte da 9 h; 3-6 turni al mese (in media 4-5)",
     "turni_max_mese": 6,
     "incontro": {
       "data": "2026-12-29",
-      "ora": null,
+      "ora": "11:30",
       "tipo": "visita medica",
       "luogo": "amb TN, via Vittime delle Foibe 30",
       "frase": "Visita dal medico competente spostata al 29/12 da Michael (scritto a mano il 18/12)"
