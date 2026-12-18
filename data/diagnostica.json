@@ -1,5 +1,5 @@
 {
- "data": "2026-12-17",
+ "data": "2026-12-18",
  "esplora": [
   {
    "caratteri": 3235,
@@ -514,7 +514,7 @@
    "url": "https://www.apspcles.it/"
   },
   {
-   "caratteri": 1195,
+   "caratteri": 1203,
    "inizio": "RSA San Bartolomeo Nel 2009 è stata consegnata dal Comune alla APSP Civica di Trento la nuova struttura di “San Bartolomeo”, RSA che va a sostituire la vecchia sede di via San Giovanni Bosco.Per saperne di più, clicca sul link sottostante:... Leggi tutto RSA Stella del Mattino La sede di Gardolo è s",
    "link": [
     [
@@ -1253,18 +1253,10 @@
   },
   "Google Alerts 16": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "La tragedia in galleria: la vittima è il 27enne Riccardo Fabricci. E' morto nell'ospedale in cui ...",
-     "notizia, non un'offerta di lavoro",
-     "https://www.ildolomiti.it/cronaca/2026/la-tragedia-in-galleria-la-vittima-e-il-27enne-riccardo-fabricci-e-morto-nellospedale-in-cui-lavorava-come-infermiere",
-     "2026-12-17"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1392,
+     "candidati": 0,
+     "caratteri": 439,
      "titolo_feed": "Google Alert - infermiere lavoro Rovereto OR Riva OR Arco OR Pergine OR Cles",
      "url": "feed"
     }
@@ -1495,6 +1487,7 @@
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
+    "A.P.S.P. S. Spirito Fondazione Montel – Pergine Valsugana TN – A.P.S.P. Levico Curae – Lev",
     "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
     "Casa di cura Eremo – Arco TN",
     "Cooperativa Sociale Villa Maria Onlus – ricerca di personale"
@@ -1519,7 +1512,17 @@
      "url": "https://opi.tn.it/segreteria/annunci-di-lavoro/"
     }
    ],
-   "pdf_scartati": [],
+   "pdf_scartati": [
+    {
+     "lasciati": [
+      "https://opi.tn.it/wp-content/uploads/2026/12/2026-domanda-INFERMIERE-IN-FORMA-ASSOCIATA.pdf"
+     ],
+     "presi": [
+      "https://opi.tn.it/wp-content/uploads/2026/12/090024758_2026_bando_INFERMIERE_IN_FORMA_ASSOCIATA_APSP_PE.signed.pdf"
+     ],
+     "url": "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/"
+    }
+   ],
    "scartati": [],
    "senza_pdf": [
     {
@@ -1538,6 +1541,11 @@
        "a",
        "Precedente",
        "https://opi.tn.it/messaggio-di-benvenuto-nella-comunita-professionale-ai-futuri-colleghi-e-informazioni-per-liscrizione-allalbo-8/"
+      ],
+      [
+       "a",
+       "A.P.S.P. S. Spirito Fondazione Montel – Pergine Valsugana TN",
+       "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/"
       ]
      ],
      "url": "https://opi.tn.it/casa-sacra-famiglia-rsa-e-centro-diurno-alzheimer-rovereto/"
@@ -1553,6 +1561,11 @@
        "a",
        "Successivo",
        "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/"
+      ],
+      [
+       "a",
+       "A.P.S.P. S. Spirito Fondazione Montel – Pergine Valsugana TN",
+       "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/"
       ]
      ],
      "url": "https://opi.tn.it/casa-cura-eremo-arco-tn/"
@@ -1563,6 +1576,11 @@
        "a",
        "https://coopvillamaria.org/collabora-con-noi/lavora-con-noi/",
        "https://coopvillamaria.org/collabora-con-noi/lavora-con-noi/"
+      ],
+      [
+       "a",
+       "A.P.S.P. S. Spirito Fondazione Montel – Pergine Valsugana TN",
+       "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/"
       ]
      ],
      "url": "https://opi.tn.it/cooperativa-sociale-villa-maria-onlus-ricerca-di-personale/"
@@ -1804,7 +1822,7 @@
    "scartati": []
   }
  },
- "richieste": 104,
+ "richieste": 105,
  "strutture": {
   "saltato": "aggiornato il 2026-12-13"
  }
