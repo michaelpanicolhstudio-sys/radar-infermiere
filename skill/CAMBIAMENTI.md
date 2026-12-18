@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-18 — Un no o «più avanti» letto in automatico si riporta con le parole della struttura tra virgolette, mai solo «leggila»; nel report, dopo gli appuntamenti, le strutture che aspettano una risposta di Michael («Tocca a te»), come fa ora l'email del mattino; lo stesso bando ripubblicato su un altro sito non è una novità.
+
 - 2026-12-17 (sera) — Delle date proposte a scelta si propongono solo quelle non passate (passate tutte: chiedere un'altra data); una risposta nuova si riassume con le cose pratiche annunciate (affiancamento, visita medica, data che manderanno loro), mai solo «leggila».
 
 - 2026-12-17 — Anche le notizie di incidenti e morti («muore l'infermiere…») non sono offerte; un avvio del mattino in ritardo a giro già fatto legge la posta; se a metà mattina il giro di oggi manca, dirlo a Michael con il modo di avviarlo a mano.
