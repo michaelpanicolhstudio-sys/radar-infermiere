@@ -895,8 +895,15 @@ def estrai_scadenza(testo: str, oggi: date) -> date | None:
     return estrai_scadenza_frase(testo, oggi)[0]
 
 
+_RE_SALUTI = re.compile(r"\b(?:buon[oae]?|buonissim[oa]|felice|sereno|sereni|auguri\s+di\s+(?:una?\s+)?(?:buon[oae]?\s+)?|"
+                        r"schön(?:es|e|en)?|erholsam(?:es|e)?|frohe)\s*(?:week\s?-?end|fine\s+settimana|notte|"
+                        r"feste|festivit[àa]|wochenende|feiertage)\b", re.I)
+
+
 def estrai_turni(testo: str) -> tuple[str | None, dict]:
     etichette, segnali = [], {}
+    # 18/12 Molino: «Buon weekend» in fondo a una risposta dava turni «weekend/festivi». I saluti non sono turni.
+    testo = _RE_SALUTI.sub(" ", testo or "")
     # Più scelte («18, 20 und 22 Wochenstunden», «18, 24 o 30 ore settimanali»): si scrivono tutte.
     scelte = re.search(r"(?<![\d.,])((?:\d{1,2}\s*,\s*)+\d{1,2}|\d{1,2})\s+(?:und|e|o|oder|bzw\.?)\s+(\d{1,2})\s*"
                        r"(?:(?:h|ore|stunden)\s*(?:/|a|alla|pro|per)?\s*(?:settiman|woche)|wochenstunden)", testo, re.I)

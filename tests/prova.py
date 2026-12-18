@@ -2657,5 +2657,16 @@ verifica("copia di un bando già visto: fuori dalle novità", [a["id"] for a in 
 verifica("copia di un bando già visto: prende la novità della prima volta",
          (_mem_cp["opi"]["novita"], _mem_cp["opi"]["data_novita"]), ("nuovo", "2026-12-16"))
 
+print("Turni: un saluto non è un turno")
+# 18/12 Molino: «Ho contattato la ditta. Appena mi danno la disponibilità ti faccio sapere! Buon weekend» era salvata con
+# turni «weekend/festivi»; a dicembre «buone festività» e «buona notte» farebbero lo stesso.
+verifica("«Buon weekend»: niente turni",
+         estrai.estrai_turni("Ho contattato la ditta.\nAppena mi danno la disponibilità ti faccio sapere!\n\nBuon weekend\n\nSelene")[0], None)
+verifica("«buone festività», «buona notte», «schönes Wochenende»: niente turni",
+         [estrai.estrai_turni(t)[0] for t in ("Grazie, auguri di buone festività!", "Buona notte e a presto",
+                                              "Schönes Wochenende!", "Buon fine settimana")], [None, None, None, None])
+verifica("weekend e notti veri restano", estrai.estrai_turni("Cerchiamo copertura per notti, weekend e festivi.")[0],
+         "notti, weekend/festivi")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
