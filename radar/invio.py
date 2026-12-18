@@ -392,6 +392,21 @@ RE_PROPOSTA_INCONTRO = re.compile(r"\bhai\s+(?:proposto|chiesto|suggerito)\b|\bp
                                   r"(?<!\bha\s)(?<!\bhanno\s)\bpropost[ao]\s+(?:un|una|il|la)\b", re.I)
 
 
+def incontri_struttura(risposte: list[dict], esito_mano: dict) -> list[dict]:
+    """Gli appuntamenti di una struttura: quelli letti nelle risposte e quello scritto a mano, che vale di più.
+    18/12 Molino: la risposta diceva la visita medica il 28/12, Michael l'aveva spostata al 29/12 nella sua email
+    (che il Radar non legge): scritta a mano, la data letta in automatico dalle risposte fino a quel giorno
+    per lo stesso tipo di appuntamento non deve restare accanto a quella giusta."""
+    fissati = [(r.get("data") or "", r["incontro"]) for r in risposte or [] if r.get("incontro")]
+    mano = incontro_manuale(esito_mano)
+    if not (isinstance(mano, dict) and mano.get("data")):
+        return [m for _, m in fissati]
+    fino = esito_mano.get("aggiornato") or ""
+    tipo = cosa_incontro(mano)
+    return [m for quando, m in fissati
+            if m.get("data") != mano["data"] and not (quando <= fino and cosa_incontro(m) == tipo)] + [mano]
+
+
 def incontro_manuale(mano: dict) -> dict | None:
     """L'appuntamento di un esito scritto a mano: il campo `incontro`, o quello scritto nel passo
     («27/11: al telefono … ha fissato il colloquio per martedì 1/12 alle 11», Cles 27/11), contato dal giorno

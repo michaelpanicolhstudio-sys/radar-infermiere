@@ -2736,5 +2736,16 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 
+print("Appuntamenti: la data corretta a mano sostituisce quella letta nella risposta")
+# 18/12 sera: Selene scrive la visita il 28/12 alle 13:30, ma Michael nella sua email l'aveva spostata al 29/12
+# (il Radar non legge il testo delle email di Michael). Scritta a mano, la data vecchia non deve restare in app.
+_ris_v = [{"data": "2026-12-03", "incontro": {"data": "2026-12-03", "ora": "09:00"}},
+          {"data": "2026-12-18", "incontro": {"data": "2026-12-28", "ora": "13:30", "tipo": "visita medica"}}]
+_mano_v = {"esito": "sì", "aggiornato": "2026-12-18", "incontro": {"data": "2026-12-29", "ora": None, "tipo": "visita medica"}}
+verifica("visita spostata a mano: resta solo il 29/12 (il colloquio vecchio resta)",
+         [(m["data"], m.get("tipo")) for m in invio.incontri_struttura(_ris_v, _mano_v)],
+         [("2026-12-03", None), ("2026-12-29", "visita medica")])
+verifica("senza esito a mano restano quelli letti", [m["data"] for m in invio.incontri_struttura(_ris_v, {})], ["2026-12-03", "2026-12-28"])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
