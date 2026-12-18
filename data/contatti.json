@@ -65,7 +65,7 @@
     "mid": "<AS2PR05MB97979D5BE47459C8C872CFE9F45C2@AS2PR05MB9797.eurprd05.prod.outlook.com>",
     "oggetto": "R: Riscontro turni",
     "testo": "Buongiorno Michael,\ngrazie per le disponibilità e per la mail.\nTi propongo questi giorni in affiancamento:\n\n  *   14/01 primo\n  *   15/01 primo\n  *   16/01 secondo\n  *   17/01 secondo\n  *\nConfermo il 26/01 e 27/01 con il primo, il 30/01 con il secondo.\n\nL’orario dei turni è:\nprimo: dalle 06.00 alle 14.00\nsecondo: dalle 14.00 alle 22.00\nnotte: dalle 22.00 alle 06.00\n\nAttendi tuo riscontro.\n\nGrazie\nGG\n\nDott.ssa Gretel Giordano\nCoordinatore dei servizi\nTel. 0464 455342\nVia Parteli, 2 - 38068 Rovereto (TN)\nwww.apspvannetti.it\n[FirmaPostaElettronica]",
-    "turni": "notti"
+    "turni": "7 turni assegnati: 14/1 primo, 15/1 primo, 16/1 secondo, 17/1 secondo, 26/1 primo, 27/1 primo, 30/1 secondo"
    },
    {
     "compenso": null,
@@ -1265,7 +1265,13 @@
     "da": "selene.rossi@residenzamolino.it",
     "data": "2026-12-18",
     "euro_ora": null,
-    "incontro": null,
+    "incontro": {
+     "data": "2026-12-28",
+     "frase": "Buongiorno. La visita del medico competente è: 28/12/2026 ore 13:30 amb TN, VIA VITTIME DELLE FOIBE 30. Buona giornata Selene",
+     "luogo": "amb TN, via Vittime delle Foibe 30",
+     "ora": "13:30",
+     "tipo": "visita medica"
+    },
     "mid": "<PAWPR10MB475618D933B9043071B65A9AD2F85C2@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
     "oggetto": "R: R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
     "testo": "Buongiorno.\nLa visita del medico competente è: 28/12/2026 ore 13:30 amb TN, VIA VITTIME DELLE FOIBE 30.\n\nBuona giornata\n\nSelene",
@@ -1280,7 +1286,7 @@
     "mid": "<PAWPR10MB475618B4E076479D1CA2A4B852F85C2@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
     "oggetto": "R: R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
     "testo": "Ho contattato la ditta.\nAppena mi danno la disponibilità ti faccio sapere!\n\nBuon weekend\n\nSelene",
-    "turni": "weekend/festivi"
+    "turni": null
    }
   ],
   "via": "gmail"
