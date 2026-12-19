@@ -1,5 +1,7 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-19 (sera) — I turni assegnati da una struttura si confrontano giorno per giorno con quelli delle altre (due turni nello stesso giorno detti con gli orari prima che Michael confermi) e non si offrono mai nelle disponibilità; se una risposta nuova lascia l'esito com'era, compenso e ore scritti a mano restano nei conti.
+
 - 2026-12-18 (sera, dopo la correzione di Michael) — Una data spostata da Michael nella sua email vale su quella letta nella risposta della struttura: si scrive nel campo `incontro` di data/esiti.json, senza inventare l'ora.
 
 - 2026-12-18 (sera) — Turni assegnati riconosciuti anche senza i due punti («14/01 primo», «il 26/01 e 27/01 con il primo»); legenda degli orari e saluti («buon weekend») non sono turni; con più risposte nuove si riassume quella che porta qualcosa, non l'ultimo «grazie»; la visita dal medico competente con data e ora è un appuntamento a sé, nel luogo scritto dalla struttura.
