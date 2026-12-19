@@ -2695,6 +2695,20 @@ try:
     verifica("Vannetti 18/12: il passo dice i turni anche se l'ultima risposta è un grazie", (_r_va["esito"], _r_va["prossimo"]),
              ("sì", "18/12: ti hanno mandato i turni: 14/1 primo, 15/1 primo, 16/1 secondo, 17/1 secondo, 26/1 primo, 27/1 primo, "
                     "30/1 secondo. Segnali nel calendario e controlla che non si sovrappongano agli altri."))
+    # 19/12 sera: con l'esito sospeso sparivano compenso (33 €/h) e rapporto scritti a mano: Vannetti usciva da
+    # Conti → «Offerte a confronto» e dal Planner. Se l'esito a mano resta, restano anche i suoi dati.
+    invio.esiti_manuali = lambda percorso=None: {"s:va": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: divisa e badge il 17/12.",
+                                                          "rapporto": "incarico libero professionale", "compenso": "33 €/h", "euro_ora": 33,
+                                                          "turni": "minimo 80 ore/mese"}}
+    _r_va = invio.resoconto([{"chiave": "s:va", "nome": "APSP «Clementino Vannetti»", "comune": "Rovereto"}], {}, _c_va, CFG, date(2026, 12, 20))[0]
+    verifica("Vannetti dopo i turni: restano compenso e rapporto scritti a mano, i turni sono quelli nuovi",
+             (_r_va["esito"], _r_va["compenso"], _r_va["euro_ora"], _r_va["rapporto"], _r_va["turni"][:17], bool(_r_va["netto_ora"])),
+             ("sì", "33 €/h", 33, "incarico libero professionale", "7 turni assegnati", True))
+    invio.esiti_manuali = lambda percorso=None: {"s:va": {"esito": "in attesa", "aggiornato": "2026-12-14", "compenso": "40 €/h proposti da te", "euro_ora": 40}}
+    _c_no = {"s:va": {"inviata_il": "2026-11-18", "risposte": [{"data": "2026-12-16", "testo":
+             "mi dispiace informarLa che al momento non sarà possibile avviare una collaborazione."}], "mie_risposte": []}}
+    _r_no = invio.resoconto([{"chiave": "s:va", "nome": "APSP Borgo", "comune": "Borgo Valsugana"}], {}, _c_no, CFG, date(2026, 12, 20))[0]
+    verifica("esito cambiato dalla risposta nuova: i dati a mano non restano", (_r_no["esito"], _r_no["euro_ora"]), ("no", None))
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 

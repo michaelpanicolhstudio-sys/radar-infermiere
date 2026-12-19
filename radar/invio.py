@@ -620,6 +620,19 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                 if riga["esito"] == mano_prima.get("esito") else
                                 f"Nuova risposta del {gg(ultima['data'])}, letta in automatico come «{riga['esito']}» "
                                 f"(prima era «{mano_prima.get('esito')}»): leggila e, se serve, correggi l'esito.")
+        # 19/12 sera, Vannetti: dopo i turni del 18/12 l'esito «sì» restava, ma compenso (33 €/h) e ore scritti a mano
+        # sparivano con l'esito sospeso: Conti → «Offerte a confronto» e Planner perdevano proprio l'unica struttura con i
+        # turni di gennaio. Se l'esito a mano resta, restano anche i suoi dati, salvo quelli che la risposta nuova dice da sé.
+        mano_conti = mano
+        if mano_prima and not mano and riga["esito"] == mano_prima.get("esito"):
+            mano_conti = mano_prima
+            for campo in ("rapporto", "compenso", "euro_ora", "turni", "da_quando"):
+                if not riga.get(campo) and mano_prima.get(campo):
+                    riga[campo] = mano_prima[campo]
+            if riga.get("compenso") == mano_prima.get("compenso") and mano_prima.get("compenso") and mano_prima.get("euro_ora"):
+                mostra, basso = estrai.estrai_compenso(senza_proposte_mie(str(mano_prima["compenso"])))
+                if basso and "–" in (mostra or "") and basso < float(mano_prima["euro_ora"]):
+                    riga["euro_ora"] = basso
         # 21/11 Casa Laner: «Tocca a te» restava anche dopo la risposta di Michael. Se lui ha scritto dopo
         # che il passo «da fare» è stato deciso (o dopo l'ultima risposta della struttura), ora tocca a loro.
         riferimento = mano.get("aggiornato") if mano else (ultima.get("data") if ultima else None)
@@ -712,12 +725,12 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga["domanda_dopo"] = domanda
         if riga["euro_ora"]:
             dal_passo = {}
-            if mano.get("prossimo") and not mano.get("turni_max_mese"):
-                dal_passo = {"turni_max_mese": turni_mese_dal_passo(mano["prossimo"] + ". " + str(mano.get("turni") or ""),
-                                                                   float(mano.get("ore_turno") or par["ore_turno"]))}
+            if mano_conti.get("prossimo") and not mano_conti.get("turni_max_mese"):
+                dal_passo = {"turni_max_mese": turni_mese_dal_passo(mano_conti["prossimo"] + ". " + str(mano_conti.get("turni") or ""),
+                                                                   float(mano_conti.get("ore_turno") or par["ore_turno"]))}
             calcolo = conti.conto_offerta({"euro_ora": riga["euro_ora"], "km": riga["km"] or 0, "minuti": riga["minuti"] or 0,
                                            **{k: v for k, v in dal_passo.items() if v},
-                                           **{k: mano[k] for k in ("ore_turno", "ore_pagate", "turni_max_mese") if mano.get(k)}}, par)
+                                           **{k: mano_conti[k] for k in ("ore_turno", "ore_pagate", "turni_max_mese") if mano_conti.get(k)}}, par)
             riga["netto_ora"], riga["turni_obiettivo"] = calcolo["netto_ora_porta_a_porta"], calcolo["turni_per_obiettivo"]
             riga["ore_turno"], riga["ore_pagate"] = calcolo["ore_turno"], calcolo["ore_pagate"]
             riga["turni_max_mese"], riga["basta_da_sola"] = calcolo["turni_max_mese"], calcolo["basta_da_sola"]
