@@ -717,13 +717,43 @@
     return c;
   }
 
+  // <turni-assegnati>
+  // 19/12 sera: l'Agenda proponeva di offrire alle strutture il 6, 7, 14, 15, 22, 26 e 27/01, già assegnati da Molino e
+  // Vannetti nelle loro email. I turni assegnati (resoconto → turni_date) contano come turni: non si offrono, spostano i
+  // giorni liberi e entrano nel conto del mese (ore stimate come per i turni scritti a mano). Un turno scritto a mano
+  // nello stesso giorno vince.
+  function tipoDaSigla(s) {
+    // Sigle di Molino (SO, M, P, SP, N) e turni di Vannetti (primo, secondo, notte): «primo» comincia per p ma è la mattina.
+    s = String(s || "").toLowerCase().trim();
+    if (/^(n|notte|notti)$/.test(s)) return "N";
+    if (/^(m|so|primo|mattina|mattino)$/.test(s)) return "M";
+    if (/^(p|sp|secondo|pomeriggio)$/.test(s)) return "P";
+    return "G";
+  }
+  function turniAssegnati(resoconto) {
+    var mappa = {};
+    (resoconto || []).forEach(function (r) {
+      (r.turni_date || []).forEach(function (t) {
+        var tipo = tipoDaSigla(t.turno), ore = TIPI_TURNO[tipo][1], prima = mappa[t.data];
+        if (!prima) { mappa[t.data] = { tipo: tipo, dove: r.nome, ore: ore, tariffa: r.euro_ora || 0, km: r.km || 0, assegnato: true, sigla: t.turno }; return; }
+        // Due strutture nello stesso giorno (17/01: notte a Molino e secondo a Vannetti): un giorno solo, da controllare.
+        var soldi = prima.ore * prima.tariffa + ore * (r.euro_ora || 0);
+        prima.dove += " + " + r.nome; prima.sigla += " + " + t.turno; prima.ore += ore;
+        prima.tariffa = prima.ore ? Math.round(soldi / prima.ore * 100) / 100 : 0; prima.km += r.km || 0; prima.doppio = true;
+        if (tipo === "N") prima.tipo = "N";
+      });
+    });
+    return mappa;
+  }
+  // </turni-assegnati>
+  function turnoDel(g) { return AGENDA.giorni[g] || turniAssegnati(DATI.resoconto)[g]; }
   // Due giorni liberi per ogni settimana (lun-dom). Non sono fissi: si spostano da soli quando aggiungi un turno,
   // preferendo sabato e domenica, poi due giorni vicini. Il giorno dopo una notte è smonto, non riposo.
   function settimana(lun) {
     var giorni = [], i, g;
     for (i = 0; i < 7; i++) {
       g = piu(lun, i);
-      var t = AGENDA.giorni[g], ieri = AGENDA.giorni[piu(g, -1)];
+      var t = turnoDel(g), ieri = turnoDel(piu(g, -1));
       giorni.push({ iso: g, turno: t && t.tipo !== "X" ? t : null, impegno: t && t.tipo === "X" ? t : null, smonto: !!(ieri && ieri.tipo === "N") && !(t && t.tipo !== "X") });
     }
     var liberi = giorni.filter(function (x) { return !x.turno && !x.smonto; }).map(function (x) { return giornoSett(x.iso); });
@@ -794,13 +824,17 @@
       : (persi.length && nuovi.length ? "Giorno libero spostato da " + persi.map(nomeGiorno).join(" e ") + " a " + nuovi.map(nomeGiorno).join(" e ") + "." : "");
   }
   function turniDelMese(mese) {
-    return Object.keys(AGENDA.giorni).filter(function (g) { return g.slice(0, 7) === mese && AGENDA.giorni[g].tipo !== "X"; }).sort()
-      .map(function (g) { var t = copia(AGENDA.giorni[g]); t.iso = g; return t; });
+    var ass = turniAssegnati(DATI.resoconto), giorni = {};
+    Object.keys(AGENDA.giorni).concat(Object.keys(ass)).forEach(function (g) { giorni[g] = 1; });
+    return Object.keys(giorni).filter(function (g) { var t = turnoDel(g); return g.slice(0, 7) === mese && t && t.tipo !== "X"; }).sort()
+      .map(function (g) { var t = copia(turnoDel(g)); t.iso = g; return t; });
   }
   function contoMese(mese) {
     var c = conti(), turni = turniDelMese(mese), fatturato = 0, ore = 0, viaggi = 0;
     turni.forEach(function (t) { fatturato += (t.ore || 0) * (t.tariffa || 0); ore += t.ore || 0; viaggi += 2 * (t.km || 0) * c.costo_km; });
-    return { turni: turni.length, ore: ore, fatturato: fatturato, netto: fatturato * c.quota - viaggi - c.spese_fisse_mese - c.fondo_pensione_mese };
+    // Un giorno con due turni assegnati (due strutture) conta due turni.
+    var n = turni.reduce(function (a, t) { return a + (t.assegnato && t.sigla ? String(t.sigla).split(" + ").length : 1); }, 0);
+    return { turni: n, ore: ore, fatturato: fatturato, netto: fatturato * c.quota - viaggi - c.spese_fisse_mese - c.fondo_pensione_mese };
   }
   function luoghi() {
     var visti = {}, elenco = [];
@@ -860,6 +894,21 @@
       dato("Fatturato", cm.turni ? euro(cm.fatturato) : null),
       dato("Netto stimato", cm.turni ? euro(cm.netto) + " su " + euro(c.obiettivo_netto_mese) + " di obiettivo" : null),
       dato("Weekend liberi", weekendLiberi + " su " + settimane.length)));
+    var assMese = turniDelMese(MESE_AGENDA).filter(function (t) { return t.assegnato; });
+    if (assMese.length) {
+      var doveAss = [];
+      var nAss = 0;
+      assMese.forEach(function (t) {
+        nAss += t.sigla.split(" + ").length;
+        t.dove.split(" + ").forEach(function (d) { if (doveAss.indexOf(d) < 0) doveAss.push(d); });
+      });
+      v.appendChild(el("p", { class: "nota", text: plurale(nAss, "turno assegnato", "turni assegnati") + " dalle strutture nelle loro email (" +
+        doveAss.join(", ") + "): già nel calendario, con le ore stimate. Toccali per correggerli." }));
+      assMese.filter(function (t) { return t.doppio; }).forEach(function (t) {
+        v.appendChild(el("p", { class: "avviso rosso", text: nomeGiorno(t.iso) + " " + MESI_LUNGHI[+t.iso.slice(5, 7) - 1] + ": due turni assegnati (" +
+          t.dove + ": " + t.sigla + "). Controlla gli orari: se si sovrappongono, avvisa una delle due strutture." }));
+      });
+    }
     settimane.forEach(function (s) { if (s.mancano) v.appendChild(el("p", { class: "avviso rosso", text: "Settimana del " + Number(s.lun.slice(8)) + " " + MESI[+s.lun.slice(5, 7) - 1] + ": " + (s.mancano === 2 ? "nessun giorno libero" : "un solo giorno libero") + "." })); });
     if (cm.turni && weekendLiberi < 2) v.appendChild(el("p", { class: "avviso", text: "Meno di due weekend liberi questo mese: se puoi, sposta un turno del sabato o della domenica in settimana." }));
 
@@ -897,6 +946,8 @@
     var t = AGENDA.giorni[iso] || {}, c = conti(), box = el("div", { class: "pannello" });
     box.appendChild(el("h3", { text: nomeGiorno(iso) + " " + MESI_LUNGHI[+iso.slice(5, 7) - 1] }));
     if (incontri[iso]) box.appendChild(el("p", { class: "avviso", text: (tipoIncontro(incontri[iso], "Incontro") + " con ") + incontri[iso].nome + (incontri[iso].ora ? " alle " + incontri[iso].ora : "") }));
+    var ass = turniAssegnati(DATI.resoconto)[iso];
+    if (ass && !AGENDA.giorni[iso]) box.appendChild(el("p", { class: "avviso", text: "Turno assegnato da " + ass.dove + " («" + ass.sigla + "»), letto dalla loro email. Se l'aggiungi qui puoi correggere ore e tipo." }));
     if (scadenze[iso]) box.appendChild(el("p", { class: "nota", text: plurale(scadenze[iso], "annuncio scade", "annunci scadono") + " in questo giorno." }));
     var tipo = el("select", { "aria-label": "Tipo di turno" });
     Object.keys(TIPI_TURNO).forEach(function (k) { var o = el("option", { value: k, text: TIPI_TURNO[k][0] }); if ((t.tipo || "M") === k) o.selected = true; tipo.appendChild(o); });

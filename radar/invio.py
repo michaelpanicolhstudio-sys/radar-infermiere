@@ -734,6 +734,14 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             riga["netto_ora"], riga["turni_obiettivo"] = calcolo["netto_ora_porta_a_porta"], calcolo["turni_per_obiettivo"]
             riga["ore_turno"], riga["ore_pagate"] = calcolo["ore_turno"], calcolo["ore_pagate"]
             riga["turni_max_mese"], riga["basta_da_sola"] = calcolo["turni_max_mese"], calcolo["basta_da_sola"]
+        # 19/12 sera: l'Agenda proponeva di offrire alle altre strutture il 6, 7, 14, 15, 22, 26 e 27/01, già assegnati da
+        # Molino e Vannetti. I turni assegnati (l'ultima risposta che ne porta un elenco) vanno all'app con la data intera.
+        riga["turni_date"] = []
+        if riga["esito"] not in ("no", "più avanti"):
+            for r in reversed(risposte):
+                if r.get("data") and posta.turni_assegnati(r.get("testo") or ""):
+                    riga["turni_date"] = posta.date_turni_assegnati(r.get("testo") or "", date.fromisoformat(r["data"]))
+                    break
         righe.append(riga)
     ordine = {"da fare": 0, "sì": 1, "hai risposto": 1.5, "da leggere": 2, "più avanti": 3, "in attesa": 4, "no": 5}
     righe = _unisci_stessa_struttura(righe, contatti, ordine)

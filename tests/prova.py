@@ -2774,5 +2774,38 @@ if shutil.which("node"):
     verifica("sommario: dopo la virgola resta minuscola", _ris[1].split(".")[0], "2 novità dall'ultimo giro, nessuna scadenza entro una settimana")
     verifica("sommario: una scadenza", _ris[2], "Nessuna novità dall'ultimo giro. 1 scadenza entro una settimana. In tutto 5 offerte attive, di cui 1 in libera professione.")
 
+print("Agenda: i turni assegnati dalle strutture non si offrono")
+# 19/12 sera: l'Agenda di gennaio proponeva «mar 5, mer 6, gio 7, … gio 14, ven 15, … mar 26, mer 27…» da offrire con
+# «Copia le disponibilità», mentre Molino (16/12) e Vannetti (18/12) li avevano già assegnati nelle loro email.
+verifica("Vannetti 18/12: turni con la data intera (gennaio scritto a dicembre è del 2027)",
+         [(t["data"], t["turno"]) for t in _po.date_turni_assegnati(_vannetti_t, date(2026, 12, 18))][:3] +
+         [(t["data"], t["turno"]) for t in _po.date_turni_assegnati(_vannetti_t, date(2026, 12, 18))][-1:],
+         [("2027-01-14", "primo"), ("2027-01-15", "primo"), ("2027-01-16", "secondo"), ("2027-01-30", "secondo")])
+verifica("Molino 16/12: turni con la data intera",
+         [(t["data"], t["turno"]) for t in _po.date_turni_assegnati(_molino, date(2026, 12, 16))],
+         [("2027-01-06", "SP"), ("2027-01-07", "P"), ("2027-01-17", "notte"), ("2027-01-22", "M"), ("2027-01-23", "SO"), ("2027-01-30", "SO")])
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:va": {"esito": "sì", "aggiornato": "2026-12-14", "compenso": "33 €/h", "euro_ora": 33}}
+    _r_va = invio.resoconto([{"chiave": "s:va", "nome": "APSP «Clementino Vannetti»", "comune": "Rovereto"}], {}, _c_va, CFG, date(2026, 12, 20))[0]
+    verifica("resoconto: turni_date dell'ultima risposta con l'elenco", [t["data"] for t in _r_va["turni_date"]],
+             ["2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17", "2027-01-26", "2027-01-27", "2027-01-30"])
+    invio.esiti_manuali = lambda percorso=None: {"s:va": {"esito": "no", "aggiornato": "2026-12-19"}}
+    _r_va = invio.resoconto([{"chiave": "s:va", "nome": "APSP «Clementino Vannetti»", "comune": "Rovereto"}], {}, _c_va, CFG, date(2026, 12, 20))[0]
+    verifica("resoconto: con esito «no» i turni non contano", _r_va["turni_date"], [])
+finally:
+    invio.esiti_manuali = _vecchi_manuali2
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <turni-assegnati>"):_js.index("// </turni-assegnati>")]
+    _prova_js = ("var TIPI_TURNO = { M: ['Mattina', 7], P: ['Pomeriggio', 7], N: ['Notte', 10], G: ['Giornata', 12], X: ['Impegno personale', 0] };\n"
+                 + _pezzo + "var m = turniAssegnati([{nome: 'Molino', euro_ora: 37, km: 30, turni_date: [{data: '2027-01-06', turno: 'SP'}, "
+                 "{data: '2027-01-17', turno: 'notte'}, {data: '2027-01-23', turno: 'SO'}]}, {nome: 'Vannetti', euro_ora: 33, turni_date: "
+                 "[{data: '2027-01-14', turno: 'primo'}, {data: '2027-01-16', turno: 'secondo'}, {data: '2027-01-17', turno: 'secondo'}]}, {nome: 'X'}]);\n"
+                 "console.log(JSON.stringify(Object.keys(m).sort().map(function (g) { return [g, m[g].tipo, m[g].dove, m[g].tariffa, m[g].ore, !!m[g].doppio]; })));")
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("app: turni assegnati nell'Agenda con tipo, struttura e tariffa", _ris,
+             [["2027-01-06", "P", "Molino", 37, 7, False], ["2027-01-14", "M", "Vannetti", 33, 7, False], ["2027-01-16", "P", "Vannetti", 33, 7, False],
+              ["2027-01-17", "N", "Molino + Vannetti", 35.35, 17, True], ["2027-01-23", "M", "Molino", 37, 7, False]])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

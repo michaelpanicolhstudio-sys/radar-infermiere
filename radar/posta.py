@@ -379,6 +379,21 @@ def cose_annunciate(testo: str) -> list[str]:
     return cose
 
 
+def date_turni_assegnati(testo: str, giorno_risposta: date) -> list[dict]:
+    """19/12 sera: i turni assegnati con la data intera, per l'Agenda dell'app: [{"data": "2027-01-06", "turno": "SP"}, …].
+    Un mese prima di quello della risposta è dell'anno dopo (gennaio scritto a dicembre)."""
+    fuori = []
+    for t in turni_assegnati(testo):
+        gm, sigla = t.split(" ", 1)
+        g, m = (int(x) for x in gm.split("/"))
+        anno = giorno_risposta.year + (1 if m < giorno_risposta.month else 0)
+        try:
+            fuori.append({"data": date(anno, m, g).isoformat(), "turno": sigla})
+        except ValueError:
+            continue
+    return fuori
+
+
 def testo_turni_assegnati(turni: list[str]) -> str | None:
     return f"{len(turni)} turni assegnati: " + ", ".join(turni) if turni else None
 
