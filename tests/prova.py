@@ -2747,5 +2747,18 @@ verifica("visita spostata a mano: resta solo il 29/12 (il colloquio vecchio rest
          [("2026-12-03", None), ("2026-12-29", "visita medica")])
 verifica("senza esito a mano restano quelli letti", [m["data"] for m in invio.incontri_struttura(_ris_v, {})], ["2026-12-03", "2026-12-28"])
 
+print("App: frase del Radar delle offerte")
+# 19/12: in Oggi c'era «Nessuna novità dall'ultimo giro. nessuna scadenza entro una settimana.» (minuscola dopo il punto).
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <sommario-offerte>"):_js.index("// </sommario-offerte>")]
+    _prova_js = ("function plurale(n, uno, molti) { return n + ' ' + (n === 1 ? uno : molti); }\n" + _pezzo +
+                 "console.log(JSON.stringify([pezziSommario(0, 0, 36, 9).join(''), pezziSommario(2, 0, 36, 9).join(''), pezziSommario(0, 1, 5, 1).join('')]));")
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("sommario: maiuscola dopo il punto", _ris[0],
+             "Nessuna novità dall'ultimo giro. Nessuna scadenza entro una settimana. In tutto 36 offerte attive, di cui 9 in libera professione.")
+    verifica("sommario: dopo la virgola resta minuscola", _ris[1].split(".")[0], "2 novità dall'ultimo giro, nessuna scadenza entro una settimana")
+    verifica("sommario: una scadenza", _ris[2], "Nessuna novità dall'ultimo giro. 1 scadenza entro una settimana. In tutto 5 offerte attive, di cui 1 in libera professione.")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

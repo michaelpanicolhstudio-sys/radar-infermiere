@@ -65,6 +65,17 @@
     if (!iso || !DATI.oggi) return null;
     return Math.round((Date.parse(iso) - Date.parse(DATI.oggi)) / 86400000);
   }
+  // <sommario-offerte>
+  // 19/12: «Nessuna novità dall'ultimo giro. nessuna scadenza…»: dopo il punto ci vuole la maiuscola.
+  // Pezzi alterni: grassetto, testo, grassetto, testo.
+  function pezziSommario(nNovita, nScadono, nAttive, nPiva) {
+    return [
+      nNovita ? plurale(nNovita, "novità", "novità") : "Nessuna novità",
+      nNovita ? " dall'ultimo giro, " : " dall'ultimo giro. ",
+      nScadono ? plurale(nScadono, "scadenza", "scadenze") : (nNovita ? "nessuna scadenza" : "Nessuna scadenza"),
+      " entro una settimana. In tutto " + plurale(nAttive, "offerta attiva", "offerte attive") + ", di cui " + nPiva + " in libera professione."];
+  }
+  // </sommario-offerte>
   function plurale(n, uno, molti) { return n + " " + (n === 1 ? uno : molti); }
   function eNuovo(o) { var g = giorniDa(o.data_novita); return !!o.novita && g !== null && g >= -2; }
   function eAttiva(o) { return !o.scaduto && !o.sparito_dal && mio(o.id).stato !== "scartato"; }
@@ -314,11 +325,9 @@
       return;
     }
     var frase = el("p", { class: "sommario" });
-    frase.appendChild(el("b", { text: novita.length ? plurale(novita.length, "novità", "novità") : "Nessuna novità" }));
-    frase.appendChild(document.createTextNode(novita.length ? " dall'ultimo giro, " : " dall'ultimo giro. "));
-    frase.appendChild(el("b", { text: scadono.length ? plurale(scadono.length, "scadenza", "scadenze") : "nessuna scadenza" }));
-    frase.appendChild(document.createTextNode(" entro una settimana. In tutto " + plurale(attive.length, "offerta attiva", "offerte attive") +
-      ", di cui " + piva.length + " in libera professione."));
+    pezziSommario(novita.length, scadono.length, attive.length, piva.length).forEach(function (p, i) {
+      frase.appendChild(i % 2 ? document.createTextNode(p) : el("b", { text: p }));
+    });
     v.appendChild(frase);
 
     v.appendChild(radar(!RADAR_GIA_ANIMATO));
