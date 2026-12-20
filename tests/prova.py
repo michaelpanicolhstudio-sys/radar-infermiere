@@ -2573,6 +2573,24 @@ try:
     _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG, date(2026, 12, 22))[0]
     verifica("Avio: con la tua risposta resta «tocca a loro»", (_r_av["esito"], _r_av["prossimo"]),
              ("hai risposto", "Hai risposto il 18/12: ora tocca a loro confermare il colloquio."))
+    # 20/12 (revisione sera): il 21/12 la data rimasta è oggi stesso. Il passo diceva «resta lunedì 21/12 alle 10:30 …
+    # rispondi per confermarla» anche nel giro delle 11:45 (da una settimana il giro del mattino parte verso mezzogiorno),
+    # quando l'ora era già passata. Ora: «oggi alle 10:30» prima dell'ora, «passate» dopo.
+    _c_av2["s:av"]["mie_risposte"] = []
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG,
+                            date(2026, 12, 21), ora="07:05")[0]
+    verifica("Avio il 21/12 alle 7: la data rimasta è oggi", (_r_av["esito"], _r_av["prossimo"]),
+             ("da fare", "Il 16/12 ti hanno proposto 2 date per il colloquio: resta oggi (lunedì 21/12) alle 10:30 (l'altra è passata). "
+                         "Se vuoi andarci, conferma subito rispondendo alla loro email (non è ancora fissato)."))
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG,
+                            date(2026, 12, 21), ora="11:45")[0]
+    verifica("Avio il 21/12 alle 11:45: anche l'ultima è passata", (_r_av["esito"], _r_av["prossimo"]),
+             ("da fare", "Le date proposte il 16/12 per il colloquio (giovedì 17/12 alle 14:00, lunedì 21/12 alle 10:30) "
+                         "sono passate senza risposta: scrivi alla loro email per fissarne un'altra."))
+    _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG,
+                            date(2026, 12, 18), ora="11:45")[0]
+    verifica("Avio il 18/12: l'ora conta solo per le date di oggi", _r_av["prossimo"].startswith(
+        "Il 16/12 ti hanno proposto 2 date per il colloquio: resta lunedì 21/12 alle 10:30"), True)
 finally:
     invio.esiti_manuali = _vecchi_manuali2
 
