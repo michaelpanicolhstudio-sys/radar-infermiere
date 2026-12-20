@@ -2865,5 +2865,25 @@ if shutil.which("node"):
              [[["2027-01-17", "Molino", "21:00", "06:10", "N"], ["2027-01-23", "Molino", "06:00", "11:00", "SO"],
                ["2027-01-17", "Vannetti", "14:00", "22:00", "P"]], ["2027-01-17|Vannetti"]])
 
+print("Email: le offerte inserite a mano e mai ricontrollate lo dicono")
+# 20/12 (revisione sera): nell'email del mattino 3 delle «5 migliori» (ParaMedica, Italiassistenza, Privatassistenza)
+# erano offerte scritte a mano il 12/11, mai rilette dal Radar, con «Annuncio originale» che apre un elenco di Indeed/Bakeca.
+# L'app mostrava la nota, l'email no: sembravano annunci freschi.
+_man = {"id": "m1", "titolo": "Infermieri RSA zona Rovereto", "datore": "ParaMedica srl", "contratto": "P.IVA / libera professione",
+        "zona": "Rovereto", "minuti": 40, "punteggio": 61, "url": "https://it.indeed.com/q-infermiere.html", "cambi": [],
+        "origine": "manuale", "primo_visto": "2026-11-12", "letto_il": None,
+        "nota_manuale": "Inserito a mano il 12/11/2026. Link all'elenco, non all'annuncio: cerca il nome dell'azienda."}
+_rm = motore._riga(_man)
+verifica("riga: nota per l'offerta a mano mai riletta", _rm.get("nota_email"),
+         "Inserita a mano il 12/11 e mai ricontrollata: verifica che ci sia ancora; il link apre l'elenco del portale, cerca il nome.")
+verifica("riga: offerta a mano già riletta dal Radar, nessuna nota",
+         motore._riga({**_man, "letto_il": "2026-12-20"}).get("nota_email"), None)
+verifica("riga: offerta trovata dal Radar, nessuna nota", motore._riga({**_man, "origine": None}).get("nota_email"), None)
+_o, _t, _h = uscite.componi_email({"data": "2026-12-21", "nuovi": [], "aggiornati": [], "scadenze7": [], "top5": [_rm],
+                                   "problemi": [], "attivi": 36, "fonti_lette": 47, "fonti_totali": 47,
+                                   "da_fare": [{"nome": "X", "prossimo": "y"}]}, "https://app.esempio")
+verifica("email: nota nel testo e nell'HTML, link «Elenco del portale»",
+         ("mai ricontrollata" in _t, "mai ricontrollata" in _h, "Elenco del portale" in _h, "Annuncio originale" in _h), (True, True, True, False))
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -917,6 +917,14 @@ def _riga(a: dict) -> dict:
                                   "scadenza", "punteggio", "url", "cambi")}
     riga["piva"] = e_piva(a)
     riga["provincia"] = provincia_senza_comune(a)
+    # 20/12: le offerte scritte a mano il 12/11 e mai rilette finivano tra le «5 migliori» dell'email come se fossero fresche.
+    riga["nota_email"] = None
+    if a.get("origine") == "manuale" and not a.get("letto_il") and a.get("primo_visto"):
+        riga["nota_email"] = (f"Inserita a mano il {a['primo_visto'][8:10]}/{a['primo_visto'][5:7]} e mai ricontrollata: "
+                              "verifica che ci sia ancora"
+                              + ("; il link apre l'elenco del portale, cerca il nome" if "elenco" in (a.get("nota_manuale") or "").lower() else "")
+                              + ".")
+        riga["link_elenco"] = "elenco" in (a.get("nota_manuale") or "").lower()
     return riga
 
 

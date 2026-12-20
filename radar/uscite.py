@@ -142,7 +142,7 @@ def _riga_testo(r: dict, oggi: date | None = None) -> str:
     capo = f"[{r['punteggio']}] {r.get('datore') or r['titolo']}"
     if r.get("datore") and r["titolo"] != r["datore"]:
         capo += f" – {_breve(_ruolo(r), 90)}"
-    return "\n   ".join([capo, _dettagli(r, oggi), r["url"]])
+    return "\n   ".join([capo, _dettagli(r, oggi)] + ([r["nota_email"]] if r.get("nota_email") else []) + [r["url"]])
 
 
 def _sicuro(url: str | None) -> str:
@@ -162,7 +162,9 @@ def _riga_html(r: dict, url_app: str | None, extra: str = "", oggi: date | None 
         + (f"<br><span style='color:#3D4A55'>{ruolo}</span>" if ruolo else "")
         + f"<br><span style='font-size:13px;color:#5B6873'>{html.escape(_dettagli(r, oggi))}</span>"
         + (f"<br><span style='font-size:13px;color:#8A5300'>{html.escape(extra)}</span>" if extra else "")
-        + f"<br><a href='{_sicuro(r['url'])}' style='font-size:13px;color:#2F47C2'>Annuncio originale</a>"
+        + (f"<br><span style='font-size:13px;color:#8A5300'>{html.escape(r['nota_email'])}</span>" if r.get("nota_email") else "")
+        + f"<br><a href='{_sicuro(r['url'])}' style='font-size:13px;color:#2F47C2'>"
+        + ("Elenco del portale" if r.get("link_elenco") else "Annuncio originale") + "</a>"
         "</td></tr></table>")
 
 
