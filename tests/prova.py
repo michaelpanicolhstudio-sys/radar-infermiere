@@ -2829,5 +2829,23 @@ if shutil.which("node"):
     _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
     verifica("app: le ore scritte dalla struttura valgono più della stima", _ris, [8, "06:00-14:00", 7, None])
 
+print("Planner: i turni assegnati entrano una volta sola")
+# 20/12: il Planner di gennaio diceva «Ancora nessun turno» con 13 turni assegnati da Molino e Vannetti: non vedeva
+# la sovrapposizione del 17/01 (notte a Molino dalle 21, secondo a Vannetti fino alle 22).
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = (_js[_js.index("// <semina-assegnati>"):_js.index("// </semina-assegnati>")]
+              + _js[_js.index("// <turni-assegnati>"):_js.index("// </turni-assegnati>")])
+    _prova_js = (_pezzo + "function orari(n) { return /molino/i.test(n) ? [['SO', '06:00', '11:00'], ['N', '21:00', '06:10']] : [['Mattina', '07:00', '15:00']]; }\n"
+                 "var res = [{nome: 'Molino', turni_date: [{data: '2027-01-17', turno: 'notte'}, {data: '2027-01-23', turno: 'SO'}, {data: '2027-01-22', turno: 'XY'}, {data: '2026-12-01', turno: 'SO'}]},"
+                 " {nome: 'Vannetti', turni_date: [{data: '2027-01-17', turno: 'secondo', dalle: '14:00', alle: '22:00', ore: 8}, {data: '2027-01-26', turno: 'primo'}]}];\n"
+                 "var a = turniDaSeminare(res, {}, {}, orari, '2026-12-20');\n"
+                 "var b = turniDaSeminare(res, {'2027-01-23': [{dove: 'Molino', inizio: '06:00', fine: '13:30'}]}, {'2027-01-17|Molino': 1}, orari, '2026-12-20');\n"
+                 "console.log(JSON.stringify([a.map(function (x) { return [x.data, x.turno.dove, x.turno.inizio, x.turno.fine, x.turno.tipo]; }), b.map(function (x) { return x.chiave; })]));")
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("planner: entrano con l'orario della loro email o quello noto; senza orario, già passati o già visti no", _ris,
+             [[["2027-01-17", "Molino", "21:00", "06:10", "N"], ["2027-01-23", "Molino", "06:00", "11:00", "SO"],
+               ["2027-01-17", "Vannetti", "14:00", "22:00", "P"]], ["2027-01-17|Vannetti"]])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

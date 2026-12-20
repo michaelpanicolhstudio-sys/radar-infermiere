@@ -1132,6 +1132,39 @@
   };
   function orariDi(nome) { var k = /molino/i.test(nome) ? "molino" : /borgo/i.test(nome) ? "borgo" : "base"; return k === "base" ? ORARI.base : ORARI[k].concat(ORARI.base.slice(0, 2)); }
   function salvaPlanner() { salvaChiave("radar-planner", PLANNER); sincronizzaAgenda(); }
+  // <semina-assegnati>
+  // 20/12: il Planner di gennaio diceva «Ancora nessun turno» mentre l'Agenda contava 13 turni assegnati da Molino e
+  // Vannetti nelle loro email: non li vedeva, quindi non controllava sovrapposizioni (17/01 notte a Molino dalle 21 e
+  // secondo a Vannetti fino alle 22), viaggi, minimi e massimi. I turni assegnati entrano nel Planner una volta sola
+  // (chiave giorno|struttura in `visti`), con l'orario scritto nella loro email o quello noto della struttura; se poi
+  // Michael li toglie o li cambia, restano come li ha lasciati lui. Senza un orario noto non entrano (restano nell'Agenda).
+  // Sul calendario una sigla corta: «primo» → M, «secondo» → P, «notte» → N (le sigle di Molino restano).
+  function turniDaSeminare(resoconto, giorni, visti, orari, dal) {
+    var nuovi = [];
+    (resoconto || []).forEach(function (r) {
+      (r.turni_date || []).forEach(function (t) {
+        var chiave = t.data + "|" + r.nome;
+        if ((dal && t.data < dal) || visti[chiave]) return;
+        if ((giorni[t.data] || []).some(function (x) { return x.dove === r.nome; })) return;
+        var inizio = t.dalle, fine = t.alle, sigla = String(t.turno || "");
+        if (!inizio || !fine) {
+          var cerca = sigla.toUpperCase(), o = orari(r.nome).filter(function (x) { return String(x[0]).toUpperCase() === cerca; })[0];
+          if (!o && /^nott[ei]$/i.test(sigla)) o = orari(r.nome).filter(function (x) { return x[0] === "N"; })[0];
+          if (!o) return;
+          inizio = o[1]; fine = o[2];
+        }
+        nuovi.push({ data: t.data, chiave: chiave, turno: { dove: r.nome, inizio: inizio, fine: fine, tipo: sigla.length <= 3 ? sigla.toUpperCase() : tipoDaSigla(sigla), assegnato: true } });
+      });
+    });
+    return nuovi;
+  }
+  // </semina-assegnati>
+  function seminaAssegnati() {
+    PLANNER.assegnati_visti = PLANNER.assegnati_visti || {};
+    var nuovi = turniDaSeminare(DATI.resoconto, PLANNER.giorni, PLANNER.assegnati_visti, orariDi, DATI.oggi);
+    nuovi.forEach(function (n) { (PLANNER.giorni[n.data] = PLANNER.giorni[n.data] || []).push(n.turno); PLANNER.assegnati_visti[n.chiave] = 1; });
+    return nuovi.length;
+  }
   function strutturePlanner() {
     var el2 = {};
     (DATI.resoconto || []).forEach(function (r) {
@@ -1183,6 +1216,7 @@
   }
   function vistaPlanner(v) {
     if (!MESE_PL) { var oggiM = (DATI.oggi || isoDi(new Date())).slice(0, 7), dal = primoOffribile(DATI.dipendente_fino_al, DATI.disponibile_dal); MESE_PL = dal && dal.slice(0, 7) > oggiM ? dal.slice(0, 7) : oggiM; }
+    if (seminaAssegnati()) salvaPlanner();
     var el2 = strutturePlanner(), nomi = Object.keys(el2), c = conti(), r = analizzaMese(PLANNER.giorni, MESE_PL, el2, opzioniPlanner(MESE_PL));
     var anno = +MESE_PL.slice(0, 4), mese = +MESE_PL.slice(5, 7);
     function sposta(k) { var d = dataDi(MESE_PL + "-01"); d.setUTCMonth(d.getUTCMonth() + k); MESE_PL = isoDi(d).slice(0, 7); GIORNO_PL = null; disegna(); }
@@ -1343,7 +1377,7 @@
     turni.forEach(function (t, k) {
       var soldi = oreDi(t) * ((el2[t.dove] || {}).tariffa || 0);
       var riga = el("div", { class: "turno-pl" },
-        el("div", {}, el("b", { text: tipoTurno(t) + " · " + (t.dove || "Struttura da scegliere") }), el("small", { text: t.inizio + "–" + t.fine + " · " + ore1(oreDi(t)) + " ore" + ((el2[t.dove] || {}).tariffa ? " × " + (el2[t.dove] || {}).tariffa + " €/h = " + euro(soldi) : " · tariffa da inserire") })),
+        el("div", {}, el("b", { text: tipoTurno(t) + " · " + (t.dove || "Struttura da scegliere") }), el("small", { text: t.inizio + "–" + t.fine + " · " + ore1(oreDi(t)) + " ore" + ((el2[t.dove] || {}).tariffa ? " × " + (el2[t.dove] || {}).tariffa + " €/h = " + euro(soldi) : " · tariffa da inserire") + (t.assegnato ? " · assegnato nella loro email" : "") })),
         el("button", { class: "collegamento", text: MODIFICA_PL === k ? "Fatto" : "Modifica", onclick: function () { MODIFICA_PL = MODIFICA_PL === k ? -1 : k; disegna(); } }),
         el("button", { class: "collegamento rosso", text: "Togli", onclick: function () { turni.splice(k, 1); MODIFICA_PL = -1; cambia(); } }));
       box.appendChild(riga);
