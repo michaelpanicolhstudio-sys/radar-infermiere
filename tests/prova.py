@@ -2807,5 +2807,27 @@ if shutil.which("node"):
              [["2027-01-06", "P", "Molino", 37, 7, False], ["2027-01-14", "M", "Vannetti", 33, 7, False], ["2027-01-16", "P", "Vannetti", 33, 7, False],
               ["2027-01-17", "N", "Molino + Vannetti", 35.35, 17, True], ["2027-01-23", "M", "Molino", 37, 7, False]])
 
+print("Agenda: le ore dei turni assegnati dall'orario scritto nella stessa email")
+# 20/12: Vannetti ha scritto «primo: dalle 06.00 alle 14.00 / secondo: dalle 14.00 alle 22.00», ma l'Agenda contava i suoi
+# 7 turni di gennaio come 7 ore (stima della Mattina/Pomeriggio): 49 ore invece di 56, circa 230 € in meno nel conto del mese.
+verifica("orari letti dalla legenda", _po.orari_turni(_vannetti_t),
+         {"primo": ["06:00", "14:00", 8.0], "secondo": ["14:00", "22:00", 8.0], "notte": ["22:00", "06:00", 8.0]})
+verifica("orari anche nella forma «SO 6-11» e «notte 21-6»", _po.orari_turni("Orari:\nSO 6-11\nSP: 16-21.10\nnotte 21-6\n"),
+         {"so": ["06:00", "11:00", 5.0], "sp": ["16:00", "21:10", 5.17], "notte": ["21:00", "06:00", 9.0]})
+verifica("una data non è un orario", _po.orari_turni("6 gennaio: sp\n7 gennaio: p\nil 12-13 dicembre siamo chiusi"), {})
+_dt = _po.date_turni_assegnati(_vannetti_t, date(2026, 12, 18))
+verifica("Vannetti 18/12: ogni turno con orario e ore", [(t["data"], t.get("dalle"), t.get("alle"), t.get("ore")) for t in _dt][:1] + [(t["data"], t.get("dalle"), t.get("alle"), t.get("ore")) for t in _dt][-1:],
+         [("2027-01-14", "06:00", "14:00", 8.0), ("2027-01-30", "14:00", "22:00", 8.0)])
+verifica("Molino 16/12: senza orario scritto niente ore", [t.get("ore") for t in _po.date_turni_assegnati(_molino, date(2026, 12, 16))], [None] * 6)
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <turni-assegnati>"):_js.index("// </turni-assegnati>")]
+    _prova_js = ("var TIPI_TURNO = { M: ['Mattina', 7], P: ['Pomeriggio', 7], N: ['Notte', 10], G: ['Giornata', 12], X: ['Impegno personale', 0] };\n"
+                 + _pezzo + "var m = turniAssegnati([{nome: 'Vannetti', euro_ora: 33, turni_date: [{data: '2027-01-14', turno: 'primo', dalle: '06:00', alle: '14:00', ore: 8}, "
+                 "{data: '2027-01-15', turno: 'primo'}]}]);\n"
+                 "console.log(JSON.stringify([m['2027-01-14'].ore, m['2027-01-14'].orario, m['2027-01-15'].ore, m['2027-01-15'].orario || null]));")
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("app: le ore scritte dalla struttura valgono più della stima", _ris, [8, "06:00-14:00", 7, None])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

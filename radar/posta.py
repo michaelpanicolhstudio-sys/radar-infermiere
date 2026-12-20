@@ -379,18 +379,45 @@ def cose_annunciate(testo: str) -> list[str]:
     return cose
 
 
+# 20/12 Vannetti: «L'orario dei turni è: primo: dalle 06.00 alle 14.00 / secondo: dalle 14.00 alle 22.00 / notte: dalle 22.00
+# alle 06.00», ma l'Agenda contava i turni assegnati con le ore stimate (7 h): l'orario scritto dalla struttura vale di più.
+RE_ORARIO_TURNO = re.compile(r"^[\s*•\-–]*([a-zà-ü]{1,12})\s*[:=]?\s*(?:dalle\s+(?:ore\s+)?)?(\d{1,2})(?:[.:](\d{2}))?\s*"
+                             r"(?:alle\s+(?:ore\s+)?|-|–)\s*(\d{1,2})(?:[.:](\d{2}))?\s*$", re.I | re.M)
+
+
+def orari_turni(testo: str) -> dict:
+    """La legenda degli orari scritta dalla struttura: {"primo": ["06:00", "14:00", 8.0], …}; vuota se non c'è.
+    Una notte che passa la mezzanotte («dalle 22 alle 6») dura 8 ore."""
+    orari = {}
+    for m in RE_ORARIO_TURNO.finditer(taglia_citazione(testo or "")):
+        nome = m.group(1).lower()
+        if nome in estrai.MESI or nome in ("il", "dal", "ore", "orario", "turno", "turni"):
+            continue
+        h1, m1, h2, m2 = int(m.group(2)), int(m.group(3) or 0), int(m.group(4)), int(m.group(5) or 0)
+        if not (h1 <= 24 and h2 <= 24 and m1 < 60 and m2 < 60):
+            continue
+        durata = ((h2 * 60 + m2) - (h1 * 60 + m1)) % (24 * 60)
+        if 0 < durata <= 16 * 60:
+            orari[nome] = [f"{h1:02d}:{m1:02d}", f"{h2:02d}:{m2:02d}", round(durata / 60, 2)]
+    return orari
+
+
 def date_turni_assegnati(testo: str, giorno_risposta: date) -> list[dict]:
     """19/12 sera: i turni assegnati con la data intera, per l'Agenda dell'app: [{"data": "2027-01-06", "turno": "SP"}, …].
-    Un mese prima di quello della risposta è dell'anno dopo (gennaio scritto a dicembre)."""
-    fuori = []
+    Un mese prima di quello della risposta è dell'anno dopo (gennaio scritto a dicembre). Se la stessa email scrive
+    l'orario del turno (20/12), ci sono anche «dalle», «alle» e «ore»."""
+    fuori, orari = [], orari_turni(testo)
     for t in turni_assegnati(testo):
         gm, sigla = t.split(" ", 1)
         g, m = (int(x) for x in gm.split("/"))
         anno = giorno_risposta.year + (1 if m < giorno_risposta.month else 0)
         try:
-            fuori.append({"data": date(anno, m, g).isoformat(), "turno": sigla})
+            voce = {"data": date(anno, m, g).isoformat(), "turno": sigla}
         except ValueError:
             continue
+        if sigla.lower() in orari:
+            voce["dalle"], voce["alle"], voce["ore"] = orari[sigla.lower()]
+        fuori.append(voce)
     return fuori
 
 

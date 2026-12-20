@@ -734,8 +734,13 @@
     var mappa = {};
     (resoconto || []).forEach(function (r) {
       (r.turni_date || []).forEach(function (t) {
-        var tipo = tipoDaSigla(t.turno), ore = TIPI_TURNO[tipo][1], prima = mappa[t.data];
-        if (!prima) { mappa[t.data] = { tipo: tipo, dove: r.nome, ore: ore, tariffa: r.euro_ora || 0, km: r.km || 0, assegnato: true, sigla: t.turno }; return; }
+        // 20/12: se la struttura ha scritto l'orario (Vannetti: primo 6-14), le ore sono quelle, non la stima.
+        var tipo = tipoDaSigla(t.turno), ore = t.ore || TIPI_TURNO[tipo][1], prima = mappa[t.data];
+        if (!prima) {
+          mappa[t.data] = { tipo: tipo, dove: r.nome, ore: ore, tariffa: r.euro_ora || 0, km: r.km || 0, assegnato: true, sigla: t.turno };
+          if (t.dalle && t.alle) mappa[t.data].orario = t.dalle + "-" + t.alle;
+          return;
+        }
         // Due strutture nello stesso giorno (17/01: notte a Molino e secondo a Vannetti): un giorno solo, da controllare.
         var soldi = prima.ore * prima.tariffa + ore * (r.euro_ora || 0);
         prima.dove += " + " + r.nome; prima.sigla += " + " + t.turno; prima.ore += ore;
@@ -943,11 +948,13 @@
     return r.join("\r\n");
   }
   function schedaGiorno(iso, scadenze, incontri) {
-    var t = AGENDA.giorni[iso] || {}, c = conti(), box = el("div", { class: "pannello" });
+    // 20/12: il modulo parte dal turno assegnato (tipo, struttura, ore scritte, tariffa), non da una Mattina di 7 ore.
+    var ass0 = turniAssegnati(DATI.resoconto)[iso];
+    var t = AGENDA.giorni[iso] || (ass0 && !ass0.doppio ? { tipo: ass0.tipo, dove: ass0.dove, ore: ass0.ore, tariffa: ass0.tariffa } : {}), c = conti(), box = el("div", { class: "pannello" });
     box.appendChild(el("h3", { text: nomeGiorno(iso) + " " + MESI_LUNGHI[+iso.slice(5, 7) - 1] }));
     if (incontri[iso]) box.appendChild(el("p", { class: "avviso", text: (tipoIncontro(incontri[iso], "Incontro") + " con ") + incontri[iso].nome + (incontri[iso].ora ? " alle " + incontri[iso].ora : "") }));
     var ass = turniAssegnati(DATI.resoconto)[iso];
-    if (ass && !AGENDA.giorni[iso]) box.appendChild(el("p", { class: "avviso", text: "Turno assegnato da " + ass.dove + " («" + ass.sigla + "»), letto dalla loro email. Se l'aggiungi qui puoi correggere ore e tipo." }));
+    if (ass && !AGENDA.giorni[iso]) box.appendChild(el("p", { class: "avviso", text: "Turno assegnato da " + ass.dove + " («" + ass.sigla + "»" + (ass.orario ? ", " + ass.orario.replace("-", "–") : "") + ", " + ass.ore + " h), letto dalla loro email. Se l'aggiungi qui puoi correggere ore e tipo." }));
     if (scadenze[iso]) box.appendChild(el("p", { class: "nota", text: plurale(scadenze[iso], "annuncio scade", "annunci scadono") + " in questo giorno." }));
     var tipo = el("select", { "aria-label": "Tipo di turno" });
     Object.keys(TIPI_TURNO).forEach(function (k) { var o = el("option", { value: k, text: TIPI_TURNO[k][0] }); if ((t.tipo || "M") === k) o.selected = true; tipo.appendChild(o); });
