@@ -683,8 +683,9 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                            "Rispondi alla loro email per confermarla (non è ancora fissato)."))
                 else:
                     riga["prossimo"] = (f"Le date proposte il {gg(ultima['data'])} per il colloquio "
-                                        f"({', '.join(quando(p) for p in proposte)}) sono passate senza risposta: "
-                                        f"scrivi alla loro email per fissarne un'altra.")
+                                        f"({', '.join(quando(p) for p in proposte)}) sono passate e il Radar non vede una tua risposta "
+                                        f"(vede solo quelle mandate dall'app): se il colloquio l'hai fissato o fatto per conto tuo, "
+                                        f"scrivi con Claude l'esito; altrimenti scrivi alla loro email per fissarne un'altra.")
             else:
                 riga["esito"] = "da fare"
                 riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio e chiedono quando puoi: "

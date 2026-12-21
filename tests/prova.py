@@ -2568,7 +2568,8 @@ try:
     _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG, date(2026, 12, 22))[0]
     verifica("Avio il 22/12: date tutte passate", (_r_av["esito"], _r_av["prossimo"]),
              ("da fare", "Le date proposte il 16/12 per il colloquio (giovedì 17/12 alle 14:00, lunedì 21/12 alle 10:30) "
-                         "sono passate senza risposta: scrivi alla loro email per fissarne un'altra."))
+                         "sono passate e il Radar non vede una tua risposta (vede solo quelle mandate dall'app): se il colloquio "
+                         "l'hai fissato o fatto per conto tuo, scrivi con Claude l'esito; altrimenti scrivi alla loro email per fissarne un'altra."))
     _c_av2["s:av"]["mie_risposte"] = [{"data": "2026-12-18", "a": "m@apspavio.example"}]
     _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG, date(2026, 12, 22))[0]
     verifica("Avio: con la tua risposta resta «tocca a loro»", (_r_av["esito"], _r_av["prossimo"]),
@@ -2586,7 +2587,8 @@ try:
                             date(2026, 12, 21), ora="11:45")[0]
     verifica("Avio il 21/12 alle 11:45: anche l'ultima è passata", (_r_av["esito"], _r_av["prossimo"]),
              ("da fare", "Le date proposte il 16/12 per il colloquio (giovedì 17/12 alle 14:00, lunedì 21/12 alle 10:30) "
-                         "sono passate senza risposta: scrivi alla loro email per fissarne un'altra."))
+                         "sono passate e il Radar non vede una tua risposta (vede solo quelle mandate dall'app): se il colloquio "
+                         "l'hai fissato o fatto per conto tuo, scrivi con Claude l'esito; altrimenti scrivi alla loro email per fissarne un'altra."))
     _r_av = invio.resoconto([{"chiave": "s:av", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_av2, CFG,
                             date(2026, 12, 18), ora="11:45")[0]
     verifica("Avio il 18/12: l'ora conta solo per le date di oggi", _r_av["prossimo"].startswith(
