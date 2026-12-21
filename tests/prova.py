@@ -2961,5 +2961,22 @@ verifica("pagina che nomina il Krankenpfleger: annuncio", len(_es_vz["annunci"])
 _es_vz = motore.raccogli_fonte({**_fonte_vz, "pagina_dedicata": True}, ReteFinta({"https://vz.it/jobs/": _testo_vz}), CFG, COMUNI, OGGI, {}, {}, {})
 verifica("pagina dedicata (pagina_dedicata: true): basta esserci", len(_es_vz["annunci"]), 1)
 
+print("Email del mattino: un colloquio passato senza esito è «Tocca a te» anche nell'email")
+# 21/12: in app «Da fare» chiedeva da 5 giorni «Il colloquio di mercoledì 16/12 alle 11:00 è passato: com'è andato?»
+# (Città Azzurra), ma l'email del mattino non lo diceva: per l'email contavano solo le righe «da fare».
+_res_dopo = [{"nome": "Città Azzurra", "esito": "sì", "dopo_incontro": True,
+              "prossimo": "Il colloquio di mercoledì 16/12 alle 11:00 è passato: com'è andato? Scrivi con Claude l'esito."},
+             {"nome": "Molino", "esito": "sì", "domanda_dopo": "La visita medica di martedì 29/12 è passata: com'è andata?",
+              "prossimo": "18/12: visita il 29/12."},
+             {"nome": "Borgo", "esito": "no", "dopo_incontro": True, "prossimo": "20/12: esito «no»."}]
+verifica("email: il colloquio passato senza esito entra, la visita futura e i «no» no",
+         [(x["nome"], x.get("esito_da_scrivere")) for x in uscite.da_fare_email(_res_dopo)], [("Città Azzurra", True)])
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-22", "da_fare": uscite.da_fare_email(_res_dopo + _res_df[:1])}, None)
+verifica("email: oggetto con risposta ed esito da scrivere contati a parte",
+         (_o, "- Città Azzurra: Il colloquio di mercoledì 16/12 alle 11:00 è passato: com'è andato? Scrivi con Claude l'esito." in _t),
+         ("Radar 22/12: 1 risposta da dare, 1 esito da scrivere", True))
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-22", "da_fare": uscite.da_fare_email(_res_dopo)}, None)
+verifica("email: solo l'esito da scrivere", _o, "Radar 22/12: 1 esito da scrivere")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
