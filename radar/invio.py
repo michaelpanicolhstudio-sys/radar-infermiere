@@ -529,6 +529,23 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 "aggiornato": mano_prima.get("aggiornato")}
         if mano.get("esito"):
             riga["esito"] = mano["esito"]
+        # 21/12 Borgo: il 20/12 Michael ha segnato «no» dall'app desktop (solo esito e data) e Contatti mostrava «No» con il
+        # passo del 10/12 «fissare 8-10 notti di gennaio … = 3.600 €». Un passo con una data più vecchia del «no» non vale più.
+        if mano.get("esito") == "no" and mano.get("prossimo") and mano.get("aggiornato"):
+            d_passo = re.match(r"\s*(\d{1,2})\s*/\s*(\d{1,2})(?:\s*/\s*(?:20)?\d\d)?\s*:", mano["prossimo"])
+            agg = date.fromisoformat(mano["aggiornato"])
+            try:
+                quando_passo = date(agg.year, int(d_passo.group(2)), int(d_passo.group(1))) if d_passo else None
+            except ValueError:
+                quando_passo = None
+            if quando_passo and quando_passo > agg:  # «28/12:» scritto prima di un «no» del 5/01
+                quando_passo = quando_passo.replace(year=agg.year - 1)
+            if quando_passo and quando_passo < agg:
+                frasi = frasi_del_no(ultima.get("testo") or "") if ultima else []
+                riga["prossimo"] = (f"{mano['aggiornato'][8:10]}/{mano['aggiornato'][5:7]}: esito «no»."
+                                    + (f" Ultima risposta ({ultima['data'][8:10]}/{ultima['data'][5:7]}): "
+                                       + "; ".join(f"«{f}»" for f in frasi) + "." if frasi else "")
+                                    + f" Il passo del {int(d_passo.group(1)):02d}/{int(d_passo.group(2)):02d} non vale più.")
         for campo in ("da_quando", "turni", "rapporto", "compenso", "euro_ora", "comune", "km", "minuti"):
             if mano.get(campo):
                 riga[campo] = mano[campo]
@@ -754,7 +771,34 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         righe.append(riga)
     ordine = {"da fare": 0, "sì": 1, "hai risposto": 1.5, "da leggere": 2, "più avanti": 3, "in attesa": 4, "no": 5}
     righe = _unisci_stessa_struttura(righe, contatti, ordine)
+    _nota_strutture_con_no(righe)
     return sorted(righe, key=lambda r: (ordine.get(r["esito"], 9), -(r["euro_ora"] or 0), r["minuti"] if r["minuti"] is not None else 999))
+
+
+_PAROLE_COMUNI = {"santa", "santo", "sankt", "castel", "castello", "monte", "villa", "valle", "terme", "nuovo", "nuova"}
+
+
+def _nota_strutture_con_no(righe: list[dict]) -> None:
+    """21/12: il passo a mano di Stella Montis (14/12) diceva «Da definire la divisione con Vannetti, Molino e Borgo», ma Borgo
+    ha detto no il 16/12 (esito «no» scritto il 20/12). Il testo di Michael resta; se nomina il comune di una struttura che
+    dopo quel passo è passata a «no», il passo lo segnala tra parentesi."""
+    no = [r for r in righe if r["esito"] == "no" and r.get("comune")]
+    for r in righe:
+        if r["esito"] == "no" or not r.get("prossimo") or not r.get("aggiornato"):
+            continue
+        note = []
+        for n in no:
+            if n is r or estrai.chiave(n["comune"]) == estrai.chiave(r.get("comune")):
+                continue
+            quando = [d for d in (n.get("risposta_il"), n.get("aggiornato")) if d and d > r["aggiornato"]]
+            if not quando:
+                continue
+            nomi = [n["comune"]] + [p for p in n["comune"].split()[:1] if len(p) >= 5 and p.lower() not in _PAROLE_COMUNI]
+            if any(re.search(rf"(?<![^\W\d_]){re.escape(x)}(?![^\W\d_])", r["prossimo"]) for x in nomi):
+                d = min(quando)
+                note.append(f"{n['comune']} ha l'esito «no» dal {d[8:10]}/{d[5:7]}")
+        if note:
+            r["prossimo"] = f"{r['prossimo'].rstrip()} (Nota: {'; '.join(note)}.)"
 
 
 def _unisci_stessa_struttura(righe: list[dict], contatti: dict, ordine: dict) -> list[dict]:

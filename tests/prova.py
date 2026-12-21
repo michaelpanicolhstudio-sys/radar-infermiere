@@ -2887,5 +2887,60 @@ _o, _t, _h = uscite.componi_email({"data": "2026-12-21", "nuovi": [], "aggiornat
 verifica("email: nota nel testo e nell'HTML, link «Elenco del portale»",
          ("mai ricontrollata" in _t, "mai ricontrollata" in _h, "Elenco del portale" in _h, "Annuncio originale" in _h), (True, True, True, False))
 
+print("Esiti: un «no» scritto a mano dopo il passo vecchio non tiene il passo vecchio")
+# 21/12: il 20/12 Michael ha segnato Borgo «no» dall'app desktop (solo esito e data), e Contatti mostrava «No» con il passo
+# del 10/12 «telefonata a Laura Fratton per fissare 8-10 notti di gennaio … = 3.600 €». Un passo con una data più vecchia
+# dell'esito «no» non vale più: il passo dice il no e, se c'è, la frase del no dell'ultima risposta.
+_c_bo = {"s:bo": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-12-16", "testo":
+         "Gentile Michael,\ndopo essermi confrontata con il Direttore, mi dispiace informarLa che al momento non sarà possibile "
+         "avviare una collaborazione.\nQualora in futuro dovessero presentarsi esigenze, non esiterò a ricontattarti."}], "mie_risposte": []}}
+_m_bo = {"esito": "no", "aggiornato": "2026-12-20", "euro_ora": 40,
+         "prossimo": "10/12: telefonata a Laura Fratton per fissare 8-10 notti di gennaio ancora da chiudere. 10 notti da 9 h a 40 €/h = 3.600 €."}
+_vecchi_manuali3 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:bo": dict(_m_bo)}
+    _r_bo = invio.resoconto([{"chiave": "s:bo", "nome": "APSP Borgo", "comune": "Borgo Valsugana"}], {}, _c_bo, CFG, date(2026, 12, 21))[0]
+    verifica("Borgo «no» a mano il 20/12: passo nuovo", (_r_bo["esito"], _r_bo["prossimo"]),
+             ("no", "20/12: esito «no». Ultima risposta (16/12): «dopo essermi confrontata con il Direttore, mi dispiace informarLa "
+                    "che al momento non sarà possibile avviare una collaborazione»; «Qualora in futuro dovessero presentarsi esigenze, "
+                    "non esiterò a ricontattarti». Il passo del 10/12 non vale più."))
+    invio.esiti_manuali = lambda percorso=None: {"s:bo": {**_m_bo, "prossimo": "20/12: niente notti, hanno detto no."}}
+    _r_bo = invio.resoconto([{"chiave": "s:bo", "nome": "APSP Borgo", "comune": "Borgo Valsugana"}], {}, _c_bo, CFG, date(2026, 12, 21))[0]
+    verifica("passo scritto lo stesso giorno del «no»: resta", _r_bo["prossimo"], "20/12: niente notti, hanno detto no.")
+    invio.esiti_manuali = lambda percorso=None: {"s:bo": {**_m_bo, "esito": "più avanti"}}
+    _r_bo = invio.resoconto([{"chiave": "s:bo", "nome": "APSP Borgo", "comune": "Borgo Valsugana"}], {}, _c_bo, CFG, date(2026, 12, 21))[0]
+    verifica("esito diverso dal «no»: il passo resta", _r_bo["prossimo"].startswith("10/12: telefonata"), True)
+    invio.esiti_manuali = lambda percorso=None: {"s:bo": dict(_m_bo)}
+    _r_bo = invio.resoconto([{"chiave": "s:bo", "nome": "APSP Borgo", "comune": "Borgo Valsugana"}], {},
+                            {"s:bo": {"inviata_il": "2026-11-17", "risposte": [], "mie_risposte": []}}, CFG, date(2026, 12, 21))[0]
+    verifica("«no» a mano senza risposte: solo il no", _r_bo["prossimo"], "20/12: esito «no». Il passo del 10/12 non vale più.")
+    invio.esiti_manuali = lambda percorso=None: {"s:bo": {**_m_bo, "aggiornato": "2027-01-05", "prossimo": "28/12: aspetti le notti."}}
+    _r_bo = invio.resoconto([{"chiave": "s:bo", "nome": "APSP Borgo", "comune": "Borgo Valsugana"}], {},
+                            {"s:bo": {"inviata_il": "2026-11-17", "risposte": [], "mie_risposte": []}}, CFG, date(2027, 1, 6))[0]
+    verifica("«no» a mano a gennaio, passo di dicembre", _r_bo["prossimo"], "05/01: esito «no». Il passo del 28/12 non vale più.")
+finally:
+    invio.esiti_manuali = _vecchi_manuali3
+
+print("Esiti: un passo a mano che nomina una struttura poi passata a «no» lo segnala")
+# 21/12: il passo di Stella Montis (14/12) diceva «Da definire la divisione con Vannetti, Molino e Borgo», ma Borgo ha detto
+# no il 16/12. Il testo di Michael resta, con una nota.
+_vecchi_manuali4 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {
+        "s:sm": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: Da definire la divisione con Vannetti, Molino e Borgo."},
+        "s:bo": {"esito": "no", "aggiornato": "2026-12-20", "prossimo": "20/12: hanno detto no."},
+        "s:ri": {"esito": "no", "aggiornato": "2026-11-19", "prossimo": "Al momento non hanno necessità."},
+        "s:sa": {"esito": "no", "aggiornato": "2026-12-20", "prossimo": "20/12: no."}}
+    _c_n = {k: {"inviata_il": "2026-11-17", "risposte": [], "mie_risposte": []} for k in ("s:sm", "s:bo", "s:ri", "s:sa")}
+    _c_n["s:bo"]["risposte"] = [{"data": "2026-12-16", "testo": "al momento non sarà possibile avviare una collaborazione."}]
+    _str_n = [{"chiave": "s:sm", "nome": "Stella Montis", "comune": "Fondo"}, {"chiave": "s:bo", "nome": "APSP Borgo", "comune": "Borgo Valsugana"},
+              {"chiave": "s:ri", "nome": "APSP Molino", "comune": "Dro"}, {"chiave": "s:sa", "nome": "Villa X", "comune": "Santa Cristina Valgardena"}]
+    _rn = {r["chiave"]: r for r in invio.resoconto(_str_n, {}, _c_n, CFG, date(2026, 12, 21))}
+    verifica("Stella Montis: nota su Borgo, niente su un no più vecchio del passo", _rn["s:sm"]["prossimo"],
+             "14/12: Da definire la divisione con Vannetti, Molino e Borgo. (Nota: Borgo Valsugana ha l'esito «no» dal 16/12.)")
+    verifica("le righe «no» non prendono note", _rn["s:bo"]["prossimo"], "20/12: hanno detto no.")
+finally:
+    invio.esiti_manuali = _vecchi_manuali4
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
