@@ -22,10 +22,27 @@
  "attivi": 36,
  "attivi_piva": 9,
  "data": "2026-12-21",
- "fonti_lette": 47,
- "fonti_totali": 47,
- "giri": 2,
- "nuovi": [],
+ "fonti_lette": 36,
+ "fonti_totali": 36,
+ "giri": 3,
+ "nuovi": [
+  {
+   "cambi": [],
+   "compenso": null,
+   "contratto": null,
+   "datore": null,
+   "id": "fa62bacbb3e2",
+   "minuti": 25,
+   "nota_email": null,
+   "piva": false,
+   "provincia": null,
+   "punteggio": 33,
+   "scadenza": null,
+   "titolo": "Sanitadomani.com- Trento -Ci-sono-pochi- infermieri -e1675270958378-1 | Assocarenews.it",
+   "url": "https://www.assocarenews.it/nursing-up-de-palma-la-corte-di-cassazione-lo-conferma-le-aziende-sanitarie-che-abusano-delle-reperibilita-si-espongono-al-pagamento-del-danno/sanitadomani-com-trento-ci-sono-pochi-infermieri-e1675270958378-1/",
+   "zona": "Trento"
+  }
+ ],
  "problemi": [],
  "scadenze7": [],
  "top5": [
