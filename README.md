@@ -147,6 +147,10 @@ Copia un blocco sotto `fonti:` e cambia i valori:
 Con `tipo: elenco` puoi aggiungere `parole_link:` (un elenco di parole) per aprire solo i link che le contengono,
 come fa la fonte ASUIT.
 
+Con `tipo: pagina` l'annuncio resta attivo solo finché il testo della pagina nomina gli infermieri
+(infermiere, Krankenpfleger…): il `titolo:` scritto a mano non basta. Se la pagina è un annuncio unico per infermieri
+ma la parola non si legge (testo caricato in modo dinamico), aggiungi `pagina_dedicata: true`.
+
 ### Cercare la pagina giusta di un sito
 
 Sotto `esplora:` puoi mettere l'indirizzo di un sito (una APSP, una clinica). A ogni giro il Radar lo apre e

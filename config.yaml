@@ -132,6 +132,8 @@ fonti:
     # Il testo dell'annuncio si carica in modo dinamico: la parola «Krankenpfleger» c'era solo negli
     # «Ähnliche Jobs» di altri datori. Titolo dal controllo a mano del 12/11 (annuncio per Krankenpfleger/in).
     titolo: Freiberufliche Tätigkeit in der Pflege (Krankenpfleger/in)
+    # 21/12: la parola manca nel testo letto, quindi la pagina vale da sola (annuncio unico, controllato a mano).
+    pagina_dedicata: true
     affidabilita: aggregatore
     datore: Seniorenwohnheim Schloss Moos
     zona: Vipiteno

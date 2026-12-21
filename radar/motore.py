@@ -383,6 +383,14 @@ def raccogli_fonte(fonte: dict, rete, cfg: dict, comuni: list[dict], oggi: date,
         cand = {"url": fonte["url"], "titolo": fonte.get("titolo") or pagina["titolo"] or fonte["nome"]}
         nota["pagine"][-1]["inizio"] = pagina["testo"][:400]
         nota["pagine"][-1]["pdf"] = [x["url"] for x in pagina["pdf"][:6]]
+        # 21/12: il titolo scritto in config.yaml («… anche Krankenpfleger:in») non prova che la pagina cerchi ancora
+        # infermieri (Vinzenzhaus: restavano solo Sozialbetreuer:in e Pflegehelfer:in). Conta il testo della pagina,
+        # tranne per le pagine di un solo annuncio per infermieri dove la parola può mancare (pagina_dedicata: true).
+        if not fonte.get("pagina_dedicata") and not (
+                estrai.contiene(f"{pagina['titolo'] or ''} {pagina['testo']}", cfg["parole"]["infermiere"])
+                or _RE_NURSE_TITOLO.search(pagina["titolo"] or "")):
+            nota["scartati"].append([cand["titolo"][:90], "la pagina oggi non nomina infermieri: forse la posizione è chiusa"])
+            return esito
         a, motivo = _costruisci(cand, pagina["testo"], None, fonte, cfg, comuni, oggi, [], controlla_ruolo=False)
         if a:
             esito["annunci"].append(a)

@@ -2942,5 +2942,24 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali4
 
+print("Pagine: il titolo scritto in config.yaml non basta a dire che la pagina cerca infermieri")
+# 21/12: «Posizioni aperte al Vinzenzhaus (anche Krankenpfleger:in)» restava attiva (e «aggiornata» nell'email) anche se
+# la pagina ormai cerca solo Sozialbetreuer:in e Pflegehelfer:in: la parola «Krankenpfleger» stava solo nel titolo a mano.
+_testo_vz = ("<html><head><title>Vinzenzhaus – Jobs</title></head><body><article><h1>Zu den aktuellen Jobs</h1>"
+             "<p>Sozialbetreuer:in und Pflegehelfer:in gesucht. Teilzeitoptionen und individuelle Absprachen. "
+             "Pflege deine Talente, unser Pflegeteam freut sich auf dich. " * 3 + "</p></article></body></html>")
+_fonte_vz = {"nome": "Vinzenzhaus", "tipo": "pagina", "url": "https://vz.it/jobs/", "affidabilita": "struttura",
+             "titolo": "Posizioni aperte al Vinzenzhaus (anche Krankenpfleger:in)", "datore": "Seniorenwohnheim Vinzenzhaus",
+             "zona": "Bolzano", "puo_essere_vuota": True}
+_diag_vz = {}
+_es_vz = motore.raccogli_fonte(_fonte_vz, ReteFinta({"https://vz.it/jobs/": _testo_vz}), CFG, COMUNI, OGGI, {}, {}, _diag_vz)
+verifica("pagina senza infermieri nel testo: niente annuncio", (len(_es_vz["annunci"]), _es_vz["errore"]), (0, None))
+verifica("pagina senza infermieri: lo scarto ha il motivo", _diag_vz["Vinzenzhaus"]["scartati"][0][1].startswith("la pagina oggi non nomina"), True)
+_es_vz = motore.raccogli_fonte(_fonte_vz, ReteFinta({"https://vz.it/jobs/": _testo_vz.replace("Pflegehelfer:in", "Pflegehelfer:in und Krankenpfleger:in")}),
+                               CFG, COMUNI, OGGI, {}, {}, {})
+verifica("pagina che nomina il Krankenpfleger: annuncio", len(_es_vz["annunci"]), 1)
+_es_vz = motore.raccogli_fonte({**_fonte_vz, "pagina_dedicata": True}, ReteFinta({"https://vz.it/jobs/": _testo_vz}), CFG, COMUNI, OGGI, {}, {}, {})
+verifica("pagina dedicata (pagina_dedicata: true): basta esserci", len(_es_vz["annunci"]), 1)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
