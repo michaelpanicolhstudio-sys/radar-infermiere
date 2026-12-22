@@ -700,7 +700,9 @@ RE_STIPENDIO_MESE = re.compile(
     r"(?:\s+(?:tabellare|base|iniziale|lord[oa]))*\s+(?:mensile\b)?(.{0,45}?)(?:" + _EURO + r"\s*" + _MESE_NUM + r"|"
     + _MESE_NUM + r"\s*" + _EURO + r")(\s*lord\w*)?", re.I)
 _RE_INDENNITA_INTEGRATIVA = re.compile(r"\s*(?:e|più|zuzüglich|und|\+)?\s*(?:l['’])?(?:indennità\s+integrativa(?:\s+speciale)?|sonderergänzungszulage)"
-                                       r"\D{0,15}?" + _EURO + r"\s*(\d{1,2}\.\d{3}(?:,\d{2})?|\d{3,4},\d{2})", re.I)
+                                       # 22/12 St. Walburg: «… Sonderergänzungszulage\n1.450,68 €»: «€» anche dopo la cifra.
+                                       r"(?:\D{0,15}?" + _EURO + r"\s*(\d{1,2}\.\d{3}(?:,\d{2})?|\d{3,4},\d{2})"
+                                       r"|\D{0,15}?(\d{1,2}\.\d{3}(?:,\d{2})?|\d{3,4},\d{2})\s*" + _EURO + r")", re.I)
 
 RE_SCADENZA_FORTE = re.compile(
     r"scadenz\w*|scade\b|termine\s+(?:di\s+)?(?:presentazione|ultimo|perentorio)|pervenire\s+entro|"
@@ -836,7 +838,7 @@ def estrai_compenso(testo: str) -> tuple[str | None, float | None]:
             return f"retribuzione {importo} € {'lordi ' if m.group(5) or 'lord' in mezzo.lower() else ''}al mese", None
         ii = _RE_INDENNITA_INTEGRATIVA.match(testo, m.end())
         if ii:
-            return f"stipendio base {importo} € al mese + indennità integrativa {ii.group(1)} €, più altre indennità", None
+            return f"stipendio base {importo} € al mese + indennità integrativa {ii.group(1) or ii.group(2)} €, più altre indennità", None
         return f"stipendio base {importo} € al mese, più indennità", None
     m = RE_STIPENDIO_ANNUO.search(testo)
     if m:

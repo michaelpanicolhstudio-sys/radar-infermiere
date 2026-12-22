@@ -2992,5 +2992,17 @@ verifica("immagine allegata (nome di file nel titolo) e «pochi infermieri»",
           estrai.e_notizia("Infermiere/a – RSA Rovereto 2026-12-01", "https://x.it/annuncio-123456789012")],
          [True, True, True, False, False])
 
+print("Stipendi al mese: l'indennità integrativa anche con «€» dopo la cifra")
+# 22/12: St. Walburg (Ultimo, VdS) era «stipendio base 1.342,34 € al mese, più indennità»: il PDF del bando scrive
+# «monatliches Anfangsgehalt brutto 1.342,34 € zuzüglich Sonderergänzungszulage 1.450,68 €» (€ dopo la cifra),
+# e l'indennità più grande dello stipendio base si perdeva: in app sembrava metà paga.
+verifica("Anfangsgehalt e Sonderergänzungszulage con € dopo la cifra, anche a capo",
+         [estrai.estrai_compenso("Besoldung bei Vollzeit: monatliches Anfangsgehalt\nbrutto 1.342,34 € zuzüglich Sonderergänzungszulage\n1.450,68 € andere Zulagen falls zustehend."),
+          estrai.estrai_compenso("stipendio base mensile lordo 1.342,34 € e indennità integrativa speciale 1.450,68 euro"),
+          estrai.estrai_compenso("stipendio base mensile lordo 1.342,34 € e indennità integrativa da definire, 12 mensilità")],
+         [("stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità", None),
+          ("stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità", None),
+          ("stipendio base 1.342,34 € al mese, più indennità", None)])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
