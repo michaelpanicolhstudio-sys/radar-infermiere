@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-22 — Le pagine di una foto allegata a un articolo e i titoli «ci sono pochi infermieri» non sono offerte; nei concorsi dell'Alto Adige lo stipendio si riporta con l'indennità integrativa, mai solo la base.
 - 2026-12-21 (sera) — Una fonte «lavora con noi» resta attiva solo se la pagina nomina gli infermieri (il titolo a mano non basta; `pagina_dedicata: true` per gli annunci unici); nel report i colloqui passati senza esito vanno in «Tocca a te» come «esito da scrivere».
 
 - 2026-12-21 — Cambiando un esito si riscrive sempre anche il passo (e quelli delle altre strutture che la nominano); per le date di colloquio passate non si dice «non hai risposto» ma si chiede prima a Michael se ha confermato o è andato per conto suo.
