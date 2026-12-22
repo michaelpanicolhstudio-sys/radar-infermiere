@@ -1294,7 +1294,7 @@ _RE_SEZIONE_NOTIZIE = re.compile(r"/(cronaca|attualita|notizie|news|territori|po
 _RE_TITOLO_NOTIZIA = re.compile(
     r"aggredit|aggression|violenz|spinton|picchiat|minacc|denunci|sindacat|\buil\b|\bcgil\b|\bcisl\b|nursind|"
     r"sciopero|protesta|incidente|\bmort[oaie]\b|arrestat|indagat|condannat|processo|tribunale|"
-    r"carenza\s+di\s+(?:personale|infermieri)|mancano\s+(?:gli\s+)?infermieri|polemica|"
+    r"carenza\s+di\s+(?:personale|infermieri)|mancano\s+(?:gli\s+)?infermieri|\bpochi\W+infermieri|polemica|"
     r"licenziat|mobbing|ricors[oi]\b|sentenz|cassazione|\btar\b|giudice|diritto\s+del\s+lavoro|"
     # 08/12 napolitan.it «Napoli Est piange Gennaro Muscetti»: necrologi e lutti.
     r"\bpiang[eo]\b|\blutto\b|\baddio\s+a(?:l|lla|d)?\b|scompars[oaie]\b|\bfunerali?\b|necrolog|cordoglio|"
@@ -1337,8 +1337,16 @@ _RE_RACCONTO = re.compile(r"\blascia(?:to|re)?\s+il\s+(?:posto|lavoro)|\bha\s+ra
                           r"\bla\s+storia\s+di\b|\bintervist|\btestimonianz|\bquotidiano\b|\bnurse24\b|\bnurse\s?times\b", re.I)
 
 
+# 21/12 Assocarenews: Google Alerts ha portato la pagina WordPress di una foto allegata a un articolo
+# («Sanitadomani.com- Trento -Ci-sono-pochi- infermieri -e1675270958378-1»). Il titolo è un nome di file:
+# suffisso «-e» + 10-13 cifre (immagine ritagliata da WordPress) o estensione da immagine.
+_RE_ALLEGATO_IMMAGINE = re.compile(r"-e\d{10,13}(?:-\d+)?(?![\d])|\.(?:jpe?g|png|gif|webp)\b|-(?:jpe?g|png|webp)/?$", re.I)
+
+
 def e_notizia(titolo: str, url: str, sommario: str = "", testo: str = "") -> bool:
     """Articolo di giornale su infermieri, senza nulla che lo faccia somigliare a un'offerta."""
+    if _RE_ALLEGATO_IMMAGINE.search(titolo or "") or _RE_ALLEGATO_IMMAGINE.search((url or "").split("?")[0]):
+        return True
     articolo = bool(_RE_SEZIONE_NOTIZIE.search(url or "") or _RE_FIRMA_ARTICOLO.search((testo or "")[:3000])
                     or _RE_RACCONTO.search(f"{titolo} {sommario} {(testo or '')[:600]}"))
     # In un articolo «libera professione», «partita IVA», «ricerca» nel titolo non bastano: serve un posto vero.

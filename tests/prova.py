@@ -2978,5 +2978,19 @@ verifica("email: oggetto con risposta ed esito da scrivere contati a parte",
 _o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-22", "da_fare": uscite.da_fare_email(_res_dopo)}, None)
 verifica("email: solo l'esito da scrivere", _o, "Radar 22/12: 1 esito da scrivere")
 
+print("Avvisi di ricerca: la pagina di un'immagine allegata a un articolo non è un'offerta")
+# 21/12: Google Alerts 4 ha portato come unica novità «Sanitadomani.com- Trento -Ci-sono-pochi- infermieri
+# -e1675270958378-1 | Assocarenews.it»: la pagina WordPress di una foto allegata a un articolo su Nursing Up e la Cassazione.
+_ta = "Sanitadomani.com- Trento -Ci-sono-pochi- infermieri -e1675270958378-1 | Assocarenews.it"
+_ua = ("https://www.assocarenews.it/nursing-up-de-palma-la-corte-di-cassazione-lo-conferma-le-aziende-sanitarie-che-abusano-"
+       "delle-reperibilita-si-espongono-al-pagamento-del-danno/sanitadomani-com-trento-ci-sono-pochi-infermieri-e1675270958378-1/")
+verifica("immagine allegata (nome di file nel titolo) e «pochi infermieri»",
+         [estrai.e_notizia(_ta, _ua, "", "Sanitadomani.com-Trento-Ci-sono-pochi-infermieri-e1675270958378-1"),
+          estrai.e_notizia("foto-infermiera-rsa.jpg", "https://x.it/a/foto-infermiera-rsa-jpg/"),
+          estrai.e_notizia("In Trentino ci sono pochi infermieri", "https://x.it/a"),
+          estrai.e_notizia("APSP di Mori cerca infermieri - e1 turno", "https://x.it/a"),
+          estrai.e_notizia("Infermiere/a – RSA Rovereto 2026-12-01", "https://x.it/annuncio-123456789012")],
+         [True, True, True, False, False])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
