@@ -1,5 +1,5 @@
 {
- "data": "2026-12-21",
+ "data": "2026-12-22",
  "esplora": [
   {
    "caratteri": 3235,
@@ -1019,7 +1019,6 @@
   },
   "ASUIT – bandi e concorsi": {
    "accettati": [
-    "Avviso di selezione pubblica per il conferimento di incarichi libero professionali a infer",
     "Selezione pubblica, per titoli, per la formazione di graduatorie per assunzioni a tempo de",
     "SC 03/26 Avviso aperto infermiere Cavalese"
    ],
@@ -1035,12 +1034,6 @@
      "ruolo diverso (dal titolo)",
      "https://www.asuit.tn.it/bandi-concorsi/ricognizione-interna-al-fine-dellacquisizione-di-disponibilita-da-parte-di-1",
      "2026-12-09"
-    ],
-    [
-     "AVVISO DI SELEZIONE PUBBLICA SELEZIONE PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONALI A LAUREATI IN MEDICINA E CHIRURGIA PER LO SVOLGIMENTO DI ATTIVITÀ SANITARIA PRESSO L’OSPEDALE DI COMUNITÀ…",
-     "non riguarda infermieri",
-     "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-selezione-il-conferimento-di-incarichi-libero-1",
-     "2026-12-08"
     ]
    ],
    "pagine": [
@@ -1086,7 +1079,13 @@
     }
    ],
    "pdf_scartati": [],
-   "scartati": []
+   "scartati": [
+    [
+     "AVVISO DI SELEZIONE PUBBLICA SELEZIONE PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONALI A LAUREATI IN MEDICINA E CHIRURGIA PER LO SVOLGIMENTO DI ATTIVITÀ SANITARIA PRESSO L’OSPEDALE DI COMUNITÀ…",
+     "non riguarda infermieri",
+     "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-selezione-il-conferimento-di-incarichi-libero-1"
+    ]
+   ]
   },
   "Altenheim Kaltern (Caldaro) – Karriere": {
    "accettati": [],
@@ -1324,9 +1323,7 @@
    "scartati": []
   },
   "Google Alerts 4": {
-   "accettati": [
-    "Sanitadomani.com- Trento -Ci-sono-pochi- infermieri -e1675270958378-1 | Assocarenews.it"
-   ],
+   "accettati": [],
    "pagine": [
     {
      "candidati": 1,
@@ -1336,11 +1333,25 @@
     }
    ],
    "pdf_scartati": [],
-   "scartati": [],
+   "scartati": [
+    [
+     "Sanitadomani.com- Trento -Ci-sono-pochi- infermieri -e1675270958378-1 | Assocarenews.it",
+     "notizia, non un'offerta di lavoro",
+     "https://www.assocarenews.it/nursing-up-de-palma-la-corte-di-cassazione-lo-conferma-le-aziende-sanitarie-che-abusano-delle-reperibilita-si-espongono-al-pagamento-del-danno/sanitadomani-com-trento-ci-sono-pochi-infermieri-e1675270958378-1/"
+    ]
+   ],
    "senza_pdf": []
   },
   "Google Alerts 5": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Aggressioni in Pronto Soccorso - Google Gemini - Assocarenews.it",
+     "fuori regione",
+     "https://www.assocarenews.it/trapianto-di-cuore-choc-a-napoli-indagate-due-infermiere-a-bolzano-linchiesta-si-allarga/aggressioni-in-pronto-soccorso-google-gemini/",
+     "2026-12-21"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1349,27 +1360,27 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Aggressioni in Pronto Soccorso - Google Gemini - Assocarenews.it",
-     "fuori regione",
-     "https://www.assocarenews.it/trapianto-di-cuore-choc-a-napoli-indagate-due-infermiere-a-bolzano-linchiesta-si-allarga/aggressioni-in-pronto-soccorso-google-gemini/"
-    ]
-   ],
-   "senza_pdf": []
+   "scartati": []
   },
   "Google Alerts 6": {
    "accettati": [],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 432,
+     "candidati": 1,
+     "caratteri": 1436,
      "titolo_feed": "Google Alert - infermieri \"libera professione\" OR \"partita IVA\" RSA",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "sanita- rsa -ambiente-nitor.jpg1_-500x278-1 | Assocarenews.it",
+     "fuori regione",
+     "https://www.assocarenews.it/sanita-privata-aisi-promesse-disattese-e-trattative-ministero-sindacato-di-nuovo-in-stallo-i-professionisti-sono-una-risorsa-essenziale-e-la-loro-valorizzazione-non-puo-attendere/sanita-rsa-ambiente-nitor-jpg1_-500x278-1-2/"
+    ]
+   ],
+   "senza_pdf": []
   },
   "Google Alerts 7": {
    "accettati": [],
@@ -1408,17 +1419,8 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [
-    "Lavora con noi"
-   ],
-   "pagine": [
-    {
-     "caratteri": 828,
-     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
-     "pdf": [],
-     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
-    }
-   ],
+   "accettati": [],
+   "pagine": [],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1450,52 +1452,18 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [
-    "Ricerca infermiere professionale — Hotel Palace Merano",
-    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
-    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
-   ],
-   "gia_scartati": [
-    [
-     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
-     "2026-12-08"
-    ],
-    [
-     "Infermiere a Caorle",
-     "fuori regione",
-     "https://www.opibz.it/infermiere-a-caorle/",
-     "2026-12-08"
-    ],
-    [
-     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
-     "2026-12-08"
-    ],
-    [
-     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
-     "ruolo diverso (dal titolo)",
-     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
-     "2026-12-08"
-    ],
-    [
-     "INPS – Ricerca infermiere/a",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://www.opibz.it/inps-ricerca-infermiere-a/",
-     "2026-12-08"
-    ]
-   ],
+   "accettati": [],
    "pagine": [
     {
-     "candidati": 20,
+     "candidati": 0,
+     "caratteri": 11994,
+     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
+     "link_in_pagina": [],
+     "titolo": "Un momento, per favore…",
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [],
-   "senza_pdf": []
+   "scartati": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1503,20 +1471,6 @@
     "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
     "Casa di cura Eremo – Arco TN",
     "Cooperativa Sociale Villa Maria Onlus – ricerca di personale"
-   ],
-   "gia_scartati": [
-    [
-     "A.P.S.P. Margherita Grazioli – Trento – pubblica selezione per coordinatore",
-     "ruolo diverso (dal titolo)",
-     "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/",
-     "2026-12-08"
-    ],
-    [
-     "Società Cooperativa Sociale Stella Montis Fondo – Borgo d’Ananunia (TN) – ricerca di personale",
-     "ruolo diverso (coordinamento, direzione o comando)",
-     "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/",
-     "2026-12-08"
-    ]
    ],
    "pagine": [
     {
@@ -1533,9 +1487,29 @@
       "https://opi.tn.it/wp-content/uploads/2026/12/090024758_2026_bando_INFERMIERE_IN_FORMA_ASSOCIATA_APSP_PE.signed.pdf"
      ],
      "url": "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/"
+    },
+    {
+     "lasciati": [
+      "https://opi.tn.it/wp-content/uploads/2026/11/Selezione-per-Coordinatore-2026-domanda-rettifica_Marcato.pdf"
+     ],
+     "presi": [
+      "https://opi.tn.it/wp-content/uploads/2026/11/Selezione-per-Coordinatore-2026-avviso-rettifica_Marcato.pdf"
+     ],
+     "url": "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/"
     }
    ],
-   "scartati": [],
+   "scartati": [
+    [
+     "A.P.S.P. Margherita Grazioli – Trento – pubblica selezione per coordinatore",
+     "ruolo diverso (dal titolo)",
+     "https://opi.tn.it/a-p-s-p-margherita-grazioli-trento-bando-di-concorso/"
+    ],
+    [
+     "Società Cooperativa Sociale Stella Montis Fondo – Borgo d’Ananunia (TN) – ricerca di personale",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/"
+    ]
+   ],
    "senza_pdf": [
     {
      "link": [
@@ -1596,6 +1570,21 @@
       ]
      ],
      "url": "https://opi.tn.it/cooperativa-sociale-villa-maria-onlus-ricerca-di-personale/"
+    },
+    {
+     "link": [
+      [
+       "a",
+       "www.stellamontisfondo.it",
+       "http://www.stellamontisfondo.it"
+      ],
+      [
+       "a",
+       "A.P.S.P. S. Spirito Fondazione Montel – Pergine Valsugana TN",
+       "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/"
+      ]
+     ],
+     "url": "https://opi.tn.it/societa-cooperativa-sociale-stella-montis-fondo-borgo-dananunia-tn-ricerca-di-personale/"
     }
    ]
   },
@@ -1784,14 +1773,6 @@
     "APSP di Castello Tesino - Infermiere - Riapertura termini Bando",
     "Apsp di Primiero - Proroga termini bando Infermiere"
    ],
-   "gia_scartati": [
-    [
-     "Selezione pubblica per il conferimento di un incarico libero professionale per Psicologo - APSP di Folgaria",
-     "non riguarda infermieri",
-     "https://www.upipa.tn.it/Bacheca/Concorsi/Selezione-pubblica-per-il-conferimento-di-un-incarico-libero-professionale-per-Psicologo-APSP-di-Folgaria",
-     "2026-12-08"
-    ]
-   ],
    "pagine": [
     {
      "candidati": 3,
@@ -1803,7 +1784,13 @@
     }
    ],
    "pdf_scartati": [],
-   "scartati": []
+   "scartati": [
+    [
+     "Selezione pubblica per il conferimento di un incarico libero professionale per Psicologo - APSP di Folgaria",
+     "non riguarda infermieri",
+     "https://www.upipa.tn.it/Bacheca/Concorsi/Selezione-pubblica-per-il-conferimento-di-un-incarico-libero-professionale-per-Psicologo-APSP-di-Folgaria"
+    ]
+   ]
   },
   "Villa Sant'Anna Merano – lavora con noi": {
    "accettati": [
@@ -1837,7 +1824,7 @@
    ]
   }
  },
- "richieste": 107,
+ "richieste": 131,
  "strutture": {
   "saltato": "aggiornato il 2026-12-20"
  }

@@ -194,7 +194,7 @@
   "impronta": "82c4dfee03a1",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 35,
   "novita": "aggiornato",
   "pdf_letti": [],
@@ -212,7 +212,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Lavora con noi (cerca anche personale infermieristico)",
   "turni": "tempo pieno",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://melittaklinik.com/lavora-con-noi/",
   "zona": "Bolzano"
  },
@@ -368,12 +368,12 @@
   ],
   "cambi": [],
   "cita_tedesco": true,
-  "compenso": "stipendio base 1.342,34 € al mese, più indennità",
+  "compenso": "stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità",
   "contratto": "Dipendente a tempo determinato",
   "da_pdf": {
    "caratteri": 22338,
    "cita_tedesco": true,
-   "compenso": "stipendio base 1.342,34 € al mese, più indennità",
+   "compenso": "stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità",
    "contratto": "Concorso / graduatoria",
    "email": "info@st-walburg.ah-cr.bz.it",
    "estratto": "…uatorie per l’assunzione provvisoria di Berufskrankenpfleger / Berufskrankenpflegerin (VII.ter FE) 1 Vollzeitstelle 100% (36 h/Woche) 1 Teilzeitstelle 75% (27 h/Woche) 1 Teilzeitstelle 50% (18 h/Woche) Infermiere/ Inferm…",
@@ -390,7 +390,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Val d'Ultimo"
   },
   "data_novita": "2026-12-14",
@@ -404,7 +404,7 @@
    },
    {
     "max": 25,
-    "motivo": "compenso orario non indicato (stipendio base 1.342,34 € al mese, più indennità)",
+    "motivo": "compenso orario non indicato (stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità)",
     "punti": 5,
     "voce": "Compenso"
    },
@@ -432,10 +432,10 @@
   "euro_ora": null,
   "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
   "id": "140d3f3834ab",
-  "impronta": "7b437d468c2f",
+  "impronta": "c953eff9ecb7",
   "in_tedesco": true,
   "km": 84,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 80,
   "novita": "nuovo",
   "pdf_letti": [
@@ -458,7 +458,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "36 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.vds-suedtirol.it/de/swh/509/job/kundmachung-berufskrankenpfleger-berufskrankenpflegerin-viiter-fe",
   "zona": "Val d'Ultimo"
  },
@@ -514,7 +514,7 @@
   "impronta": "9186c0a8f88b",
   "in_tedesco": true,
   "km": 70,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -530,7 +530,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Posizioni aperte alla Stiftung St. Elisabeth (anche Krankenpfleger/in)",
   "turni": null,
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.martinsbrunn.it/job-karriere/",
   "zona": "Merano"
  },
@@ -708,7 +708,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-12-10",
@@ -754,7 +754,7 @@
   "impronta": "952441fad00b",
   "in_tedesco": false,
   "km": 62,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -776,7 +776,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.vds-suedtirol.it/de/swh/521/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-2",
   "zona": "Nova Levante"
  },
@@ -1000,7 +1000,7 @@
     "notti": true
    },
    "turni": "3 turni (anche notti)",
-   "v": 10,
+   "v": 11,
    "zona": "Meltina"
   },
   "data_novita": "2026-11-13",
@@ -1045,7 +1045,7 @@
   "impronta": "cda2f7ee944b",
   "in_tedesco": true,
   "km": 68,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 65,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1066,7 +1066,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "3 turni (anche notti)",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.vds-suedtirol.it/de/swh/489/job/berufskrankenpfleger-gesucht",
   "zona": "Meltina"
  },
@@ -1101,7 +1101,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-12-10",
@@ -1147,7 +1147,7 @@
   "impronta": "952441fad00b",
   "in_tedesco": false,
   "km": 50,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 42,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1169,114 +1169,9 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.vds-suedtirol.it/de/swh/469/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-3",
   "zona": "Cornedo all'Isarco"
- },
- "2861dc2b4296": {
-  "affidabilita": "struttura",
-  "avvisi": [
-   "Dal PDF allegato: scadenza",
-   "Annuncio in tedesco"
-  ],
-  "cambi": [
-   "titolo: Seniorenheim Algund Mathias Ladurner ÖBPB → Berufskrankenpflegerin gesucht"
-  ],
-  "cita_tedesco": true,
-  "compenso": null,
-  "contratto": "Concorso / graduatoria",
-  "da_pdf": {
-   "caratteri": 7216,
-   "cita_tedesco": true,
-   "compenso": null,
-   "contratto": "Concorso / graduatoria",
-   "email": "info@algund.ah-cr.bz.it",
-   "estratto": "…ER L’ ASSUNZIONE A TEMPO DETERMINATO DI INFERMIERE/A PROFESSIONALE Das Seniorenheim Algund Mathias Ladurner ÖBPB sucht Berufskrankenpfleger/in in der 7ter. Funktionsebene Arbeitsbeginn: so bald wie möglich Vertragsdauer:…",
-   "euro_ora": null,
-   "indizi_compenso": [],
-   "infermiere": true,
-   "km": 74,
-   "minuti": 58,
-   "pec": "algund@pec.it",
-   "scadenza": "2026-11-20",
-   "scadenza_frase": "al presente avviso entro il 20/11 /2026 – ore 12.00",
-   "segnali_turni": {
-    "ore_settimana": 36,
-    "parziale": true,
-    "pieno": true
-   },
-   "turni": "36 h/settimana, tempo pieno, part-time",
-   "v": 5,
-   "zona": "Lagundo"
-  },
-  "data_novita": "2026-11-13",
-  "datore": "Seniorenheim Algund Mathias Ladurner ÖBPB",
-  "dettaglio_punteggio": [
-   {
-    "max": 30,
-    "motivo": "posto da dipendente",
-    "punti": 5,
-    "voce": "Contratto"
-   },
-   {
-    "max": 25,
-    "motivo": "compenso orario non indicato",
-    "punti": 5,
-    "voce": "Compenso"
-   },
-   {
-    "max": 20,
-    "motivo": "circa 58 min d'auto",
-    "punti": 5,
-    "voce": "Distanza"
-   },
-   {
-    "max": 15,
-    "motivo": "36 h/settimana, tempo pieno",
-    "punti": 7,
-    "voce": "Ore e turni"
-   },
-   {
-    "max": 10,
-    "motivo": "sito della struttura",
-    "punti": 8,
-    "voce": "Fonte"
-   }
-  ],
-  "email": "info@algund.ah-cr.bz.it",
-  "estratto": "…ÜR DIE AUFNAHME AUF BEFRISTETE ZEIT FÜR BERUFSKRANKENPFLEGER/IN Das Seniorenheim Algund Mathias Ladurner ÖBPB sucht Berufskrankenpfleger/in in der 7ter. Funktionsebene Arbeitsbeginn: so bald wie möglich Vertragsdauer: Ja…",
-  "euro_ora": null,
-  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
-  "id": "2861dc2b4296",
-  "impronta": "aaee883b7afc",
-  "in_tedesco": true,
-  "km": 74,
-  "letto_il": "2026-11-20",
-  "minuti": 58,
-  "novita": "aggiornato",
-  "pdf_letti": [
-   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/veroeffentlichung_krankenpfleger_-_bando_infermieri_signed_4.pdf",
-   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/ansuchen_um_aufnahme_28.pdf"
-  ],
-  "pec": "algund@pec.it",
-  "primo_visto": "2026-11-13",
-  "pubblicato": null,
-  "punteggio": 30,
-  "regole": 11,
-  "scadenza": "2026-11-20",
-  "scadenza_frase": "al presente avviso entro il 20/11 /2026 – ore 12.00",
-  "segnali_turni": {
-   "ore_settimana": 36,
-   "pieno": true
-  },
-  "sparito_dal": "2026-11-21",
-  "struttura": "RSA o casa di riposo",
-  "tipo_fonte": "elenco",
-  "titolo": "Infermiere/a",
-  "turni": "36 h/settimana, tempo pieno",
-  "ultimo_visto": "2026-11-20",
-  "url": "https://www.vds-suedtirol.it/de/swh/445/job/berufskrankenpflegerin-gesucht-4",
-  "zona": "Lagundo"
  },
  "289b1a76f5b5": {
   "affidabilita": "ufficiale",
@@ -1338,7 +1233,7 @@
   "impronta": "45f6516bad78",
   "in_tedesco": false,
   "km": 36,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 35,
   "nota_manuale": "Inserito a mano il 12/11/2026. Contratto non indicato.",
   "novita": null,
@@ -1360,113 +1255,9 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere per persone con disabilità",
   "turni": "tempo pieno, notti, weekend/festivi",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/cooperativa-sociale-villa-maria-onlus-ricerca-di-personale/",
   "zona": "Calliano"
- },
- "29e4149a9367": {
-  "affidabilita": "struttura",
-  "avvisi": [
-   "Dal PDF allegato: scadenza",
-   "Annuncio in tedesco"
-  ],
-  "cambi": [
-   "titolo: Stiftung \"Hans Messerschmied\" Ö.B.P.B → Vollzeitstelle als berufskrankenpflegerin provisorisch fuer 12 monate posto tempo pieno"
-  ],
-  "cita_tedesco": true,
-  "compenso": null,
-  "contratto": "Dipendente a tempo determinato",
-  "da_pdf": {
-   "caratteri": 3464,
-   "cita_tedesco": true,
-   "compenso": null,
-   "contratto": null,
-   "email": null,
-   "estratto": "…tstelle oder Teilzeitstelle (80 %) als: Berufskrankenpfleger/in Berufsbild Nr. 64 - Abkommen vom 14.10.2013. Das entsprechende Gesuch auf stempelfreiem Papier (samt Beilagen) ist am Sitz des Senioren- wohnheimes Innichen…",
-   "euro_ora": null,
-   "indizi_compenso": [],
-   "infermiere": true,
-   "km": 148,
-   "minuti": 120,
-   "pec": null,
-   "scadenza": "2026-11-20",
-   "scadenza_frase": "allegati) va presentato entro le ore 12 del 20.11.2026 presso la s",
-   "segnali_turni": {
-    "parziale": true,
-    "pieno": true
-   },
-   "turni": "tempo pieno, part-time",
-   "v": 5,
-   "zona": "San Candido"
-  },
-  "data_novita": "2026-11-13",
-  "datore": "Stiftung \"Hans Messerschmied\" Ö.B.P.B",
-  "dettaglio_punteggio": [
-   {
-    "max": 30,
-    "motivo": "posto da dipendente",
-    "punti": 5,
-    "voce": "Contratto"
-   },
-   {
-    "max": 25,
-    "motivo": "compenso orario non indicato",
-    "punti": 5,
-    "voce": "Compenso"
-   },
-   {
-    "max": 20,
-    "motivo": "circa 120 min d'auto: lontano",
-    "punti": 0,
-    "voce": "Distanza"
-   },
-   {
-    "max": 15,
-    "motivo": "tempo pieno, part-time",
-    "punti": 7,
-    "voce": "Ore e turni"
-   },
-   {
-    "max": 10,
-    "motivo": "sito della struttura",
-    "punti": 8,
-    "voce": "Fonte"
-   }
-  ],
-  "email": null,
-  "estratto": "…itstelle oder Teilzeitstelle (80%) als: Berufskrankenpfleger/in - Berufsbild Nr. 64 des Abkommens vom 14.10.2013. ----------------------------------------------------------------------------------------------------------…",
-  "euro_ora": null,
-  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
-  "id": "29e4149a9367",
-  "impronta": "9cd8e71fee16",
-  "in_tedesco": true,
-  "km": 148,
-  "letto_il": "2026-11-20",
-  "minuti": 120,
-  "novita": "aggiornato",
-  "pdf_letti": [
-   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/26-13-krankenpfleger-kundmachung_signed.pdf",
-   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/26-13-krankenpfleger-bewerbung-deutsch.pdf"
-  ],
-  "pec": null,
-  "primo_visto": "2026-11-13",
-  "pubblicato": null,
-  "punteggio": 25,
-  "regole": 11,
-  "scadenza": "2026-11-20",
-  "scadenza_frase": "allegati) va presentato entro le ore 12 del 20.11.2026 presso la s",
-  "segnali_turni": {
-   "parziale": true,
-   "pieno": true
-  },
-  "sparito_dal": "2026-11-21",
-  "struttura": "RSA o casa di riposo",
-  "tipo_fonte": "elenco",
-  "titolo": "Infermiere/a – a tempo determinato, tempo pieno, per 12 mesi",
-  "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-11-20",
-  "url": "https://www.vds-suedtirol.it/de/swh/467/job/vollzeitstelle-als-berufskrankenpflegerin-provisorisch-fuer-12-monate-posto-tempo-pieno",
-  "zona": "San Candido"
  },
  "2bce154a28cb": {
   "affidabilita": "ufficiale",
@@ -1534,7 +1325,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. Padre Odone Nicolini – Pieve di Bono – Prezzo TN – ricerca personale",
   "turni": null,
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/a-p-s-p-odone-nicolini/",
   "zona": "Pieve di Bono-Prezzo"
  },
@@ -1817,7 +1608,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 10,
+   "v": 11,
    "zona": "Castello Tesino"
   },
   "data_novita": "2026-12-11",
@@ -1862,7 +1653,7 @@
   "impronta": "375c69a318c8",
   "in_tedesco": false,
   "km": 80,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 80,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1883,7 +1674,7 @@
   "tipo_fonte": "elenco",
   "titolo": "APSP di Castello Tesino - Infermiere - Riapertura termini Bando",
   "turni": "36 h/settimana, tempo pieno",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/APSP-di-Castello-Tesino-Infermiere-Riapertura-termini-Bando",
   "zona": "Castello Tesino"
  },
@@ -1995,115 +1786,9 @@
   "tipo_fonte": "elenco",
   "titolo": "Incarichi libero-professionali di infermiere (avviso di pubblica selezione)",
   "turni": "notti, weekend/festivi",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/a-p-s-p-c-vannetti-2-copy/",
   "zona": "Rovereto"
- },
- "47168b48e2bf": {
-  "affidabilita": "struttura",
-  "avvisi": [
-   "Dal PDF allegato: scadenza",
-   "Cita tedesco o bilinguismo"
-  ],
-  "cambi": [
-   "titolo: Altenheim St. Pankraz ÖBPB → Krankenpflegerinnen 7ter fe mit 18 20 und 22 wochenstunden",
-   "ore e turni: 5 h/settimana, tempo pieno, part-time → 22 h/settimana"
-  ],
-  "cita_tedesco": true,
-  "compenso": null,
-  "contratto": "Concorso / graduatoria",
-  "da_pdf": {
-   "caratteri": 42089,
-   "cita_tedesco": true,
-   "compenso": null,
-   "contratto": null,
-   "email": "info@altenheim-stpankraz.it",
-   "estratto": "….)  19 Wochenstun- den/ore settimanali Krankenpfleger/in (7./ter FE) / infermiere/a (VII°/ter qual.funz.)  18  20  22 Wochenstunden/ore set- timanali Erzieher/in (7. FE) / educatore/trice (VII° qual.funz.)  36 Woche…",
-   "euro_ora": null,
-   "indizi_compenso": [],
-   "infermiere": true,
-   "km": 72,
-   "minuti": 65,
-   "pec": "altenheim.stpankraz@pec.rolmail.net",
-   "scadenza": "2026-11-20",
-   "scadenza_frase": "20.11.2026 11:00 Uhr Scadenza: 20/11/2026 ore 11.00 T",
-   "segnali_turni": {
-    "ore_settimana": 22,
-    "parziale": true,
-    "pieno": true
-   },
-   "turni": "18, 20 o 22 h/settimana, tempo pieno, part-time",
-   "v": 5,
-   "zona": "San Pancrazio"
-  },
-  "data_novita": "2026-11-13",
-  "datore": "Altenheim St. Pankraz ÖBPB",
-  "dettaglio_punteggio": [
-   {
-    "max": 30,
-    "motivo": "posto da dipendente",
-    "punti": 5,
-    "voce": "Contratto"
-   },
-   {
-    "max": 25,
-    "motivo": "compenso orario non indicato",
-    "punti": 5,
-    "voce": "Compenso"
-   },
-   {
-    "max": 20,
-    "motivo": "circa 65 min d'auto",
-    "punti": 5,
-    "voce": "Distanza"
-   },
-   {
-    "max": 15,
-    "motivo": "18, 20 o 22 h/settimana, part-time",
-    "punti": 7,
-    "voce": "Ore e turni"
-   },
-   {
-    "max": 10,
-    "motivo": "sito della struttura",
-    "punti": 8,
-    "voce": "Fonte"
-   }
-  ],
-  "email": "info@altenheim-stpankraz.it",
-  "estratto": "…rangordnung_sozialbetreuer_pflegehelfer_krankenpfleger_heimgehilfen_verwaltungsassistent_fuer_2027_termin_20.11.2026-signed.pdf",
-  "euro_ora": null,
-  "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
-  "id": "47168b48e2bf",
-  "impronta": "18775642de65",
-  "in_tedesco": false,
-  "km": 72,
-  "letto_il": "2026-11-20",
-  "minuti": 65,
-  "novita": "aggiornato",
-  "pdf_letti": [
-   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/neu_gesuch_befristete_aufnahme_verschiedene_rangordnungen_20.11.2026p600072405_3.pdf",
-   "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/kundmachung_befristete_rangordnung_sozialbetreuer_pflegehelfer_krankenpfleger_heimgehilfen_verwaltungsassistent_fuer_2027_termin_20.11.2026-signed_3.pdf"
-  ],
-  "pec": "altenheim.stpankraz@pec.rolmail.net",
-  "primo_visto": "2026-11-13",
-  "pubblicato": null,
-  "punteggio": 30,
-  "regole": 11,
-  "scadenza": "2026-11-20",
-  "scadenza_frase": "20.11.2026 11:00 Uhr Scadenza: 20/11/2026 ore 11.00 T",
-  "segnali_turni": {
-   "ore_settimana": 22,
-   "parziale": true
-  },
-  "sparito_dal": "2026-11-21",
-  "struttura": "RSA o casa di riposo",
-  "tipo_fonte": "elenco",
-  "titolo": "Infermiere/a – part-time (18, 20 o 22 ore/settimana)",
-  "turni": "18, 20 o 22 h/settimana, part-time",
-  "ultimo_visto": "2026-11-20",
-  "url": "https://www.vds-suedtirol.it/de/swh/507/job/krankenpflegerinnen-7ter-fe-mit-18-20-und-22-wochenstunden",
-  "zona": "San Pancrazio"
  },
  "4f1d5c684f83": {
   "affidabilita": "ufficiale",
@@ -2518,7 +2203,7 @@
   "impronta": "55c7115e8bd7",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 55,
   "nota_manuale": "Inserito a mano il 12/11/2026. Titolo preferenziale: italiano + tedesco. Sulla stessa pagina anche poliambulatorio e centro di degenza. Annunci senza data.",
   "novita": null,
@@ -2538,7 +2223,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Infermiere/a: assunzione o libera professione",
   "turni": "turni da 12 h",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://villa-santanna.eu/lavora-con-noi/",
   "zona": "Merano"
  },
@@ -2637,7 +2322,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. “Opera Romani” – Nomi TN – bando di concorso",
   "turni": "tempo pieno",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/a-p-s-p-opera-romani-nomi-bando-di-concorso/",
   "zona": "Nomi"
  },
@@ -2747,7 +2432,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Lagundo"
   },
   "data_novita": "2026-12-11",
@@ -2784,7 +2469,6 @@
     "voce": "Fonte"
    }
   ],
-  "doppione_di": "2861dc2b4296",
   "email": "info@algund.ah-cr.bz.it",
   "estratto": "…ÜR DIE AUFNAHME AUF BEFRISTETE ZEIT FÜR BERUFSKRANKENPFLEGER/IN Das Seniorenheim Algund Mathias Ladurner ÖBPB sucht Berufskrankenpfleger/in in der 7ter. Funktionsebene Arbeitsbeginn: so bald wie möglich Vertragsdauer: Ja…",
   "euro_ora": null,
@@ -2793,7 +2477,7 @@
   "impronta": "b1053a135481",
   "in_tedesco": true,
   "km": 74,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 58,
   "novita": "nuovo",
   "pdf_letti": [
@@ -2816,7 +2500,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "36 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.vds-suedtirol.it/de/swh/445/job/krankenpflegerin-gesucht-1",
   "zona": "Lagundo"
  },
@@ -2951,7 +2635,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-12-10",
@@ -2997,7 +2681,7 @@
   "impronta": "952441fad00b",
   "in_tedesco": false,
   "km": 60,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3019,7 +2703,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.vds-suedtirol.it/de/swh/462/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-0",
   "zona": "Nova Ponente"
  },
@@ -3084,7 +2768,7 @@
   "impronta": "ed8d55d22829",
   "in_tedesco": false,
   "km": 110,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 80,
   "nota_manuale": "Inserito a mano il 12/11/2026. Annuncio in tedesco, sede a Wiesen-Pfitsch. Anche per coprire malattie lunghe.",
   "novita": null,
@@ -3105,7 +2789,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Freiberufliche Tätigkeit in der Pflege (Krankenpfleger/in)",
   "turni": "notti, weekend/festivi",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.suedtirolerjobs.it/jobs/freiberufliche-taetigkeit-in-der-pflege,115073",
   "zona": "Vipiteno"
  },
@@ -3303,7 +2987,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Avviso di selezione pubblica per il conferimento di incarichi libero professionali a infermieri da destinare al percorso di fast track ortopedico-traumatologico presso l’ospedale di Cles durante la…",
   "turni": "1296 h in totale (14/12/2026–31/03/2027), fascia 8–20",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-il-conferimento-di-incarichi-libero-professionali-15",
   "zona": "Cles"
  },
@@ -3593,7 +3277,7 @@
   "impronta": "4024974dfd72",
   "in_tedesco": false,
   "km": 45,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 40,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -3613,7 +3297,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
   "turni": "notti, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/casa-sacra-famiglia-rsa-e-centro-diurno-alzheimer-rovereto/",
   "zona": "Rovereto"
  },
@@ -3784,7 +3468,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. “Levico CURAE” – Levico Terme (TN) – selezione",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/a-p-s-p-levico-curae-selezione/",
   "zona": "Levico Terme"
  },
@@ -4120,7 +3804,7 @@
   "impronta": "4db9a5aafdc6",
   "in_tedesco": false,
   "km": 55,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 55,
   "nota_manuale": "Inserito a mano il 12/11/2026.",
   "novita": null,
@@ -4138,7 +3822,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Personale infermieristico a tempo indeterminato (CCNL AIOP)",
   "turni": null,
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/casa-cura-eremo-arco-tn/",
   "zona": "Arco"
  },
@@ -4259,7 +3943,7 @@
    "scadenza_frase": "- sezione News, entro e non oltre le ore 12.00 del giorno VENERDI’ 29 GENNAIO 2027 N.B.: Le do",
    "segnali_turni": {},
    "turni": null,
-   "v": 10,
+   "v": 11,
    "zona": "Primiero San Martino di Castrozza"
   },
   "data_novita": "2026-12-09",
@@ -4304,7 +3988,7 @@
   "impronta": "424e18b5c10d",
   "in_tedesco": false,
   "km": 105,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 120,
   "novita": "nuovo",
   "pdf_letti": [
@@ -4325,7 +4009,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Apsp di Primiero - Proroga termini bando Infermiere",
   "turni": "36 h/settimana, tempo pieno",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/Apsp-di-Primiero-Proroga-termini-bando-Infermiere",
   "zona": "Primiero San Martino di Castrozza"
  },
@@ -4395,7 +4079,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Casa di Riposo Heinrich von Rottenburg (APSP) – Caldaro BZ – ricerca personale",
   "turni": null,
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-apsp-caldaro-bz/",
   "zona": "Caldaro"
  },
@@ -5244,7 +4928,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Cooperativa D.O.C. Ricerca personale infermieristico",
   "turni": "tempo pieno, alloggio",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/cooperativa-d-o-c-ricerca-personale-infermieristico/",
   "zona": null
  },
@@ -5449,7 +5133,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Trento"
   },
   "data_novita": "2026-11-15",
@@ -5494,7 +5178,7 @@
   "impronta": "e000f11587b4",
   "in_tedesco": false,
   "km": 50,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 55,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -5516,7 +5200,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Selezione pubblica, per titoli, per la formazione di graduatorie per assunzioni a tempo determinato nel profilo professionale di Collaboratore professionale sanitario - Infermiere presso la sede di…",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.asuit.tn.it/bandi-concorsi/selezione-pubblica-titoli-la-formazione-di-graduatorie-assunzioni-tempo-determinato",
   "zona": "Cavalese"
  },
@@ -6102,7 +5786,7 @@
     "pieno": true
    },
    "turni": "18 h/settimana, tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Pergine Valsugana"
   },
   "data_novita": "2026-12-16",
@@ -6148,7 +5832,7 @@
   "impronta": "c206d492ac61",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -6170,7 +5854,7 @@
   "tipo_fonte": "elenco",
   "titolo": "APSP di Pergine - APSP di Levico - APSP di Folgaria- Infermiere",
   "turni": "18 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/APSP-di-Pergine-APSP-di-Levico-APSP-di-Folgaria-Infermiere2",
   "zona": "Pergine Valsugana"
  },
@@ -6228,7 +5912,7 @@
   "impronta": "a5f24cb38b8e",
   "in_tedesco": true,
   "km": 82,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 60,
   "novita": "aggiornato",
   "pdf_letti": [],
@@ -6246,7 +5930,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito",
   "turni": "tempo pieno",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.brixsana.it/de/karriere",
   "zona": "Bressanone"
  },
@@ -6280,7 +5964,7 @@
     "pieno": true
    },
    "turni": "18 h/settimana, tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Pergine Valsugana"
   },
   "data_novita": "2026-12-16",
@@ -6325,7 +6009,7 @@
   "impronta": "5ae81187407e",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -6347,7 +6031,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. S. Spirito Fondazione Montel – Pergine Valsugana TN – A.P.S.P. Levico Curae – Levico Terme TN – A.P.S.P. Casa Laner – Folgaria TN – bando di concorso",
   "turni": "18 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/",
   "zona": "Pergine Valsugana"
  },
@@ -6615,7 +6299,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. Centro Residenziale A. Collini – Ricerca personale tempo determinato",
   "turni": null,
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/a-p-s-p-centro-residenziale-a-collini/",
   "zona": "Pinzolo"
  },
@@ -6649,7 +6333,7 @@
     "pieno": true
    },
    "turni": "notti, tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Funes"
   },
   "data_novita": "2026-12-16",
@@ -6694,7 +6378,7 @@
   "impronta": "79278016cd75",
   "in_tedesco": false,
   "km": 85,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 65,
   "novita": "nuovo",
   "pdf_letti": [
@@ -6715,7 +6399,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.vds-suedtirol.it/de/swh/519/job/berufskrankenpflegerin",
   "zona": "Funes"
  },
@@ -6995,7 +6679,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere – ricerca di personale",
   "turni": null,
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/apsp-san-giuseppe-di-primiero-tn-ricerca-di-personale/",
   "zona": "Primiero San Martino di Castrozza"
  },
@@ -7075,78 +6759,6 @@
   "ultimo_visto": "2026-12-21",
   "url": "https://www.opibz.it/fondazione-pitsch-cerca-infermieri-e/",
   "zona": "Merano"
- },
- "fa62bacbb3e2": {
-  "affidabilita": "aggregatore",
-  "avvisi": [
-   "Testo molto breve: l'annuncio potrebbe essere un'immagine. Apri il link"
-  ],
-  "cambi": [],
-  "cita_tedesco": false,
-  "compenso": null,
-  "contratto": null,
-  "da_pdf": null,
-  "data_novita": "2026-12-21",
-  "datore": null,
-  "dettaglio_punteggio": [
-   {
-    "max": 30,
-    "motivo": "contratto non indicato",
-    "punti": 8,
-    "voce": "Contratto"
-   },
-   {
-    "max": 25,
-    "motivo": "compenso orario non indicato",
-    "punti": 5,
-    "voce": "Compenso"
-   },
-   {
-    "max": 20,
-    "motivo": "circa 25 min d'auto",
-    "punti": 12,
-    "voce": "Distanza"
-   },
-   {
-    "max": 15,
-    "motivo": "ore e turni non indicati",
-    "punti": 5,
-    "voce": "Ore e turni"
-   },
-   {
-    "max": 10,
-    "motivo": "aggregatore o avviso di ricerca",
-    "punti": 3,
-    "voce": "Fonte"
-   }
-  ],
-  "email": null,
-  "estratto": "Sanitadomani.com-Trento-Ci-sono-pochi-infermieri-e1675270958378-1",
-  "euro_ora": null,
-  "fonte": "Google Alerts 4",
-  "id": "fa62bacbb3e2",
-  "impronta": "18f47cb9e091",
-  "in_tedesco": false,
-  "km": 20,
-  "letto_il": "2026-12-21",
-  "minuti": 25,
-  "novita": "nuovo",
-  "pdf_letti": [],
-  "pec": null,
-  "primo_visto": "2026-12-21",
-  "pubblicato": "2026-12-21",
-  "punteggio": 33,
-  "regole": 18,
-  "scadenza": null,
-  "scadenza_frase": null,
-  "segnali_turni": {},
-  "struttura": null,
-  "tipo_fonte": "rss",
-  "titolo": "Sanitadomani.com- Trento -Ci-sono-pochi- infermieri -e1675270958378-1 | Assocarenews.it",
-  "turni": null,
-  "ultimo_visto": "2026-12-21",
-  "url": "https://www.assocarenews.it/nursing-up-de-palma-la-corte-di-cassazione-lo-conferma-le-aziende-sanitarie-che-abusano-delle-reperibilita-si-espongono-al-pagamento-del-danno/sanitadomani-com-trento-ci-sono-pochi-infermieri-e1675270958378-1/",
-  "zona": "Trento"
  },
  "fbf62462c1ad": {
   "affidabilita": "aggregatore",
@@ -7249,7 +6861,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Cavalese"
   },
   "data_novita": "2026-11-13",
@@ -7295,7 +6907,7 @@
   "impronta": "4ec321b4ed51",
   "in_tedesco": false,
   "km": 50,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -7316,7 +6928,7 @@
   "tipo_fonte": "elenco",
   "titolo": "SC 03/26 Avviso aperto infermiere Cavalese",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://www.asuit.tn.it/system/files/paragrafi/elemento_protonterapia/54121/p_allegati/64966/SC%2003%2026%20AVVISO%20APERTO%20INFERMIERE%20per%20Cavalese%20con%20valutaz%20titoli.pdf",
   "zona": "Cavalese"
  },
@@ -7375,7 +6987,7 @@
   "impronta": "b1156d00bb07",
   "in_tedesco": true,
   "km": 110,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 80,
   "novita": "aggiornato",
   "pdf_letti": [],
@@ -7394,7 +7006,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Posizioni aperte a Schloss Moos (anche Krankenpfleger:in)",
   "turni": "weekend/festivi, part-time",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://sozialgenossenschaft-vinzenz.it/schloss-moos/schloss-moos-jobs/",
   "zona": "Vipiteno"
  },
@@ -7494,7 +7106,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. Suor Agnese – Concorso per infermieri",
   "turni": "36 h/settimana, tempo pieno",
-  "ultimo_visto": "2026-12-21",
+  "ultimo_visto": "2026-12-22",
   "url": "https://opi.tn.it/a-p-s-p-suor-agnese/",
   "zona": "Castello Tesino"
  }
