@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-22 (sera) — Nel report la «Deadline» della bacheca VdS vale come scadenza e l'assunzione provvisoria come tempo determinato; una scadenza visibile nel testo ma assente nella scheda va riportata e segnalata.
 - 2026-12-22 — Le pagine di una foto allegata a un articolo e i titoli «ci sono pochi infermieri» non sono offerte; nei concorsi dell'Alto Adige lo stipendio si riporta con l'indennità integrativa, mai solo la base.
 - 2026-12-21 (sera) — Una fonte «lavora con noi» resta attiva solo se la pagina nomina gli infermieri (il titolo a mano non basta; `pagina_dedicata: true` per gli annunci unici); nel report i colloqui passati senza esito vanno in «Tocca a te» come «esito da scrivere».
 
