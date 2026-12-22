@@ -452,7 +452,7 @@ conti:
   obiettivo_netto_mese: 5200      # ≈ 85.000 € l'anno fatturati: obiettivo minimo di Michael (09/12/2026). Sopra 85.000 si esce dal forfettario
   fondo_pensione_mese: 500      # 6.000 euro l'anno
   spese_fisse_mese: 250         # assicurazione, OPI, commercialista, formazione
-  costo_km: 0.25
+  costo_km: 0.30                # scelto da Michael il 22/12/2026 (prima 0.25)
   coefficiente: 0.78            # regime forfettario, professioni sanitarie
   enpapi: 0.16                  # contributo soggettivo sul reddito
   imposta: 0.05                 # 5% nei primi 5 anni, poi 0.15

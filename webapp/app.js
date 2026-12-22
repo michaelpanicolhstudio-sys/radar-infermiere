@@ -1002,6 +1002,22 @@
     }
     return migliore ? migliore.g : liberi.slice(0, 1);
   }
+  // 22/12: il netto non toglieva maternità ENPAPI, bolli e minimo ENPAPI (come nell'app del PC). Il 4% integrativo non
+  // c'è: lo paga il cliente in più. Se nell'anno (stima) il 16% resta sotto il minimo, conta il minimo, diviso in
+  // proporzione al fatturato. Bollo: 2 € per fattura oltre 77,47 €, una fattura al mese per struttura.
+  function vociFisco(fatt, perStr, annoStimato, o) {
+    var f = o.fisco, v = { enpapi: 0, maternita: 0, imposta: 0, bolli: 0, totale: 0, minimo: false };
+    if (!fatt) return v;
+    if (!f) { v.totale = fatt * (1 - o.quota); return v; }
+    var quota16 = f.coefficiente * f.enpapi;
+    v.minimo = annoStimato * quota16 < f.minimo;
+    v.enpapi = v.minimo ? f.minimo * fatt / annoStimato : fatt * quota16;
+    v.maternita = f.maternita / 12;
+    v.imposta = Math.max(0, fatt * f.coefficiente - v.enpapi - v.maternita) * f.imposta;
+    Object.keys(perStr).forEach(function (nome) { if (perStr[nome].fatturato > 77.47) v.bolli += 2; });
+    v.totale = v.enpapi + v.maternita + v.imposta + v.bolli;
+    return v;
+  }
   function analizzaMese(giorni, mese, strutture, o) {
     var primo = numGiorno(mese + "-01"), ultimo = numGiorno(isoDaNum(numGiorno(mese + "-28") + 4).slice(0, 7) + "-01") - 1;
     var lun0 = primo - ((primo + 3) % 7), dom1 = ultimo + (6 - ((ultimo + 3) % 7));
@@ -1080,8 +1096,9 @@
       r.ore += h; r.turni++; r.fatturato += h * (inf.tariffa || 0); if (minutiDi(t.fine) <= minutiDi(t.inizio)) r.notti++;
       ore += h; turni++; fatt += h * (inf.tariffa || 0); km += 2 * (inf.km || 0);
     });
-    var viaggi = km * o.costo_km, netto = fatt * o.quota - viaggi - o.spese - o.fondo;
-    var media = ore ? fatt / ore : (o.tariffa || 35), nettoTurno = 8 * media * o.quota - 2 * 30 * o.costo_km;
+    var ritmo = fatt * o.mesi, tettoMese = o.limite / o.mesi, annoTot = (o.fatturato_anno_altri || 0) + fatt;
+    var viaggi = km * o.costo_km, voci = vociFisco(fatt, perStr, Math.max(ritmo, annoTot), o), netto = fatt - voci.totale - viaggi - o.spese - o.fondo;
+    var media = ore ? fatt / ore : (o.tariffa || 35), nettoTurno = 8 * media * o.quota - (turni ? km / turni : 60) * o.costo_km;
     // Giorni da offrire: senza turni, non smonto, non tra i due liberi scelti, nel mese e da quando sei disponibile.
     var offribili = [];
     settimane.forEach(function (s) { s.liberi.forEach(function (iso) {
@@ -1100,7 +1117,6 @@
       if (inf.max_ore_mese && r.ore > inf.max_ore_mese + 0.5) avv("rosso", nome + ": " + ore1(r.ore) + " ore, sopra il massimo di " + inf.max_ore_mese + ".", { struttura: nome });
       if (inf.max_turni_mese && r.turni > inf.max_turni_mese) avv("rosso", nome + ": " + r.turni + " turni, ne offre al massimo " + inf.max_turni_mese + ".", { struttura: nome });
     });
-    var ritmo = fatt * o.mesi, tettoMese = o.limite / o.mesi, annoTot = (o.fatturato_anno_altri || 0) + fatt;
     if (annoTot > o.limite_alto) avv("rosso", "Con i mesi già segnati arrivi a " + euroP(annoTot) + " quest'anno: sopra i " + euroP(o.limite_alto) + " esci dal forfettario subito.");
     else if (annoTot > o.limite) avv("rosso", "Con i mesi già segnati arrivi a " + euroP(annoTot) + " quest'anno: sopra gli " + euroP(o.limite) + " esci dal forfettario dall'anno dopo.");
     else if (turni && ritmo > o.limite) avv("giallo", "A questo ritmo (" + euroP(fatt) + " al mese) in " + o.mesi + " mesi fai " + euroP(ritmo) + ": sopra gli " + euroP(o.limite) + ". Per restarci sotto, tieniti intorno ai " + euroP(tettoMese) + " al mese, circa " + Math.max(1, Math.round((fatt - tettoMese) / (8 * media))) + " turni da 8 ore in meno.");
@@ -1115,7 +1131,7 @@
     avvisi.forEach(function (a) { if (a.quando) { a.testo = a.quando.length > 1 ? a.plurale(a.quando) : a.singolo(a.quando[0]); delete a.singolo; delete a.plurale; delete a.quando; } });
     var peso = { rosso: 0, giallo: 1, verde: 2 };
     avvisi.sort(function (a, b) { return peso[a.livello] - peso[b.livello]; });
-    return { settimane: settimane, strutture: perStr, ore: ore, turni: turni, fatturato: fatt, viaggi: viaggi, netto: netto, ritmo: ritmo,
+    return { settimane: settimane, strutture: perStr, ore: ore, turni: turni, fatturato: fatt, viaggi: viaggi, voci: voci, netto: netto, ritmo: ritmo,
       anno: annoTot, offribili: offribili, avvisi: avvisi, problemi: problemiGiorno, smonto: Object.keys(smonto).map(function (x) { return isoDaNum(+x); }) };
   }
   // </planner>
@@ -1211,6 +1227,7 @@
       PLANNER.giorni[g].forEach(function (t) { if (t.dove && t.inizio && t.fine) altri += oreDi(t) * ((el2[t.dove] || {}).tariffa || 0); });
     });
     return { giorni_liberi: r.giorni_liberi, max_ore_sett: r.max_ore_sett, max_ore_giorno: r.max_ore_giorno, mesi: r.mesi, limite: c.limite_forfettario || 85000, limite_alto: 100000,
+      fisco: { coefficiente: c.coefficiente, enpapi: c.enpapi, imposta: c.imposta, minimo: 1600, maternita: 73.39 },   // minimo e maternità ENPAPI 2026: da ricontrollare ogni anno
       quota: c.quota, costo_km: c.costo_km, spese: c.spese_fisse_mese, fondo: c.fondo_pensione_mese, obiettivo: c.obiettivo_netto_mese, tariffa: c.tariffa_predefinita,
       fatturato_anno_altri: altri, dal: primoOffribile(DATI.dipendente_fino_al, DATI.disponibile_dal), oggi: DATI.oggi };
   }
@@ -1229,7 +1246,7 @@
       el("button", { "aria-label": "Mese successivo", text: "›", onclick: function () { sposta(1); } })));
     // 12/12: il numero grande sopra il calendario («5.688 € netti stimati») non si capiva. Ora dice cosa fatturi,
     // cosa ti resta davvero e quanto manca al tuo obiettivo, con il conto scritto per esteso.
-    var tasse = r.fatturato * (1 - c.quota), nomeMese = MESI_LUNGHI[mese - 1];
+    var nomeMese = MESI_LUNGHI[mese - 1];
     var ries = el("div", { class: "pannello riepilogo-pl" });
     ries.appendChild(el("h3", { text: "Quanto guadagni a " + nomeMese }));
     if (!r.turni) ries.appendChild(el("p", { class: "nota", text: "Ancora nessun turno: tocca un giorno del calendario per inserirlo. Qui vedrai quanto fatturi e quanto ti resta in tasca." }));
@@ -1242,12 +1259,15 @@
       var diff = r.netto - c.obiettivo_netto_mese;
       ries.appendChild(el("p", { class: diff >= 0 ? "esito-pl ok" : "esito-pl", text: diff >= 0 ? "Obiettivo di " + euro(c.obiettivo_netto_mese) + " raggiunto, con " + euro(diff) + " in più." : "Al tuo obiettivo di " + euro(c.obiettivo_netto_mese) + " al mese mancano " + euro(-diff) + "." }));
       ries.appendChild(el("div", { class: "dati conto-pl" },
-        dato("Fatturato", euro(r.fatturato)),
-        dato("− Tasse e ENPAPI", euro(tasse) + " (forfettario, imposta al " + Math.round(c.imposta * 100) + "%)"),
-        dato("− Auto", euro(r.viaggi) + " (andata e ritorno a " + String(c.costo_km).replace(".", ",") + " €/km)"),
-        dato("− Spese fisse", euro(c.spese_fisse_mese) + " (assicurazione, OPI, commercialista, formazione)"),
-        dato("− Fondo", euro(c.fondo_pensione_mese) + " (risparmio tuo, non una spesa)"),
-        dato("= Ti restano", euro(r.netto))));
+        dato("Fatturato", euro2(r.fatturato) + " (senza il 4% ENPAPI)"),
+        dato("− ENPAPI", euro2(r.voci.enpapi) + (r.voci.minimo ? " (quota del minimo di 1.600 € l'anno)" : " (16% del 78% del fatturato)")),
+        dato("− Maternità", euro2(r.voci.maternita) + " (ENPAPI, 73,39 € l'anno)"),
+        dato("− Imposta", euro2(r.voci.imposta) + " (sostitutiva, " + Math.round(c.imposta * 100) + "%)"),
+        dato("− Bolli", euro2(r.voci.bolli) + " (2 € a fattura, una per struttura)"),
+        dato("− Auto", euro2(r.viaggi) + " (andata e ritorno a " + Number(c.costo_km).toFixed(2).replace(".", ",") + " €/km)"),
+        dato("− Spese fisse", euro2(c.spese_fisse_mese) + " (assicurazione, OPI, commercialista, formazione)"),
+        dato("− Fondo", euro2(c.fondo_pensione_mese) + " (risparmio tuo, non una spesa)"),
+        dato("= Ti restano", euro2(r.netto))));
       ries.appendChild(el("p", { class: "nota", text: "Senza mettere da parte il fondo avresti " + euro(r.netto + c.fondo_pensione_mese) + " al mese. Tasse e contributi si pagano l'anno dopo: tienili da parte. Obiettivo, spese, €/km e imposta si cambiano nella pagina Conti." }));
     }
     v.appendChild(ries);
