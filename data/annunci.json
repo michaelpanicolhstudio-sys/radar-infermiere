@@ -202,7 +202,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 37,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -363,7 +363,7 @@
  "140d3f3834ab": {
   "affidabilita": "struttura",
   "avvisi": [
-   "Dal PDF allegato: scadenza, compenso",
+   "Dal PDF allegato: compenso",
    "Annuncio in tedesco"
   ],
   "cambi": [],
@@ -446,9 +446,9 @@
   "primo_visto": "2026-12-14",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-27",
-  "scadenza_frase": "27.01.2027 (11:00 Uhr) Termine ultimo presentazione domande: 27.01.2027 (ore 11:00)",
+  "scadenza_frase": "Infermiere/a. Ulten | Deadline 27.01.2027 Berufskrank",
   "segnali_turni": {
    "ore_settimana": 36,
    "parziale": true,
@@ -522,7 +522,7 @@
   "primo_visto": "2026-11-25",
   "pubblicato": null,
   "punteggio": 31,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -681,7 +681,6 @@
  "1ecaaab78c3a": {
   "affidabilita": "struttura",
   "avvisi": [
-   "Dal PDF allegato: scadenza",
    "Cita tedesco o bilinguismo"
   ],
   "cambi": [],
@@ -765,9 +764,9 @@
   "primo_visto": "2026-12-10",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-08",
-  "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+  "scadenza_frase": "Welschnofen | Deadline 08.01.2027 Auswahlverf",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -977,7 +976,9 @@
   "avvisi": [
    "Annuncio in tedesco"
   ],
-  "cambi": [],
+  "cambi": [
+   "scadenza: n.d. → 2026-12-31"
+  ],
   "cita_tedesco": true,
   "compenso": null,
   "contratto": "Concorso / graduatoria",
@@ -1003,7 +1004,7 @@
    "v": 11,
    "zona": "Meltina"
   },
-  "data_novita": "2026-11-13",
+  "data_novita": "2026-12-22",
   "datore": "Altershilfe Tschögglberg ÖBPB",
   "dettaglio_punteggio": [
    {
@@ -1042,23 +1043,28 @@
   "euro_ora": null,
   "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
   "id": "25f691690999",
-  "impronta": "cda2f7ee944b",
+  "impronta": "d5e42a05359a",
   "in_tedesco": true,
   "km": 68,
   "letto_il": "2026-12-22",
   "minuti": 65,
-  "novita": "nuovo",
+  "novita": "aggiornato",
   "pdf_letti": [
    "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/k_krankenpfleger_0.pdf",
    "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/krankenpfleger.pdf"
   ],
   "pec": null,
+  "prima_del_cambio": {
+   "cambi": [],
+   "data_novita": "2026-11-13",
+   "novita": "nuovo"
+  },
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 18,
-  "scadenza": null,
-  "scadenza_frase": null,
+  "regole": 19,
+  "scadenza": "2026-12-31",
+  "scadenza_frase": "Infermiere/a. Mölten | Deadline 31.12.2026 Sie beschäf",
   "segnali_turni": {
    "notti": true
   },
@@ -1073,7 +1079,6 @@
  "27ecb992bacb": {
   "affidabilita": "struttura",
   "avvisi": [
-   "Dal PDF allegato: scadenza",
    "Cita tedesco o bilinguismo",
    "Stesso bando anche per: Seniorenwohnheim \"Leoheim\" (Nova Levante), Seniorenwohnheim \"Peter Paul Schrott\" (Nova Ponente)"
   ],
@@ -1158,9 +1163,9 @@
   "primo_visto": "2026-12-10",
   "pubblicato": null,
   "punteggio": 37,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-08",
-  "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+  "scadenza_frase": "Infermiere/a. Karneid | Deadline 08.01.2027 Auswahlverf",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -1243,7 +1248,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-15",
   "punteggio": 49,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -1309,7 +1314,7 @@
   "impronta": "be143774f29a",
   "in_tedesco": false,
   "km": 75,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": 78,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -1317,7 +1322,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-06-01",
   "punteggio": 33,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -1663,7 +1668,7 @@
   "primo_visto": "2026-12-11",
   "pubblicato": "2026-12-11",
   "punteggio": 32,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-20",
   "scadenza_frase": "145,45 kB) Termine di presentazione Mercoledì, 20 Gennaio 2027 ore 12:00 I",
   "segnali_turni": {
@@ -1716,7 +1721,7 @@
     "weekend": true
    },
    "turni": "notti, weekend/festivi",
-   "v": 10,
+   "v": 11,
    "zona": "Rovereto"
   },
   "data_novita": null,
@@ -1761,7 +1766,7 @@
   "impronta": "b6b9182ee7a0",
   "in_tedesco": false,
   "km": 45,
-  "letto_il": "2026-12-11",
+  "letto_il": "2026-12-22",
   "minuti": 40,
   "nota_manuale": "Inserito a mano il 12/11/2026. Scadenza prorogata al 27/11/2026 ore 12:00. Domanda via PEC. Posti, ore e compenso sono nel PDF dell'avviso (non letto).",
   "novita": null,
@@ -1774,7 +1779,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-16",
   "punteggio": 79,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-11-27",
   "scadenza_frase": "Personale dell’Azienda. Proroga termini di scadenza: 27/11/2026 ore 12.00 A",
   "segnali_turni": {
@@ -2213,7 +2218,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": null,
   "punteggio": 52,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -2257,7 +2262,7 @@
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 10,
+   "v": 11,
    "zona": "Nomi"
   },
   "data_novita": "2026-11-13",
@@ -2302,7 +2307,7 @@
   "impronta": "4efa784bb8d8",
   "in_tedesco": false,
   "km": 40,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": 38,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -2312,7 +2317,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-04-28",
   "punteggio": 39,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-05-22",
   "scadenza_frase": "21 – 38060 Nomi (TN), entro e non oltre le ore 12.00 del giorno 22 maggio 2026 A.P.S.P. “O",
   "segnali_turni": {
@@ -2401,7 +2406,6 @@
  "602ecbcf6e3a": {
   "affidabilita": "struttura",
   "avvisi": [
-   "Dal PDF allegato: scadenza",
    "Annuncio in tedesco"
   ],
   "cambi": [],
@@ -2488,9 +2492,9 @@
   "primo_visto": "2026-12-11",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-12-23",
-  "scadenza_frase": "al presente avviso entro il 23/12/2026 - ore 12.00",
+  "scadenza_frase": "Infermiere/a. Algund | Deadline 23.12.2026 bekanntmach",
   "segnali_turni": {
    "ore_settimana": 36,
    "parziale": true,
@@ -2608,7 +2612,6 @@
  "65eb39c57947": {
   "affidabilita": "struttura",
   "avvisi": [
-   "Dal PDF allegato: scadenza",
    "Cita tedesco o bilinguismo"
   ],
   "cambi": [],
@@ -2692,9 +2695,9 @@
   "primo_visto": "2026-12-10",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-08",
-  "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+  "scadenza_frase": "Deutschnofen | Deadline 08.01.2027 Auswahlverf",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -2778,7 +2781,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-18",
   "punteggio": 55,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -2922,7 +2925,7 @@
     "ore_totali": 1296
    },
    "turni": "1296 h in totale (14/12/2026–31/03/2027), fascia 8–20",
-   "v": 10,
+   "v": 11,
    "zona": "Cles"
   },
   "data_novita": "2026-11-23",
@@ -2967,7 +2970,7 @@
   "impronta": "e1c1d5e3a700",
   "in_tedesco": false,
   "km": 22,
-  "letto_il": "2026-12-21",
+  "letto_il": "2026-12-22",
   "minuti": 28,
   "novita": "nuovo",
   "pdf_letti": [
@@ -2977,7 +2980,7 @@
   "primo_visto": "2026-11-23",
   "pubblicato": null,
   "punteggio": 82,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-12-07",
   "scadenza_frase": "di partecipazione scade il giorno 7 dicembre 2026 ad ore 23.5",
   "segnali_turni": {
@@ -3285,7 +3288,7 @@
   "primo_visto": "2026-12-01",
   "pubblicato": "2026-11-19",
   "punteggio": 43,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -3402,7 +3405,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Levico Terme"
   },
   "data_novita": "2026-11-13",
@@ -3447,7 +3450,7 @@
   "impronta": "4ff96d7751c9",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": 42,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3457,7 +3460,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-04-22",
   "punteggio": 39,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-05-22",
   "scadenza_frase": "e selezioni ”. Il termine di presentazione della domanda scade il giorno 22 maggio 2026 alle ore 12",
   "segnali_turni": {
@@ -3814,7 +3817,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-19",
   "punteggio": 30,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -3998,7 +4001,7 @@
   "primo_visto": "2026-12-09",
   "pubblicato": "2026-12-09",
   "punteggio": 27,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-29",
   "scadenza_frase": "325,97 kB) Termine di presentazione Venerdì, 29 Gennaio 2027 ore 12:00 I",
   "segnali_turni": {
@@ -4063,7 +4066,7 @@
   "impronta": "84e717aa3553",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -4071,7 +4074,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-06-23",
   "punteggio": 40,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -4863,7 +4866,7 @@
     "pieno": true
    },
    "turni": "tempo pieno, alloggio",
-   "v": 10,
+   "v": 11,
    "zona": null
   },
   "data_novita": "2026-11-13",
@@ -4908,7 +4911,7 @@
   "impronta": "9624c0cbe605",
   "in_tedesco": false,
   "km": null,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": null,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -4918,7 +4921,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-01-12",
   "punteggio": 32,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -5189,7 +5192,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-12-31",
   "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
   "segnali_turni": {
@@ -5842,7 +5845,7 @@
   "primo_visto": "2026-12-16",
   "pubblicato": "2026-12-16",
   "punteggio": 39,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-14",
   "scadenza_frase": "400,08 kB) Termine di presentazione Giovedì, 14 Gennaio 2027 ore 12:00 I",
   "segnali_turni": {
@@ -5920,7 +5923,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 33,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -6019,7 +6022,7 @@
   "primo_visto": "2026-12-18",
   "pubblicato": "2026-12-18",
   "punteggio": 39,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2027-01-14",
   "scadenza_frase": "– Via Marconi n. 4 entro le ore 12.00 del giorno 14 gennaio 2027 A.P.S.P. S.",
   "segnali_turni": {
@@ -6236,7 +6239,7 @@
    "scadenza_frase": null,
    "segnali_turni": {},
    "turni": null,
-   "v": 10,
+   "v": 11,
    "zona": "Pinzolo"
   },
   "data_novita": "2026-11-13",
@@ -6281,7 +6284,7 @@
   "impronta": "3e296c0146ef",
   "in_tedesco": false,
   "km": 62,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": 72,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -6291,7 +6294,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-05-22",
   "punteggio": 30,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -6308,10 +6311,12 @@
   "avvisi": [
    "Cita tedesco o bilinguismo"
   ],
-  "cambi": [],
+  "cambi": [
+   "scadenza: n.d. → 2026-12-31"
+  ],
   "cita_tedesco": true,
   "compenso": null,
-  "contratto": "Dipendente",
+  "contratto": "Dipendente a tempo determinato",
   "da_pdf": {
    "caratteri": 2316,
    "cita_tedesco": true,
@@ -6336,7 +6341,7 @@
    "v": 11,
    "zona": "Funes"
   },
-  "data_novita": "2026-12-16",
+  "data_novita": "2026-12-22",
   "datore": "Alters- und Pflegeheim Villnöß",
   "dettaglio_punteggio": [
    {
@@ -6375,22 +6380,27 @@
   "euro_ora": null,
   "fonte": "Case di riposo dell'Alto Adige (VdS) – offerte",
   "id": "e128b3444fb4",
-  "impronta": "79278016cd75",
+  "impronta": "b271982e30ec",
   "in_tedesco": false,
   "km": 85,
   "letto_il": "2026-12-22",
   "minuti": 65,
-  "novita": "nuovo",
+  "novita": "aggiornato",
   "pdf_letti": [
    "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/260813_km_krankenpfleger.pdfp500040047.pdf"
   ],
   "pec": null,
+  "prima_del_cambio": {
+   "cambi": [],
+   "data_novita": "2026-12-16",
+   "novita": "nuovo"
+  },
   "primo_visto": "2026-12-16",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 18,
-  "scadenza": null,
-  "scadenza_frase": null,
+  "regole": 19,
+  "scadenza": "2026-12-31",
+  "scadenza_frase": "Infermiere/a. Villnöss | Deadline 31.12.2026 Berufskrank",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -6661,7 +6671,7 @@
   "impronta": "dedaac9e5099",
   "in_tedesco": false,
   "km": 105,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": 120,
   "nota_manuale": "Inserito a mano il 12/11/2026. Scadenza ore 12:00. Tipo di rapporto da controllare nel bando.",
   "novita": null,
@@ -6671,7 +6681,7 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-07-03",
   "punteggio": 25,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-12-04",
   "scadenza_frase": null,
   "segnali_turni": {},
@@ -6917,7 +6927,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-12-31",
   "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
   "segnali_turni": {
@@ -6995,7 +7005,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 56,
-  "regole": 18,
+  "regole": 19,
   "scadenza": null,
   "scadenza_frase": null,
   "segnali_turni": {
@@ -7040,7 +7050,7 @@
     "weekend": true
    },
    "turni": "36 h/settimana, weekend/festivi, tempo pieno, part-time",
-   "v": 10,
+   "v": 11,
    "zona": "Castello Tesino"
   },
   "data_novita": "2026-11-13",
@@ -7085,7 +7095,7 @@
   "impronta": "eb75ac2cec29",
   "in_tedesco": false,
   "km": 80,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-22",
   "minuti": 80,
   "novita": "nuovo",
   "pdf_letti": [
@@ -7095,7 +7105,7 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-07-15",
   "punteggio": 32,
-  "regole": 18,
+  "regole": 19,
   "scadenza": "2026-08-14",
   "scadenza_frase": "dell’APSP “Suor Agnese” entro le ore 12.00 del giorno 14.08.2026. A.P.S.P. S",
   "segnali_turni": {
