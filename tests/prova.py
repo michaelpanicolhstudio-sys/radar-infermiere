@@ -3004,5 +3004,19 @@ verifica("Anfangsgehalt e Sonderergänzungszulage con € dopo la cifra, anche a
           ("stipendio base 1.342,34 € al mese + indennità integrativa 1.450,68 €, più altre indennità", None),
           ("stipendio base 1.342,34 € al mese, più indennità", None)])
 
+print("Bacheca VdS: «Deadline» è la scadenza, «provisorische Anstellung» è tempo determinato")
+# 22/12: Villnöß (Funes) era senza scadenza e «Dipendente» generico, ma la pagina scrive «Villnöss | Deadline 31.12.2026
+# Berufskrankenpfleger/in - VII.ter FE - in Vollzeit/Teilzeit für provisorische Anstellung gesucht».
+_vf = ("Villnöss | Deadline 31.12.2026 Berufskrankenpfleger/in - VII.ter FE - in Vollzeit/Teilzeit für provisorische "
+       "Anstellung gesucht ansuchen_provisorische_aufnahme-domanda_ass._provv.pdf")
+verifica("Deadline letta come scadenza (se non c'è una scadenza più chiara)",
+         [str(estrai.estrai_scadenza(_vf, OGGI)),
+          str(estrai.estrai_scadenza("Deadline 01.12.2026. Le domande devono pervenire entro il 09/12/2026.", OGGI))],
+         ["2026-12-31", "2026-12-09"])
+verifica("assunzione provvisoria = tempo determinato",
+         [estrai.estrai_contratto(_vf), estrai.estrai_contratto("Si cerca infermiere/a per assunzione provvisoria a tempo pieno"),
+          estrai.estrai_contratto("Krankenpfleger/in für unbefristete Anstellung gesucht")],
+         ["Dipendente a tempo determinato", "Dipendente a tempo determinato", "Dipendente a tempo indeterminato"])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

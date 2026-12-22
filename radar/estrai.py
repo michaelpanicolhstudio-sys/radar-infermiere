@@ -656,7 +656,9 @@ RE_COLLAB = re.compile(
     r"collaborazion\w+\s+(?:coordinat|occasional|autonom|professional|estern|libero)|collaborazione\s*/\s*p\.?\s?iva|"
     r"co\.?\s?co\.?\s?co\b|prestazion\w+\s+occasional|collaborator\w+\s+estern|freie\s+mitarbeit", re.I)
 RE_DIP_TI = re.compile(r"tempo\s+indeterminato|\bunbefristet", re.I)
-RE_DIP_TD = re.compile(r"tempo\s+determinato|(?<!un)befristet", re.I)
+# 22/12 Villnöß: «für provisorische Anstellung gesucht» / «assunzione provvisoria» è un posto a tempo determinato.
+RE_DIP_TD = re.compile(r"tempo\s+determinato|(?<!un)befristet|provisorische[nr]?\s+(?:anstellung|aufnahme)|"
+                       r"assunzion\w+\s+provvisori|incaric\w+\s+provvisori", re.I)
 RE_CONCORSO = re.compile(r"concorso|graduatori|wettbewerb|rangordnung", re.I)
 RE_DIP = re.compile(r"assunzion|contratto\s+(?:di\s+lavoro\s+)?(?:subordinato|dipendente)|ccnl|festanstellung|anstellung", re.I)
 
@@ -708,7 +710,8 @@ RE_SCADENZA_FORTE = re.compile(
     r"scadenz\w*|scade\b|termine\s+(?:di\s+)?(?:presentazione|ultimo|perentorio)|pervenire\s+entro|"
     r"entro\s+(?:e\s+non\s+oltre\s+)?(?:le\s+ore\s+[\d.:,]+\s+)?(?:del(?:\s+giorno)?|il(?:\s+giorno)?)\s|"
     r"entro\s+e\s+non\s+oltre|prorog\w*|bewerbungsfrist|einreichfrist|bis\s+(?:zum|spätestens)", re.I)
-RE_SCADENZA_DEBOLE = re.compile(r"entro\b|termine\b|frist\w*", re.I)
+# 22/12: la bacheca VdS scrive solo «Deadline 31.12.2026» (Villnöß): vale se non c'è una scadenza più chiara.
+RE_SCADENZA_DEBOLE = re.compile(r"entro\b|termine\b|frist\w*|\bdeadline\b", re.I)
 _RE_DATA_ATTO = re.compile(
     r"(?:deliber\w*|determin\w*|decret\w*|provvediment\w*|beschlu\w*|dekret\w*)\s+"
     r"(?:\w+\s+){0,6}?(?:n\.?|nr\.?)\s*[\w/-]+\s*(?:di\s+data|in\s+data|del(?:l['’])?|dd\.?|vom)?\s*$", re.I)
