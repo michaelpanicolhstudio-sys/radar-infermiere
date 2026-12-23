@@ -1109,7 +1109,34 @@
   "automatica": true,
   "inviata_il": "2026-12-09",
   "rif": "R-caa2d43e",
-  "risposte": [],
+  "risposte": [
+   {
+    "compenso": null,
+    "da": "l.baldessari@eremoarco.it",
+    "data": "2026-12-23",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<VI0P191MB2952C37BBD46ED963F99D8BAF027A@VI0P191MB2952.EURP191.PROD.OUTLOOK.COM>",
+    "oggetto": "gentile richiesta colloquio conoscitivo",
+    "testo": "Gentile Michael\nLa ringrazio per aver contattato la nostra struttura. Le chiedo gentilmente se, nel mese di gennaio, sarà disponibile per un colloquio conoscitivo. L'ideale per noi è il primo pomeriggio alle 14,30.\nLe propongo sin d'ora un paio di date:\n12 gennaio ore 14,30 oppure\n14 gennaio ore 14,30\nRimango in attesa di un suo riscontro e le porgo i migliori auguri per le imminenti festività\n\nLaura Baldessari\n\nResponsabile Ufficio Personale\n Casa di Cura Eremo di Arco Srl\nVia XXI Aprile, 1 - 38062<https://www.google.com/maps/search/Via+XXI+Aprile,+1+-+38062+ARCO+(TN?entry=gmail&source=g>  ARCO (TN<https://www.google.com/maps/search/Via+XXI+Aprile,+1+-+38062+ARCO+(TN?entry=gmail&source=g>)\nTel.  0464588471 - Fax  0464588668\nWeb: info@eremoarco.it<mailto:info@eremoarco.it>\nE-mail: l.baldessari@eremoarco.it<mailto:l.baldessari@eremoarco.it>",
+    "turni": "weekend/festivi"
+   },
+   {
+    "compenso": null,
+    "da": "l.baldessari@eremoarco.it",
+    "data": "2026-12-23",
+    "euro_ora": null,
+    "incontro": {
+     "data": "2027-01-03",
+     "frase": "ssimo. Io sarò assente dal 28 dicembre al 3 gennaio. Per il colloquio, lei posteggi vicino alla Casa di Cura e dica alla Portineria esterna che ha un colloquio con me. Poi mi aspetti sui divanetti di ",
+     "ora": null
+    },
+    "mid": "<VI0P191MB2952EA2AB83DB256A32E4DF2F027A@VI0P191MB2952.EURP191.PROD.OUTLOOK.COM>",
+    "oggetto": "R: gentile richiesta colloquio conoscitivo",
+    "testo": "Benissimo. Io sarò assente dal 28 dicembre al 3 gennaio.\nPer il colloquio, lei posteggi vicino alla Casa di Cura e dica alla Portineria esterna che ha un colloquio con me. Poi mi aspetti sui divanetti di fronte all’Accettazione.\nBuona prosecuzione\nLaura Baldessari",
+    "turni": null
+   }
+  ],
   "via": "gmail"
  },
  "s:d3e12fdc37a8": {
@@ -1286,6 +1313,34 @@
     "mid": "<PAWPR10MB475618B4E076479D1CA2A4B852F85C2@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
     "oggetto": "R: R: Infermiere libero professionista – richiesta di informazioni (Rif. R-d9403e72)",
     "testo": "Ho contattato la ditta.\nAppena mi danno la disponibilità ti faccio sapere!\n\nBuon weekend\n\nSelene",
+    "turni": null
+   },
+   {
+    "compenso": null,
+    "da": "selene.rossi@residenzamolino.it",
+    "data": "2026-12-23",
+    "euro_ora": null,
+    "incontro": {
+     "data": "2026-12-29",
+     "frase": "rno! Ti confermo la visita del medico competente per 29/12 ore 11:15 a Trento in VIA VITTIME DELLE FOIBE 30. Buona giornata e buone feste Selene",
+     "luogo": "a Trento in via Vittime delle Foibe 30",
+     "ora": "11:15",
+     "tipo": "visita medica"
+    },
+    "mid": "<PAWPR10MB4756185F193F86CFDAB801B709F827A@PAWPR10MB475618.EURPRD10.PROD.OUTLOOK.COM>",
+    "oggetto": "visita medico competente",
+    "testo": "Buongiorno!\nTi confermo la visita del medico competente per 29/12 ore 11:15 a Trento in VIA VITTIME DELLE FOIBE 30.\n\nBuona giornata e buone feste\n\nSelene",
+    "turni": "turni da 12 h"
+   },
+   {
+    "compenso": null,
+    "da": "denise.berteotti@residenzamolino.it",
+    "data": "2026-12-23",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<AM0PR10MB2433FB2DFEA124FE5D385401EA27A@AM0PR10MB2433.EURPRD10.PROD.OUTLOOK.COM>",
+    "oggetto": "RICHIESTA DOCUMENTI",
+    "testo": "Buon giorno\nChiedo gentilmente di inviarci carta d’identità, codice fiscale, diploma di laurea ed eventuali corsi di formazione obbligatoria.\n\ngrazie\n\nDenise Berteotti\nA.P.S.P. Residenza Molino\nVia Molino, 11\n38074 - Dro (TN)\nTel. 0464/50.43.25\nFax 0464/54.41.19\ne-mail: denise.berteotti@residenzamolino.it<mailto:denise.berteotti@residenzamolino.it>\npec: info@pec.residenzamolino.it<mailto:info@pec.residenzamolino.it>\n\n[cid:image001.png@01DD92C7.324A24D0]\n\nLe informazioni contenute in questo messaggio sono strettamente confidenziali e rivolte esclusivamente ai destinatari sopra indicati. Ogni successivo inoltro, diffusione, copia e/o altro utilizzo, se non espressamente autorizzato, Ã¨ vietato e costituisce violazione della disciplina in materia di tutela dei dati personali (Reg. UE 16/679). Nel caso aveste ricevuto questa comunicazione per errore vi chiediamo di informaci immediatamente e di eliminare il messaggio, compresi eventuali file allegati, senza trattenerne copia. Personale incaricato potrÃ  accedere alla risposta fornita alla presente comunicazione. Grazie per lâ€™attenzione.",
     "turni": null
    }
   ],
@@ -1480,6 +1535,17 @@
     "mid": "<006b01dd8d66$a2d74360$e885ca20$@apspavio.it>",
     "oggetto": "R: Colloquio collaborazione infermieristica — richiesta informazioni",
     "testo": "Buongiorno\n\n \n\nRingrazio per il messaggio.\n\nComprendo le sue esigenze organizzative, tuttavia mi farebbe piacere poterla incontrare personalmente per approfondire insieme la proposta così da fornire tutte le informazioni necessarie e valutare reciprocamente la possibilità.\n\nResto volentieri in attesa di un riscontro per concordare un appuntamento.\n\nPropongo alcune date:\n\n*\tGiovedì 17 ore 14\n*\tLunedì 21 ore 10.30\n\n \n\nGrazie\n\nMorena\n\n \n\nDott.ssa Morena Campostrini\n\nCoordinatrice Servizi Sanitari e Assistenziali\n\nA.P.S.P. Ubaldo Campagnola\n\nAvio (TN) – Via Campagnola n.5 – Tel. 0464/688044\n\nAla (TN) – Piazza Papa Giovanni XXIII n.13 – 0464/688081\n\ne-mail: morena.campostrini@apspavio.it  \n\nsito internet:  <http://www.apspavio.it/> www.apspavio.it\n\n \n\n \n\nLe informazioni contenute in questo messaggio sono strettamente confidenziali e rivolte esclusivamente ai destinatari sopra indicati. Ogni successivo inoltro, diffusione, copia e/o altro utilizzo, se non espressamente autorizzato, è vietato e costituisce violazione della disciplina in materia di tutela dei dati personali (Reg. UE 16/679). Nel caso aveste ricevuto questa comunicazione per errore vi chiediamo di informaci immediatamente al numero tel. 0464/688024 e di eliminare il messaggio, compresi eventuali file allegati, senza trattenerne copia. Personale incaricato potrà accedere alla risposta fornita alla presente comunicazione. Grazie per l’attenzione.",
+    "turni": null
+   },
+   {
+    "compenso": null,
+    "da": "morena.campostrini@apspavio.it",
+    "data": "2026-12-23",
+    "euro_ora": null,
+    "incontro": null,
+    "mid": "<000d01dd92ba$399f5aa0$acde0fe0$@apspavio.it>",
+    "oggetto": "R: R: Colloquio collaborazione infermieristica — richiesta informazioni",
+    "testo": "Buongiorno Michael,\n\nLa ringrazio per avermi comunicato la sua decisione e per il tempo dedicato al colloquio.\n\nComprendo perfettamente le sue valutazioni e le motivazioni che l'hanno portata a declinare la proposta.\n\nÈ stato un piacere conoscerla e confrontarmi con lei. Mi auguro che in futuro possano presentarsi altre occasioni di collaborazione.\n\nLe auguro un buon proseguimento professionale e le rinnovo i miei ringraziamenti.\n\nCordiali saluti\n\n \n\nMorena\n\n \n\nDott.ssa Morena Campostrini\n\nCoordinatrice Servizi Sanitari e Assistenziali\n\nA.P.S.P. Ubaldo Campagnola\n\nAvio (TN) – Via Campagnola n.5 – Tel. 0464/688044\n\nAla (TN) – Piazza Papa Giovanni XXIII n.13 – 0464/688081\n\ne-mail:  <mailto:morena.campostrini@apspavio.it> morena.campostrini@apspavio.it\n\nsito internet:  <http://www.apspavio.it/> www.apspavio.it\n\nLe informazioni contenute in questo messaggio sono strettamente confidenziali e rivolte esclusivamente ai destinatari sopra indicati. Ogni successivo inoltro, diffusione, copia e/o altro utilizzo, se non espressamente autorizzato, è vietato e costituisce violazione della disciplina in materia di tutela dei dati personali (Reg. UE 16/679). Nel caso aveste ricevuto questa comunicazione per errore vi chiediamo di informaci immediatamente al numero tel. 0464/688024 e di eliminare il messaggio, compresi eventuali file allegati, senza trattenerne copia. Personale incaricato potrà accedere alla risposta fornita alla presente comunicazione. Grazie per l’attenzione.",
     "turni": null
    }
   ],

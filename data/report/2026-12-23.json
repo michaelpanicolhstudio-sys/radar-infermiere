@@ -3,14 +3,11 @@
  "attivi": 35,
  "attivi_piva": 9,
  "data": "2026-12-23",
- "fonti_lette": 34,
- "fonti_totali": 36,
- "giri": 2,
+ "fonti_lette": 47,
+ "fonti_totali": 47,
+ "giri": 3,
  "nuovi": [],
- "problemi": [
-  "OPI Bolzano – offerte di lavoro: pagina di controllo anti-robot al posto dell'elenco (passeggero): annunci tenuti dall'ultima lettura buona",
-  "Gruppo Bonvicini – lavora con noi: risposta HTTP 202"
- ],
+ "problemi": [],
  "scadenze7": [],
  "top5": [
   {
