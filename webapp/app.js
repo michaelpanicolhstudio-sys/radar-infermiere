@@ -1232,7 +1232,59 @@
     if (oreDi(t) >= 11) return "G";
     return a < 720 ? "M" : "P";
   }
-  function siglaStr(nome) { var parole = String(nome || "?").replace(/[«»"().,]/g, " ").trim().split(/\s+/); return parole[parole.length - 1].slice(0, 3); }
+  // 23/12: sul calendario «M» e «Van» nello stesso colore si confondevano. Ora il colore dice solo la struttura, con il
+  // nome scritto; il turno sta sotto, a parole, in grigio (la notte scura). Stesse regole dell'app del PC.
+  var FASCE = { M: "Mattina", P: "Pomeriggio", N: "Notte", G: "Giornata" }, FASCE_CORTE = { M: "Mattina", P: "Pom.", N: "Notte", G: "Giorno" };
+  function fasciaTurno(t) { var s = tipoTurno(t); return FASCE[s] ? s : tipoTurno({ inizio: t.inizio, fine: t.fine }); }
+  function nomeTurno(t, corto) { var s = tipoTurno(t), n = corto ? FASCE_CORTE : FASCE; return n[s] || n[fasciaTurno(t)] + " " + s; }
+  function oraCorta(s) { var p = String(s || "").split(":"); return Number(p[0]) + (p[1] && p[1] !== "00" ? ":" + p[1] : ""); }
+  // Nome corto: le parole che contano se stanno in 14 lettere, altrimenti l'ultima («Vannetti»).
+  var PAROLE_COMUNI = /^(a\.?p\.?s\.?p\.?|casa|di|cura|riposo|residenza|per|anziani|centro|servizi|cooperativa|sociale|soc\.?|coop\.?|della|del|e|la|il|fondazione|dott\.?|s\.?)$/i;
+  function nomeBreve(nome) {
+    var parole = String(nome || "?").replace(/[«»"(),]/g, " ").split(/\s+/).filter(function (w) { return w.length > 2 && !PAROLE_COMUNI.test(w); });
+    if (!parole.length) return String(nome || "?");
+    var tutte = parole.join(" ");
+    return tutte.length <= 14 ? tutte : parole[parole.length - 1];
+  }
+  function nomiBrevi(nomi) {
+    var b = {}, volte = {};
+    nomi.forEach(function (n) { b[n] = nomeBreve(n); volte[b[n]] = (volte[b[n]] || 0) + 1; });
+    nomi.forEach(function (n) { if (volte[b[n]] > 1) b[n] = n; });
+    return b;
+  }
+  // Ogni struttura tiene il suo colore anche quando se ne aggiungono altre; le tre note come sul PC.
+  var COLORI_NOTI = [[/vannetti/i, 0], [/molino/i, 1], [/stella/i, 2]];
+  function coloriStrutture(p, nomi) {
+    var c = p.colori = p.colori || {}, usi = [0, 0, 0, 0, 0, 0, 0, 0], ha = {};
+    function assegna(n, k) { c[n] = k; usi[k]++; }
+    nomi.forEach(function (n) { if (typeof c[n] === "number") usi[c[n]]++; });
+    nomi.forEach(function (n) { COLORI_NOTI.forEach(function (x) { if (typeof c[n] !== "number" && x[0].test(n) && !usi[x[1]]) assegna(n, x[1]); }); });
+    Object.keys(p.giorni).forEach(function (g) { p.giorni[g].forEach(function (t) { ha[t.dove] = 1; }); });
+    nomi.filter(function (n) { return ha[n]; }).concat(nomi.filter(function (n) { return !ha[n]; })).forEach(function (n) {
+      if (typeof c[n] !== "number") assegna(n, usi.indexOf(Math.min.apply(null, usi)));
+    });
+    return c;
+  }
+  // Toglie i turni di una struttura dal mese (o dal mese in poi) e restituisce quelli tolti, per poterli rimettere.
+  // I giorni tolti si segnano come visti: altrimenti i turni assegnati per email rientrerebbero da soli.
+  function togliStruttura(p, nome, mese, ancheDopo) {
+    var tolti = {};
+    p.assegnati_visti = p.assegnati_visti || {};
+    Object.keys(p.giorni).forEach(function (g) {
+      var m = g.slice(0, 7), via = [], restano = [];
+      if (m !== mese && !(ancheDopo && m > mese)) return;
+      p.giorni[g].forEach(function (t, k) { if (t.dove === nome) via.push({ t: t, k: k }); else restano.push(t); });
+      if (!via.length) return;
+      tolti[g] = via; p.assegnati_visti[g + "|" + nome] = 1;
+      if (restano.length) p.giorni[g] = restano; else delete p.giorni[g];
+    });
+    return tolti;
+  }
+  function rimettiTurni(p, tolti) {
+    Object.keys(tolti).forEach(function (g) { var l = p.giorni[g] = p.giorni[g] || []; tolti[g].forEach(function (x) { l.splice(x.k, 0, x.t); }); });
+  }
+  // «Annulla» vale finché i turni restano come li ha lasciati la rimozione.
+  var ANNULLA_PL = null;
   function opzioniPlanner(mese) {
     var c = conti(), r = PLANNER.regole, anno = mese.slice(0, 4), altri = 0, el2 = strutturePlanner();
     Object.keys(PLANNER.giorni).forEach(function (g) {
@@ -1286,7 +1338,8 @@
     v.appendChild(ries);
 
     // Calendario del mese
-    var griglia = el("div", { class: "calendario" });
+    var colori = coloriStrutture(PLANNER, nomi), brevi = nomiBrevi(nomi);
+    var griglia = el("div", { class: "calendario cal-pl" });
     GIORNI_SETT.forEach(function (g) { griglia.appendChild(el("span", { class: "capo-giorno", text: g })); });
     r.settimane.forEach(function (s) {
       for (var d = 0; d < 7; d++) (function (iso) {
@@ -1295,14 +1348,49 @@
         if (turni.length) classi += " turno"; else if (s.riposi.indexOf(iso) >= 0) classi += " riposo"; else if (r.smonto.indexOf(iso) >= 0) classi += " smonto";
         if (iso === GIORNO_PL) classi += " scelto";
         if (iso === DATI.oggi) classi += " oggi";
-        var sigla = turni.length ? turni.map(tipoTurno).join("+") : r.smonto.indexOf(iso) >= 0 ? "sm" : s.riposi.indexOf(iso) >= 0 ? "lib" : "";
-        var dove = turni.length ? turni.map(function (t) { return siglaStr(t.dove); }).join("·") : "";
-        griglia.appendChild(el("button", { class: classi, "aria-label": etichettaGiorno(iso) + (turni.length ? ", " + turni.map(function (t) { return tipoTurno(t) + " " + t.dove + " " + t.inizio + "-" + t.fine; }).join(", ") : ""), onclick: function () { GIORNO_PL = GIORNO_PL === iso ? null : iso; MODIFICA_PL = -1; disegna(); var p = document.getElementById("giorno-planner"); if (p) p.scrollIntoView({ block: "start", behavior: "smooth" }); } },
-          el("b", { text: String(Number(iso.slice(8))) }), el("small", { class: turni.length ? "tipo-pl" : "", text: sigla }), dove ? el("small", { class: "dove-pl", text: dove }) : null, r.problemi[iso] ? el("i", { class: "punto" }) : null));
+        var stato = turni.length ? "" : r.smonto.indexOf(iso) >= 0 ? "Smonto" : s.riposi.indexOf(iso) >= 0 ? "Libero" : "";
+        var casella = el("button", { class: classi, "aria-label": etichettaGiorno(iso) + (turni.length ? ", " + turni.map(function (t) { return t.dove + " " + nomeTurno(t) + " " + t.inizio + "-" + t.fine; }).join(", ") : stato ? ", " + stato : "") + (r.problemi[iso] ? ", da sistemare" : ""), onclick: function () { GIORNO_PL = GIORNO_PL === iso ? null : iso; MODIFICA_PL = -1; disegna(); var p = document.getElementById("giorno-planner"); if (p) p.scrollIntoView({ block: "start", behavior: "smooth" }); } },
+          el("b", { text: String(Number(iso.slice(8))) }), stato ? el("small", { text: stato }) : null, r.problemi[iso] ? el("i", { class: "punto", text: "!" }) : null);
+        turni.forEach(function (t) {
+          casella.appendChild(el("span", { class: "blocco-pl str-" + (colori[t.dove] || 0) }, el("span", { class: "nome-pl", text: brevi[t.dove] || nomeBreve(t.dove) }),
+            el("span", { class: "fascia-pl f-" + fasciaTurno(t) }, el("strong", { text: nomeTurno(t, true) }), el("span", { text: oraCorta(t.inizio) + "–" + oraCorta(t.fine) }))));
+        });
+        griglia.appendChild(casella);
       })(piu(s.lun, d));
     });
     v.appendChild(griglia);
-    v.appendChild(el("div", { class: "legenda" }, el("span", {}, el("i", { class: "piva" }), "M mattina · P pomeriggio · N notte · G giornata"), el("span", {}, el("i", { class: "lib" }), "Libero"), el("span", {}, el("i", {}), "Da sistemare")));
+    function campioneFascia(f) { return el("span", { class: "fascia-pl f-" + f }, el("strong", { text: FASCE[f] })); }
+    v.appendChild(el("div", { class: "legenda legenda-pl" }, el("span", { text: "Colore = struttura" }), campioneFascia("M"), campioneFascia("P"), campioneFascia("N"), campioneFascia("G"), el("span", {}, el("i", { class: "punto", text: "!" }), "Da sistemare")));
+    if (ANNULLA_PL && ANNULLA_PL.dopo !== JSON.stringify(PLANNER.giorni)) ANNULLA_PL = null;
+    if (ANNULLA_PL) v.appendChild(el("div", { class: "annulla-pl" }, el("span", { text: ANNULLA_PL.testo }),
+      el("button", { class: "azione", text: "Annulla", onclick: function () { rimettiTurni(PLANNER, ANNULLA_PL.tolti); ANNULLA_PL = null; MODIFICA_PL = -1; cambia(); } })));
+    // Strutture del mese: legenda dei colori e tasto per toglierle tutte insieme.
+    var contati = {}, dopo = {}, daEmail = {};
+    Object.keys(PLANNER.giorni).forEach(function (g) {
+      var m = g.slice(0, 7), dove = m === MESE_PL ? contati : m > MESE_PL ? dopo : null;
+      if (dove) PLANNER.giorni[g].forEach(function (t) { if (!t.dove) return; dove[t.dove] = (dove[t.dove] || 0) + 1; if (t.assegnato) { var k = (dove === dopo ? "d|" : "m|") + t.dove; daEmail[k] = (daEmail[k] || 0) + 1; } });
+    });
+    function togliTutti(nm, inPoi) {
+      var q = (contati[nm] || 0) + (inPoi ? dopo[nm] : 0), em = (daEmail["m|" + nm] || 0) + (inPoi ? daEmail["d|" + nm] || 0 : 0);
+      var da = nomeMese + " " + anno + (inPoi ? " in poi" : "");
+      if (!window.confirm("Togliere " + plurale(q, "turno", "turni") + " di «" + nm + "» da " + da + "?" + (em ? "\n\nAssegnati nella loro email: " + em + ". Toglierli qui non avvisa la struttura." : "") + "\n\nI turni delle altre strutture restano.")) return;
+      var tolti = togliStruttura(PLANNER, nm, MESE_PL, inPoi);
+      MODIFICA_PL = -1; salvaPlanner();
+      ANNULLA_PL = { tolti: tolti, testo: (q === 1 ? "Tolto 1 turno" : "Tolti " + q + " turni") + " di «" + nm + "» da " + da + ".", dopo: JSON.stringify(PLANNER.giorni) };
+      disegna();
+    }
+    var conTurni = nomi.filter(function (nm) { return contati[nm] || dopo[nm]; });
+    if (conTurni.length) {
+      var elenco = el("div", { class: "pannello strutture-mese" }, el("h3", { text: "Strutture nel calendario" }));
+      conTurni.forEach(function (nm) {
+        elenco.appendChild(el("div", { class: "riga-str" }, el("i", { class: "campione str-" + colori[nm] }),
+          el("div", {}, el("b", { text: brevi[nm] }), el("small", { text: contati[nm] ? plurale(contati[nm], "turno", "turni") : "nessun turno questo mese" })),
+          el("div", { class: "togli-str" },
+            contati[nm] ? el("button", { class: "collegamento rosso", "aria-label": "Togli " + nm + " da " + nomeMese, text: "Togli da " + nomeMese, onclick: function () { togliTutti(nm, false); } }) : null,
+            dopo[nm] ? el("button", { class: "collegamento rosso", "aria-label": "Togli " + nm + " da " + nomeMese + " in poi", text: "Togli da " + nomeMese + " in poi", onclick: function () { togliTutti(nm, true); } }) : null)));
+      });
+      v.appendChild(elenco);
+    }
     if (GIORNO_PL) v.appendChild(pannelloGiornoPL(GIORNO_PL, nomi, el2, r));
 
     // Consigli
@@ -1410,7 +1498,7 @@
     turni.forEach(function (t, k) {
       var soldi = oreDi(t) * ((el2[t.dove] || {}).tariffa || 0);
       var riga = el("div", { class: "turno-pl" },
-        el("div", {}, el("b", { text: tipoTurno(t) + " · " + (t.dove || "Struttura da scegliere") }), el("small", { text: t.inizio + "–" + t.fine + " · " + ore1(oreDi(t)) + " ore" + ((el2[t.dove] || {}).tariffa ? " × " + (el2[t.dove] || {}).tariffa + " €/h = " + euro(soldi) : " · tariffa da inserire") + (t.assegnato ? " · assegnato nella loro email" : "") })),
+        el("div", {}, el("b", {}, el("i", { class: "campione str-" + ((PLANNER.colori || {})[t.dove] || 0) }), t.dove || "Struttura da scegliere"), el("small", { text: nomeTurno(t) + " · " + t.inizio + "–" + t.fine + " · " + ore1(oreDi(t)) + " ore" + ((el2[t.dove] || {}).tariffa ? " × " + (el2[t.dove] || {}).tariffa + " €/h = " + euro(soldi) : " · tariffa da inserire") + (t.assegnato ? " · assegnato nella loro email" : "") })),
         el("button", { class: "collegamento", text: MODIFICA_PL === k ? "Fatto" : "Modifica", onclick: function () { MODIFICA_PL = MODIFICA_PL === k ? -1 : k; disegna(); } }),
         el("button", { class: "collegamento rosso", text: "Togli", onclick: function () { turni.splice(k, 1); MODIFICA_PL = -1; cambia(); } }));
       box.appendChild(riga);

@@ -381,10 +381,34 @@ details.rep .azioni { margin-top: 8px; }
 .pannello .mese-nav { margin: 0 0 6px; }
 button[disabled] { opacity: .5; }
 .turno-pl .collegamento { width: auto; margin: 0; padding: 6px 4px; background: none; font-size: 15px; }
-.giorno-cal small.tipo-pl { font-size: 12px; color: var(--accento); }
-.giorno-cal small.dove-pl { font-size: 9px; font-weight: 500; color: var(--testo-2); max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .giorno-cal { min-height: 58px; }
 .netto-ora { font: 600 20px/40px var(--font); color: var(--accento); }
 .conto-pl { margin-top: 12px; background: var(--carta-2); }
 .conto-pl .dato { grid-template-columns: 112px minmax(0, 1fr); font-size: 14px; padding: 8px 12px; }
 .conto-pl .dato:last-child span:last-child { font-weight: 700; color: var(--accento); }
+
+/* Calendario del Planner (23/12): colore = struttura, turno in grigio (notte scura) */
+.cal-pl:not(.priorita-icona) { grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -10px; padding: 8px 3px; gap: 2px; }
+.cal-pl .giorno-cal { padding: 5px 1px 3px; gap: 3px; min-height: 66px; grid-template-columns: minmax(0, 1fr); border-radius: 7px; }
+.cal-pl .giorno-cal.oggi b { margin-top: -5px; }
+.cal-pl .punto, .legenda-pl i.punto { width: 14px; height: 14px; border-radius: 50%; background: #c4001a; color: #fff; font: 700 11px/14px var(--font); text-align: center; }
+.cal-pl .giorno-cal .punto { top: 2px; right: 1px; }
+.str-0 { --str: #1d4ed8; } .str-1 { --str: #c2410c; } .str-2 { --str: #15803d; } .str-3 { --str: #a21caf; }
+.str-4 { --str: #0e7490; } .str-5 { --str: #854d0e; } .str-6 { --str: #6d28d9; } .str-7 { --str: #475569; }
+.blocco-pl { display: block; width: 100%; border-radius: 5px; overflow: hidden; border: 1px solid var(--str); text-align: center; }
+.nome-pl { display: block; background: var(--str); color: #fff; font: 700 10px/1.15 var(--font); letter-spacing: -.2px; padding: 2px 0; overflow-wrap: anywhere; }
+.fascia-pl { display: block; background: #eef1f3; color: #17202a; font: 400 10px/1.2 var(--font); letter-spacing: -.2px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.fascia-pl strong { display: block; font-weight: 700; font-size: 10.5px; }
+.fascia-pl.f-P { background: #cfd6db; } .fascia-pl.f-N { background: #1f2933; color: #fff; } .fascia-pl.f-G { background: #fff; }
+:root[data-tema="scuro"] .fascia-pl.f-N { background: #000; }
+.legenda-pl { align-items: center; gap: 6px 8px; }
+.legenda-pl .fascia-pl { padding: 1px 6px; border: .5px solid var(--filo); border-radius: 5px; }
+.legenda-pl i.punto { margin-right: 5px; font-style: normal; }
+.campione { display: inline-block; width: 13px; height: 13px; border-radius: 4px; background: var(--str); margin-right: 7px; vertical-align: -1px; }
+.riga-str { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: .5px solid var(--filo); }
+.strutture-mese h3 { margin-bottom: 8px; }
+.riga-str .campione { margin: 0; } .riga-str b { display: block; font-size: 15px; font-weight: 600; } .riga-str small { font-size: 13px; color: var(--testo-2); }
+.togli-str { display: grid; justify-items: end; }
+.togli-str .collegamento { width: auto; margin: 0; padding: 6px 0; min-height: 40px; background: none; font-size: 15px; text-align: right; }
+.annulla-pl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 14px; border-radius: var(--raggio); background: var(--accento-tinta); font-size: 15px; }
+.annulla-pl .azione { flex: none; width: auto; margin: 0; }
