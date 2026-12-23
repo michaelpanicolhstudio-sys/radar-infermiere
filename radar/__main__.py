@@ -136,7 +136,7 @@ def main() -> int:
     except Exception as e:  # la posta non deve far fallire il giro
         print(f"⚠ Posta non letta: {type(e).__name__}: {e}", file=sys.stderr)
         risposte_nuove, avvisi = [], {}
-    report = motore.giro(cfg, Rete(cfg["rete"]), oggi, avvisi=avvisi)
+    report = motore.giro(cfg, Rete(cfg["rete"]), oggi, avvisi=avvisi, adesso=adesso)
     try:
         comuni = estrai.carica_comuni(motore.RADICE / "data" / "comuni.csv")
         cache = motore.leggi_json(uscite.FILE_STRUTTURE_AUTO, {})

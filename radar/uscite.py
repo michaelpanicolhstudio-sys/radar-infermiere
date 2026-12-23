@@ -117,15 +117,17 @@ def _ruolo(r: dict) -> str:
     return titolo
 
 
-def _scade(iso: str, oggi: date | None) -> str:
-    """«scade oggi», «scade domani», altrimenti «scade il 30/11» (come nell'app; 27/11: Vannetti P.IVA scadeva quel giorno)."""
+def _scade(iso: str, oggi: date | None, ora: str | None = None) -> str:
+    """«scade oggi», «scade domani», altrimenti «scade il 30/11» (come nell'app; 27/11: Vannetti P.IVA scadeva quel giorno).
+    23/12: con l'ora del bando («ore 12.00», Lagundo) si aggiunge «alle 12:00»; 23:59 è fine giornata e non si dice."""
+    alle = f" alle {ora}" if ora and ora < "23:59" else ""
     if oggi:
         giorni = (date.fromisoformat(iso) - oggi).days
         if giorni == 0:
-            return "scade oggi"
+            return "scade oggi" + alle
         if giorni == 1:
-            return "scade domani"
-    return f"scade il {_giorno(iso)[:5]}"
+            return "scade domani" + alle
+    return f"scade il {_giorno(iso)[:5]}" + alle
 
 
 def _dettagli(r: dict, oggi: date | None = None) -> str:
@@ -134,7 +136,7 @@ def _dettagli(r: dict, oggi: date | None = None) -> str:
              f"{r['zona']} ({r['minuti']} min)" if r.get("zona")
              else f"provincia di {r['provincia']} (comune n.d.)" if r.get("provincia") else "zona n.d."]
     if r.get("scadenza"):
-        pezzi.append(_scade(r["scadenza"], oggi))
+        pezzi.append(_scade(r["scadenza"], oggi, r.get("scadenza_ora")))
     return ", ".join(pezzi)
 
 
@@ -518,7 +520,7 @@ def _contatto_per_app(c: dict | None) -> dict | None:
 CAMPI_APP = ["id", "url", "titolo", "datore", "contratto", "compenso", "euro_ora", "turni", "zona", "km",
              "minuti", "scadenza", "pubblicato", "fonte", "affidabilita", "punteggio", "dettaglio_punteggio",
              "avvisi", "estratto", "primo_visto", "ultimo_visto", "novita", "data_novita", "cambi",
-             "sparito_dal", "origine", "nota_manuale", "struttura", "email", "pec", "in_tedesco", "scadenza_frase", "pdf_letti"]
+             "sparito_dal", "origine", "nota_manuale", "struttura", "email", "pec", "in_tedesco", "scadenza_frase", "scadenza_ora", "pdf_letti"]
 
 
 def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> Path:
@@ -552,7 +554,7 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             # Tolto dalla bacheca prima della scadenza del bando (Lajen, VdS, 02/12): resta aperto, l'app lo dice.
             o["fuori_elenco_dal"], o["sparito_dal"] = a["sparito_dal"], None
         o["datato"] = motore.e_datato(a, oggi, cfg)
-        o["scaduto"] = motore.e_scaduto(a, oggi) or o["datato"]
+        o["scaduto"] = motore.e_scaduto(a, oggi, adesso) or o["datato"]
         o["dipendente"] = motore.e_dipendente(a)
         o["piva"] = motore.e_piva(a)
         o["etichetta"] = ETICHETTE_CONTRATTO.get(a.get("contratto"))

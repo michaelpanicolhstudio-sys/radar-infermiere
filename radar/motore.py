@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -31,8 +31,8 @@ CAMPI_DAL_DOPPIONE = {"compenso": "compenso", "euro_ora": None, "email": "email"
 # Tra annunci diversi dello stesso datore si prendono solo i dati del datore, mai compenso o date.
 CAMPI_DEL_DATORE = {"email": "email", "pec": "PEC", "struttura": None}
 # Si aumenta quando cambiano le regole di pertinenza: le pagine già scartate vengono riaperte una volta.
-VERSIONE_REGOLE = 19  # 19: «Deadline» della bacheca VdS e «provisorische Anstellung» = tempo determinato (22/12 sera); 18: necrologi e città fuori regione nel titolo (08/12); 17: sigle senza vocali nei nomi («CHC»), sigle ripetute e «-(» nei titoli (06/12); 16: «libero/a professionista» con la barra è P.IVA (05/12); 15: «Casa X» davanti a RSA è il datore, «tempo pieno o parziale» (01/12 sera); 14: turni e ore al mese (25/11 sera); 13: pezzi in maiuscolo nei titoli misti (25/11); 12: titoli in maiuscolo, tagli a fine parola (24/11)
-VERSIONE_PDF = 11     # 11: indennità integrativa con «€» dopo la cifra (22/12, St. Walburg); 10: stipendi al mese e «stipendio base iniziale:» (01/12 sera); 9: informativa privacy e monte ore complessivo (29/11 sera); 8: mai il responsabile privacy (29/11); 7: urp@ cede all'ufficio del bando (29/11); cambia quando migliorano le regole: i PDF già letti vengono riletti
+VERSIONE_REGOLE = 20  # 20: ora della scadenza («entro il 23/12 ore 12.00», 23/12); 19: «Deadline» della bacheca VdS e «provisorische Anstellung» = tempo determinato (22/12 sera); 18: necrologi e città fuori regione nel titolo (08/12); 17: sigle senza vocali nei nomi («CHC»), sigle ripetute e «-(» nei titoli (06/12); 16: «libero/a professionista» con la barra è P.IVA (05/12); 15: «Casa X» davanti a RSA è il datore, «tempo pieno o parziale» (01/12 sera); 14: turni e ore al mese (25/11 sera); 13: pezzi in maiuscolo nei titoli misti (25/11); 12: titoli in maiuscolo, tagli a fine parola (24/11)
+VERSIONE_PDF = 12     # 12: ora della scadenza (23/12, Lagundo); 11: indennità integrativa con «€» dopo la cifra (22/12, St. Walburg); 10: stipendi al mese e «stipendio base iniziale:» (01/12 sera); 9: informativa privacy e monte ore complessivo (29/11 sera); 8: mai il responsabile privacy (29/11); 7: urp@ cede all'ufficio del bando (29/11); cambia quando migliorano le regole: i PDF già letti vengono riletti
 # Siti-bacheca: i loro indirizzi email non sono il contatto della struttura che cerca personale.
 DOMINI_BACHECA = {"opi.tn.it", "opibz.it", "upipa.tn.it", "suedtirolerjobs.it", "fnopi.it", "google.com"}
 
@@ -74,8 +74,16 @@ def e_piva(a: dict) -> bool:
     return "P.IVA" in c or c == "Collaborazione"
 
 
-def e_scaduto(a: dict, oggi: date) -> bool:
-    return bool(a.get("scadenza")) and a["scadenza"] < oggi.isoformat()
+def e_scaduto(a: dict, oggi: date, adesso: datetime | None = None) -> bool:
+    """23/12: con l'ora («entro il 23/12 ore 12.00», Lagundo) il giorno di scadenza conta fino a quell'ora,
+    se si sa che ora è (`adesso`, ora di Roma); senza ora il bando vale tutto il giorno."""
+    if not a.get("scadenza"):
+        return False
+    if a["scadenza"] < oggi.isoformat():
+        return True
+    ora = a.get("scadenza_ora")
+    return bool(adesso and ora and a["scadenza"] == oggi.isoformat() == adesso.date().isoformat()
+                and adesso.strftime("%H:%M") >= ora)
 
 
 def e_datato(a: dict, oggi: date, cfg: dict) -> bool:
@@ -142,7 +150,7 @@ def _leggi_pdf(link_pdf: list[dict], titolo: str, rete, cfg: dict, comuni: list[
     if len(testo) < 100:
         return {"caratteri": len(testo), "v": VERSIONE_PDF}, indirizzi
     campi = estrai.estrai_campi(titolo, testo, comuni, oggi, cfg["parole"]["infermiere"])
-    da_pdf = {k: campi[k] for k in ("compenso", "euro_ora", "scadenza", "scadenza_frase", "turni", "segnali_turni",
+    da_pdf = {k: campi[k] for k in ("compenso", "euro_ora", "scadenza", "scadenza_frase", "scadenza_ora", "turni", "segnali_turni",
                                     "zona", "km", "minuti", "cita_tedesco", "estratto")}
     da_pdf["v"] = VERSIONE_PDF
     if da_pdf["compenso"] is None:
@@ -193,6 +201,7 @@ def _costruisci(cand: dict, testo: str, pubblicato, fonte: dict, cfg: dict, comu
                 presi.append(NOMI_CAMPI[campo])
                 if campo == "scadenza":
                     campi["scadenza_frase"] = da_pdf.get("scadenza_frase")
+                    campi["scadenza_ora"] = da_pdf.get("scadenza_ora")
                 if campo == "turni":
                     campi["segnali_turni"] = da_pdf.get("segnali_turni") or {}
         # Pagina e bando PDF con due scadenze diverse: vale la più lontana. Una proroga si scrive
@@ -201,8 +210,12 @@ def _costruisci(cand: dict, testo: str, pubblicato, fonte: dict, cfg: dict, comu
         if campi.get("scadenza") and da_pdf.get("scadenza") and da_pdf["scadenza"] > campi["scadenza"]:
             vecchia = campi["scadenza"]
             campi["scadenza"], campi["scadenza_frase"] = da_pdf["scadenza"], da_pdf.get("scadenza_frase")
+            campi["scadenza_ora"] = da_pdf.get("scadenza_ora")
             avvisi.append(f"Scadenza dal bando PDF (la pagina indica anche il "
                           f"{date.fromisoformat(vecchia).strftime('%d/%m/%Y')}: apri l'annuncio)")
+        # Stesso giorno sulla pagina («Deadline 23.12.2026») e nel PDF («23.12.2026 - 12.00 Uhr»): l'ora viene dal PDF.
+        if campi.get("scadenza") and campi["scadenza"] == da_pdf.get("scadenza") and not campi.get("scadenza_ora"):
+            campi["scadenza_ora"] = da_pdf.get("scadenza_ora")
         if campi.get("euro_ora") is None and (da_pdf.get("euro_ora") is not None
                                               or (campi.get("compenso") is None and da_pdf.get("compenso"))):
             campi["compenso"], campi["euro_ora"] = da_pdf.get("compenso"), da_pdf.get("euro_ora")
@@ -922,7 +935,7 @@ def cinque_migliori(attivi: list[dict], no: dict) -> list[dict]:
 
 def _riga(a: dict) -> dict:
     riga = {k: a.get(k) for k in ("id", "titolo", "datore", "contratto", "compenso", "zona", "minuti",
-                                  "scadenza", "punteggio", "url", "cambi")}
+                                  "scadenza", "scadenza_ora", "punteggio", "url", "cambi")}
     riga["piva"] = e_piva(a)
     riga["provincia"] = provincia_senza_comune(a)
     # 20/12: le offerte scritte a mano il 12/11 e mai rilette finivano tra le «5 migliori» dell'email come se fossero fresche.
@@ -952,7 +965,7 @@ def _esplora(cfg: dict, rete, registra) -> list[dict]:
 
 
 def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
-         avvisi: dict[str, list[dict]] | None = None) -> dict:
+         avvisi: dict[str, list[dict]] | None = None, adesso: datetime | None = None) -> dict:
     comuni = estrai.carica_comuni(RADICE / "data" / "comuni.csv")
     memoria = leggi_json(FILE_ANNUNCI, {})
     stato_fonti = leggi_json(FILE_FONTI, {})
@@ -1020,7 +1033,8 @@ def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
         a["punteggio"], a["dettaglio_punteggio"] = punteggio.calcola(a, cfg)
     novita["nuovi"] = togli_copie_gia_viste(novita["nuovi"], memoria, oggi)
 
-    attivi = [a for a in memoria.values() if aperto(a, oggi, cfg) and not sparito(a, oggi)]
+    # 23/12: il giro con email parte spesso dopo mezzogiorno: un bando chiuso alle 12 di oggi non è più tra le attive.
+    attivi = [a for a in memoria.values() if aperto(a, oggi, cfg) and not sparito(a, oggi) and not e_scaduto(a, oggi, adesso)]
     attivi.sort(key=lambda a: -a["punteggio"])
     tra7 = (oggi + timedelta(days=7)).isoformat()
     scadenze = sorted((a for a in attivi if a.get("scadenza") and a["scadenza"] <= tra7),

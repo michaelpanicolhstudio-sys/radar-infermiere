@@ -900,6 +900,38 @@ def estrai_scadenza(testo: str, oggi: date) -> date | None:
     return estrai_scadenza_frase(testo, oggi)[0]
 
 
+# 23/12: Lagundo scade «entro il 23/12/2026 - ore 12.00» («12.00 Uhr»): dopo mezzogiorno il bando è chiuso.
+_RE_ORA = re.compile(r"\bore\s+(\d{1,2})(?:\s*[.:,]\s*(\d{2}))?(?!\s*[./-]\s*\d{1,2}\s*[./-])(?![\d/]|\s*[.:,]\d)|"
+                     r"(?<![\d.])(\d{1,2})(?:\s*[.:]\s*(\d{2}))?\s*Uhr\b", re.I)
+
+
+def estrai_ora_scadenza(testo: str, giorno: date | None) -> str | None:
+    """L'ora scritta accanto alla data di scadenza («entro le ore 12.00 del giorno 14 gennaio», «23.12.2026 - 12.00 Uhr»),
+    come «HH:MM»; None se accanto a quella data non c'è un'ora. Solo nella stessa frase, a pochi caratteri dalla data."""
+    if not giorno or not testo:
+        return None
+    for d in RE_DATA.finditer(testo):
+        if _data_da_match(d) != giorno:
+            continue
+        prima, dopo = testo[max(0, d.start() - 40): d.start()], testo[d.end(): d.end() + 25]
+        fine = _RE_FINE_FRASE.search(dopo)
+        dopo = dopo[: fine.start()] if fine else dopo
+        candidati = []
+        for m in _RE_ORA.finditer(dopo):
+            if RE_DATA.search(dopo[: m.start()]):
+                break  # un'altra data in mezzo: l'ora è sua
+            candidati.append((m.start(), m))
+        for m in _RE_ORA.finditer(prima):
+            if not RE_DATA.search(prima[m.end():]) and not _RE_FINE_FRASE.search(prima[m.end():]):
+                candidati.append((len(prima) - m.end(), m))
+        for _, m in sorted(candidati, key=lambda t: t[0]):
+            ore, minuti = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+            h, mi = int(ore), int(minuti or 0)
+            if 0 <= h <= 23 and 0 <= mi <= 59:
+                return f"{h:02d}:{mi:02d}"
+    return None
+
+
 _RE_SALUTI = re.compile(r"\b(?:buon[oae]?|buonissim[oa]|felice|sereno|sereni|auguri\s+di\s+(?:una?\s+)?(?:buon[oae]?\s+)?|"
                         r"schön(?:es|e|en)?|erholsam(?:es|e)?|frohe)\s*(?:week\s?-?end|fine\s+settimana|notte|"
                         r"feste|festivit[àa]|wochenende|feiertage)\b", re.I)
@@ -1392,6 +1424,7 @@ def estrai_campi(titolo: str, testo: str, comuni: list[dict], oggi: date,
         "minuti": comune["minuti"] if comune else None,
         "scadenza": scadenza.isoformat() if scadenza else None,
         "scadenza_frase": frase_scadenza,
+        "scadenza_ora": estrai_ora_scadenza(tutto, scadenza),
         "cita_tedesco": bool(RE_LINGUA.search(tutto)),
         "in_tedesco": lingua_tedesca(testo),
         "struttura": estrai_struttura(titolo, testo),

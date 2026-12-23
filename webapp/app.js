@@ -76,6 +76,19 @@
       " entro una settimana. In tutto " + plurale(nAttive, "offerta attiva", "offerte attive") + ", di cui " + nPiva + " in libera professione."];
   }
   // </sommario-offerte>
+  // <ora-scadenza>
+  // 23/12: Lagundo scadeva «oggi alle 12:00»; i dati si fanno al mattino, ma l'app si apre anche dopo: passata l'ora
+  // del bando (orologio del telefono) l'offerta è chiusa come quelle scadute.
+  function chiudiPerOra(offerte, adesso) {
+    var oggi = adesso.getFullYear() + "-" + ("0" + (adesso.getMonth() + 1)).slice(-2) + "-" + ("0" + adesso.getDate()).slice(-2);
+    var ora = ("0" + adesso.getHours()).slice(-2) + ":" + ("0" + adesso.getMinutes()).slice(-2);
+    (offerte || []).forEach(function (o) {
+      if (!o.scaduto && o.scadenza_ora && o.scadenza === oggi && ora >= o.scadenza_ora) o.scaduto = true;
+    });
+    return offerte;
+  }
+  function alleOra(o) { return o.scadenza_ora && o.scadenza_ora < "23:59" ? " alle " + o.scadenza_ora : ""; }
+  // </ora-scadenza>
   function plurale(n, uno, molti) { return n + " " + (n === 1 ? uno : molti); }
   function eNuovo(o) { var g = giorniDa(o.data_novita); return !!o.novita && g !== null && g >= -2; }
   function eAttiva(o) { return !o.scaduto && !o.sparito_dal && mio(o.id).stato !== "scartato"; }
@@ -86,8 +99,8 @@
     var g = giorniDa(o.scadenza);
     if (g === null) return null;
     if (g < 0) return "scaduta il " + giornoBreve(o.scadenza);
-    if (g === 0) return "scade oggi";
-    if (g === 1) return "scade domani";
+    if (g === 0) return o.scaduto ? "scaduta oggi" + alleOra(o) : "scade oggi" + alleOra(o);
+    if (g === 1) return "scade domani" + alleOra(o);
     if (g <= 7) return "scade tra " + g + " giorni";
     return "scade il " + giornoBreve(o.scadenza);
   }
@@ -643,7 +656,7 @@
       dato("Contratto", o.contratto), dato("Compenso", o.compenso), dato("Ore e turni", o.turni),
       dato("Zona", o.zona ? o.zona + ", circa " + o.minuti + " min e " + o.km + " km da " + DATI.casa
         : o.provincia ? "provincia di " + o.provincia + ", comune non indicato" : null),
-      dato("Scadenza", o.scadenza ? giorno(o.scadenza) + (o.scadenza_frase ? " («" + o.scadenza_frase + "»)" : "") : null), dato("Pubblicato", o.pubblicato ? giorno(o.pubblicato) : null),
+      dato("Scadenza", o.scadenza ? giorno(o.scadenza) + alleOra(o) + (o.scadenza_frase ? " («" + o.scadenza_frase + "»)" : "") : null), dato("Pubblicato", o.pubblicato ? giorno(o.pubblicato) : null),
       dato("Struttura", o.struttura), dato("Contatti", [o.email, o.pec ? o.pec + " (PEC)" : null].filter(Boolean).join(", ") || null),
       dato("Fonte", o.fonte), dato("Visto dal", giorno(o.primo_visto) + (o.ultimo_visto ? ", ultimo controllo il " + giornoBreve(o.ultimo_visto) : ""))));
 
@@ -2157,6 +2170,7 @@ function incontroFinito(x) {
   // ---------- avvio ----------
   function mostraDati(d) {
     DATI = d;
+    chiudiPerOra(d.offerte, new Date());
     var s = document.getElementById("aggiornato");
     var vecchi = d.oggi && (Date.now() - Date.parse(d.oggi)) / 86400000 > 2.2;
     s.textContent = vecchi ? "Dati del " + giornoBreve(d.oggi) + ": riapri l'app con la rete attiva" : "Aggiornato il " + d.generato;

@@ -3018,5 +3018,56 @@ verifica("assunzione provvisoria = tempo determinato",
           estrai.estrai_contratto("Krankenpfleger/in für unbefristete Anstellung gesucht")],
          ["Dipendente a tempo determinato", "Dipendente a tempo determinato", "Dipendente a tempo indeterminato"])
 
+print("Scadenza con l'ora: dopo l'ora il bando è chiuso")
+# 23/12: Lagundo (Algund, VdS) scade «entro il 23/12/2026 - ore 12.00» («innerhalb 23.12.2026- 12.00 Uhr» nel PDF),
+# ma il Radar conosceva solo il giorno: il giro con email, che parte dopo mezzogiorno, l'avrebbe messo tra le
+# «Scadenze entro 7 giorni» come «scade oggi» a bando già chiuso, e l'app lo teneva tra le attive tutto il giorno.
+_g = date(2026, 12, 23)
+verifica("ora della scadenza accanto alla data (italiano, tedesco, prima o dopo la data)",
+         [estrai.estrai_ora_scadenza("Le domande vanno presentate entro il 23/12/2026 - ore 12.00 all'ufficio", _g),
+          estrai.estrai_ora_scadenza("Ansuchen innerhalb 23.12.2026- 12.00 Uhr einreichen", _g),
+          estrai.estrai_ora_scadenza("entro le ore 12.00 del giorno 14 gennaio 2027", date(2027, 1, 14)),
+          estrai.estrai_ora_scadenza("PROROGATA al 27 novembre 2026 ore 12:00. Compenso", date(2026, 11, 27)),
+          estrai.estrai_ora_scadenza("Domande entro il 20/11/2026 ore 12.", date(2026, 11, 20)),
+          estrai.estrai_ora_scadenza("entro le ore 23.59 del giorno 31 dicembre 2026", date(2026, 12, 31)),
+          estrai.estrai_ora_scadenza("Deadline 31.12.2026 Sie beschäftigen", date(2026, 12, 31)),
+          estrai.estrai_ora_scadenza("entro il 10/01/2027. Colloquio il 20/01/2027 ore 9.00", date(2027, 1, 10)),
+          estrai.estrai_ora_scadenza("entro il 10/01/2027 ore 9.00", None),
+          estrai.estrai_ora_scadenza("scade il giorno 10 settembre 2026 ad ore 23.5", date(2026, 9, 10))],
+         ["12:00", "12:00", "12:00", "12:00", "12:00", "23:59", None, None, None, None])
+verifica("ora della scadenza tra i campi", campi("Infermiere", "Domande entro il 13/11/2026 ore 12:30.")["scadenza_ora"], "12:30")
+_lag = {"scadenza": "2026-12-23", "scadenza_ora": "12:00"}
+verifica("scaduto dopo l'ora del giorno di scadenza, non prima; senza ora conta solo il giorno",
+         [motore.e_scaduto(_lag, _g, datetime(2026, 12, 23, 13, 40)), motore.e_scaduto(_lag, _g, datetime(2026, 12, 23, 11, 0)),
+          motore.e_scaduto(_lag, _g), motore.e_scaduto({"scadenza": "2026-12-23"}, _g, datetime(2026, 12, 23, 23, 0)),
+          motore.e_scaduto({"scadenza": "2026-12-22", "scadenza_ora": "12:00"}, _g, datetime(2026, 12, 23, 8, 0))],
+         [True, False, False, False, True])
+verifica("email: «scade oggi alle 12:00» (23:59 è fine giornata e non si dice)",
+         [uscite._scade("2026-12-23", _g, "12:00"), uscite._scade("2026-12-24", _g, "12:00"),
+          uscite._scade("2027-01-14", _g, "12:00"), uscite._scade("2026-12-31", _g, "23:59"), uscite._scade("2026-12-31", _g)],
+         ["scade oggi alle 12:00", "scade domani alle 12:00", "scade il 14/01 alle 12:00", "scade il 31/12", "scade il 31/12"])
+# La pagina VdS dà «Deadline 23.12.2026», il PDF il giorno con l'ora: stesso giorno, l'ora viene dal PDF.
+_pdf_lag = dict(_pdf_cav, scadenza="2026-12-23", scadenza_ora="12:00", zona="Lagundo")
+_al, _ = motore._costruisci({"titolo": "Infermiere/a", "url": "https://www.vds-suedtirol.it/de/swh/445/job/k"},
+                            "Algund | Deadline 23.12.2026 Krankenpfleger/in gesucht für befristete Aufnahme." + RIEMP,
+                            None, _fonte_asuit, CFG, COMUNI, date(2026, 12, 20), [], da_pdf=_pdf_lag, pdf_letti=["https://x.it/b.pdf"])
+_al2, _ = motore._costruisci({"titolo": "Infermiere/a", "url": "https://www.vds-suedtirol.it/de/swh/445/job/k"},
+                             "Algund | Deadline 22.12.2026 Krankenpfleger/in gesucht." + RIEMP,
+                             None, _fonte_asuit, CFG, COMUNI, date(2026, 12, 20), [], da_pdf=_pdf_lag, pdf_letti=["https://x.it/b.pdf"])
+verifica("l'ora del PDF vale se il giorno coincide (o se la scadenza viene dal PDF)",
+         [(_al["scadenza"], _al["scadenza_ora"]), (_al2["scadenza"], _al2["scadenza_ora"])],
+         [("2026-12-23", "12:00"), ("2026-12-23", "12:00")])
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <ora-scadenza>"):_js.index("// </ora-scadenza>")]
+    _prova_js = (_pezzo + "var o = [{scadenza:'2026-12-23', scadenza_ora:'12:00'}, {scadenza:'2026-12-23'}, {scadenza:'2026-12-24', scadenza_ora:'12:00'}];"
+                 "var a = chiudiPerOra(JSON.parse(JSON.stringify(o)), new Date(2026, 11, 23, 13, 40)).map(function (x) { return !!x.scaduto; });"
+                 "var b = chiudiPerOra(JSON.parse(JSON.stringify(o)), new Date(2026, 11, 23, 11, 59)).map(function (x) { return !!x.scaduto; });"
+                 "console.log(JSON.stringify([a, b, alleOra(o[0]), alleOra({scadenza_ora:'23:59'})]));")
+    verifica("app: passata l'ora del bando l'offerta è chiusa (prima no; senza ora resta aperta tutto il giorno)",
+             _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout),
+             [[True, False, False], [False, False, False], " alle 12:00", ""])
+verifica("riga del report e dati dell'app portano l'ora",("scadenza_ora" in motore._riga(_al), "scadenza_ora" in uscite.CAMPI_APP), (True, True))
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
