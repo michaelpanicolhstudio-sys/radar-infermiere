@@ -1,5 +1,5 @@
 {
- "data": "2026-12-22",
+ "data": "2026-12-23",
  "esplora": [
   {
    "caratteri": 3235,
@@ -1041,11 +1041,11 @@
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=3"
     },
     {
-     "candidati": 2,
+     "candidati": 1,
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=4"
     },
     {
-     "candidati": 0,
+     "candidati": 1,
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=5"
     },
     {
@@ -1347,21 +1347,13 @@
    "accettati": [],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1436,
+     "candidati": 0,
+     "caratteri": 432,
      "titolo_feed": "Google Alert - infermieri \"libera professione\" OR \"partita IVA\" RSA",
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "sanita- rsa -ambiente-nitor.jpg1_-500x278-1 | Assocarenews.it",
-     "fuori regione",
-     "https://www.assocarenews.it/sanita-privata-aisi-promesse-disattese-e-trattative-ministero-sindacato-di-nuovo-in-stallo-i-professionisti-sono-una-risorsa-essenziale-e-la-loro-valorizzazione-non-puo-attendere/sanita-rsa-ambiente-nitor-jpg1_-500x278-1-2/"
-    ]
-   ],
-   "senza_pdf": []
+   "scartati": []
   },
   "Google Alerts 7": {
    "accettati": [],
@@ -1400,8 +1392,17 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [],
-   "pagine": [],
+   "accettati": [
+    "Lavora con noi"
+   ],
+   "pagine": [
+    {
+     "caratteri": 828,
+     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
+     "pdf": [],
+     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
+    }
+   ],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1433,18 +1434,107 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [],
+   "accettati": [
+    "Ricerca infermiere professionale — Hotel Palace Merano",
+    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
+    "La casa di riposo di Silandro cerca nuovi collaboratori/trici",
+    "Cercasi infermiere/a per emodialisi domiciliare – Bolzano",
+    "Hotel Palace Merano cerca infermiere",
+    "Fondo Ospedale della S.S. Trinità Residenza per anziani Annenberg Laces – Formazione di un",
+    "INPS – Ricerca infermiere/a",
+    "Fondazione Pitsch cerca infermieri/e",
+    "Fondazione Casa di Riposo Heinrich von Rottenburg Caldaro",
+    "Fondazione Pitsch cerca personale",
+    "Infermiere/a a tempo pieno o part time",
+    "Study nurse @Bolzano @Istituto per la Medicina di Emergenza in Montagna – Eurac Research",
+    "Comunità comprensoriale Burgraviato – Avviso pubblico",
+    "Comunità Comprensoriale Burgraviato – Assunzioni a tempo determinato",
+    "Infermiere/a a tempo pieno o part time"
+   ],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 12026,
-     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
-     "link_in_pagina": [],
-     "titolo": "Un momento, per favore…",
+     "candidati": 20,
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [
+    {
+     "lasciati": [
+      "https://www.opibz.it/wp-content/uploads/2026/02/Kundmachung-Rangordnung-Berufskrankenpfleger-befristet-Marz-2026.pdf"
+     ],
+     "presi": [
+      "https://www.opibz.it/wp-content/uploads/2026/02/Kundmachung-Rangordnung-Berufskrankenpfleger-befristet-Marz-2026.pdf"
+     ],
+     "url": "https://www.opibz.it/fondo-ospedale-della-s-s-trinita-residenza-per-anziani-annenberg-laces-formazione-di-una-graduatoria-per-lassunzione-a-tempo-determinato-di-un-a-infermiera-e-professionale-a-tempo-pieno-e-tempo-p/"
+    },
+    {
+     "lasciati": [
+      "https://www.opibz.it/wp-content/uploads/2025/09/2025-Auswahlverfahren-PDL_I-signed.pdf"
+     ],
+     "presi": [
+      "https://www.opibz.it/wp-content/uploads/2025/09/2025-Auswahlverfahren-PDL_I-signed.pdf"
+     ],
+     "url": "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/"
+    },
+    {
+     "lasciati": [
+      "https://www.opibz.it/wp-content/uploads/2025/08/Richiesta-inserimento-in-graduatoria-ital_NEU-2025.pdf"
+     ],
+     "presi": [],
+     "url": "https://www.opibz.it/fondazione-pitsch-cerca-infermieri-e/"
+    },
+    {
+     "lasciati": [
+      "https://www.opibz.it/wp-content/uploads/2025/06/Gesuch-Zulassung-zur-RO-ital_NEU-2025.pdf"
+     ],
+     "presi": [],
+     "url": "https://www.opibz.it/fondazione-pitsch-cerca-personale/"
+    },
+    {
+     "lasciati": [
+      "https://www.opibz.it/wp-content/uploads/2025/05/CERCHIAMO-UN-A-RESPONSABILE-DI-PIANO.pdf"
+     ],
+     "presi": [],
+     "url": "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/"
+    },
+    {
+     "lasciati": [
+      "https://www.opibz.it/wp-content/uploads/2024/07/Gesuch-08.08.2024-DomandaM401075643.pdf"
+     ],
+     "presi": [
+      "https://www.opibz.it/wp-content/uploads/2024/07/Kundmachung-08.08.2024-Avviso-pubblico.pdf"
+     ],
+     "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-avviso-pubblico/"
+    }
+   ],
+   "scartati": [
+    [
+     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/"
+    ],
+    [
+     "Infermiere a Caorle",
+     "fuori regione",
+     "https://www.opibz.it/infermiere-a-caorle/"
+    ],
+    [
+     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/"
+    ],
+    [
+     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/"
+    ],
+    [
+     "INPS – Ricerca infermiere/a",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://www.opibz.it/inps-ricerca-infermiere-a/"
+    ]
+   ],
+   "senza_pdf": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1874,7 +1964,7 @@
    ]
   }
  },
- "richieste": 133,
+ "richieste": 179,
  "strutture": {
   "saltato": "aggiornato il 2026-12-20"
  }

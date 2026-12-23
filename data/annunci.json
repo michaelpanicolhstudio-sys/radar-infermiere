@@ -50,7 +50,7 @@
   "impronta": "0c7a07b8f820",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -58,15 +58,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-06-12",
   "punteggio": 30,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Pitsch cerca personale",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/fondazione-pitsch-cerca-personale/",
   "zona": "Merano"
  },
@@ -194,7 +195,7 @@
   "impronta": "82c4dfee03a1",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "aggiornato",
   "pdf_letti": [],
@@ -202,9 +203,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 37,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "pieno": true
   },
@@ -212,7 +214,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Lavora con noi (cerca anche personale infermieristico)",
   "turni": "tempo pieno",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://melittaklinik.com/lavora-con-noi/",
   "zona": "Bolzano"
  },
@@ -267,7 +269,7 @@
   "impronta": "8a80d5aef408",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -275,15 +277,16 @@
   "primo_visto": "2026-12-13",
   "pubblicato": "2026-12-13",
   "punteggio": 55,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "Stagionale o turistico",
   "tipo_fonte": "elenco",
   "titolo": "Ricerca infermiere professionale — Hotel Palace Merano",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/ricerca-infermiere-professionale-hotel-palace-merano-professionelle-pflegekraft-gesucht-hotel-palace-meran/",
   "zona": "Merano"
  },
@@ -384,13 +387,14 @@
    "pec": "ah-walburg@pec.rolmail.net",
    "scadenza": "2027-01-27",
    "scadenza_frase": "27.01.2027 (11:00 Uhr) Termine ultimo presentazione domande: 27.01.2027 (ore 11:00)",
+   "scadenza_ora": "11:00",
    "segnali_turni": {
     "ore_settimana": 36,
     "parziale": true,
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Val d'Ultimo"
   },
   "data_novita": "2026-12-14",
@@ -435,7 +439,7 @@
   "impronta": "c953eff9ecb7",
   "in_tedesco": true,
   "km": 84,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 80,
   "novita": "nuovo",
   "pdf_letti": [
@@ -446,9 +450,10 @@
   "primo_visto": "2026-12-14",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-27",
   "scadenza_frase": "Infermiere/a. Ulten | Deadline 27.01.2027 Berufskrank",
+  "scadenza_ora": "11:00",
   "segnali_turni": {
    "ore_settimana": 36,
    "parziale": true,
@@ -458,7 +463,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "36 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.vds-suedtirol.it/de/swh/509/job/kundmachung-berufskrankenpfleger-berufskrankenpflegerin-viiter-fe",
   "zona": "Val d'Ultimo"
  },
@@ -514,7 +519,7 @@
   "impronta": "9186c0a8f88b",
   "in_tedesco": true,
   "km": 70,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -522,15 +527,16 @@
   "primo_visto": "2026-11-25",
   "pubblicato": null,
   "punteggio": 31,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "pagina",
   "titolo": "Posizioni aperte alla Stiftung St. Elisabeth (anche Krankenpfleger/in)",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.martinsbrunn.it/job-karriere/",
   "zona": "Merano"
  },
@@ -702,12 +708,13 @@
    "pec": "peterpaulschrott@legalmail.it",
    "scadenza": "2027-01-08",
    "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-12-10",
@@ -753,7 +760,7 @@
   "impronta": "952441fad00b",
   "in_tedesco": false,
   "km": 62,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -764,9 +771,10 @@
   "primo_visto": "2026-12-10",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-08",
   "scadenza_frase": "Welschnofen | Deadline 08.01.2027 Auswahlverf",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -775,7 +783,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.vds-suedtirol.it/de/swh/521/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-2",
   "zona": "Nova Levante"
  },
@@ -947,7 +955,7 @@
   "impronta": "425181896b0e",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "nota_manuale": "Inserito a mano il 12/11/2026. Serve esperienza dialitica. Annuncio di fine luglio: chiedere se è ancora aperto.",
   "novita": null,
@@ -957,9 +965,10 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-07-28",
   "punteggio": 61,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "ore_settimana": 16
   },
@@ -967,7 +976,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a per emodialisi domiciliare",
   "turni": "3 h al giorno, 5–6 giorni a settimana",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/cercasi-infermiere-a-per-emodialisi-domiciliare-bolzano/",
   "zona": "Bolzano"
  },
@@ -997,11 +1006,12 @@
    "pec": null,
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {
     "notti": true
    },
    "turni": "3 turni (anche notti)",
-   "v": 11,
+   "v": 12,
    "zona": "Meltina"
   },
   "data_novita": "2026-12-22",
@@ -1046,7 +1056,7 @@
   "impronta": "d5e42a05359a",
   "in_tedesco": true,
   "km": 68,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 65,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -1062,9 +1072,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-12-31",
   "scadenza_frase": "Infermiere/a. Mölten | Deadline 31.12.2026 Sie beschäf",
+  "scadenza_ora": null,
   "segnali_turni": {
    "notti": true
   },
@@ -1072,7 +1083,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "3 turni (anche notti)",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.vds-suedtirol.it/de/swh/489/job/berufskrankenpfleger-gesucht",
   "zona": "Meltina"
  },
@@ -1101,12 +1112,13 @@
    "pec": "peterpaulschrott@legalmail.it",
    "scadenza": "2027-01-08",
    "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-12-10",
@@ -1152,7 +1164,7 @@
   "impronta": "952441fad00b",
   "in_tedesco": false,
   "km": 50,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 42,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1163,9 +1175,10 @@
   "primo_visto": "2026-12-10",
   "pubblicato": null,
   "punteggio": 37,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-08",
   "scadenza_frase": "Infermiere/a. Karneid | Deadline 08.01.2027 Auswahlverf",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -1174,7 +1187,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.vds-suedtirol.it/de/swh/469/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-3",
   "zona": "Cornedo all'Isarco"
  },
@@ -1238,7 +1251,7 @@
   "impronta": "45f6516bad78",
   "in_tedesco": false,
   "km": 36,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "nota_manuale": "Inserito a mano il 12/11/2026. Contratto non indicato.",
   "novita": null,
@@ -1248,9 +1261,10 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-15",
   "punteggio": 49,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "notti": true,
    "pieno": true,
@@ -1260,7 +1274,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere per persone con disabilità",
   "turni": "tempo pieno, notti, weekend/festivi",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/cooperativa-sociale-villa-maria-onlus-ricerca-di-personale/",
   "zona": "Calliano"
  },
@@ -1314,7 +1328,7 @@
   "impronta": "be143774f29a",
   "in_tedesco": false,
   "km": 75,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 78,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -1322,15 +1336,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-06-01",
   "punteggio": 33,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. Padre Odone Nicolini – Pieve di Bono – Prezzo TN – ricerca personale",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/a-p-s-p-odone-nicolini/",
   "zona": "Pieve di Bono-Prezzo"
  },
@@ -1491,7 +1506,7 @@
   "impronta": "ce01d72d1609",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -1499,9 +1514,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2024-07-17",
   "punteggio": 39,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -1510,7 +1526,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Study nurse @Bolzano @Istituto per la Medicina di Emergenza in Montagna – Eurac Research",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/study-nurse-bolzano-istituto-per-la-medicina-di-emergenza-in-montagna-eurac-research/",
   "zona": "Bolzano"
  },
@@ -1608,12 +1624,13 @@
    "pec": "apspsuoragnese@pec.it",
    "scadenza": "2027-01-20",
    "scadenza_frase": "del nuovo termine di scadenza del 20.01.2027. Modalità d",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "ore_settimana": 36,
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 11,
+   "v": 12,
    "zona": "Castello Tesino"
   },
   "data_novita": "2026-12-11",
@@ -1658,7 +1675,7 @@
   "impronta": "375c69a318c8",
   "in_tedesco": false,
   "km": 80,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 80,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1668,9 +1685,10 @@
   "primo_visto": "2026-12-11",
   "pubblicato": "2026-12-11",
   "punteggio": 32,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-20",
   "scadenza_frase": "145,45 kB) Termine di presentazione Mercoledì, 20 Gennaio 2027 ore 12:00 I",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "ore_settimana": 36,
    "pieno": true
@@ -1679,7 +1697,7 @@
   "tipo_fonte": "elenco",
   "titolo": "APSP di Castello Tesino - Infermiere - Riapertura termini Bando",
   "turni": "36 h/settimana, tempo pieno",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/APSP-di-Castello-Tesino-Infermiere-Riapertura-termini-Bando",
   "zona": "Castello Tesino"
  },
@@ -1715,13 +1733,14 @@
    "pec": "apspvannetti@pec.it",
    "scadenza": "2026-11-06",
    "scadenza_frase": "dell’Azienda, che dovrà pervenire entro le ore 12.00 del 06/11/2026, utilizzand",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "dodici_escluso": "In relazione al periodo emergenziale è consentito il ricorso a turni fino a 12 ore",
     "notti": true,
     "weekend": true
    },
    "turni": "notti, weekend/festivi",
-   "v": 11,
+   "v": 12,
    "zona": "Rovereto"
   },
   "data_novita": null,
@@ -1766,7 +1785,7 @@
   "impronta": "b6b9182ee7a0",
   "in_tedesco": false,
   "km": 45,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 40,
   "nota_manuale": "Inserito a mano il 12/11/2026. Scadenza prorogata al 27/11/2026 ore 12:00. Domanda via PEC. Posti, ore e compenso sono nel PDF dell'avviso (non letto).",
   "novita": null,
@@ -1779,9 +1798,10 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-16",
   "punteggio": 79,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-11-27",
   "scadenza_frase": "Personale dell’Azienda. Proroga termini di scadenza: 27/11/2026 ore 12.00 A",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "dodici_escluso": "In relazione al periodo emergenziale è consentito il ricorso a turni fino a 12 ore",
    "notti": true,
@@ -1791,7 +1811,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Incarichi libero-professionali di infermiere (avviso di pubblica selezione)",
   "turni": "notti, weekend/festivi",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/a-p-s-p-c-vannetti-2-copy/",
   "zona": "Rovereto"
  },
@@ -1817,12 +1837,13 @@
    "pec": null,
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 12,
    "zona": "Caldaro"
   },
   "data_novita": "2026-11-13",
@@ -1868,7 +1889,7 @@
   "impronta": "575a78bc82f5",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -1878,9 +1899,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2024-07-29",
   "punteggio": 42,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -1889,7 +1911,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a a tempo pieno o part time",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/infermiere-a-a-tempo-pieno-o-part-time-luglio24/",
   "zona": "Caldaro"
  },
@@ -1987,12 +2009,13 @@
    "pec": null,
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 12,
    "zona": "Caldaro"
   },
   "data_novita": "2026-11-13",
@@ -2038,7 +2061,7 @@
   "impronta": "246a2fc88b4c",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -2048,9 +2071,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-06-25",
   "punteggio": 42,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -2059,7 +2083,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Casa di Riposo Heinrich von Rottenburg Caldaro",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-caldaro/",
   "zona": "Caldaro"
  },
@@ -2122,7 +2146,7 @@
   "impronta": "3937fb7aa78f",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "nota_manuale": "Inserito a mano il 12/11/2026. Contratto non indicato.",
   "novita": null,
@@ -2132,9 +2156,10 @@
   "primo_visto": "2026-11-12",
   "pubblicato": null,
   "punteggio": 40,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "ore_settimana": 36
   },
@@ -2142,7 +2167,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Infermiere – Casa di Cura e Centro Emodialisi",
   "turni": "36 h/settimana (Centro Emodialisi)",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.gruppobonvicini.it/lavora-con-noi/",
   "zona": "Bolzano"
  },
@@ -2208,7 +2233,7 @@
   "impronta": "55c7115e8bd7",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "nota_manuale": "Inserito a mano il 12/11/2026. Titolo preferenziale: italiano + tedesco. Sulla stessa pagina anche poliambulatorio e centro di degenza. Annunci senza data.",
   "novita": null,
@@ -2218,9 +2243,10 @@
   "primo_visto": "2026-11-12",
   "pubblicato": null,
   "punteggio": 52,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "dodici": true
   },
@@ -2228,7 +2254,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Infermiere/a: assunzione o libera professione",
   "turni": "turni da 12 h",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://villa-santanna.eu/lavora-con-noi/",
   "zona": "Merano"
  },
@@ -2257,12 +2283,13 @@
    "pec": "operaromani@legalmail.it",
    "scadenza": "2026-05-22",
    "scadenza_frase": "21 – 38060 Nomi (TN), entro e non oltre le ore 12.00 del giorno 22 maggio 2026 Il termine",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "ore_settimana": 36,
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno",
-   "v": 11,
+   "v": 12,
    "zona": "Nomi"
   },
   "data_novita": "2026-11-13",
@@ -2307,7 +2334,7 @@
   "impronta": "4efa784bb8d8",
   "in_tedesco": false,
   "km": 40,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 38,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -2317,9 +2344,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-04-28",
   "punteggio": 39,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-05-22",
   "scadenza_frase": "21 – 38060 Nomi (TN), entro e non oltre le ore 12.00 del giorno 22 maggio 2026 A.P.S.P. “O",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "pieno": true
   },
@@ -2327,7 +2355,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. “Opera Romani” – Nomi TN – bando di concorso",
   "turni": "tempo pieno",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/a-p-s-p-opera-romani-nomi-bando-di-concorso/",
   "zona": "Nomi"
  },
@@ -2383,7 +2411,7 @@
   "impronta": "0055773b95c9",
   "in_tedesco": false,
   "km": 105,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 90,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -2391,15 +2419,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-09-25",
   "punteggio": 33,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "La casa di riposo di Silandro cerca nuovi collaboratori/trici",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/la-casa-di-riposo-di-silandro-cerca-nuovi-collaboratori-trici/",
   "zona": "Silandro"
  },
@@ -2430,13 +2459,14 @@
    "pec": "algund@pec.it",
    "scadenza": "2026-12-23",
    "scadenza_frase": "al presente avviso entro il 23/12/2026 - ore 12.00",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "ore_settimana": 36,
     "parziale": true,
     "pieno": true
    },
    "turni": "36 h/settimana, tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Lagundo"
   },
   "data_novita": "2026-12-11",
@@ -2481,7 +2511,7 @@
   "impronta": "b1053a135481",
   "in_tedesco": true,
   "km": 74,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 58,
   "novita": "nuovo",
   "pdf_letti": [
@@ -2492,9 +2522,10 @@
   "primo_visto": "2026-12-11",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-12-23",
   "scadenza_frase": "Infermiere/a. Algund | Deadline 23.12.2026 bekanntmach",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "ore_settimana": 36,
    "parziale": true,
@@ -2504,7 +2535,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "36 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.vds-suedtirol.it/de/swh/445/job/krankenpflegerin-gesucht-1",
   "zona": "Lagundo"
  },
@@ -2633,12 +2664,13 @@
    "pec": "peterpaulschrott@legalmail.it",
    "scadenza": "2027-01-08",
    "scadenza_frase": "08.01.2027 12:00 Uhr Scadenza: 08.01.2027 ore 12:00 T",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Nova Ponente"
   },
   "data_novita": "2026-12-10",
@@ -2684,7 +2716,7 @@
   "impronta": "952441fad00b",
   "in_tedesco": false,
   "km": 60,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -2695,9 +2727,10 @@
   "primo_visto": "2026-12-10",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-08",
   "scadenza_frase": "Deutschnofen | Deadline 08.01.2027 Auswahlverf",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -2706,7 +2739,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.vds-suedtirol.it/de/swh/462/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-0",
   "zona": "Nova Ponente"
  },
@@ -2771,7 +2804,7 @@
   "impronta": "ed8d55d22829",
   "in_tedesco": false,
   "km": 110,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 80,
   "nota_manuale": "Inserito a mano il 12/11/2026. Annuncio in tedesco, sede a Wiesen-Pfitsch. Anche per coprire malattie lunghe.",
   "novita": null,
@@ -2781,9 +2814,10 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-18",
   "punteggio": 55,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "notti": true,
    "weekend": true
@@ -2792,7 +2826,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Freiberufliche Tätigkeit in der Pflege (Krankenpfleger/in)",
   "turni": "notti, weekend/festivi",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.suedtirolerjobs.it/jobs/freiberufliche-taetigkeit-in-der-pflege,115073",
   "zona": "Vipiteno"
  },
@@ -2921,11 +2955,12 @@
    "pec": "asuit@pec.asuit.tn.it",
    "scadenza": "2026-12-07",
    "scadenza_frase": "di partecipazione scade il giorno 7 dicembre 2026 ad ore 23.5",
+   "scadenza_ora": "23:59",
    "segnali_turni": {
     "ore_totali": 1296
    },
    "turni": "1296 h in totale (14/12/2026–31/03/2027), fascia 8–20",
-   "v": 11,
+   "v": 12,
    "zona": "Cles"
   },
   "data_novita": "2026-11-23",
@@ -2970,7 +3005,7 @@
   "impronta": "e1c1d5e3a700",
   "in_tedesco": false,
   "km": 22,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 28,
   "novita": "nuovo",
   "pdf_letti": [
@@ -2980,9 +3015,10 @@
   "primo_visto": "2026-11-23",
   "pubblicato": null,
   "punteggio": 82,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-12-07",
   "scadenza_frase": "di partecipazione scade il giorno 7 dicembre 2026 ad ore 23.5",
+  "scadenza_ora": "23:59",
   "segnali_turni": {
    "ore_totali": 1296
   },
@@ -2990,7 +3026,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Avviso di selezione pubblica per il conferimento di incarichi libero professionali a infermieri da destinare al percorso di fast track ortopedico-traumatologico presso l’ospedale di Cles durante la…",
   "turni": "1296 h in totale (14/12/2026–31/03/2027), fascia 8–20",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.asuit.tn.it/bandi-concorsi/avviso-di-selezione-pubblica-il-conferimento-di-incarichi-libero-professionali-15",
   "zona": "Cles"
  },
@@ -3128,7 +3164,7 @@
   "impronta": "84e5fc6647b9",
   "in_tedesco": false,
   "km": 125,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 105,
   "nota_manuale": "Inserito a mano il 12/11/2026. Alloggio nella struttura per 6 mesi.",
   "novita": null,
@@ -3138,9 +3174,10 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-27",
   "punteggio": 27,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "ore_settimana": 36,
    "pieno": true
@@ -3149,7 +3186,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a (m/f/d) per la RSA",
   "turni": "36 h/settimana o part-time, alloggio",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/cerchiamo-infermierei-m-f-d-per-la-nostra-rsa-ciasa-de-palsa-ojop-freinademetz/",
   "zona": "Val Badia"
  },
@@ -3280,7 +3317,7 @@
   "impronta": "4024974dfd72",
   "in_tedesco": false,
   "km": 45,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 40,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -3288,9 +3325,10 @@
   "primo_visto": "2026-12-01",
   "pubblicato": "2026-11-19",
   "punteggio": 43,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "notti": true,
    "parziale": true,
@@ -3300,7 +3338,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Casa Sacra Famiglia RSA e Centro diurno Alzheimer – Rovereto – Ricerca",
   "turni": "notti, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/casa-sacra-famiglia-rsa-e-centro-diurno-alzheimer-rovereto/",
   "zona": "Rovereto"
  },
@@ -3400,12 +3438,13 @@
    "pec": "apsplevicocurae@pec.it",
    "scadenza": "2026-05-22",
    "scadenza_frase": "dovrà pervenire: entro e non oltre le ore 12:00 del giorno 22 maggio 2026 La domanda",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Levico Terme"
   },
   "data_novita": "2026-11-13",
@@ -3450,7 +3489,7 @@
   "impronta": "4ff96d7751c9",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 42,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3460,9 +3499,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-04-22",
   "punteggio": 39,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-05-22",
   "scadenza_frase": "e selezioni ”. Il termine di presentazione della domanda scade il giorno 22 maggio 2026 alle ore 12",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -3471,7 +3511,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. “Levico CURAE” – Levico Terme (TN) – selezione",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/a-p-s-p-levico-curae-selezione/",
   "zona": "Levico Terme"
  },
@@ -3807,7 +3847,7 @@
   "impronta": "4db9a5aafdc6",
   "in_tedesco": false,
   "km": 55,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "nota_manuale": "Inserito a mano il 12/11/2026.",
   "novita": null,
@@ -3817,15 +3857,16 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-10-19",
   "punteggio": 30,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "Clinica o ambulatorio",
   "tipo_fonte": "elenco",
   "titolo": "Personale infermieristico a tempo indeterminato (CCNL AIOP)",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/casa-cura-eremo-arco-tn/",
   "zona": "Arco"
  },
@@ -3853,9 +3894,10 @@
    "pec": "bzgburggrafenamt.ccburgraviato@legalmail.it",
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {},
    "turni": null,
-   "v": 10,
+   "v": 12,
    "zona": "Merano"
   },
   "data_novita": "2026-11-13",
@@ -3900,7 +3942,7 @@
   "impronta": "7b0b5017feae",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -3910,15 +3952,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2024-07-17",
   "punteggio": 30,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "Disabilità o sociale",
   "tipo_fonte": "elenco",
   "titolo": "Comunità comprensoriale Burgraviato – Avviso pubblico",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-avviso-pubblico/",
   "zona": "Merano"
  },
@@ -3944,9 +3987,10 @@
    "pec": "segreteria@pec.apsp-primiero.net",
    "scadenza": "2027-01-29",
    "scadenza_frase": "- sezione News, entro e non oltre le ore 12.00 del giorno VENERDI’ 29 GENNAIO 2027 N.B.: Le do",
+   "scadenza_ora": "12:00",
    "segnali_turni": {},
    "turni": null,
-   "v": 11,
+   "v": 12,
    "zona": "Primiero San Martino di Castrozza"
   },
   "data_novita": "2026-12-09",
@@ -3991,7 +4035,7 @@
   "impronta": "424e18b5c10d",
   "in_tedesco": false,
   "km": 105,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 120,
   "novita": "nuovo",
   "pdf_letti": [
@@ -4001,9 +4045,10 @@
   "primo_visto": "2026-12-09",
   "pubblicato": "2026-12-09",
   "punteggio": 27,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-29",
   "scadenza_frase": "325,97 kB) Termine di presentazione Venerdì, 29 Gennaio 2027 ore 12:00 I",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "ore_settimana": 36,
    "pieno": true
@@ -4012,7 +4057,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Apsp di Primiero - Proroga termini bando Infermiere",
   "turni": "36 h/settimana, tempo pieno",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/Apsp-di-Primiero-Proroga-termini-bando-Infermiere",
   "zona": "Primiero San Martino di Castrozza"
  },
@@ -4066,7 +4111,7 @@
   "impronta": "84e717aa3553",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -4074,15 +4119,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-06-23",
   "punteggio": 40,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Casa di Riposo Heinrich von Rottenburg (APSP) – Caldaro BZ – ricerca personale",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-apsp-caldaro-bz/",
   "zona": "Caldaro"
  },
@@ -4390,12 +4436,13 @@
    "pec": null,
    "scadenza": "2026-03-06",
    "scadenza_frase": "essere presentate entro le ore 12.00 del 06.03.2026 in Segreter",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 12,
    "zona": "Laces"
   },
   "data_novita": "2026-11-13",
@@ -4440,7 +4487,7 @@
   "impronta": "e4f7d2f896b8",
   "in_tedesco": false,
   "km": 95,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 82,
   "novita": "nuovo",
   "pdf_letti": [
@@ -4450,9 +4497,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-02-27",
   "punteggio": 32,
-  "regole": 18,
+  "regole": 20,
   "scadenza": "2026-03-06",
   "scadenza_frase": "essere pre­sentate entro le ore 12.00 del 06.03.2026 in Segreter",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -4461,7 +4509,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Fondo Ospedale della S.S. Trinità Residenza per anziani Annenberg Laces – Formazione di una graduatoria per l’assunzione a tempo determinato di un/a infermiera/e professionale a tempo pieno e tempo…",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/fondo-ospedale-della-s-s-trinita-residenza-per-anziani-annenberg-laces-formazione-di-una-graduatoria-per-lassunzione-a-tempo-determinato-di-un-a-infermiera-e-professionale-a-tempo-pieno-e-tempo-p/",
   "zona": "Laces"
  },
@@ -4489,9 +4537,10 @@
    "pec": "bzgburggrafenamt.ccburgraviato@legalmail.it",
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {},
    "turni": null,
-   "v": 10,
+   "v": 12,
    "zona": "Merano"
   },
   "data_novita": "2026-11-13",
@@ -4537,7 +4586,7 @@
   "impronta": "9b32d89b83c5",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -4547,15 +4596,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2023-09-24",
   "punteggio": 30,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "Disabilità o sociale",
   "tipo_fonte": "elenco",
   "titolo": "Comunità Comprensoriale Burgraviato – Assunzioni a tempo determinato",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/comunita-comprensoriale-burgraviato-assunzioni-a-tempo-determinato/",
   "zona": "Merano"
  },
@@ -4761,11 +4811,12 @@
    "pec": "direzione.provinciale.bolzano@postacert.inps.gov.it",
    "scadenza": "2025-12-26",
    "scadenza_frase": "entro il termine perentorio di venerdì 26/12/2025. Il bando i",
+   "scadenza_ora": null,
    "segnali_turni": {
     "weekend": true
    },
    "turni": "weekend/festivi",
-   "v": 10,
+   "v": 12,
    "zona": "Bolzano"
   },
   "data_novita": "2026-11-13",
@@ -4810,7 +4861,7 @@
   "impronta": "6ac3f97f38d5",
   "in_tedesco": false,
   "km": 42,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -4821,9 +4872,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-12-19",
   "punteggio": 40,
-  "regole": 18,
+  "regole": 20,
   "scadenza": "2025-12-26",
   "scadenza_frase": "postacert.inps.gov.it entro il termine perentorio di venerdì 26/12/2025. Il bando i",
+  "scadenza_ora": null,
   "segnali_turni": {
    "weekend": true
   },
@@ -4831,7 +4883,7 @@
   "tipo_fonte": "elenco",
   "titolo": "INPS – Ricerca infermiere/a",
   "turni": "weekend/festivi",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/inps-ricerca-infermiere-a-2/",
   "zona": "Bolzano"
  },
@@ -4862,11 +4914,12 @@
    "pec": null,
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {
     "pieno": true
    },
    "turni": "tempo pieno, alloggio",
-   "v": 11,
+   "v": 12,
    "zona": null
   },
   "data_novita": "2026-11-13",
@@ -4911,7 +4964,7 @@
   "impronta": "9624c0cbe605",
   "in_tedesco": false,
   "km": null,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": null,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -4921,9 +4974,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-01-12",
   "punteggio": 32,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "pieno": true
   },
@@ -4931,7 +4985,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Cooperativa D.O.C. Ricerca personale infermieristico",
   "turni": "tempo pieno, alloggio",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/cooperativa-d-o-c-ricerca-personale-infermieristico/",
   "zona": null
  },
@@ -5131,12 +5185,13 @@
    "pec": null,
    "scadenza": "2026-12-31",
    "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
+   "scadenza_ora": "23:59",
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Trento"
   },
   "data_novita": "2026-11-15",
@@ -5181,7 +5236,7 @@
   "impronta": "e000f11587b4",
   "in_tedesco": false,
   "km": 50,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -5192,9 +5247,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-12-31",
   "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
+  "scadenza_ora": "23:59",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -5203,7 +5259,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Selezione pubblica, per titoli, per la formazione di graduatorie per assunzioni a tempo determinato nel profilo professionale di Collaboratore professionale sanitario - Infermiere presso la sede di…",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.asuit.tn.it/bandi-concorsi/selezione-pubblica-titoli-la-formazione-di-graduatorie-assunzioni-tempo-determinato",
   "zona": "Cavalese"
  },
@@ -5593,7 +5649,7 @@
   "impronta": "e35986935a8a",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "nota_manuale": "Inserito a mano il 12/11/2026. Annuncio di marzo 2026: verificare se è ancora aperto.",
   "novita": null,
@@ -5603,15 +5659,16 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-03-05",
   "punteggio": 49,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "Stagionale o turistico",
   "tipo_fonte": "elenco",
   "titolo": "Infermiere professionale – si valuta anche la libera professione",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/hotel-palace-merano-cerca-infermiere/",
   "zona": "Merano"
  },
@@ -5783,13 +5840,14 @@
    "pec": "amministrazione@pec.apsp-pergine.it",
    "scadenza": "2027-01-14",
    "scadenza_frase": "- Via Marconi n. 4 entro e non oltre le ore 12:00 del giorno giovedì 14 gennaio 2027. Si rende n",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "ore_settimana": 18,
     "parziale": true,
     "pieno": true
    },
    "turni": "18 h/settimana, tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Pergine Valsugana"
   },
   "data_novita": "2026-12-16",
@@ -5835,7 +5893,7 @@
   "impronta": "c206d492ac61",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -5845,9 +5903,10 @@
   "primo_visto": "2026-12-16",
   "pubblicato": "2026-12-16",
   "punteggio": 39,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-14",
   "scadenza_frase": "400,08 kB) Termine di presentazione Giovedì, 14 Gennaio 2027 ore 12:00 I",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "ore_settimana": 18,
    "parziale": true,
@@ -5857,7 +5916,7 @@
   "tipo_fonte": "elenco",
   "titolo": "APSP di Pergine - APSP di Levico - APSP di Folgaria- Infermiere",
   "turni": "18 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.upipa.tn.it/Bacheca/Concorsi/APSP-di-Pergine-APSP-di-Levico-APSP-di-Folgaria-Infermiere2",
   "zona": "Pergine Valsugana"
  },
@@ -5915,7 +5974,7 @@
   "impronta": "a5f24cb38b8e",
   "in_tedesco": true,
   "km": 82,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 60,
   "novita": "aggiornato",
   "pdf_letti": [],
@@ -5923,9 +5982,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 33,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "pieno": true
   },
@@ -5933,7 +5993,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito",
   "turni": "tempo pieno",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.brixsana.it/de/karriere",
   "zona": "Bressanone"
  },
@@ -5961,13 +6021,14 @@
    "pec": "amministrazione@pec.apsp-pergine.it",
    "scadenza": "2027-01-14",
    "scadenza_frase": "- Via Marconi n. 4 entro e non oltre le ore 12:00 del giorno giovedì 14 gennaio 2027. Si rende n",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "ore_settimana": 18,
     "parziale": true,
     "pieno": true
    },
    "turni": "18 h/settimana, tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Pergine Valsugana"
   },
   "data_novita": "2026-12-16",
@@ -6012,7 +6073,7 @@
   "impronta": "5ae81187407e",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -6022,9 +6083,10 @@
   "primo_visto": "2026-12-18",
   "pubblicato": "2026-12-18",
   "punteggio": 39,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2027-01-14",
   "scadenza_frase": "– Via Marconi n. 4 entro le ore 12.00 del giorno 14 gennaio 2027 A.P.S.P. S.",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "ore_settimana": 18,
    "parziale": true,
@@ -6034,7 +6096,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. S. Spirito Fondazione Montel – Pergine Valsugana TN – A.P.S.P. Levico Curae – Levico Terme TN – A.P.S.P. Casa Laner – Folgaria TN – bando di concorso",
   "turni": "18 h/settimana, tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/a-p-s-p-s-spirito-fondazione-montel-pergine-valsugana-tn-a-p-s-p-levico-curae-levico-terme-tn-a-p-s-p-casa-laner-folgaria-tn-bando-di-concorso/",
   "zona": "Pergine Valsugana"
  },
@@ -6237,9 +6299,10 @@
    "pec": "segreteria@pec.apsp-pinzolo.it",
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {},
    "turni": null,
-   "v": 11,
+   "v": 12,
    "zona": "Pinzolo"
   },
   "data_novita": "2026-11-13",
@@ -6284,7 +6347,7 @@
   "impronta": "3e296c0146ef",
   "in_tedesco": false,
   "km": 62,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 72,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -6294,15 +6357,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-05-22",
   "punteggio": 30,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. Centro Residenziale A. Collini – Ricerca personale tempo determinato",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/a-p-s-p-centro-residenziale-a-collini/",
   "zona": "Pinzolo"
  },
@@ -6332,13 +6396,14 @@
    "pec": null,
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {
     "notti": true,
     "parziale": true,
     "pieno": true
    },
    "turni": "notti, tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Funes"
   },
   "data_novita": "2026-12-22",
@@ -6383,7 +6448,7 @@
   "impronta": "b271982e30ec",
   "in_tedesco": false,
   "km": 85,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 65,
   "novita": "aggiornato",
   "pdf_letti": [
@@ -6398,9 +6463,10 @@
   "primo_visto": "2026-12-16",
   "pubblicato": null,
   "punteggio": 30,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-12-31",
   "scadenza_frase": "Infermiere/a. Villnöss | Deadline 31.12.2026 Berufskrank",
+  "scadenza_ora": null,
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -6409,7 +6475,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.vds-suedtirol.it/de/swh/519/job/berufskrankenpflegerin",
   "zona": "Funes"
  },
@@ -6435,12 +6501,13 @@
    "pec": null,
    "scadenza": null,
    "scadenza_frase": null,
+   "scadenza_ora": null,
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 10,
+   "v": 12,
    "zona": "Caldaro"
   },
   "data_novita": "2026-11-13",
@@ -6486,7 +6553,7 @@
   "impronta": "575a78bc82f5",
   "in_tedesco": false,
   "km": 32,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 35,
   "novita": "nuovo",
   "pdf_letti": [
@@ -6496,9 +6563,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2023-09-13",
   "punteggio": 42,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -6507,7 +6575,7 @@
   "tipo_fonte": "elenco",
   "titolo": "Infermiere/a a tempo pieno o part time",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/infermiere-a-a-tempo-pieno-o-part-time/",
   "zona": "Caldaro"
  },
@@ -6671,7 +6739,7 @@
   "impronta": "dedaac9e5099",
   "in_tedesco": false,
   "km": 105,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 120,
   "nota_manuale": "Inserito a mano il 12/11/2026. Scadenza ore 12:00. Tipo di rapporto da controllare nel bando.",
   "novita": null,
@@ -6681,15 +6749,16 @@
   "primo_visto": "2026-11-12",
   "pubblicato": "2026-07-03",
   "punteggio": 25,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-12-04",
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "Infermiere – ricerca di personale",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/apsp-san-giuseppe-di-primiero-tn-ricerca-di-personale/",
   "zona": "Primiero San Martino di Castrozza"
  },
@@ -6750,7 +6819,7 @@
   "impronta": "4efba8df41b6",
   "in_tedesco": false,
   "km": 70,
-  "letto_il": "2026-12-08",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [],
@@ -6758,15 +6827,16 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2025-08-08",
   "punteggio": 30,
-  "regole": 18,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {},
   "struttura": "RSA o casa di riposo",
   "tipo_fonte": "elenco",
   "titolo": "Fondazione Pitsch cerca infermieri/e",
   "turni": null,
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.opibz.it/fondazione-pitsch-cerca-infermieri-e/",
   "zona": "Merano"
  },
@@ -6866,12 +6936,13 @@
    "pec": null,
    "scadenza": "2026-12-31",
    "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
+   "scadenza_ora": "23:59",
    "segnali_turni": {
     "parziale": true,
     "pieno": true
    },
    "turni": "tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Cavalese"
   },
   "data_novita": "2026-11-13",
@@ -6917,7 +6988,7 @@
   "impronta": "4ec321b4ed51",
   "in_tedesco": false,
   "km": 50,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 55,
   "novita": "nuovo",
   "pdf_letti": [
@@ -6927,9 +6998,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 32,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-12-31",
   "scadenza_frase": "procedura telematica entro le ore 23.59 del giorno 31 dicembre 2026. Detto term",
+  "scadenza_ora": "23:59",
   "segnali_turni": {
    "parziale": true,
    "pieno": true
@@ -6938,7 +7010,7 @@
   "tipo_fonte": "elenco",
   "titolo": "SC 03/26 Avviso aperto infermiere Cavalese",
   "turni": "tempo pieno, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://www.asuit.tn.it/system/files/paragrafi/elemento_protonterapia/54121/p_allegati/64966/SC%2003%2026%20AVVISO%20APERTO%20INFERMIERE%20per%20Cavalese%20con%20valutaz%20titoli.pdf",
   "zona": "Cavalese"
  },
@@ -6997,7 +7069,7 @@
   "impronta": "b1156d00bb07",
   "in_tedesco": true,
   "km": 110,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 80,
   "novita": "aggiornato",
   "pdf_letti": [],
@@ -7005,9 +7077,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": null,
   "punteggio": 56,
-  "regole": 19,
+  "regole": 20,
   "scadenza": null,
   "scadenza_frase": null,
+  "scadenza_ora": null,
   "segnali_turni": {
    "parziale": true,
    "weekend": true
@@ -7016,7 +7089,7 @@
   "tipo_fonte": "pagina",
   "titolo": "Posizioni aperte a Schloss Moos (anche Krankenpfleger:in)",
   "turni": "weekend/festivi, part-time",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://sozialgenossenschaft-vinzenz.it/schloss-moos/schloss-moos-jobs/",
   "zona": "Vipiteno"
  },
@@ -7043,6 +7116,7 @@
    "pec": "apspsuoragnese@pec.it",
    "scadenza": "2026-08-14",
    "scadenza_frase": "Via F. lli Ballerin 1. entro e non oltre le ore 12.00 del giorno 14 agosto 2026 Si rende no",
+   "scadenza_ora": "12:00",
    "segnali_turni": {
     "ore_settimana": 36,
     "parziale": true,
@@ -7050,7 +7124,7 @@
     "weekend": true
    },
    "turni": "36 h/settimana, weekend/festivi, tempo pieno, part-time",
-   "v": 11,
+   "v": 12,
    "zona": "Castello Tesino"
   },
   "data_novita": "2026-11-13",
@@ -7095,7 +7169,7 @@
   "impronta": "eb75ac2cec29",
   "in_tedesco": false,
   "km": 80,
-  "letto_il": "2026-12-22",
+  "letto_il": "2026-12-23",
   "minuti": 80,
   "novita": "nuovo",
   "pdf_letti": [
@@ -7105,9 +7179,10 @@
   "primo_visto": "2026-11-13",
   "pubblicato": "2026-07-15",
   "punteggio": 32,
-  "regole": 19,
+  "regole": 20,
   "scadenza": "2026-08-14",
   "scadenza_frase": "dell’APSP “Suor Agnese” entro le ore 12.00 del giorno 14.08.2026. A.P.S.P. S",
+  "scadenza_ora": "12:00",
   "segnali_turni": {
    "ore_settimana": 36,
    "pieno": true
@@ -7116,7 +7191,7 @@
   "tipo_fonte": "elenco",
   "titolo": "A.P.S.P. Suor Agnese – Concorso per infermieri",
   "turni": "36 h/settimana, tempo pieno",
-  "ultimo_visto": "2026-12-22",
+  "ultimo_visto": "2026-12-23",
   "url": "https://opi.tn.it/a-p-s-p-suor-agnese/",
   "zona": "Castello Tesino"
  }
