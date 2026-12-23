@@ -403,6 +403,10 @@ def incontri_struttura(risposte: list[dict], esito_mano: dict) -> list[dict]:
         return [m for _, m in fissati]
     fino = esito_mano.get("aggiornato") or ""
     tipo = cosa_incontro(mano)
+    # 23/12 Molino: Selene conferma la visita «per 29/12 ore 11:15», la nota a mano del 18/12 diceva 11:30. Una risposta
+    # arrivata dopo la nota, sullo stesso tipo di appuntamento, è più nuova: vince lei e la nota a mano non si mostra.
+    if any(quando > fino and cosa_incontro(m) == tipo for quando, m in fissati):
+        return [m for quando, m in fissati if not (quando <= fino and cosa_incontro(m) == tipo)]
     return [m for quando, m in fissati
             if m.get("data") != mano["data"] and not (quando <= fino and cosa_incontro(m) == tipo)] + [mano]
 

@@ -2780,6 +2780,15 @@ verifica("visita spostata a mano: resta solo il 29/12 (il colloquio vecchio rest
          [(m["data"], m.get("tipo")) for m in invio.incontri_struttura(_ris_v, _mano_v)],
          [("2026-12-03", None), ("2026-12-29", "visita medica")])
 verifica("senza esito a mano restano quelli letti", [m["data"] for m in invio.incontri_struttura(_ris_v, {})], ["2026-12-03", "2026-12-28"])
+# 23/12 sera: Selene conferma «la visita del medico competente per 29/12 ore 11:15 a Trento», ma app, calendario ed email
+# tenevano le 11:30 scritte a mano il 18/12 (stesso giorno: la risposta nuova veniva scartata). Una risposta arrivata dopo
+# la nota a mano, sullo stesso tipo di appuntamento, è l'informazione più nuova e vince.
+_ris_v2 = _ris_v + [{"data": "2026-12-23", "incontro": {"data": "2026-12-29", "ora": "11:15", "tipo": "visita medica",
+                                                       "luogo": "a Trento in via Vittime delle Foibe 30"}}]
+_mano_v2 = dict(_mano_v, incontro={"data": "2026-12-29", "ora": "11:30", "tipo": "visita medica", "luogo": "amb TN"})
+verifica("Molino 23/12: la conferma della struttura dopo la nota a mano vince (11:15, non 11:30)",
+         [(m["data"], m.get("ora"), m.get("tipo")) for m in invio.incontri_struttura(_ris_v2, _mano_v2)],
+         [("2026-12-03", "09:00", None), ("2026-12-29", "11:15", "visita medica")])
 
 print("App: frase del Radar delle offerte")
 # 19/12: in Oggi c'era «Nessuna novità dall'ultimo giro. nessuna scadenza entro una settimana.» (minuscola dopo il punto).
