@@ -128,10 +128,12 @@ def taglia_citazione(testo: str) -> str:
 
 # 09/12: «disponibile dal 5/1/2027, pronto a … un colloquio» dava un colloquio il 5/1 (Stella Montis, Bontempelli).
 # Una data dopo «dal / a partire dal / fino al / entro il / ab / bis» è l'inizio o la fine di un periodo, non un giorno fissato.
-RE_PERIODO = re.compile(r"\b(?:(?:a\s+partire\s+)?dal|dall'|fino\s+al|entro\s+il|ab|bis(?:\s+zum)?)\s*"
-                        r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+)?"
-                        r"\d{1,2}(?:\s*[./-]\s*\d{1,2}(?:\s*[./-]\s*\d{2,4})?|\.?\s*°?\s+(?:" + "|".join(estrai.MESI) + r")(?:\s+\d{4})?)",
-                        re.I)
+# 23/12 Eremo di Arco: «Io sarò assente dal 28 dicembre al 3 gennaio. Per il colloquio…» dava un colloquio il 3/01:
+# anche la fine del periodo («… al 3 gennaio», «… - 3/1») si copre.
+_DATA_PERIODO = (r"(?:(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+)?"
+                 r"\d{1,2}(?:\s*[./-]\s*\d{1,2}(?:\s*[./-]\s*\d{2,4})?|\.?\s*°?\s+(?:" + "|".join(estrai.MESI) + r")(?:\s+\d{4})?)")
+RE_PERIODO = re.compile(r"\b(?:(?:a\s+partire\s+)?dal|dall'|fino\s+al|entro\s+il|ab|bis(?:\s+zum)?)\s*" + _DATA_PERIODO
+                        + r"(?:\s*(?:al|all'|-|–|fino\s+al|bis(?:\s+zum)?)\s*" + _DATA_PERIODO + r")?", re.I)
 
 
 def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | None]:
@@ -182,7 +184,7 @@ def _giorno_vicino(finestra: str, oggi: date) -> tuple[date | None, re.Match | N
 _MESI_OPZ = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
 RE_OPZIONE_DATA = re.compile(r"(?:\b(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w*\s+(?:il\s+)?)?"
                              r"\b(\d{1,2})(?:\s*/\s*(\d{1,2})(?:\s*/\s*\d{2,4})?|\s+(" + _MESI_OPZ + r"))?"
-                             r"\s*,?\s*(?:ore|alle(?:\s+ore)?|h\.?)\s*(\d{1,2})(?:[:.](\d{2}))?\b", re.I)
+                             r"\s*,?\s*(?:ore|alle(?:\s+ore)?|h\.?)\s*(\d{1,2})(?:[:.,](\d{2}))?\b", re.I)  # «ore 14,30» (Eremo 23/12)
 RE_DATE_A_SCELTA = re.compile(r"alcune\s+date|(?:le\s+)?seguenti\s+date|pi[uù]\s+date|date\s+possibili|in\s+alternativa|"
                               r"\boppure\b|a\s+scelta|quale\s+(?:data|giorno)\s+(?:preferisce|le\s+va)|folgende\s+termine", re.I)
 

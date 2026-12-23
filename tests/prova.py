@@ -2811,6 +2811,33 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali3
 
+print("Risposte: un periodo di assenza non è un appuntamento; «14,30» è alle 14:30")
+# 23/12 Eremo di Arco: «Le propongo sin d'ora un paio di date: 12 gennaio ore 14,30 oppure 14 gennaio ore 14,30» era letto
+# alle 14:00, e nella risposta dopo «Io sarò assente dal 28 dicembre al 3 gennaio. Per il colloquio, lei posteggi…» il Radar
+# metteva un colloquio domenica 3/01 (app, calendario) e «da quando: dal 28 dicembre».
+from radar import posta as _po2
+_eremo1 = ("Gentile Michael\nLa ringrazio per aver contattato la nostra struttura. Le chiedo gentilmente se, nel mese di gennaio, sarà "
+           "disponibile per un colloquio conoscitivo. L'ideale per noi è il primo pomeriggio alle 14,30.\nLe propongo sin d'ora un paio di date:\n"
+           "12 gennaio ore 14,30 oppure\n14 gennaio ore 14,30\nRimango in attesa di un suo riscontro")
+_eremo2 = ("Benissimo. Io sarò assente dal 28 dicembre al 3 gennaio.\nPer il colloquio, lei posteggi vicino alla Casa di Cura e dica alla "
+           "Portineria esterna che ha un colloquio con me. Poi mi aspetti sui divanetti di fronte all'Accettazione.\nBuona prosecuzione")
+verifica("Eremo: due date a scelta alle 14:30", _po2.date_proposte(_eremo1, date(2026, 12, 23)),
+         [{"data": "2027-01-12", "ora": "14:30"}, {"data": "2027-01-14", "ora": "14:30"}])
+verifica("Eremo: «assente dal 28 dicembre al 3 gennaio» non è un colloquio", _po2.trova_incontro(_eremo2, date(2026, 12, 23)), None)
+verifica("Eremo: l'assenza non è «da quando»", invio.leggi_esito(_eremo2)["da_quando"], None)
+verifica("«disponibile dal 7 gennaio» resta «da quando»", invio.leggi_esito("Potrebbe iniziare dal 7 gennaio?")["da_quando"], "dal 7 gennaio")
+verifica("un colloquio fissato dopo un periodo resta",
+         (_po2.trova_incontro("Sono in ferie dal 28/12 al 3/1. Il colloquio è fissato per il 12/01 alle 14.30.", date(2026, 12, 23)) or {}).get("data"),
+         "2027-01-12")
+
+_c_er = {"s:er": {"inviata_il": "2026-12-09", "risposte": [{"data": "2026-12-23", "testo": _eremo1}, {"data": "2026-12-23", "testo": _eremo2}],
+                  "mie_risposte": []}}
+_r_er = invio.resoconto([{"chiave": "s:er", "nome": "Casa di Cura Eremo", "comune": "Arco"}], {}, _c_er, CFG, date(2026, 12, 24))[0]
+verifica("Eremo 24/12: date proposte e «Benissimo» dopo: chiedi quale data hai scelto", (_r_er["esito"], _r_er["prossimo"], _r_er.get("incontro")),
+         ("da fare", "Il 23/12 ti hanno proposto un colloquio a scelta (martedì 12/01 alle 14:30 o giovedì 14/01 alle 14:30) e poi hanno "
+                     "risposto «Benissimo»: sembra che tu abbia scelto una data dalla tua casella, che il Radar non vede. "
+                     "Scrivi con Claude quale, così entra negli appuntamenti.", None))
+
 print("App: frase del Radar delle offerte")
 # 19/12: in Oggi c'era «Nessuna novità dall'ultimo giro. nessuna scadenza entro una settimana.» (minuscola dopo il punto).
 if shutil.which("node"):

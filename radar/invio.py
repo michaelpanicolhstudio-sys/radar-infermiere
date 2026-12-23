@@ -372,9 +372,12 @@ def leggi_esito(testo: str) -> dict:
     esito = _esito(testo, euro_ora)
     rapporto = "libera professione" if RE_LP.search(testo) else ("dipendente" if RE_DIP.search(testo) else None)
     # «subito» da solo non basta: «le rispondo subito» (Borgo, 23/11) non è una data d'inizio.
+    # 23/12 Eremo: «Io sarò assente dal 28 dicembre al 3 gennaio» è l'assenza di chi scrive, non da quando si comincia.
+    testo_dq = re.sub(r"[^.!?\n]*\b(?:assent[ei]|in\s+ferie|non\s+(?:sarò|saremo|ci\s+sarò)\s+(?:in\s+(?:ufficio|sede)|presente|reperibile)|"
+                      r"chius[oi]\s+(?:dal|per)|abwesend|im\s+urlaub)\b[^.!?\n]*", " ", testo, flags=re.I)
     m = re.search(r"(?:da\s+subito|(?:disponibil\w*|inizi\w*|iniziare|cominciare|partire|anche)\s+(?:da\s+)?(?:subito|immediatamente)|"
                   r"decorrenza\s+immediata|ab\s+sofort|da(?:l)?\s+(?:\d{1,2}\s+)?(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|"
-                  r"agosto|settembre|ottobre|novembre|dicembre)(?:\s+\d{4})?)", testo, re.I)
+                  r"agosto|settembre|ottobre|novembre|dicembre)(?:\s+\d{4})?)", testo_dq, re.I)
     return {"esito": esito, "rapporto": rapporto, "compenso": compenso, "euro_ora": euro_ora, "turni": turni,
             "da_quando": m.group(0) if m else None}
 
@@ -690,6 +693,24 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
         # 20/12: il giorno stesso conta anche l'ora (il giro del mattino arriva anche dopo le 11).
         a_scelta = [p for p in proposte if p["data"] > oggi.isoformat()
                     or (p["data"] == oggi.isoformat() and not (ora and (p.get("ora") or "99:99") <= ora))]
+        # 23/12 Eremo di Arco: «12 gennaio ore 14,30 oppure 14 gennaio ore 14,30», poi lo stesso giorno «Benissimo. … Per il
+        # colloquio, lei posteggi…»: Michael ha scelto dalla sua casella (il Radar non la vede) e la riga diceva solo «leggila».
+        scelta_fuori = []
+        if ultima and not proposte and len(risposte) >= 2 and posta.RE_CONFERMA.match(testo_ultima.lstrip()) \
+                and not ultima.get("incontro") and not any((m.get("data") or "") >= (ultima.get("data") or "") for m in mie):
+            prec = risposte[-2]
+            if prec.get("data") and (date.fromisoformat(ultima["data"]) - date.fromisoformat(prec["data"])).days <= 7:
+                scelta_fuori = [p for p in posta.date_proposte(solo_risposta(prec.get("testo") or ""), date.fromisoformat(prec["data"]))
+                                if p["data"] >= oggi.isoformat()]
+        if scelta_fuori and not mano and riga["esito"] not in ("no", "da fare", "hai risposto"):
+            gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+            parola = posta.RE_CONFERMA.match(testo_ultima.lstrip()).group(0).strip(" ,!.:").capitalize()
+            riga["esito"] = "da fare"
+            riga["prossimo"] = (f"Il {gg(risposte[-2]['data'])} ti hanno proposto un colloquio a scelta ("
+                                + " o ".join(f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])} alle {p['ora']}"
+                                             for p in scelta_fuori)
+                                + f") e poi hanno risposto «{parola}»: sembra che tu abbia scelto una data dalla tua casella, "
+                                  f"che il Radar non vede. Scrivi con Claude quale, così entra negli appuntamenti.")
         chiede_quando = (bool(RE_CHIEDE_DISP.search(testo_ultima)) or bool(proposte)) and not (ultima or {}).get("incontro")
         if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and chiede_quando:
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
