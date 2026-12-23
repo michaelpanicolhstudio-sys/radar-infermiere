@@ -2790,6 +2790,27 @@ verifica("Molino 23/12: la conferma della struttura dopo la nota a mano vince (1
          [(m["data"], m.get("ora"), m.get("tipo")) for m in invio.incontri_struttura(_ris_v2, _mano_v2)],
          [("2026-12-03", "09:00", None), ("2026-12-29", "11:15", "visita medica")])
 
+print("Esiti: la presa d'atto del rifiuto di Michael resta un «no»")
+# 23/12: Michael aveva rifiutato Campagnola (Ala) il 21/12; la coordinatrice risponde «La ringrazio per avermi comunicato la
+# sua decisione e per il tempo dedicato al colloquio… le motivazioni che l'hanno portata a declinare la proposta». La parola
+# «colloquio» la faceva leggere «sì» e Contatti diceva «letta in automatico come «sì» (prima era «no»)».
+_camp_ok = ("Buongiorno Michael,\n\nLa ringrazio per avermi comunicato la sua decisione e per il tempo dedicato al colloquio.\n\n"
+            "Comprendo perfettamente le sue valutazioni e le motivazioni che l'hanno portata a declinare la proposta.\n\n"
+            "È stato un piacere conoscerla e confrontarmi con lei. Mi auguro che in futuro possano presentarsi altre occasioni di collaborazione.\n\nMorena")
+verifica("Campagnola 23/12: presa d'atto del rifiuto = no", invio.leggi_esito(_camp_ok)["esito"], "no")
+verifica("un colloquio proposto resta sì", invio.leggi_esito("Saremmo lieti di fissare un colloquio conoscitivo.")["esito"], "sì")
+_c_cp = {"s:cp": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-12-23", "testo": _camp_ok}], "mie_risposte": []}}
+_vecchi_manuali3 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:cp": {"esito": "no", "aggiornato": "2026-12-21",
+                                                          "prossimo": "21/12: hai rifiutato tu l'incarico. Chiusa.", "euro_ora": 35}}
+    _r_cp = invio.resoconto([{"chiave": "s:cp", "nome": "APSP Ubaldo Campagnola", "comune": "Avio"}], {}, _c_cp, CFG, date(2026, 12, 23))[0]
+    verifica("Campagnola 23/12: resta «no» con il passo di Michael", (_r_cp["esito"], _r_cp["prossimo"]),
+             ("no", "Nuova risposta del 23/12: prendono atto della tua decisione, resta «no». "
+                    "Passo scritto il 21/12: hai rifiutato tu l'incarico. Chiusa."))
+finally:
+    invio.esiti_manuali = _vecchi_manuali3
+
 print("App: frase del Radar delle offerte")
 # 19/12: in Oggi c'era «Nessuna novità dall'ultimo giro. nessuna scadenza entro una settimana.» (minuscola dopo il punto).
 if shutil.which("node"):

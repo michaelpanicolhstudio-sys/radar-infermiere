@@ -242,6 +242,12 @@ RE_NO_DEFINITIVO = re.compile(r"non\s+sanitari[ao]|non\s+(?:è|e)\s+(?:una\s+str
 RE_RIFIUTO = re.compile(r"\bmi\s+dispiace\s+(?:informar|comunicar|dover\w*\s+comunicar)\w*|\bsiamo\s+spiacenti\s+di\s+(?:informar|comunicar)|"
                         r"\bnon\s+(?:sarà|sara|è|e|risulta)\s+(?:al\s+momento\s+)?possibile\s+(?:avviare|attivare|instaurare|iniziare|procedere\s+con)"
                         r"[^.!?\n]{0,30}?(?:collaborazion|rapport|incaric)", re.I)
+# 23/12 Campagnola: dopo il rifiuto di Michael (21/12) la coordinatrice scrive «La ringrazio per avermi comunicato la sua
+# decisione e per il tempo dedicato al colloquio… le motivazioni che l'hanno portata a declinare la proposta»: è la presa
+# d'atto di un no di Michael, non un sì (la parola «colloquio» parla di quello già fatto).
+RE_PRESA_ATTO_RIFIUTO = re.compile(r"\b(?:comunicato|comunicarmi|comunicarci|informat[oa]\w*|fatto\s+sapere)\s+(?:la\s+)?(?:sua|tua)\s+decisione|"
+                                   r"\bprendo\s+atto\s+della\s+(?:sua|tua)\s+(?:decisione|rinuncia|scelta)|\b(?:sua|tua)\s+rinuncia\b|"
+                                   r"\bportat[oa]\s+a\s+(?:declinare|rinunciare|rifiutare)|\b(?:ha|hai)\s+(?:deciso\s+di\s+)?(?:declinat|rinunciat|rifiutat)\w*", re.I)
 # «Terremo (in debita considerazione / presente) la Sua disponibilità / candidatura» (Cristani 24/11).
 RE_TERREMO = re.compile(r"\bterr(?:emo|ò|o)\s+(?:comunque\s+)?(?:in\s+(?:debita\s+|dovuta\s+)?considerazione|presente|conto)[^.!?\n]{0,40}?"
                         r"(?:disponibilit|candidatur|propost|curricul|nominativ)", re.I)
@@ -289,6 +295,8 @@ def _esito(testo: str, euro_ora) -> str:
     # al colloquio»: un rifiuto detto chiaro vale più della parola «colloquio» (già fatto).
     if RE_RIFIUTO.search(testo):
         return "più avanti" if (RE_PORTA_APERTA.search(testo) or RE_TERREMO.search(testo)) else "no"
+    if RE_PRESA_ATTO_RIFIUTO.search(testo):
+        return "no"
     if RE_SI_FORTE.search(testo) or euro_ora:
         return "sì"
     no_ora = RE_NO_ORA.search(testo) or RE_NO.search(testo)
@@ -630,6 +638,10 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             elif riga["esito"] == mano_prima.get("esito") and posta.cose_annunciate(utile.get("testo") or ""):
                 riga["prossimo"] = (f"Nuova risposta del {gg(utile['data'])}: {'; '.join(posta.cose_annunciate(utile.get('testo') or ''))}. "
                                     f"Resta «{riga['esito']}» (letta in automatico: controllala).")
+            elif riga["esito"] == "no" == mano_prima.get("esito") and RE_PRESA_ATTO_RIFIUTO.search(solo_risposta(ultima.get("testo") or "")):
+                # 23/12 Campagnola: il saluto dopo il no di Michael non è una novità da leggere: resta il suo passo.
+                riga["prossimo"] = (f"Nuova risposta del {gg(ultima['data'])}: prendono atto della tua decisione, resta «no». "
+                                    + passo_scritto(mano_prima.get("aggiornato") or ultima["data"], mano_prima.get("prossimo") or ""))
             elif riga["esito"] in ("no", "più avanti") and riga["esito"] != mano_prima.get("esito") \
                     and frasi_del_no(ultima.get("testo") or ""):
                 # 18/12 Borgo: un no letto in automatico diceva solo «leggila»: il passo riporta le loro parole.
