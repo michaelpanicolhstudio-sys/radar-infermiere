@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-23 (sera) — Una conferma della struttura arrivata dopo l'appuntamento scritto a mano vince sulla nota (ora della visita Molino); la presa d'atto del rifiuto di Michael resta «no»; un periodo di assenza («dal 28 dicembre al 3 gennaio») non è un appuntamento né un «da quando»; «ore 14,30» è 14:30; date a scelta seguite da «Benissimo» = chiedere a Michael quale ha scelto.
 - 2026-12-23 — Le scadenze si riportano con l'ora quando il bando la scrive («scade oggi alle 12:00»); passata l'ora, il giorno stesso, il bando è chiuso e non va tra le scadenze.
 - 2026-12-22 (sera) — Nel report la «Deadline» della bacheca VdS vale come scadenza e l'assunzione provvisoria come tempo determinato; una scadenza visibile nel testo ma assente nella scheda va riportata e segnalata.
 - 2026-12-22 — Le pagine di una foto allegata a un articolo e i titoli «ci sono pochi infermieri» non sono offerte; nei concorsi dell'Alto Adige lo stipendio si riporta con l'indennità integrativa, mai solo la base.
