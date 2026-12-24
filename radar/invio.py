@@ -363,10 +363,21 @@ def leggi_esito(testo: str) -> dict:
         # che parla di colloquio e non di turni, mattina e pomeriggio non contano.
         solo_colloquio = bool(re.search(r"colloqui|appuntament|gespräch|vorstellung", testo, re.I)) \
             and not re.search(r"\bturn[oi]\b|dienst|schicht", testo, re.I)
+        # 24/12 sera: anche frase per frase. Città Azzurra «un incontro, indicativamente di mattina o nel primo pomeriggio»
+        # (e in un'altra risposta «I turni saranno diurni»), Solatrix «possiamo vederci già oggi pomeriggio alle 14.30»,
+        # Cerba «ci sentiamo domattina»: è l'ora di un incontro o di una telefonata, non un turno.
+        frasi = re.split(r"(?<=[.!?])\s+|\n\s*\n", senza_saluti)
+        per_orari = " ".join(f for f in frasi if re.search(r"\bturn[oi]\b|dienst|schicht", f, re.I) or not re.search(
+            r"colloqui|incontr|appuntament|vederci|vedersi|sentiamo|sentirci|risentirci|chiamar|telefon|gespräch|vorstellung|treffen",
+            f, re.I))
+        # «Centro Diurno» è il nome di un servizio, non l'orario dei turni.
+        if re.search(r"\bdiurn[io]\b|tagdienst", re.sub(r"centr[oi]\s+diurn[io]", " ", senza_saluti, flags=re.I), re.I):
+            parole.append("diurni")
         for rx, nome in ((r"mattin|frühdienst|früh", "mattina"), (r"pomerigg|spätdienst|spät", "pomeriggio"), (r"nott|nachtdienst|nacht", "notte"),
                          (r"fine\s+settimana|weekend|wochenende|festiv", "fine settimana"),
                          (r"(?<![/.\-\d])\b12\s*ore|12-?stunden", "turni da 12 ore")):
-            if not (solo_colloquio and nome in ("mattina", "pomeriggio")) and re.search(rx, senza_saluti, re.I):
+            dove = per_orari if nome in ("mattina", "pomeriggio") else senza_saluti
+            if not (solo_colloquio and nome in ("mattina", "pomeriggio")) and re.search(rx, dove, re.I):
                 parole.append(nome)
         # Un orario che passa la mezzanotte («N: 21.00-6.10», Molino 27/11) è una notte, anche senza la parola.
         if "notte" not in parole and any(19 <= int(a) <= 23 and 4 <= int(b) <= 8 for a, b in re.findall(

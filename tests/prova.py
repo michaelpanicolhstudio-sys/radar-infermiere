@@ -3193,5 +3193,20 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali6
 
+print("Risposte: l'ora di un incontro non è un turno, «turni diurni» sì")
+# 24/12 sera: Città Azzurra aveva turni «mattina, pomeriggio» (dal 10/12 «un incontro, indicativamente di mattina o nel primo
+# pomeriggio») ma la stessa coop scrive «I turni saranno diurni»; Solatrix «pomeriggio» da «possiamo vederci già oggi
+# pomeriggio alle 14.30». La regola del 24/12 guardava il testo intero: con «turni» in un'altra risposta non scattava.
+_t_ca = ("Saremmo lieti di organizzare un colloquio conoscitivo la prossima settimana. Le chiedo se avrebbe disponibilità per un "
+         "incontro, indicativamente di mattina o nel primo pomeriggio.\n\nLe confermo che stiamo valutando collaborazioni. I\nturni "
+         "saranno diurni, mentre il monte ore previsto verrà discusso in sede di colloquio.")
+verifica("incontri e telefonate: mattina e pomeriggio non sono turni; «diurni» sì",
+         [invio.leggi_esito(_t_ca)["turni"],
+          invio.leggi_esito("Buongiorno possiamo vederci già oggi pomeriggio alle 14.30\nAvrei una certa urgenza")["turni"],
+          invio.leggi_esito("Stiamo cercando infermieri. Se mi lascia il suo numero ci sentiamo domattina.")["turni"],
+          invio.leggi_esito("Cerchiamo copertura per il pomeriggio e le notti.")["turni"],
+          invio.leggi_esito("Le propongo un colloquio. Ci servono soprattutto turni di mattina.")["turni"]],
+         ["diurni", None, None, "notti", "mattina"])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
