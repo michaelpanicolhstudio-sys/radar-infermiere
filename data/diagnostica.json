@@ -1,8 +1,8 @@
 {
- "data": "2026-12-23",
+ "data": "2026-12-24",
  "esplora": [
   {
-   "caratteri": 3235,
+   "caratteri": 3350,
    "inizio": "Offerte di lavoro delle residenze per anziani dell'Alto Adige Hier finden Sie die Stellenangebote unserer Mitgliedsheime. Die Einträge werden von den einzelnen Seniorenwohnheimen bekanntgegeben und sind auch auf der entsprechenden Seite des Heimes zu finden. Auf der Homepage https://career.bz.it fin",
    "link": [
     [
@@ -46,10 +46,6 @@
      "https://www.vds-suedtirol.it/it/swh/509/job/avviso-pubblico-infermiere-infermiera-viiter-qf"
     ],
     [
-     "Residenza per Anziani Lagundo Mathias Ladurner APSP",
-     "https://www.vds-suedtirol.it/it/swh/445/job/cercasi-infermierea-professionale-7"
-    ],
-    [
      "Residenza per Anziani \"Leoheim\"",
      "https://www.vds-suedtirol.it/it/swh/521/job/sozialbetreuerin-berufsbild-nr-38-der-v-funktionsebene-operatore-operatrice-socio-3"
     ],
@@ -68,6 +64,10 @@
     [
      "Residenza per Anziani \"Claraheim\"",
      "https://www.vds-suedtirol.it/it/swh/469/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-3"
+    ],
+    [
+     "Residenza per Anziani \"Leoheim\"",
+     "https://www.vds-suedtirol.it/it/swh/521/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-2"
     ],
     [
      "2",
@@ -414,8 +414,8 @@
      "https://www.apspcles.it/Lavora-con-noi"
     ],
     [
-     "Concorso addetto ai servizi ausiliari livello ingresso-risultati prove",
-     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-addetto-ai-servizi-ausiliari-livello-ingresso-risultati-prove-orali-dd.-17-12-2026"
+     "Concorso addetto ai servizi ausiliari livello ingresso-approvazione gr",
+     "https://www.apspcles.it/Novita/Ultime-Novita/Concorso-addetto-ai-servizi-ausiliari-livello-ingresso-approvazione-graduatoria"
     ],
     [
      "Concorso Operatore dei servizi ausiliari base servizio lavanderia: gra",
@@ -1126,7 +1126,6 @@
     "Infermiere/a",
     "Infermiere/a",
     "Infermiere/a",
-    "Infermiere/a",
     "Infermiere/a"
    ],
    "pagine": [
@@ -1135,7 +1134,7 @@
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
-     "candidati": 3,
+     "candidati": 2,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=1"
     },
     {
@@ -1823,7 +1822,7 @@
    ]
   }
  },
- "richieste": 103,
+ "richieste": 102,
  "strutture": {
   "saltato": "aggiornato il 2026-12-20"
  }
