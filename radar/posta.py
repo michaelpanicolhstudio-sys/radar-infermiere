@@ -361,6 +361,25 @@ RE_DATA_DA_LORO = re.compile(r"(?<!non\s)(?:le\s+|ti\s+|vi\s+)?(?:comunic|far\w*
                              r"(?:la\s+|le\s+)?(?:data|date|giorno|appuntamento)\b", re.I)
 
 
+# 24/12 Stella Montis: «Partiamo il 08.01 per convenzione e dettagli entro prossima settimana» diceva solo «leggila».
+RE_INIZIO = re.compile(r"\b(?:partiamo|iniziamo|cominciamo|si\s+parte|si\s+inizia|si\s+comincia|(?:data\s+di\s+)?inizio|avvio|"
+                       r"partenza|inizierai|inizierà|comincerai|comincerà)\s+(?:(?:il|dal|da|l[’'])\s*)?"
+                       r"(\d{1,2})\s*(?:[./]\s*(\d{1,2})(?:\s*[./]\s*(?:20)?\d\d)?(?![\d.:])|\s+(" + "|".join(estrai.MESI) + r")\b)", re.I)
+RE_CONVENZIONE = re.compile(r"\b((?:convenzione|contratto|lettera\s+d[’']\s*incarico|incarico)(?:\s+e\s+(?:dettagli|documenti|turni|condizioni))?)"
+                            r"\s+(?:\w+\s+){0,3}?entro\s+(?:la\s+)?(prossima\s+settimana|fine\s+(?:mese|settimana|anno)|"
+                            r"(?:luned|marted|mercoled|gioved|venerd)ì)\b", re.I)
+
+
+def data_inizio(testo: str) -> tuple[int, int] | None:
+    """(giorno, mese) dell'inizio annunciato («Partiamo il 08.01», «si inizia dal 15 febbraio»); None se non c'è."""
+    m = RE_INIZIO.search(testo or "")
+    if not m:
+        return None
+    g = int(m.group(1))
+    me = int(m.group(2)) if m.group(2) else estrai.MESI[m.group(3).lower()]
+    return (g, me) if 1 <= g <= 31 and 1 <= me <= 12 else None
+
+
 def cose_annunciate(testo: str) -> list[str]:
     """Le cose pratiche annunciate dalla struttura, in breve: ["5 turni di affiancamento", "visita dal medico competente
     da fare (la data te la comunicano loro)"]; vuota se non ce ne sono."""
@@ -378,7 +397,35 @@ def cose_annunciate(testo: str) -> list[str]:
         cose.append(f"{cosa} da fare" + (" (la data te la comunicano loro)" if data_loro else ""))
     elif data_loro and cose:
         cose.append("la data te la comunicano loro")
+    inizio = data_inizio(testo)
+    if inizio:
+        cose.append(("si parte l'" if inizio[0] in (1, 8, 11) else "si parte il ") + f"{inizio[0]}/{inizio[1]:02d}")
+    conv = RE_CONVENZIONE.search(testo)
+    if conv:
+        cose.append(f"{conv.group(1).lower()} entro " + ("la " if conv.group(2).lower().startswith("prossima") else "") + conv.group(2).lower())
     return cose
+
+
+# 24/12 Molino (Denise Berteotti, 23/12): «Chiedo gentilmente di inviarci carta d'identità, codice fiscale, diploma di laurea ed
+# eventuali corsi di formazione obbligatoria»: il passo parlava solo della visita medica. I documenti chiesti sono una cosa da fare.
+_RE_DOC = re.compile(r"carta\s+d[’']\s*identit|documento\s+(?:di\s+|d[’']\s*)identit|codice\s+fiscale|tessera\s+sanitaria|diploma|"
+                     r"\blaurea\b|titolo\s+di\s+studio|attestat|assicurazion|iscrizione\s+(?:all[’']\s*)?(?:opi|albo|ordine)|\biban\b|"
+                     r"partita\s+iva|corsi\s+di\s+formazione|certificat|ausweis|steuernummer|studientitel", re.I)
+_RE_DOC_VERBO = re.compile(r"\b(?:(invi|mand|trasmett|allega|alleg)\w*|(port|consegn)\w*)(?:\s+(?:con\s+(?:te|s[eé])|via\s+(?:e-?)?mail))?\s+", re.I)
+
+
+def documenti_richiesti(testo: str) -> dict | None:
+    """{"verbo": "inviare" | "portare", "cosa": "carta d'identità, codice fiscale, …"} se la struttura chiede documenti
+    (almeno uno che non sia il CV, in una frase che chiede di mandarli o portarli); None altrimenti."""
+    for frase in re.split(r"(?<=[.!?])\s+|\n+", taglia_citazione(testo or "")):
+        if not re.search(r"\bchied|\bpreg|\bgentilmente|\bcortesemente|\bdovr|\bserv(?:e|ono)\b|\bnecessari|\bbitte\b", frase, re.I):
+            continue
+        for v in _RE_DOC_VERBO.finditer(frase):
+            cosa = frase[v.end():].strip(" .;:!")
+            cosa = re.sub(r"^(?:(?:ci|mi|a\s+noi|anche|i\s+seguenti\s+documenti|questi\s+documenti)\s*:?\s+)+", "", cosa, flags=re.I)
+            if _RE_DOC.search(cosa[:80]):
+                return {"verbo": "portare" if v.group(2) else "inviare", "cosa": cosa[:200]}
+    return None
 
 
 # 20/12 Vannetti: «L'orario dei turni è: primo: dalle 06.00 alle 14.00 / secondo: dalle 14.00 alle 22.00 / notte: dalle 22.00

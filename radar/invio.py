@@ -385,8 +385,15 @@ def leggi_esito(testo: str) -> dict:
     m = re.search(r"(?:da\s+subito|(?:disponibil\w*|inizi\w*|iniziare|cominciare|partire|anche)\s+(?:da\s+)?(?:subito|immediatamente)|"
                   r"decorrenza\s+immediata|ab\s+sofort|da(?:l)?\s+(?:\d{1,2}\s+)?(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|"
                   r"agosto|settembre|ottobre|novembre|dicembre)(?:\s+\d{4})?)", testo_dq, re.I)
+    da_quando = m.group(0) if m else None
+    # 24/12 Stella Montis: «Partiamo il 08.01 per convenzione e dettagli…» è la data d'inizio (giorno e mese in cifre).
+    if not da_quando:
+        inizio = posta.data_inizio(testo_dq)
+        if inizio:
+            g, me = inizio
+            da_quando = ("dall'" if g in (8, 11) else "dal ") + f"{g} {_MESI_NOMI[me - 1]}"
     return {"esito": esito, "rapporto": rapporto, "compenso": compenso, "euro_ora": euro_ora, "turni": turni,
-            "da_quando": m.group(0) if m else None}
+            "da_quando": da_quando}
 
 
 def esiti_manuali(percorso: Path | None = None) -> dict:
@@ -793,6 +800,23 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga["dopo_incontro"], riga["prossimo"] = True, domanda
             else:
                 riga["domanda_dopo"] = domanda
+        # 24/12 Molino: il 23/12 Denise chiede «carta d'identità, codice fiscale, diploma di laurea…», ma il passo parlava solo
+        # della visita (arrivata lo stesso giorno) e l'email non lo metteva tra le cose da fare. Una richiesta di documenti più
+        # nuova dell'esito a mano e senza una risposta di Michael dopo si aggiunge al passo (il Radar non vede la sua casella).
+        if riga["esito"] != "no":
+            for r in reversed(risposte):
+                if (r.get("data") or "") <= (mano_prima.get("aggiornato") or ""):
+                    break
+                doc = posta.documenti_richiesti(r.get("testo") or "")
+                if doc:
+                    if not any((m.get("data") or "") >= r["data"] for m in mie):
+                        verbo = "portare" if doc["verbo"] == "portare" else "inviare"
+                        riga["documenti"] = doc["cosa"]
+                        riga["prossimo"] = ((riga["prossimo"] + " ") if riga.get("prossimo") else "") + (
+                            f"Il {r['data'][8:10]}/{r['data'][5:7]} ti hanno chiesto di {verbo}: {doc['cosa']}. "
+                            + ("Se non l'hai già fatto dalla tua casella, rispondi con Claude allegandoli." if verbo == "inviare"
+                               else "Preparali per il giorno dell'appuntamento."))
+                    break
         if riga["euro_ora"]:
             dal_passo = {}
             if mano_conti.get("prossimo") and not mano_conti.get("turni_max_mese"):

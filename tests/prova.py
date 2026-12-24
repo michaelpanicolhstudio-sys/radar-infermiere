@@ -3142,5 +3142,56 @@ verifica("i turni veri restano («turni da 12 ore anche nei festivi», «auguri�
           estrai.estrai_turni("Turni nelle festività natalizie. Auguri!")[0]],
          ["turni da 12 h, weekend/festivi", "weekend/festivi"])
 
+print("Risposte: i documenti chiesti dalla struttura entrano nel passo")
+# 24/12: Molino (Denise Berteotti, 23/12) «Chiedo gentilmente di inviarci carta d'identità, codice fiscale, diploma di laurea
+# ed eventuali corsi di formazione obbligatoria»: il passo parlava solo della visita, l'email non lo metteva tra le cose da fare.
+from radar import posta as _po2
+verifica("documenti chiesti: cosa e come",
+         [_po2.documenti_richiesti("Buon giorno\nChiedo gentilmente di inviarci carta d’identità, codice fiscale, diploma di laurea "
+                                   "ed eventuali corsi di formazione obbligatoria.\n\ngrazie"),
+          _po2.documenti_richiesti("Ti chiedo di portare con te documento di identità/codice fiscale e titolo di studio.\nAttendo conferma"),
+          _po2.documenti_richiesti("Ci invii il suo curriculum vitae, grazie."),
+          _po2.documenti_richiesti("Il codice fiscale della struttura è 0123.")],
+         [{"verbo": "inviare", "cosa": "carta d’identità, codice fiscale, diploma di laurea ed eventuali corsi di formazione obbligatoria"},
+          {"verbo": "portare", "cosa": "documento di identità/codice fiscale e titolo di studio"}, None, None])
+_vecchi_manuali5 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {
+        "s:mo": {"esito": "sì", "aggiornato": "2026-12-18", "prossimo": "18/12: visita medica il 29/12 alle 11:30."}}
+    _c_mo = {"s:mo": {"inviata_il": "2026-11-17", "mie_risposte": [{"data": "2026-12-08"}], "risposte": [
+        {"data": "2026-12-23", "testo": _t_mol, "incontro": {"data": "2026-12-29", "ora": "11:15", "tipo": "visita medica"}},
+        {"data": "2026-12-23", "testo": "Buon giorno\nChiedo gentilmente di inviarci carta d’identità, codice fiscale, diploma di laurea.\n\ngrazie"}]}}
+    _rmo = invio.resoconto([{"chiave": "s:mo", "nome": "APSP Molino", "comune": "Dro"}], {}, _c_mo, CFG, date(2026, 12, 24))[0]
+    verifica("Molino: il passo tiene la visita e aggiunge i documenti; l'email lo mette tra le cose da fare",
+             (_rmo["esito"], _rmo["prossimo"], [x["nome"] for x in uscite.da_fare_email([_rmo])]),
+             ("sì", "23/12: Visita medica fissata per martedì 29/12 alle 11:15 (data letta in automatico: controllala). "
+                    "Il 23/12 ti hanno chiesto di inviare: carta d’identità, codice fiscale, diploma di laurea. "
+                    "Se non l'hai già fatto dalla tua casella, rispondi con Claude allegandoli.", ["APSP Molino"]))
+    _c_mo["s:mo"]["mie_risposte"].append({"data": "2026-12-24"})
+    _rmo = invio.resoconto([{"chiave": "s:mo", "nome": "APSP Molino", "comune": "Dro"}], {}, _c_mo, CFG, date(2026, 12, 24))[0]
+    verifica("Molino: dopo la risposta di Michael i documenti non si chiedono più",
+             ("chiesto di inviare" in _rmo["prossimo"], uscite.da_fare_email([_rmo])), (False, []))
+finally:
+    invio.esiti_manuali = _vecchi_manuali5
+
+print("Risposte: «Partiamo il 08.01» è la data d'inizio")
+# 24/12: Stella Montis (23/12) «Partiamo il 08.01 per convenzione e dettagli entro prossima settimana»: il passo diceva
+# «leggila» e «da quando» restava vuoto.
+_t_sm = "Buon pomeriggio.  Partiamo il 08.01 per convenzione e dettagli entro prossima settimana.\n\nPer Il momento tanti auguri di Buon Natale"
+verifica("da quando e cose annunciate",
+         [invio.leggi_esito(_t_sm)["da_quando"], _po2.cose_annunciate(_t_sm),
+          invio.leggi_esito("Si inizia dal 15/02/2027.")["da_quando"], invio.leggi_esito("Il turno inizia alle 7.")["da_quando"]],
+         ["dall'8 gennaio", ["si parte l'8/01", "convenzione e dettagli entro la prossima settimana"], "dal 15 febbraio", None])
+_vecchi_manuali6 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:sm": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: copertura maternità."}}
+    _c_sm = {"s:sm": {"inviata_il": "2026-11-17", "mie_risposte": [{"data": "2026-12-09"}], "risposte": [{"data": "2026-12-23", "testo": _t_sm}]}}
+    _rsm = invio.resoconto([{"chiave": "s:sm", "nome": "Stella Montis", "comune": "Fondo"}], {}, _c_sm, CFG, date(2026, 12, 24))[0]
+    verifica("Stella Montis: passo e da quando", (_rsm["esito"], _rsm["prossimo"], _rsm["da_quando"]),
+             ("sì", "Nuova risposta del 23/12: si parte l'8/01; convenzione e dettagli entro la prossima settimana. "
+                    "Resta «sì» (letta in automatico: controllala).", "dall'8 gennaio"))
+finally:
+    invio.esiti_manuali = _vecchi_manuali6
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

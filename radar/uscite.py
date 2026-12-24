@@ -173,9 +173,12 @@ def _riga_html(r: dict, url_app: str | None, extra: str = "", oggi: date | None 
 def da_fare_email(resoconto: list[dict]) -> list[dict]:
     """18/12 Campagnola: le strutture che aspettano una risposta di Michael («da fare» nel resoconto dell'app), per l'email."""
     # 21/12 Città Azzurra: anche un colloquio passato senza esito scritto («Com'è andato?» in app) aspetta Michael.
-    return [{"nome": r.get("nome"), "prossimo": r.get("prossimo"), **({} if r.get("esito") == "da fare" else {"esito_da_scrivere": True})}
+    return [{"nome": r.get("nome"), "prossimo": r.get("prossimo"), **({} if r.get("esito") == "da fare" or (r.get("documenti") and not r.get("dopo_incontro"))
+                  else {"esito_da_scrivere": True})}
             for r in resoconto or []
-            if r.get("esito") == "da fare" or (r.get("dopo_incontro") and r.get("esito") != "no")]
+            if r.get("esito") == "da fare" or (r.get("dopo_incontro") and r.get("esito") != "no")
+            # 24/12 Molino: documenti chiesti dalla struttura e non ancora mandati.
+            or (r.get("documenti") and r.get("esito") != "no")]
 
 
 def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
