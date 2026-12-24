@@ -3126,5 +3126,21 @@ if shutil.which("node"):
              [[True, False, False], [False, False, False], " alle 12:00", ""])
 verifica("riga del report e dati dell'app portano l'ora",("scadenza_ora" in motore._riga(_al), "scadenza_ora" in uscite.CAMPI_APP), (True, True))
 
+print("Turni: date e auguri non sono turni")
+# 24/12: Molino «visita … per 29/12 ore 11:15» dava «turni da 12 h» («/12 ore»); Eremo «migliori auguri per le imminenti
+# festività» dava «weekend/festivi». Né in estrai_turni né nella lettura di riserva di leggi_esito.
+_t_mol = "Buongiorno! Ti confermo la visita del medico competente per 29/12 ore 11:15 a Trento. Buona giornata e buone feste"
+_t_ere = "Sarà disponibile per un colloquio conoscitivo? L'ideale per noi è il primo pomeriggio alle 14,30. Le propongo 12 gennaio ore 14,30. Rimango in attesa di un suo riscontro e le porgo i migliori auguri per le imminenti festività"
+verifica("«29/12 ore 11:15» e gli auguri per le festività: nessun turno",
+         [estrai.estrai_turni(_t_mol)[0], estrai.estrai_turni(_t_ere)[0], invio.leggi_esito(_t_mol)["turni"], invio.leggi_esito(_t_ere)["turni"]],
+         [None, None, None, None])
+verifica("«Buon pomeriggio» in apertura non è un turno; «turni di pomeriggio» sì",
+         [invio.leggi_esito("Buon pomeriggio. Ci sentiamo la prossima settimana.")["turni"],
+          invio.leggi_esito("Ci servono turni di pomeriggio, per il colloquio la chiamo.")["turni"]], [None, "pomeriggio"])
+verifica("i turni veri restano («turni da 12 ore anche nei festivi», «auguri» lontano)",
+         [estrai.estrai_turni("Cerchiamo turni da 12 ore anche nei festivi.")[0],
+          estrai.estrai_turni("Turni nelle festività natalizie. Auguri!")[0]],
+         ["turni da 12 h, weekend/festivi", "weekend/festivi"])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

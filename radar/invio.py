@@ -357,9 +357,16 @@ def leggi_esito(testo: str) -> dict:
     turni = posta.testo_turni_assegnati(posta.turni_assegnati(testo)) or estrai.estrai_turni(testo)[0]
     if not turni:
         parole = []
+        # 24/12: gli auguri («buone feste», «auguri per le imminenti festività») e le date («29/12 ore 11:15») non sono turni.
+        senza_saluti = re.sub(r"\bbuon\s*(?:pomeriggio|mattino|giorno)\b", " ", estrai._RE_SALUTI.sub(" ", testo), flags=re.I)
+        # 24/12 Eremo: «L'ideale per noi è il primo pomeriggio alle 14,30» è l'ora del colloquio, non un turno: in una risposta
+        # che parla di colloquio e non di turni, mattina e pomeriggio non contano.
+        solo_colloquio = bool(re.search(r"colloqui|appuntament|gespräch|vorstellung", testo, re.I)) \
+            and not re.search(r"\bturn[oi]\b|dienst|schicht", testo, re.I)
         for rx, nome in ((r"mattin|frühdienst|früh", "mattina"), (r"pomerigg|spätdienst|spät", "pomeriggio"), (r"nott|nachtdienst|nacht", "notte"),
-                         (r"fine\s+settimana|weekend|wochenende|festiv", "fine settimana"), (r"\b12\s*ore|12-?stunden", "turni da 12 ore")):
-            if re.search(rx, testo, re.I):
+                         (r"fine\s+settimana|weekend|wochenende|festiv", "fine settimana"),
+                         (r"(?<![/.\-\d])\b12\s*ore|12-?stunden", "turni da 12 ore")):
+            if not (solo_colloquio and nome in ("mattina", "pomeriggio")) and re.search(rx, senza_saluti, re.I):
                 parole.append(nome)
         # Un orario che passa la mezzanotte («N: 21.00-6.10», Molino 27/11) è una notte, anche senza la parola.
         if "notte" not in parole and any(19 <= int(a) <= 23 and 4 <= int(b) <= 8 for a, b in re.findall(

@@ -934,7 +934,9 @@ def estrai_ora_scadenza(testo: str, giorno: date | None) -> str | None:
 
 _RE_SALUTI = re.compile(r"\b(?:buon[oae]?|buonissim[oa]|felice|sereno|sereni|auguri\s+di\s+(?:una?\s+)?(?:buon[oae]?\s+)?|"
                         r"schön(?:es|e|en)?|erholsam(?:es|e)?|frohe)\s*(?:week\s?-?end|fine\s+settimana|notte|"
-                        r"feste|festivit[àa]|wochenende|feiertage)\b", re.I)
+                        r"feste|festivit[àa]|wochenende|feiertage)\b|"
+                        # 24/12 Eremo: «le porgo i migliori auguri per le imminenti festività» (gli auguri nella stessa frase).
+                        r"\b(?:auguri|augurando|augurarle|augurarvi|augurio)\b[^.!?\n]{0,50}?\b(?:feste|festivit[àa]|feiertage)\b", re.I)
 
 
 def estrai_turni(testo: str) -> tuple[str | None, dict]:
@@ -999,7 +1001,8 @@ def estrai_turni(testo: str) -> tuple[str | None, dict]:
         segnali["ore_totali"] = ore_tot
     # «12 ore» conta solo se descrive il turno: non quando è un limite («non oltre 12 ore»)
     # o un'eccezione («in relazione al periodo emergenziale… 12 ore»), come nell'avviso Vannetti.
-    for m12 in re.finditer(r"\b12\s*(?:h\b|ore\b|stunden)", testo, re.I):
+    # 24/12 Molino: «per 29/12 ore 11:15» non è un turno da 12 ore (la data finisce con «/12»).
+    for m12 in re.finditer(r"(?<![/.\-\d])\b12\s*(?:h\b|ore\b|stunden)", testo, re.I):
         inizio = max(testo.rfind(".", 0, m12.start()), testo.rfind(";", 0, m12.start())) + 1
         fine = [p for p in (testo.find(".", m12.end()), testo.find(";", m12.end())) if p >= 0]
         frase = testo[inizio: min(fine) if fine else len(testo)]
