@@ -725,17 +725,30 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 and not ultima.get("incontro") and not any((m.get("data") or "") >= (ultima.get("data") or "") for m in mie):
             prec = risposte[-2]
             if prec.get("data") and (date.fromisoformat(ultima["data"]) - date.fromisoformat(prec["data"])).days <= 7:
-                scelta_fuori = [p for p in posta.date_proposte(solo_risposta(prec.get("testo") or ""), date.fromisoformat(prec["data"]))
-                                if p["data"] >= oggi.isoformat()]
+                scelta_fuori = posta.date_proposte(solo_risposta(prec.get("testo") or ""), date.fromisoformat(prec["data"]))
         if scelta_fuori and not mano and riga["esito"] not in ("no", "da fare", "hai risposto"):
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+            quando = lambda p: f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])}"
             parola = posta.RE_CONFERMA.match(testo_ultima.lstrip()).group(0).strip(" ,!.:").capitalize()
+            # 24/12 sera: provato nei giorni dopo. Le date restano tutte nella frase (Michael può averne scelta una già passata);
+            # una data di oggi conta come passata dopo la sua ora; passate tutte, si chiede com'è andato il colloquio.
+            ancora = [p for p in scelta_fuori if p["data"] > oggi.isoformat()
+                      or (p["data"] == oggi.isoformat() and not (ora and (p.get("ora") or "99:99") <= ora))]
+            passate = [p for p in scelta_fuori if p not in ancora]
+            if not passate:
+                coda = "Scrivi con Claude quale, così entra negli appuntamenti."
+            elif ancora:
+                coda = (f"Se era {' o '.join(quando(p) for p in passate)}, è passato: scrivi con Claude com'è andato il colloquio; "
+                        f"se è {' o '.join(quando(p) + ' alle ' + p['ora'] for p in ancora)}, scrivilo con Claude, "
+                        f"così entra negli appuntamenti.")
+            else:
+                coda = ("Le date sono passate: se sei andato al colloquio, scrivi con Claude com'è andato "
+                        "(turni, ore al mese, compenso, da quando).")
             riga["esito"] = "da fare"
             riga["prossimo"] = (f"Il {gg(risposte[-2]['data'])} ti hanno proposto un colloquio a scelta ("
-                                + " o ".join(f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])} alle {p['ora']}"
-                                             for p in scelta_fuori)
+                                + " o ".join(f"{quando(p)} alle {p['ora']}" for p in scelta_fuori)
                                 + f") e poi hanno risposto «{parola}»: sembra che tu abbia scelto una data dalla tua casella, "
-                                  f"che il Radar non vede. Scrivi con Claude quale, così entra negli appuntamenti.")
+                                  f"che il Radar non vede. {coda}")
         chiede_quando = (bool(RE_CHIEDE_DISP.search(testo_ultima)) or bool(proposte)) and not (ultima or {}).get("incontro")
         if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and chiede_quando:
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"

@@ -2837,6 +2837,23 @@ verifica("Eremo 24/12: date proposte e «Benissimo» dopo: chiedi quale data hai
          ("da fare", "Il 23/12 ti hanno proposto un colloquio a scelta (martedì 12/01 alle 14:30 o giovedì 14/01 alle 14:30) e poi hanno "
                      "risposto «Benissimo»: sembra che tu abbia scelto una data dalla tua casella, che il Radar non vede. "
                      "Scrivi con Claude quale, così entra negli appuntamenti.", None))
+# 24/12 sera: provato nei giorni dopo. Il 12/01 alle 16 diceva ancora «a scelta (martedì 12/01 … o giovedì 14/01…)», il 13/01
+# «a scelta (giovedì 14/01…)» con una data sola, e dal 15/01 la riga tornava «sì, leggila»: se Michael aveva scelto il 12/01,
+# nessuno gli chiedeva com'è andato il colloquio.
+_er = lambda g, ora=None: invio.resoconto([{"chiave": "s:er", "nome": "Casa di Cura Eremo", "comune": "Arco"}], {}, _c_er, CFG, g, ora=ora)[0]
+_inizio_er = ("Il 23/12 ti hanno proposto un colloquio a scelta (martedì 12/01 alle 14:30 o giovedì 14/01 alle 14:30) e poi hanno "
+              "risposto «Benissimo»: sembra che tu abbia scelto una data dalla tua casella, che il Radar non vede. ")
+verifica("Eremo il 12/01 prima delle 14:30: ancora le due date", _er(date(2027, 1, 12), "10:00")["prossimo"],
+         _inizio_er + "Scrivi con Claude quale, così entra negli appuntamenti.")
+verifica("Eremo il 12/01 dopo le 14:30 e il 13/01: una data è passata",
+         [(_er(date(2027, 1, 12), "16:00")["esito"], _er(date(2027, 1, 12), "16:00")["prossimo"]), _er(date(2027, 1, 13))["prossimo"]],
+         [("da fare", _inizio_er + "Se era martedì 12/01, è passato: scrivi con Claude com'è andato il colloquio; se è giovedì 14/01 "
+                       "alle 14:30, scrivilo con Claude, così entra negli appuntamenti.")] * 1
+         + [_inizio_er + "Se era martedì 12/01, è passato: scrivi con Claude com'è andato il colloquio; se è giovedì 14/01 "
+                         "alle 14:30, scrivilo con Claude, così entra negli appuntamenti."])
+verifica("Eremo dal 15/01: tutte passate, chiedi com'è andato", (_er(date(2027, 1, 15))["esito"], _er(date(2027, 1, 15))["prossimo"]),
+         ("da fare", _inizio_er + "Le date sono passate: se sei andato al colloquio, scrivi con Claude com'è andato "
+                                  "(turni, ore al mese, compenso, da quando)."))
 
 print("App: frase del Radar delle offerte")
 # 19/12: in Oggi c'era «Nessuna novità dall'ultimo giro. nessuna scadenza entro una settimana.» (minuscola dopo il punto).
