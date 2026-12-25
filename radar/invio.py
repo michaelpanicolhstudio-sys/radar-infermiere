@@ -683,6 +683,22 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                 if riga["esito"] == mano_prima.get("esito") else
                                 f"Nuova risposta del {gg(ultima['data'])}, letta in automatico come «{riga['esito']}» "
                                 f"(prima era «{mano_prima.get('esito')}»): leggila e, se serve, correggi l'esito.")
+        # 25/12 Stella Montis: «convenzione e dettagli entro prossima settimana» (23/12) restava uguale anche dopo quella
+        # settimana, fino al giorno dell'inizio. Passato il termine senza una loro email dopo, il passo dice di chiederla.
+        if mano_prima and not mano and utile and riga.get("prossimo") and riga["esito"] in ("sì", "più avanti") \
+                and not any((r.get("data") or "") > (utile.get("data") or "") for r in risposte):
+            attesa = posta.attesa_scaduta(utile.get("testo") or "", date.fromisoformat(utile["data"]), oggi)
+            if attesa:
+                fine, gg = date.fromisoformat(attesa["entro"]), (lambda iso: f"{iso[8:10]}/{iso[5:7]}")
+                inizio = attesa["inizio"] if attesa["inizio"] and attesa["inizio"] > oggi.isoformat() else None
+                termine = (f"La settimana indicata è finita {_GIORNI[fine.weekday()]} {gg(attesa['entro'])}"
+                           if "settimana" in (posta.RE_CONVENZIONE.search(posta.taglia_citazione(utile.get("testo") or "")).group(2).lower())
+                           else f"Il termine indicato è passato ({_GIORNI[fine.weekday()]} {gg(attesa['entro'])})")
+                riga["prossimo"] += (f" {termine} e il Radar non vede una loro email dopo il {gg(utile['data'])} (vede solo la casella "
+                                     f"del Radar). Se ti è già arrivata dalla tua casella, scrivilo con Claude. Altrimenti chiedi "
+                                     f"{attesa['cosa']}" + (f" prima di iniziare {'l' + chr(39) if int(attesa['inizio'][8:10]) in (1, 8, 11) else 'il '}"
+                                                            f"{int(attesa['inizio'][8:10])}/{attesa['inizio'][5:7]}" if inizio else "") + ".")
+                riga["attesa_scaduta"] = True
         # 19/12 sera, Vannetti: dopo i turni del 18/12 l'esito «sì» restava, ma compenso (33 €/h) e ore scritti a mano
         # sparivano con l'esito sospeso: Conti → «Offerte a confronto» e Planner perdevano proprio l'unica struttura con i
         # turni di gennaio. Se l'esito a mano resta, restano anche i suoi dati, salvo quelli che la risposta nuova dice da sé.

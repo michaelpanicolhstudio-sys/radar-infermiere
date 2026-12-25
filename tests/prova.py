@@ -3225,5 +3225,45 @@ verifica("incontri e telefonate: mattina e pomeriggio non sono turni; «diurni»
           invio.leggi_esito("Le propongo un colloquio. Ci servono soprattutto turni di mattina.")["turni"]],
          ["diurni", None, None, "notti", "mattina"])
 
+print("Risposte: una cosa annunciata «entro» una data che passa senza nulla va chiesta")
+# 25/12: Stella Montis (23/12) «Partiamo il 08.01 per convenzione e dettagli entro prossima settimana»: dal 04/01 il passo
+# avrebbe detto ancora «convenzione e dettagli entro la prossima settimana», anche il giorno dell'inizio senza convenzione.
+verifica("attesa scaduta: date dell'annuncio",
+         [posta.attesa_scaduta(_t_sm, date(2026, 12, 23), date(2027, 1, 3)),
+          posta.attesa_scaduta(_t_sm, date(2026, 12, 23), date(2027, 1, 4)),
+          posta.attesa_scaduta("Le mandiamo il contratto entro fine mese.", date(2026, 12, 10), date(2027, 1, 1)),
+          posta.attesa_scaduta("Le mandiamo il contratto entro venerdì.", date(2026, 12, 10), date(2026, 12, 12)),
+          posta.attesa_scaduta("Le mandiamo il contratto entro venerdì.", date(2026, 12, 10), date(2026, 12, 11)),
+          posta.attesa_scaduta("Grazie, a presto.", date(2026, 12, 10), date(2027, 3, 1))],
+         [None,
+          {"cosa": "convenzione e dettagli", "entro": "2027-01-03", "inizio": "2027-01-08"},
+          {"cosa": "contratto", "entro": "2026-12-31", "inizio": None},
+          {"cosa": "contratto", "entro": "2026-12-11", "inizio": None},
+          None, None])
+_vecchi_manuali7 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:sm": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: copertura maternità."}}
+    _c_sm = {"s:sm": {"inviata_il": "2026-11-17", "mie_risposte": [{"data": "2026-12-09"}], "risposte": [{"data": "2026-12-23", "testo": _t_sm}]}}
+    _st = [{"chiave": "s:sm", "nome": "Stella Montis", "comune": "Fondo"}]
+    _r3, _r4, _r9 = (invio.resoconto(_st, {}, _c_sm, CFG, d)[0] for d in (date(2027, 1, 3), date(2027, 1, 4), date(2027, 1, 9)))
+    _c_sm2 = {"s:sm": {**_c_sm["s:sm"], "risposte": _c_sm["s:sm"]["risposte"] + [{"data": "2026-12-30", "testo": "Grazie, buon anno."}]}}
+    _r_dopo = invio.resoconto(_st, {}, _c_sm2, CFG, date(2027, 1, 4))[0]
+    verifica("Stella Montis: prima e dopo la settimana annunciata",
+             [_r3["prossimo"], _r3.get("attesa_scaduta"), _r4["prossimo"], _r4.get("attesa_scaduta"), _r9["prossimo"],
+              _r_dopo.get("attesa_scaduta"), uscite.da_fare_email([_r4])],
+             ["Nuova risposta del 23/12: si parte l'8/01; convenzione e dettagli entro la prossima settimana. "
+              "Resta «sì» (letta in automatico: controllala).", None,
+              "Nuova risposta del 23/12: si parte l'8/01; convenzione e dettagli entro la prossima settimana. "
+              "Resta «sì» (letta in automatico: controllala). La settimana indicata è finita domenica 03/01 e il Radar non vede "
+              "una loro email dopo il 23/12 (vede solo la casella del Radar). Se ti è già arrivata dalla tua casella, scrivilo con Claude. "
+              "Altrimenti chiedi convenzione e dettagli prima di iniziare l'8/01.", True,
+              "Nuova risposta del 23/12: si parte l'8/01; convenzione e dettagli entro la prossima settimana. "
+              "Resta «sì» (letta in automatico: controllala). La settimana indicata è finita domenica 03/01 e il Radar non vede "
+              "una loro email dopo il 23/12 (vede solo la casella del Radar). Se ti è già arrivata dalla tua casella, scrivilo con Claude. "
+              "Altrimenti chiedi convenzione e dettagli.", None,
+              [{"nome": "Stella Montis", "prossimo": _r4["prossimo"]}]])
+finally:
+    invio.esiti_manuali = _vecchi_manuali7
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

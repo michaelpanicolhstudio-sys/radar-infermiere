@@ -406,6 +406,40 @@ def cose_annunciate(testo: str) -> list[str]:
     return cose
 
 
+_GIORNO_ENTRO = {"luned": 0, "marted": 1, "mercoled": 2, "gioved": 3, "venerd": 4}
+
+
+def attesa_scaduta(testo: str, giorno_risposta: date, oggi: date) -> dict | None:
+    """25/12 Stella Montis: «convenzione e dettagli entro prossima settimana» (23/12). Passato il termine annunciato,
+    {"cosa": "convenzione e dettagli", "entro": "2027-01-03", "inizio": "2027-01-08" | None}; None se non è ancora passato
+    o se la risposta non annuncia nulla «entro». Il termine conta fino alla sua fine (domenica, ultimo del mese…)."""
+    testo = taglia_citazione(testo or "")
+    m = RE_CONVENZIONE.search(testo)
+    if not m:
+        return None
+    quando = m.group(2).lower()
+    if quando.startswith("prossima"):
+        entro = giorno_risposta + timedelta(days=13 - giorno_risposta.weekday())
+    elif quando == "fine settimana":
+        entro = giorno_risposta + timedelta(days=6 - giorno_risposta.weekday())
+    elif quando == "fine mese":
+        entro = (giorno_risposta.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    elif quando == "fine anno":
+        entro = date(giorno_risposta.year, 12, 31)
+    else:
+        entro = giorno_risposta + timedelta(days=(_GIORNO_ENTRO[quando[:-1]] - giorno_risposta.weekday() - 1) % 7 + 1)
+    if oggi <= entro:
+        return None
+    inizio = data_inizio(testo)
+    if inizio:
+        anno = giorno_risposta.year + (1 if inizio[1] < giorno_risposta.month else 0)
+        try:
+            inizio = date(anno, inizio[1], inizio[0]).isoformat()
+        except ValueError:
+            inizio = None
+    return {"cosa": m.group(1).lower(), "entro": entro.isoformat(), "inizio": inizio}
+
+
 # 24/12 Molino (Denise Berteotti, 23/12): «Chiedo gentilmente di inviarci carta d'identità, codice fiscale, diploma di laurea ed
 # eventuali corsi di formazione obbligatoria»: il passo parlava solo della visita medica. I documenti chiesti sono una cosa da fare.
 _RE_DOC = re.compile(r"carta\s+d[’']\s*identit|documento\s+(?:di\s+|d[’']\s*)identit|codice\s+fiscale|tessera\s+sanitaria|diploma|"
