@@ -836,7 +836,9 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             domanda = (f"{cosa} di {_GIORNI[giorno.weekday()]} {inc['data'][8:10]}/{inc['data'][5:7]}"
                        + (f" alle {inc['ora']}" if inc.get("ora") else "")
                        + f" è passat{o}: com'è andat{o}? Scrivi con Claude l'esito ({cosa_scrivere}).")
-            if inc["data"] < oggi.isoformat():
+            # 25/12 sera: il giro con email parte verso le 13 di Roma; la visita di Molino (29/12 alle 11:15) sarebbe rimasta
+            # «fissata per…» nel «Tocca a te» a visita fatta. Oggi, a ora passata (se si sa che ora è), è passato.
+            if inc["data"] < oggi.isoformat() or (ora and inc.get("ora") and inc["data"] == oggi.isoformat() and inc["ora"] <= ora):
                 riga["dopo_incontro"], riga["prossimo"] = True, domanda
             else:
                 riga["domanda_dopo"] = domanda

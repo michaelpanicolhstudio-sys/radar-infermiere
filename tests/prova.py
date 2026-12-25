@@ -1474,6 +1474,14 @@ _cm = {"s:m": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-11-26", "
 _rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 1))[0]
 verifica("colloquio di oggi: il passo resta quello scritto", (_rm.get("dopo_incontro"), _rm["prossimo"].startswith("27/11: al telefono")), (None, True))
 verifica("colloquio di oggi: la domanda è pronta per l'app (sera del colloquio)", _rm.get("domanda_dopo", "").startswith("Il colloquio di martedì 01/12 alle 11:00 è passato"), True)
+# 25/12 sera: il giro con email parte verso le 13 di Roma; la visita di Molino del 29/12 alle 11:15 restava «fissata per…»
+# nel «Tocca a te» dell'email a visita già fatta. Con l'ora di oggi, un appuntamento di oggi a ora passata è passato.
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 1), ora="13:00")[0]
+verifica("colloquio di oggi a ora passata: il Radar chiede com'è andato", (_rm.get("dopo_incontro"), _rm["prossimo"][:47]),
+         (True, "Il colloquio di martedì 01/12 alle 11:00 è pass"))
+_rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 1), ora="10:30")[0]
+verifica("colloquio di oggi prima dell'ora: il passo resta, la domanda pronta", (_rm.get("dopo_incontro"), _rm["prossimo"].startswith("27/11: al telefono"), "domanda_dopo" in _rm),
+         (None, True, True))
 _rm = _invm.resoconto([{"chiave": "s:m", "nome": "M"}], {}, _cm, CFG, date(2026, 12, 2))[0]
 verifica("colloquio passato: il Radar chiede com'è andato", (_rm["esito"], _rm.get("dopo_incontro"), _rm["prossimo"]),
          ("sì", True, "Il colloquio di martedì 01/12 alle 11:00 è passato: com'è andato? Scrivi con Claude l'esito (turni, ore al mese, compenso, da quando)."))
