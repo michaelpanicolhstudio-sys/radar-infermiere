@@ -876,6 +876,12 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 if r.get("data") and posta.turni_assegnati(r.get("testo") or ""):
                     riga["turni_date"] = posta.date_turni_assegnati(r.get("testo") or "", date.fromisoformat(r["data"]))
                     break
+        # 25/12 Vannetti: «Da quando: si può indicare una data successiva» (frase dell'avviso, scritta a mano) mentre i turni
+        # assegnati cominciano il 14/01. Se «da quando» non ha una data, vale il primo turno assegnato.
+        if riga["turni_date"] and not re.search(r"\d|" + "|".join(_MESI_NOMI) + r"|subito", str(riga.get("da_quando") or ""), re.I):
+            primo = min(t["data"] for t in riga["turni_date"])
+            g, me = int(primo[8:10]), int(primo[5:7])
+            riga["da_quando"] = ("dall'" if g in (8, 11) else "dal ") + f"{g} {_MESI_NOMI[me - 1]} (primo turno assegnato)"
         righe.append(riga)
     ordine = {"da fare": 0, "sì": 1, "hai risposto": 1.5, "da leggere": 2, "più avanti": 3, "in attesa": 4, "no": 5}
     righe = _unisci_stessa_struttura(righe, contatti, ordine)

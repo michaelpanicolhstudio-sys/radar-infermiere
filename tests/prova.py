@@ -3265,5 +3265,24 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali7
 
+print("Contatti: «da quando» senza una data prende il primo turno assegnato")
+# 25/12: Vannetti in Contatti diceva «Da quando: si può indicare una data successiva» (frase dell'avviso scritta a mano il 14/12),
+# mentre i turni di gennaio assegnati il 18/12 cominciano il 14/01.
+_vecchi_manuali8 = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {
+        "s:va": {"esito": "sì", "aggiornato": "2026-12-14", "da_quando": "si può indicare una data successiva", "prossimo": "14/12: divisa."},
+        "s:mo": {"esito": "sì", "aggiornato": "2026-12-14", "da_quando": "dal 5 gennaio", "prossimo": "14/12: colloquio fatto."}}
+    _t_va = "Ti propongo questi giorni in affiancamento:\n* 14/01 primo\n* 15/01 primo\n* 16/01 secondo\n* 17/01 secondo"
+    _t_mo = "ti comunico i turni di gennaio!\n6 gennaio: sp\n7 gennaio: p\n17 gennaio: notte"
+    _c = {"s:va": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-12-18", "testo": _t_va}]},
+          "s:mo": {"inviata_il": "2026-11-17", "risposte": [{"data": "2026-12-16", "testo": _t_mo}]}}
+    _rr = {r["chiave"]: r for r in invio.resoconto([{"chiave": "s:va", "nome": "Vannetti", "comune": "Rovereto"},
+                                                    {"chiave": "s:mo", "nome": "Molino", "comune": "Dro"}], {}, _c, CFG, date(2026, 12, 25))}
+    verifica("da quando: primo turno assegnato solo se manca una data", [_rr["s:va"]["da_quando"], _rr["s:mo"]["da_quando"]],
+             ["dal 14 gennaio (primo turno assegnato)", "dal 5 gennaio"])
+finally:
+    invio.esiti_manuali = _vecchi_manuali8
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
