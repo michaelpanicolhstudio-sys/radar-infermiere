@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-25 — Ciò che una struttura promette «entro» un termine (convenzione di Stella Montis «entro la prossima settimana») si ricontrolla dopo il termine e, se non si vede, si propone di sollecitare prima dell'inizio; `da_quando` in esiti.json è sempre una data (senza data vale il primo turno assegnato).
 - 2026-12-24 (sera) — L'ora di un incontro o di una telefonata («vederci oggi pomeriggio», «ci sentiamo domattina») non è un turno e «turni diurni» si riporta «diurni»; dopo date a scelta seguite da «Benissimo», se una data è passata si chiede a Michael se era quella e com'è andato.
 - 2026-12-24 — I documenti chiesti da una struttura sono una cosa da fare da dire accanto all'appuntamento; «Partiamo il 08.01» è la data d'inizio; auguri per le festività, «buon pomeriggio», date con l'ora («29/12 ore 11:15») e l'ora del colloquio non sono turni.
 - 2026-12-23 (sera) — Una conferma della struttura arrivata dopo l'appuntamento scritto a mano vince sulla nota (ora della visita Molino); la presa d'atto del rifiuto di Michael resta «no»; un periodo di assenza («dal 28 dicembre al 3 gennaio») non è un appuntamento né un «da quando»; «ore 14,30» è 14:30; date a scelta seguite da «Benissimo» = chiedere a Michael quale ha scelto.
