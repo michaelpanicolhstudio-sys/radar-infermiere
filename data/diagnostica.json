@@ -1,5 +1,5 @@
 {
- "data": "2026-12-24",
+ "data": "2026-12-25",
  "esplora": [
   {
    "caratteri": 3350,
@@ -1322,6 +1322,14 @@
   },
   "Google Alerts 4": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Infermiere andava a lavorare al supermercato invece che dai pazienti: quanto deve risarcire",
+     "fuori regione",
+     "https://www.notizie.it/infermiere-andava-lavorare-supermercato-invece-pazienti-quanto-deve-risarcire/",
+     "2026-12-24"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1330,26 +1338,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Infermiere andava a lavorare al supermercato invece che dai pazienti: quanto deve risarcire",
-     "fuori regione",
-     "https://www.notizie.it/infermiere-andava-lavorare-supermercato-invece-pazienti-quanto-deve-risarcire/"
-    ]
-   ],
-   "senza_pdf": [
-    {
-     "link": [
-      [
-       "a",
-       "",
-       "https://www.tiktok.com/@notizie.it"
-      ]
-     ],
-     "url": "https://www.notizie.it/infermiere-andava-lavorare-supermercato-invece-pazienti-quanto-deve-risarcire/"
-    }
-   ]
+   "scartati": []
   },
   "Google Alerts 5": {
    "accettati": [],
@@ -1412,8 +1401,17 @@
    "scartati": []
   },
   "Gruppo Bonvicini – lavora con noi": {
-   "accettati": [],
-   "pagine": [],
+   "accettati": [
+    "Lavora con noi"
+   ],
+   "pagine": [
+    {
+     "caratteri": 828,
+     "inizio": "Lavora con noi Posizioni aperte Vuoi entrare a far parte del nostro team? Qui trovi tutte le figure professionali che cerchiamo in questo momento. Consulta gli annunci, compila il form e inviaci la tua candidatura. Farmacista a tempo pieno Farmacie Bonvicini Tempo pieno Candidati Fisioterapista per pazienti interni Casa di Cura Bonvicini Tempo pieno: terapie manuali, terapie strumentali, idrokines",
+     "pdf": [],
+     "url": "https://www.gruppobonvicini.it/lavora-con-noi/"
+    }
+   ],
    "scartati": []
   },
   "Martinsbrunn Merano – Job & Karriere": {
@@ -1445,18 +1443,52 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [],
+   "accettati": [
+    "Ricerca infermiere professionale — Hotel Palace Merano",
+    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
+    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
+   ],
+   "gia_scartati": [
+    [
+     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
+     "2026-12-23"
+    ],
+    [
+     "Infermiere a Caorle",
+     "fuori regione",
+     "https://www.opibz.it/infermiere-a-caorle/",
+     "2026-12-23"
+    ],
+    [
+     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
+     "2026-12-23"
+    ],
+    [
+     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
+     "2026-12-23"
+    ],
+    [
+     "INPS – Ricerca infermiere/a",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://www.opibz.it/inps-ricerca-infermiere-a/",
+     "2026-12-23"
+    ]
+   ],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 12057,
-     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
-     "link_in_pagina": [],
-     "titolo": "Un momento, per favore…",
+     "candidati": 20,
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [],
+   "senza_pdf": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1798,7 +1830,7 @@
    ]
   }
  },
- "richieste": 102,
+ "richieste": 103,
  "strutture": {
   "saltato": "aggiornato il 2026-12-20"
  }
