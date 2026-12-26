@@ -3292,5 +3292,26 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali8
 
+print("App: «Da fare» mostra anche i documenti chiesti e le attese scadute, come l'email")
+# 26/12: Molino il 23/12 ha chiesto carta d'identità, codice fiscale, diploma… prima della visita del 29/12. L'email lo metteva in
+# «Tocca a te» (da_fare_email guarda `documenti`), ma in app Oggi → «Da fare» c'era solo la riga della visita: il passo
+# «Se non l'hai già fatto…, rispondi con Claude allegandoli» comincia con «se» e passoToccaATe non lo prende.
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = (_js[_js.index("// <etichetta-telefono>"):_js.index("// </etichetta-telefono>")]
+              + _js[_js.index("// <da-fare-oggi>"):_js.index("// </da-fare-oggi>")])
+    _mol = {"esito": "sì", "documenti": "carta d’identità, codice fiscale", "prossimo": "23/12: Visita medica fissata per martedì 29/12 alle 11:15. "
+            "Il 23/12 ti hanno chiesto di inviare: carta d’identità, codice fiscale. Se non l'hai già fatto dalla tua casella, rispondi con Claude allegandoli."}
+    _prova_js = _pezzo + "var righe = " + _json.dumps([
+        _mol, {**_mol, "esito": "no"}, {**_mol, "dopo_incontro": True},
+        {"esito": "sì", "attesa_scaduta": True, "prossimo": "Se ti è già arrivata, scrivilo con Claude."},
+        {"esito": "sì", "prossimo": "18/12: ti hanno mandato i turni. Segnali nel calendario."},
+        {"esito": "da fare", "prossimo": "Scegli una data."}], ensure_ascii=False) + """;
+console.log(JSON.stringify(righe.map(function (r) { return inDaFare(r) ? azioneDaFare(r) : null; })));
+"""
+    _ris = _json.loads(subprocess.run(["node", "-e", _prova_js], capture_output=True, text=True, check=True).stdout)
+    verifica("app da fare: documenti e attese come nell'email", _ris,
+             [["posta", "Tocca a te"], None, ["calendario", "Com'è andato?"], ["posta", "Tocca a te"], None, ["telefono", "Tocca a te"]])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

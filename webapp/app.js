@@ -310,13 +310,9 @@
     attivita.appendChild(el("h2", { id: "priorita", text: "Da fare" }));
     var lista = el("div", { class: "priorita" });
     var righe = (DATI.resoconto || []).map(passatoIncontro);
-    righe.filter(function (r) {
-      return r.esito === "da fare" || r.dopo_incontro || (r.esito !== "no" && r.esito !== "hai risposto" &&
-        (/\b(?:richiam[a-z]*|telefonare|chiamare|chiamalo|chiamala|chiama)\b/i.test(r.prossimo || "") || passoToccaATe(r.prossimo)));
-    }).forEach(function (r) {
-      // 01/12 sera: dopo un colloquio passato il Radar chiede com'è andato, finché l'esito non è scritto.
-      if (r.dopo_incontro) lista.appendChild(attivitaContatto("calendario", "Com'è andato?", r));
-      else lista.appendChild(attivitaContatto(r.esito !== "da fare" && passoToccaATe(r.prossimo) ? "posta" : "telefono", etichettaTelefono(r), r));
+    righe.filter(inDaFare).forEach(function (r) {
+      var azione = azioneDaFare(r);
+      lista.appendChild(attivitaContatto(azione[0], azione[1], r));
     });
     (DATI.incontri || []).filter(function (x) { return x.data >= isoDi(oggi) && !incontroFinito(x); }).forEach(function (x) {
       lista.appendChild(el("a", { class: "priorita-riga", href: x.ics },
@@ -1744,6 +1740,25 @@ function incontroFinito(x) {
     return RE_CHIAMANO_LORO.test(r.prossimo || "") ? "Aspetta la chiamata" : "Da richiamare";
   }
   // </etichetta-telefono>
+
+  // <da-fare-oggi>
+  // 26/12: Molino ha chiesto i documenti (23/12) prima della visita del 29/12; l'email li metteva in «Tocca a te», l'app no
+  // (il passo «Se non l'hai già fatto…, rispondi con Claude allegandoli» comincia con «se»). Ciò che l'email chiede a Michael
+  // va anche in «Da fare»: documenti chiesti e cose annunciate «entro» un termine passato (come uscite.da_fare_email).
+  function inDaFare(r) {
+    if (r.esito === "da fare" || r.dopo_incontro) return true;
+    if (r.esito === "no") return false;
+    if (r.documenti || r.attesa_scaduta) return true;
+    return r.esito !== "hai risposto" &&
+      (/\b(?:richiam[a-z]*|telefonare|chiamare|chiamalo|chiamala|chiama)\b/i.test(r.prossimo || "") || passoToccaATe(r.prossimo));
+  }
+  function azioneDaFare(r) {
+    // 01/12 sera: dopo un colloquio passato il Radar chiede com'è andato, finché l'esito non è scritto.
+    if (r.dopo_incontro) return ["calendario", "Com'è andato?"];
+    if (r.esito !== "da fare" && (r.documenti || r.attesa_scaduta)) return ["posta", "Tocca a te"];
+    return [r.esito !== "da fare" && passoToccaATe(r.prossimo) ? "posta" : "telefono", etichettaTelefono(r)];
+  }
+  // </da-fare-oggi>
 
   function attivitaContatto(icona, azione, r) {
     return el("button", { class: "priorita-riga", onclick: function () {
