@@ -3313,5 +3313,28 @@ console.log(JSON.stringify(righe.map(function (r) { return inDaFare(r) ? azioneD
     verifica("app da fare: documenti e attese come nell'email", _ris,
              [["posta", "Tocca a te"], None, ["calendario", "Com'è andato?"], ["posta", "Tocca a te"], None, ["telefono", "Tocca a te"]])
 
+print("Fonti: un errore passeggero con una lettura buona da poco non va tra le «Fonti da controllare»")
+# 26/12: l'email del giro delle 12:43 di Roma aveva «Fonti da controllare» con OPI Bolzano (anti-robot, «passeggero: annunci
+# tenuti») e Gruppo Bonvicini «risposta HTTP 202», letti bene il giorno prima: le stesse due righe il 12, 22, 24, 25 e 26/12,
+# senza niente da fare per Michael. Un errore passeggero diventa un problema solo se dura (ultima lettura buona più vecchia di 2 giorni).
+_f_pg = {"nome": "Gruppo Bonvicini", "tipo": "pagina"}
+_es_pg = {"annunci": [], "candidati": 0, "scartati": 0, "riusati": 0, "letti": 0, "errore": "risposta HTTP 202"}
+_st_pg = {"massimo_candidati": 1, "ultimo_ok": "2026-12-25"}
+verifica("fonti: HTTP 202 con lettura buona ieri non è un problema",
+         motore.aggiorna_stato_fonti(_st_pg, _f_pg, _es_pg, date(2026, 12, 26)), None)
+verifica("fonti: l'errore resta nello stato della fonte", _st_pg.get("ultimo_errore"), "risposta HTTP 202")
+verifica("fonti: anti-robot passeggero con lettura buona ieri non è un problema",
+         motore.aggiorna_stato_fonti({"ultimo_ok": "2026-12-25"}, {"nome": "OPI Bolzano"},
+                                     {**_es_pg, "errore": "pagina di controllo anti-robot al posto dell'elenco (passeggero): annunci tenuti dall'ultima lettura buona"},
+                                     date(2026, 12, 26)), None)
+verifica("fonti: se dura da più di 2 giorni lo dice, con l'ultima lettura buona",
+         motore.aggiorna_stato_fonti({"ultimo_ok": "2026-12-23"}, _f_pg, _es_pg, date(2026, 12, 26)),
+         "Gruppo Bonvicini: risposta HTTP 202 (ultima lettura buona: 23/12)")
+verifica("fonti: un 404 resta subito un problema",
+         motore.aggiorna_stato_fonti({"ultimo_ok": "2026-12-25"}, _f_pg, {**_es_pg, "errore": "risposta HTTP 404"}, date(2026, 12, 26)),
+         "Gruppo Bonvicini: risposta HTTP 404")
+verifica("fonti: senza una lettura buona un errore passeggero resta un problema",
+         motore.aggiorna_stato_fonti({}, _f_pg, _es_pg, date(2026, 12, 26)), "Gruppo Bonvicini: risposta HTTP 202")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

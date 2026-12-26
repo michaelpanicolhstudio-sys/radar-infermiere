@@ -879,6 +879,14 @@ def aggiorna_stato_fonti(stato: dict, fonte: dict, esito: dict, oggi: date) -> s
                  scartati=esito["scartati"], pertinenti=len(esito["annunci"]))
     if esito["errore"]:
         stato["ultimo_errore"] = esito["errore"]
+        # 26/12: OPI Bolzano (anti-robot) e Bonvicini (HTTP 202), letti bene il giorno prima, finivano ogni pochi giorni tra
+        # le «Fonti da controllare» dell'email senza niente da fare. Un errore passeggero è un problema solo se dura.
+        passeggero = _passeggero(esito["errore"]) or "(passeggero)" in esito["errore"]
+        if passeggero and stato.get("ultimo_ok"):
+            ok = date.fromisoformat(stato["ultimo_ok"])
+            if (oggi - ok).days <= 2:
+                return None
+            return f"{nome}: {esito['errore']} (ultima lettura buona: {ok:%d/%m})"
         return f"{nome}: {esito['errore']}"
     stato.pop("ultimo_errore", None)
     stato["ultimi_candidati"] = esito["candidati"]
