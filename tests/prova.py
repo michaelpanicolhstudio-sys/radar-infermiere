@@ -3385,5 +3385,19 @@ _leg = invio.orari_noti([{"data": "2026-11-27", "testo": "I turni sono questi:\n
 verifica("orari dalla legenda di un'altra email della stessa struttura", (_leg.get("n"), _leg.get("so")),
          (["21:00", "06:10", 9.17], ["06:00", "11:00", 5.0]))
 
+print("Contatti: il passo dei turni assegnati conta solo quelli che restano")
+# 27/12: il passo di Vannetti «18/12: ti hanno mandato i turni: 14/1 primo, … 30/1 secondo. Segnali nel calendario» sarebbe
+# rimasto identico anche dopo il 30/01, con tutti i turni passati (visto ricostruendo il resoconto per il 15/01 e l'01/02).
+_risp_van = {"data": "2026-12-18", "testo": "Buongiorno, le confermo i turni:\n* 14/01 primo\n* 15/01 primo\n* 16/01 secondo\n"
+             "Confermo il 26/01 e 27/01 con il primo, il 30/01 con il secondo."}
+verifica("turni tutti da fare: il passo di sempre", invio.passo_turni(_risp_van, date(2027, 1, 14)),
+         "18/12: ti hanno mandato i turni: 14/1 primo, 15/1 primo, 16/1 secondo, 26/1 primo, 27/1 primo, 30/1 secondo. "
+         "Segnali nel calendario e controlla che non si sovrappongano agli altri.")
+verifica("turni in parte passati: restano quelli da oggi", invio.passo_turni(_risp_van, date(2027, 1, 16)),
+         "18/12: ti hanno mandato 6 turni; ne restano 4: 16/1 secondo, 26/1 primo, 27/1 primo, 30/1 secondo.")
+verifica("turni tutti passati: lo dice e chiede quelli nuovi", invio.passo_turni(_risp_van, date(2027, 1, 31)),
+         "18/12: ti hanno mandato 6 turni (dal 14/01 al 30/01), ormai passati. Se ne hai concordati altri dalla tua casella, "
+         "scrivili con Claude, così entrano nel calendario.")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

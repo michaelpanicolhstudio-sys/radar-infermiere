@@ -641,9 +641,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
                                     + " (data letta in automatico: controllala).")
             elif posta.turni_assegnati(utile.get("testo") or ""):
-                riga["prossimo"] = (f"{gg(utile['data'])}: ti hanno mandato i turni: "
-                                    f"{', '.join(posta.turni_assegnati(utile.get('testo') or ''))}. "
-                                    f"Segnali nel calendario e controlla che non si sovrappongano agli altri.")
+                riga["prossimo"] = passo_turni(utile, oggi)
             elif posta.cose_annunciate(utile.get("testo") or ""):
                 riga["prossimo"] = (f"Nuova risposta del {gg(utile['data'])}: {'; '.join(posta.cose_annunciate(utile.get('testo') or ''))}. "
                                     f"Resta «{mano_prima['esito']}» (letta in automatico: controllala).")
@@ -660,9 +658,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
                                     + " (letta in automatico: controllala).")
             elif riga["esito"] == mano_prima.get("esito") and posta.turni_assegnati(utile.get("testo") or ""):
-                riga["prossimo"] = (f"{gg(utile['data'])}: ti hanno mandato i turni: "
-                                    f"{', '.join(posta.turni_assegnati(utile.get('testo') or ''))}. "
-                                    f"Segnali nel calendario e controlla che non si sovrappongano agli altri.")
+                riga["prossimo"] = passo_turni(utile, oggi)
             elif riga["esito"] == mano_prima.get("esito") and posta.cose_annunciate(utile.get("testo") or ""):
                 riga["prossimo"] = (f"Nuova risposta del {gg(utile['data'])}: {'; '.join(posta.cose_annunciate(utile.get('testo') or ''))}. "
                                     f"Resta «{riga['esito']}» (letta in automatico: controllala).")
@@ -897,6 +893,26 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
     righe = _unisci_stessa_struttura(righe, contatti, ordine)
     _nota_strutture_con_no(righe)
     return sorted(righe, key=lambda r: (ordine.get(r["esito"], 9), -(r["euro_ora"] or 0), r["minuti"] if r["minuti"] is not None else 999))
+
+
+def passo_turni(risposta: dict, oggi: date) -> str:
+    """Il passo per i turni mandati da una struttura. 27/12 Vannetti: «ti hanno mandato i turni: 14/1 primo, … 30/1 secondo.
+    Segnali nel calendario» sarebbe rimasto uguale anche a febbraio, con tutti i turni passati. Si contano solo quelli da oggi."""
+    gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+    testo = risposta.get("testo") or ""
+    tutti = posta.turni_assegnati(testo)
+    date_t = posta.date_turni_assegnati(testo, date.fromisoformat(risposta["data"]))
+    if len(date_t) != len(tutti) or not date_t:
+        restano = tutti
+    else:
+        restano = [t for t, d in zip(tutti, date_t) if d["data"] >= oggi.isoformat()]
+    if restano == tutti:
+        return (f"{gg(risposta['data'])}: ti hanno mandato i turni: {', '.join(tutti)}. "
+                f"Segnali nel calendario e controlla che non si sovrappongano agli altri.")
+    if restano:
+        return (f"{gg(risposta['data'])}: ti hanno mandato {len(tutti)} turni; ne restano {len(restano)}: {', '.join(restano)}.")
+    return (f"{gg(risposta['data'])}: ti hanno mandato {len(tutti)} turni (dal {gg(min(d['data'] for d in date_t))} al {gg(max(d['data'] for d in date_t))}), "
+            f"ormai passati. Se ne hai concordati altri dalla tua casella, scrivili con Claude, così entrano nel calendario.")
 
 
 def orari_noti(risposte: list[dict]) -> dict:
