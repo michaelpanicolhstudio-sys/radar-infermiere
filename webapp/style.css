@@ -390,6 +390,8 @@ button[disabled] { opacity: .5; }
 /* Calendario del Planner (23/12): colore = struttura, turno in grigio (notte scura) */
 .cal-pl:not(.priorita-icona) { grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -10px; padding: 8px 3px; gap: 2px; }
 .cal-pl .giorno-cal { padding: 5px 1px 3px; gap: 3px; min-height: 66px; grid-template-columns: minmax(0, 1fr); border-radius: 7px; }
+/* 27/12: giorni festivi con il numero rosso; il nome sta sotto il calendario e nel giorno. */
+.cal-pl .giorno-cal.festa:not(.oggi) > b, .feste-pl b { color: var(--rosso); font-weight: 600; }
 .cal-pl .giorno-cal.oggi b { margin-top: -5px; }
 .cal-pl .punto, .legenda-pl i.punto { width: 14px; height: 14px; border-radius: 50%; background: #c4001a; color: #fff; font: 700 11px/14px var(--font); text-align: center; }
 .cal-pl .giorno-cal .punto { top: 2px; right: 1px; }

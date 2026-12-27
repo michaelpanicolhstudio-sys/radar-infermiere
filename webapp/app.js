@@ -995,13 +995,36 @@
   // giorno di lavoro e l'altro, tempo di viaggio nei doppi turni, minimi e massimi delle strutture, obiettivo netto,
   // tetto del forfettario (85.000 €, oltre 100.000 si esce subito).
   function minutiDi(s) { var p = String(s || "0:0").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); }
-  function oreDi(t) { var a = minutiDi(t.inizio), b = minutiDi(t.fine); if (b <= a) b += 1440; return (b - a) / 60; }
+  // 27/12: con il giorno si contano le ore vere anche quando cambia l'ora, come nell'app del PC: una notte a fine marzo
+  // dura un'ora in meno, a fine ottobre una in più.
+  function oreDi(t, iso) {
+    var a = minutiDi(t.inizio), b = minutiDi(t.fine);
+    if (b <= a) b += 1440;
+    if (!iso) return (b - a) / 60;
+    var p = iso.split("-");
+    function quando(min) { return new Date(+p[0], +p[1] - 1, +p[2], 0, min).getTime(); }
+    return (quando(b) - quando(a)) / 3600000;
+  }
   function numGiorno(iso) { var p = iso.split("-"); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
   function isoDaNum(n) { var d = new Date(n * 86400000); return d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2); }
   function ore1(x) { return (Math.round(x * 10) / 10).toLocaleString("it-IT"); }
   function euroP(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
   var NOMI_GG = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"], MESI_P = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
   function etichettaGiorno(iso) { var n = numGiorno(iso); return NOMI_GG[(n + 3) % 7] + " " + Number(iso.slice(8)) + " " + MESI_P[+iso.slice(5, 7) - 1]; }
+  // 27/12: giorni festivi in Italia, come nell'app del PC. Il 4 ottobre è tornato festa nazionale dal 2026 (legge 151/2025).
+  var FESTIVI = { "01-01": "Capodanno", "01-06": "Epifania", "04-25": "Liberazione", "05-01": "Festa del lavoro", "06-02": "Repubblica", "08-15": "Ferragosto",
+    "10-04": "San Francesco", "11-01": "Ognissanti", "12-08": "Immacolata", "12-25": "Natale", "12-26": "Santo Stefano" };
+  function pasqua(a) {
+    var i = Math.floor, g = a % 19, c = i(a / 100), h = (c - i(c / 4) - i((8 * c + 13) / 25) + 19 * g + 15) % 30, k = h - i(h / 28) * (1 - i(29 / (h + 1)) * i((21 - g) / 11));
+    var l = k - (a + i(a / 4) + k + 2 - c + i(c / 4)) % 7, m = 3 + i((l + 40) / 44), d = l + 28 - 31 * i(m / 4);
+    return a + "-" + ("0" + m).slice(-2) + "-" + ("0" + d).slice(-2);
+  }
+  function festivo(iso) {
+    var a = +iso.slice(0, 4), md = iso.slice(5);
+    if (FESTIVI[md] && !(md === "10-04" && a < 2026)) return FESTIVI[md];
+    var p = pasqua(a);
+    return iso === p ? "Pasqua" : iso === isoDaNum(numGiorno(p) + 1) ? "Pasquetta" : "";
+  }
   function scegliLiberi(liberi) {
     // Stessa scelta dell'Agenda: prima sabato e domenica, poi due giorni vicini.
     var migliore = null, a, b, p;
@@ -1044,8 +1067,8 @@
     function elencoGiorni(lista) { return lista.length === 1 ? lista[0] : lista.slice(0, -1).join(", ") + " e " + lista[lista.length - 1]; }
     for (n = lun0 - 1; n <= dom1 + 1; n++) (giorni[isoDaNum(n)] || []).forEach(function (t) {
       if (!t.dove || !t.inizio || !t.fine) return;
-      var h = oreDi(t), ini = n * 1440 + minutiDi(t.inizio);
-      seq.push({ g: n, dove: t.dove, inizio: ini, fine: ini + h * 60, ore: h, notte: minutiDi(t.fine) <= minutiDi(t.inizio) });
+      var ini = n * 1440 + minutiDi(t.inizio);
+      seq.push({ g: n, dove: t.dove, inizio: ini, fine: ini + oreDi(t) * 60, ore: oreDi(t, isoDaNum(n)), notte: minutiDi(t.fine) <= minutiDi(t.inizio) });
     });
     seq.sort(function (a, b) { return a.inizio - b.inizio; });
     var problemiGiorno = {};
@@ -1076,7 +1099,7 @@
       var s = { lun: isoDaNum(lun), ore: 0, fatturato: 0, liberi: [], riposi: [], problemi: 0 }, liberiIdx = [];
       for (var d = 0; d < 7; d++) {
         var g = lun + d;
-        (giorni[isoDaNum(g)] || []).forEach(function (t) { if (t.dove && t.inizio && t.fine) { s.ore += oreDi(t); s.fatturato += oreDi(t) * (info(t.dove).tariffa || 0); } });
+        (giorni[isoDaNum(g)] || []).forEach(function (t) { if (t.dove && t.inizio && t.fine) { var h = oreDi(t, isoDaNum(g)); s.ore += h; s.fatturato += h * (info(t.dove).tariffa || 0); } });
         if (!lavoro[g] && !smonto[g]) liberiIdx.push(d);
         if ((lavoro[g] || 0) > o.max_ore_giorno) {
           var hl = ore1(lavoro[g]);
@@ -1101,7 +1124,7 @@
     var perStr = {}, ore = 0, fatt = 0, km = 0, turni = 0;
     for (n = primo; n <= ultimo; n++) (giorni[isoDaNum(n)] || []).forEach(function (t) {
       if (!t.dove || !t.inizio || !t.fine) return;
-      var h = oreDi(t), inf = info(t.dove), r = perStr[t.dove] = perStr[t.dove] || { ore: 0, turni: 0, notti: 0, fatturato: 0 };
+      var h = oreDi(t, isoDaNum(n)), inf = info(t.dove), r = perStr[t.dove] = perStr[t.dove] || { ore: 0, turni: 0, notti: 0, fatturato: 0 };
       r.ore += h; r.turni++; r.fatturato += h * (inf.tariffa || 0); if (minutiDi(t.fine) <= minutiDi(t.inizio)) r.notti++;
       ore += h; turni++; fatt += h * (inf.tariffa || 0); km += 2 * (inf.km || 0);
     });
@@ -1188,6 +1211,11 @@
     PLANNER.assegnati_visti = PLANNER.assegnati_visti || {};
     var nuovi = turniDaSeminare(DATI.resoconto, PLANNER.giorni, PLANNER.assegnati_visti, orariDi, DATI.oggi);
     nuovi.forEach(function (n) { (PLANNER.giorni[n.data] = PLANNER.giorni[n.data] || []).push(n.turno); PLANNER.assegnati_visti[n.chiave] = 1; });
+    // 27/12: un turno assegnato che c'è già (scritto a mano o arrivato dal PC) conta come entrato: se poi sparisce perché
+    // Michael copia o ripete una settimana, cambia struttura o riceve i turni dal PC, non rientra da solo.
+    (DATI.resoconto || []).forEach(function (r) { (r.turni_date || []).forEach(function (t) {
+      if ((PLANNER.giorni[t.data] || []).some(function (x) { return x.dove === r.nome; })) PLANNER.assegnati_visti[t.data + "|" + r.nome] = 1;
+    }); });
     return nuovi.length;
   }
   function strutturePlanner() {
@@ -1213,7 +1241,7 @@
       if (!turni.length) { delete PLANNER.giorni[g]; return; }
       if (AGENDA.giorni[g] && !AGENDA.giorni[g].da_planner) return;
       var ore = 0, soldi = 0, km = 0, notte = false;
-      turni.forEach(function (t) { var h = oreDi(t), s = el2[t.dove] || {}; ore += h; soldi += h * (s.tariffa || 0); km += s.km || 0; if (minutiDi(t.fine) <= minutiDi(t.inizio)) notte = true; });
+      turni.forEach(function (t) { var h = oreDi(t, g), s = el2[t.dove] || {}; ore += h; soldi += h * (s.tariffa || 0); km += s.km || 0; if (minutiDi(t.fine) <= minutiDi(t.inizio)) notte = true; });
       var tipo = notte ? "N" : ore >= 11 ? "G" : minutiDi(turni[0].inizio) < 720 ? "M" : "P";
       AGENDA.giorni[g] = { tipo: tipo, dove: turni.map(function (t) { return t.dove; }).join(" + "), ore: Math.round(ore * 100) / 100, tariffa: ore ? Math.round(soldi / ore * 100) / 100 : 0, km: km, da_planner: true };
     });
@@ -1276,6 +1304,11 @@
     });
     return tolti;
   }
+  // 27/12: anche «Togli» di un turno e «Svuota» della settimana segnano i turni tolti come visti, per lo stesso motivo.
+  function segnaTolti(p, g, turni) {
+    p.assegnati_visti = p.assegnati_visti || {};
+    turni.forEach(function (t) { if (t.dove) p.assegnati_visti[g + "|" + t.dove] = 1; });
+  }
   function rimettiTurni(p, tolti) {
     Object.keys(tolti).forEach(function (g) { var l = p.giorni[g] = p.giorni[g] || []; tolti[g].forEach(function (x) { l.splice(x.k, 0, x.t); }); });
   }
@@ -1285,10 +1318,10 @@
     var c = conti(), r = PLANNER.regole, anno = mese.slice(0, 4), altri = 0, el2 = strutturePlanner();
     Object.keys(PLANNER.giorni).forEach(function (g) {
       if (g.slice(0, 4) !== anno || g.slice(0, 7) === mese) return;
-      PLANNER.giorni[g].forEach(function (t) { if (t.dove && t.inizio && t.fine) altri += oreDi(t) * ((el2[t.dove] || {}).tariffa || 0); });
+      PLANNER.giorni[g].forEach(function (t) { if (t.dove && t.inizio && t.fine) altri += oreDi(t, g) * ((el2[t.dove] || {}).tariffa || 0); });
     });
     return { giorni_liberi: r.giorni_liberi, max_ore_sett: r.max_ore_sett, max_ore_giorno: r.max_ore_giorno, mesi: r.mesi, limite: c.limite_forfettario || 85000, limite_alto: 100000,
-      fisco: { coefficiente: c.coefficiente, enpapi: c.enpapi, imposta: c.imposta, minimo: 1600, maternita: 73.39 },   // minimo e maternità ENPAPI 2026: da ricontrollare ogni anno
+      fisco: { coefficiente: c.coefficiente, enpapi: c.enpapi, imposta: c.imposta, minimo: ENPAPI_ANNO.minimo, maternita: ENPAPI_ANNO.maternita },
       quota: c.quota, costo_km: c.costo_km, spese: c.spese_fisse_mese, fondo: c.fondo_pensione_mese, obiettivo: c.obiettivo_netto_mese, tariffa: c.tariffa_predefinita,
       fatturato_anno_altri: altri, dal: primoOffribile(DATI.dipendente_fino_al, DATI.disponibile_dal), oggi: DATI.oggi };
   }
@@ -1337,15 +1370,17 @@
     var colori = coloriStrutture(PLANNER, nomi), brevi = nomiBrevi(nomi);
     var griglia = el("div", { class: "calendario cal-pl" });
     GIORNI_SETT.forEach(function (g) { griglia.appendChild(el("span", { class: "capo-giorno", text: g })); });
+    var festeMese = [];
     r.settimane.forEach(function (s) {
       for (var d = 0; d < 7; d++) (function (iso) {
-        var turni = (PLANNER.giorni[iso] || []).filter(function (t) { return t.dove; }), classi = "giorno-cal";
-        if (iso.slice(0, 7) !== MESE_PL) classi += " fuori";
+        var turni = (PLANNER.giorni[iso] || []).filter(function (t) { return t.dove; }), classi = "giorno-cal", festa = festivo(iso);
+        if (iso.slice(0, 7) !== MESE_PL) classi += " fuori"; else if (festa) festeMese.push(Number(iso.slice(8)) + " " + festa);
+        if (festa) classi += " festa";
         if (turni.length) classi += " turno"; else if (s.riposi.indexOf(iso) >= 0) classi += " riposo"; else if (r.smonto.indexOf(iso) >= 0) classi += " smonto";
         if (iso === GIORNO_PL) classi += " scelto";
         if (iso === DATI.oggi) classi += " oggi";
         var stato = turni.length ? "" : r.smonto.indexOf(iso) >= 0 ? "Smonto" : s.riposi.indexOf(iso) >= 0 ? "Libero" : "";
-        var casella = el("button", { class: classi, "aria-label": etichettaGiorno(iso) + (turni.length ? ", " + turni.map(function (t) { return t.dove + " " + nomeTurno(t) + " " + t.inizio + "-" + t.fine; }).join(", ") : stato ? ", " + stato : "") + (r.problemi[iso] ? ", da sistemare" : ""), onclick: function () { GIORNO_PL = GIORNO_PL === iso ? null : iso; MODIFICA_PL = -1; disegna(); var p = document.getElementById("giorno-planner"); if (p) p.scrollIntoView({ block: "start", behavior: "smooth" }); } },
+        var casella = el("button", { class: classi, "aria-label": etichettaGiorno(iso) + (festa ? ", " + festa : "") + (turni.length ? ", " + turni.map(function (t) { return t.dove + " " + nomeTurno(t) + " " + t.inizio + "-" + t.fine; }).join(", ") : stato ? ", " + stato : "") + (r.problemi[iso] ? ", da sistemare" : ""), onclick: function () { GIORNO_PL = GIORNO_PL === iso ? null : iso; MODIFICA_PL = -1; disegna(); var p = document.getElementById("giorno-planner"); if (p) p.scrollIntoView({ block: "start", behavior: "smooth" }); } },
           el("b", { text: String(Number(iso.slice(8))) }), stato ? el("small", { text: stato }) : null, r.problemi[iso] ? el("i", { class: "punto", text: "!" }) : null);
         turni.forEach(function (t) {
           casella.appendChild(el("span", { class: "blocco-pl str-" + (colori[t.dove] || 0) }, el("span", { class: "nome-pl", text: brevi[t.dove] || nomeBreve(t.dove) }),
@@ -1357,6 +1392,7 @@
     v.appendChild(griglia);
     function campioneFascia(f) { return el("span", { class: "fascia-pl f-" + f }, el("strong", { text: FASCE[f] })); }
     v.appendChild(el("div", { class: "legenda legenda-pl" }, el("span", { text: "Colore = struttura" }), campioneFascia("M"), campioneFascia("P"), campioneFascia("N"), campioneFascia("G"), el("span", {}, el("i", { class: "punto", text: "!" }), "Da sistemare")));
+    if (festeMese.length) v.appendChild(el("p", { class: "nota feste-pl" }, el("b", { text: festeMese.length === 1 ? "Festivo: " : "Festivi: " }), festeMese.join(", ")));
     if (ANNULLA_PL && ANNULLA_PL.dopo !== JSON.stringify(PLANNER.giorni)) ANNULLA_PL = null;
     if (ANNULLA_PL) v.appendChild(el("div", { class: "annulla-pl" }, el("span", { text: ANNULLA_PL.testo }),
       el("button", { class: "azione", text: "Annulla", onclick: function () { rimettiTurni(PLANNER, ANNULLA_PL.tolti); ANNULLA_PL = null; MODIFICA_PL = -1; cambia(); } })));
@@ -1430,7 +1466,9 @@
         var lun = piu(s.lun, 7);
         while (lun.slice(0, 7) <= MESE_PL) { for (var k = 0; k < 7; k++) { var da = piu(s.lun, k), a = piu(lun, k); if (PLANNER.giorni[da]) PLANNER.giorni[a] = JSON.parse(JSON.stringify(PLANNER.giorni[da])); else delete PLANNER.giorni[a]; } lun = piu(lun, 7); }
         cambia(); } }));
-      az.appendChild(el("button", { class: "azione", text: "Svuota", onclick: function () { for (var k = 0; k < 7; k++) delete PLANNER.giorni[piu(s.lun, k)]; cambia(); } }));
+      az.appendChild(el("button", { class: "azione", text: "Svuota", onclick: function () {
+        for (var k = 0; k < 7; k++) { var g = piu(s.lun, k); segnaTolti(PLANNER, g, PLANNER.giorni[g] || []); delete PLANNER.giorni[g]; }
+        cambia(); } }));
       d.appendChild(az);
       v.appendChild(d);
     });
@@ -1479,7 +1517,7 @@
     function vaiA(k) { GIORNO_PL = piu(iso, k); MODIFICA_PL = -1; if (GIORNO_PL.slice(0, 7) !== MESE_PL) MESE_PL = GIORNO_PL.slice(0, 7); disegna(); var p = document.getElementById("giorno-planner"); if (p) p.scrollIntoView({ block: "start" }); }
     box.appendChild(el("div", { class: "mese-nav" },
       el("button", { "aria-label": "Giorno prima", text: "‹", onclick: function () { vaiA(-1); } }),
-      el("b", { text: etichettaGiorno(iso) }),
+      el("b", { text: etichettaGiorno(iso) + (festivo(iso) ? " · " + festivo(iso) : "") }),
       el("button", { "aria-label": "Giorno dopo", text: "›", onclick: function () { vaiA(1); } })));
     if ((r.problemi[iso] || []).length) box.appendChild(el("p", { class: "avviso rosso", text: "Da sistemare: " + r.problemi[iso].join(", ") + "." }));
     function sceltaOrari(dove, attivo, alClic) {
@@ -1492,11 +1530,11 @@
     // Turni già segnati
     if (!turni.length) box.appendChild(el("p", { class: "nota", text: "Nessun turno in questo giorno." }));
     turni.forEach(function (t, k) {
-      var soldi = oreDi(t) * ((el2[t.dove] || {}).tariffa || 0);
+      var ore = oreDi(t, iso), soldi = ore * ((el2[t.dove] || {}).tariffa || 0);
       var riga = el("div", { class: "turno-pl" },
-        el("div", {}, el("b", {}, el("i", { class: "campione str-" + ((PLANNER.colori || {})[t.dove] || 0) }), t.dove || "Struttura da scegliere"), el("small", { text: nomeTurno(t) + " · " + t.inizio + "–" + t.fine + " · " + ore1(oreDi(t)) + " ore" + ((el2[t.dove] || {}).tariffa ? " × " + (el2[t.dove] || {}).tariffa + " €/h = " + euro(soldi) : " · tariffa da inserire") + (t.assegnato ? " · assegnato nella loro email" : "") })),
+        el("div", {}, el("b", {}, el("i", { class: "campione str-" + ((PLANNER.colori || {})[t.dove] || 0) }), t.dove || "Struttura da scegliere"), el("small", { text: nomeTurno(t) + " · " + t.inizio + "–" + t.fine + " · " + ore1(ore) + " ore" + ((el2[t.dove] || {}).tariffa ? " × " + (el2[t.dove] || {}).tariffa + " €/h = " + euro(soldi) : " · tariffa da inserire") + (t.assegnato ? " · assegnato nella loro email" : "") })),
         el("button", { class: "collegamento", text: MODIFICA_PL === k ? "Fatto" : "Modifica", onclick: function () { MODIFICA_PL = MODIFICA_PL === k ? -1 : k; disegna(); } }),
-        el("button", { class: "collegamento rosso", text: "Togli", onclick: function () { turni.splice(k, 1); MODIFICA_PL = -1; cambia(); } }));
+        el("button", { class: "collegamento rosso", text: "Togli", onclick: function () { segnaTolti(PLANNER, iso, [t]); turni.splice(k, 1); MODIFICA_PL = -1; cambia(); } }));
       box.appendChild(riga);
       if (MODIFICA_PL === k) {
         var sel = el("select", { "aria-label": "Struttura" });
@@ -1532,7 +1570,7 @@
       }
       var pronto = NUOVO_PL.dove && NUOVO_PL.inizio && NUOVO_PL.fine;
       var tarN = pronto ? (el2[NUOVO_PL.dove] || {}).tariffa || 0 : 0;
-      var anteprima = pronto ? (NUOVO_PL.nome ? NUOVO_PL.nome + " " : "") + NUOVO_PL.inizio + "–" + NUOVO_PL.fine + ", " + ore1(oreDi(NUOVO_PL)) + " ore" + (tarN ? " = " + euro(oreDi(NUOVO_PL) * tarN) : "") : "";
+      var anteprima = pronto ? (NUOVO_PL.nome ? NUOVO_PL.nome + " " : "") + NUOVO_PL.inizio + "–" + NUOVO_PL.fine + ", " + ore1(oreDi(NUOVO_PL, iso)) + " ore" + (tarN ? " = " + euro(oreDi(NUOVO_PL, iso) * tarN) : "") : "";
       box.appendChild(el("div", { class: "azioni" },
         el("button", { class: "azione principale", text: pronto ? "Aggiungi: " + anteprima : "Scegli struttura e tipo di turno", disabled: pronto ? null : "disabled", onclick: function () {
           if (!pronto) return;
@@ -1558,34 +1596,94 @@
   }
 
   // ---------- vista: conti ----------
+  // <conto-anno> (funzioni pure)
+  // 27/12: Conti non contava l'auto, la maternità, i bolli e i minimi ENPAPI: con gli stessi numeri dava meno turni dell'app
+  // del PC. Ora è lo stesso conto (medieStrada, conto e compensoPerObiettivo in app/tasse.js del PC): se cambia uno, cambia l'altro.
+  var ENPAPI_ANNO = { minimo: 1600, integr: 0.04, integr_minimo: 150, maternita: 73.39 };   // ENPAPI 2026: da ricontrollare ogni anno
+  // Dal Planner: chilometri medi di un turno (andata e ritorno; 60 se non si sanno) e fatture al mese (una per struttura).
+  function medieStrada(giorni, strutture) {
+    var km = 0, n = 0, mesi = {}, fatture = 0;
+    Object.keys(giorni).forEach(function (g) {
+      giorni[g].forEach(function (t) {
+        if (!t.dove) return;
+        var m = mesi[g.slice(0, 7)] = mesi[g.slice(0, 7)] || {}, k = (strutture[t.dove] || {}).km;
+        if (!m[t.dove]) { m[t.dove] = 1; fatture++; }
+        if (k) { km += 2 * k; n++; }
+      });
+    });
+    var q = Object.keys(mesi).length;
+    return { km: n ? Math.round(km / n) : 60, dalPlanner: n > 0, fattureMese: q ? Math.max(1, Math.round(fatture / q)) : 1 };
+  }
+  // Cosa resta in un anno da un compenso annuo (senza il 4%), tolti tasse, contributi, bolli, spese, auto e fondo.
+  function contoAnno(compenso, b) {
+    var reddito = compenso * b.coefficiente, soggettivo = Math.max(reddito * b.enpapi, ENPAPI_ANNO.minimo);
+    var integrativo = Math.max(compenso * ENPAPI_ANNO.integr, ENPAPI_ANNO.integr_minimo);
+    var imposta = Math.max(0, reddito - soggettivo - ENPAPI_ANNO.maternita) * b.imposta, bolli = compenso > 0 ? 12 * b.fattureMese * 2 : 0;
+    var auto = b.euroTurno ? compenso / b.euroTurno * b.kmTurno * b.costoKm : 0;
+    var tasse = soggettivo + ENPAPI_ANNO.maternita + imposta + bolli;   // senza l'integrativo, che paga il cliente
+    return { compenso: compenso, enpapi: soggettivo + ENPAPI_ANNO.maternita, imposta: imposta, bolli: bolli, tasse: tasse, auto: auto,
+      netto: compenso * (1 + ENPAPI_ANNO.integr) - integrativo - tasse - b.spese - auto - b.fondo };
+  }
+  // Compenso annuo che serve per l'obiettivo di netto mensile (ricerca per bisezione); null se non ci si arriva.
+  function compensoPerObiettivo(b) {
+    var lo = 0, hi = 400000, i, m;
+    if (contoAnno(hi, b).netto < b.obiettivo * 12) return null;
+    for (i = 0; i < 60; i++) { m = (lo + hi) / 2; if (contoAnno(m, b).netto < b.obiettivo * 12) lo = m; else hi = m; }
+    return contoAnno(hi, b);
+  }
+  // </conto-anno>
+  function basiConti(c, imposta) {
+    var m = medieStrada(PLANNER.giorni, strutturePlanner());
+    return { coefficiente: c.coefficiente, enpapi: c.enpapi, imposta: imposta === undefined ? c.imposta : imposta, obiettivo: c.obiettivo_netto_mese,
+      spese: c.spese_fisse_mese * 12, fondo: c.fondo_pensione_mese * 12, euroTurno: c.tariffa_predefinita * c.ore_turno, kmTurno: m.km, kmDalPlanner: m.dalPlanner, costoKm: c.costo_km, fattureMese: m.fattureMese };
+  }
+  // Il mese del Planner da mostrare: il primo con turni da questo in poi.
+  function mesePlanner(mese) {
+    return Object.keys(PLANNER.giorni).filter(function (g) { return g.slice(0, 7) >= mese && PLANNER.giorni[g].some(function (t) { return t.dove; }); }).sort().map(function (g) { return g.slice(0, 7); })[0];
+  }
   function vistaConti(v) {
     var c = conti(), mese = (DATI.oggi || isoDi(new Date())).slice(0, 7);
     function cambia(k) { return function (val) { CONTI_MIEI[k] = val; salvaChiave("radar-conti", CONTI_MIEI); disegna(); }; }
-    var nettoTurno = c.tariffa_predefinita * c.ore_turno * c.quota;
-    var serve = c.obiettivo_netto_mese + c.fondo_pensione_mese + c.spese_fisse_mese;
-    var turni = nettoTurno > 0 ? Math.ceil(serve / nettoTurno) : 0, fatturato = serve / c.quota;
+    var b = basiConti(c), o = compensoPerObiettivo(b);
+    function turniPer(x) { return x && b.euroTurno ? Math.ceil(x.compenso / 12 / b.euroTurno - 1e-9) : 0; }
+    var turni = turniPer(o), resta = o && o.compenso ? (o.compenso - o.tasse) / o.compenso : 0;
+    var nettoTurno = Math.max(1, b.euroTurno * resta - b.kmTurno * b.costoKm);
+    var strada = b.kmTurno + " km a turno " + (b.kmDalPlanner ? "(media dei turni del Planner)" : "(stima, finché il Planner è vuoto)") + " a " + Number(b.costoKm).toFixed(2).replace(".", ",") + " €/km";
     v.appendChild(el("h1", { class: "titolo", text: "Conti" }));
-    v.appendChild(el("p", { class: "sotto-titolo", text: "Quanto serve lavorare per avere " + euro(c.obiettivo_netto_mese) + " netti al mese, dopo tasse, contributi, spese e fondo pensione." }));
-    v.appendChild(el("div", { class: "cifra" }, el("b", { text: String(turni) }), el("span", { text: "turni al mese da " + c.ore_turno + " ore a " + c.tariffa_predefinita + " €/h, circa " + (Math.round(turni / 4.33 * 10) / 10).toLocaleString("it-IT") + " a settimana" })));
-    v.appendChild(el("div", { class: "dati" },
-      dato("Da fatturare", euro(fatturato) + " al mese, " + euro(fatturato * 12) + " l'anno"),
-      dato("Di cui ENPAPI", euro(fatturato * c.coefficiente * c.enpapi) + " al mese"),
-      dato("Di cui imposta", euro(fatturato * (c.coefficiente - c.coefficiente * c.enpapi) * c.imposta) + " al mese"),
-      dato("Resta di ogni euro", Math.round(c.quota * 100) + " centesimi, prima di spese e fondo"),
-      dato("Limite forfettario", fatturato * 12 > c.limite_forfettario ? "superato: " + euro(fatturato * 12) + " su " + euro(c.limite_forfettario) : "margine di " + euro(c.limite_forfettario - fatturato * 12))));
-
-    function turniCon(imposta) {
-      var q = 1 - c.coefficiente * c.enpapi - (c.coefficiente - c.coefficiente * c.enpapi) * imposta;
-      return Math.ceil(serve / (c.tariffa_predefinita * c.ore_turno * q));
+    v.appendChild(el("p", { class: "sotto-titolo", text: "Quanto serve lavorare per avere " + euro(c.obiettivo_netto_mese) + " netti al mese, dopo tasse, contributi, spese, auto e fondo pensione." }));
+    if (!turni) v.appendChild(el("p", { class: "avviso rosso", text: "Con questi numeri l'obiettivo non è raggiungibile: controlla compenso, ore per turno, spese e fondo qui sotto." }));
+    else {
+      v.appendChild(el("div", { class: "cifra" }, el("b", { text: String(turni) }), el("span", { text: "turni al mese da " + c.ore_turno + " ore a " + c.tariffa_predefinita + " €/h, circa " + (Math.round(turni / 4.33 * 10) / 10).toLocaleString("it-IT") + " a settimana" })));
+      v.appendChild(el("div", { class: "dati" },
+        dato("Da fatturare", euro(o.compenso / 12) + " al mese, " + euro(o.compenso) + " l'anno"),
+        dato("Di cui ENPAPI", euro(o.enpapi / 12) + " al mese, maternità compresa"),
+        dato("Di cui imposta", euro(o.imposta / 12) + " al mese, più " + euro(o.bolli / 12) + " di bolli"),
+        dato("Auto", euro(o.auto / 12) + " al mese: " + strada),
+        dato("Resta di ogni euro", Math.round(resta * 100) + " centesimi, prima di spese, auto e fondo"),
+        dato("Limite forfettario", o.compenso > c.limite_forfettario ? "superato: " + euro(o.compenso) + " su " + euro(c.limite_forfettario) : "margine di " + euro(c.limite_forfettario - o.compenso))));
+      v.appendChild(el("p", { class: "avviso", text: "Con l'imposta al 5% servono " + turniPer(compensoPerObiettivo(basiConti(c, 0.05))) + " turni, al 15% ne servono " + turniPer(compensoPerObiettivo(basiConti(c, 0.15))) + ". Chi passa da dipendente ad autonomo nello stesso lavoro può non avere diritto al 5%: chiedilo al commercialista e, nel dubbio, imposta 0,15 qui sotto." }));
     }
-    v.appendChild(el("p", { class: "avviso", text: "Con l'imposta al 5% servono " + turniCon(0.05) + " turni, al 15% ne servono " + turniCon(0.15) + ". Chi passa da dipendente ad autonomo nello stesso lavoro può non avere diritto al 5%: chiedilo al commercialista e, nel dubbio, imposta 0,15 qui sotto." }));
-    var cm = contoMese(mese);
-    v.appendChild(titoloSezione("Questo mese in agenda"));
-    if (cm.turni) {
-      var manca = c.obiettivo_netto_mese - cm.netto;
-      v.appendChild(el("div", { class: "dati" }, dato("Turni segnati", cm.turni + " (" + cm.ore + " ore)"), dato("Fatturato", euro(cm.fatturato)), dato("Netto stimato", euro(cm.netto)),
-        dato("Per l'obiettivo", manca <= 0 ? "raggiunto, con " + euro(-manca) + " di margine" : "mancano " + euro(manca) + ", circa " + Math.ceil(manca / nettoTurno) + " turni")));
-    } else v.appendChild(el("p", { class: "vuoto", text: "Segna i turni nell'Agenda, anche di strutture diverse: qui li sommo e ti dico quanto manca all'obiettivo." }));
+    function perObiettivo(netto) {
+      var manca = c.obiettivo_netto_mese - netto;
+      return dato("Per l'obiettivo", manca <= 0 ? "raggiunto, con " + euro(-manca) + " di margine" : "mancano " + euro(manca) + ", circa " + Math.ceil(manca / nettoTurno) + " turni");
+    }
+    // Il mese del Planner ha lo stesso netto della pagina Planner e dell'app del PC. L'agenda del mese resta se contiene
+    // anche turni che nel Planner non ci sono.
+    var cm = contoMese(mese), mp = mesePlanner(mese);
+    var soloPlanner = mp === mese && !turniDelMese(mese).some(function (t) { return !t.da_planner; });
+    if (mp) {
+      var rp = analizzaMese(PLANNER.giorni, mp, strutturePlanner(), opzioniPlanner(mp));
+      v.appendChild(titoloSezione("Planner di " + MESI_LUNGHI[+mp.slice(5, 7) - 1] + " " + mp.slice(0, 4)));
+      v.appendChild(el("div", { class: "dati" }, dato("Turni segnati", rp.turni + " (" + ore1(rp.ore) + " ore)"), dato("Fatturato", euro(rp.fatturato)), dato("Netto stimato", euro(rp.netto) + ", tolto tutto"), perObiettivo(rp.netto)));
+      rp.avvisi.forEach(function (a) { if (/manca la tariffa/.test(a.testo)) v.appendChild(el("p", { class: "avviso", text: a.testo })); });
+    }
+    if (cm.turni && !soloPlanner) {
+      v.appendChild(titoloSezione("Questo mese in agenda"));
+      v.appendChild(el("div", { class: "dati" }, dato("Turni segnati", cm.turni + " (" + cm.ore + " ore)"), dato("Fatturato", euro(cm.fatturato)), dato("Netto stimato", euro(cm.netto)), perObiettivo(cm.netto)));
+    } else if (!mp) {
+      v.appendChild(titoloSezione("Questo mese in agenda"));
+      v.appendChild(el("p", { class: "vuoto", text: "Segna i turni nell'Agenda, anche di strutture diverse: qui li sommo e ti dico quanto manca all'obiettivo." }));
+    }
 
     v.appendChild(el("button", { class: "collegamento", text: "Apri il Planner dei turni", onclick: function () { cambiaVista("planner"); } }));
     v.appendChild(titoloSezione("I tuoi numeri"));
@@ -1596,7 +1694,7 @@
       campoNumero("Compenso medio €/h", c.tariffa_predefinita, cambia("tariffa_predefinita"), "1"),
       campoNumero("Ore per turno", c.ore_turno, cambia("ore_turno"), "1"),
       campoNumero("Imposta (0,05 o 0,15)", c.imposta, cambia("imposta"), "0.01")));
-    v.appendChild(el("p", { class: "nota", text: "Stima per il regime forfettario: reddito al 78% del fatturato, ENPAPI 16% del reddito, imposta sul reddito tolti i contributi. Il 4% integrativo lo paga il cliente. Fai controllare i numeri al commercialista prima di decidere." }));
+    v.appendChild(el("p", { class: "nota", text: "Stima per il regime forfettario: reddito al 78% del fatturato, ENPAPI 16% del reddito (minimo 1.600 € l'anno) più la maternità, imposta sul reddito tolti i contributi, 2 € di bollo per fattura, auto contata a turno. Il 4% integrativo lo paga il cliente. Fai controllare i numeri al commercialista prima di decidere." }));
 
     var confronto = confrontoOfferte(DATI.offerte.filter(function (o) { return o.conti && eAttiva(o) && daProporre(o); }), DATI.resoconto || []);
     v.appendChild(titoloSezione("Offerte a confronto", "netto all'ora, viaggio compreso"));
