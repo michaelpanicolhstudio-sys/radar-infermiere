@@ -170,10 +170,23 @@ def _riga_html(r: dict, url_app: str | None, extra: str = "", oggi: date | None 
         "</td></tr></table>")
 
 
-def da_fare_email(resoconto: list[dict]) -> list[dict]:
-    """18/12 Campagnola: le strutture che aspettano una risposta di Michael («da fare» nel resoconto dell'app), per l'email."""
+def _testo_sovrapposti(x: dict) -> str:
+    g = date.fromisoformat(x["data"])
+    minuti = x["minuti"]
+    quanto = f"{minuti} minuti" if minuti < 60 else (f"{minuti // 60} ore" if minuti // 60 > 1 else "1 ora") + (f" e {minuti % 60} minuti" if minuti % 60 else "")
+    turno = lambda t: (f"{t['nome']}, {t['turno']} {t['dalle']}–{t['alle']}"
+                       + (f" del {t['data'][8:10]}/{t['data'][5:7]}" if t['data'] != x['data'] else ""))
+    return (f"{invio._GIORNI[g.weekday()]} {x['data'][8:10]}/{x['data'][5:7]}: {turno(x['a'])}, e {turno(x['b'])}, "
+            f"si sovrappongono di {quanto}. Se non l'hai già sistemato dalla tua casella, avvisa una delle due strutture.")
+
+
+def da_fare_email(resoconto: list[dict], oggi: date | None = None) -> list[dict]:
+    """18/12 Campagnola: le strutture che aspettano una risposta di Michael («da fare» nel resoconto dell'app), per l'email.
+    27/12: con `oggi`, anche i turni assegnati da due strutture che si sovrappongono (Molino e Vannetti il 17/01)."""
+    sovrapposti = [{"nome": "Turni sovrapposti", "prossimo": _testo_sovrapposti(x), "sovrapposti": True}
+                   for x in invio.turni_sovrapposti(resoconto, oggi)] if oggi else []
     # 21/12 Città Azzurra: anche un colloquio passato senza esito scritto («Com'è andato?» in app) aspetta Michael.
-    return [{"nome": r.get("nome"), "prossimo": r.get("prossimo"), **({} if r.get("esito") == "da fare" or r.get("attesa_scaduta") or (r.get("documenti") and not r.get("dopo_incontro"))
+    return sovrapposti + [{"nome": r.get("nome"), "prossimo": r.get("prossimo"), **({} if r.get("esito") == "da fare" or r.get("attesa_scaduta") or (r.get("documenti") and not r.get("dopo_incontro"))
                   else {"esito_da_scrivere": True})}
             for r in resoconto or []
             if r.get("esito") == "da fare" or (r.get("dopo_incontro") and r.get("esito") != "no")
@@ -209,8 +222,11 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
     if risposte:
         parti.append(_conta(len(risposte), "risposta arrivata", "risposte arrivate"))
     da_scrivere = [r for r in da_fare if r.get("esito_da_scrivere")]
-    if len(da_fare) > len(da_scrivere):
-        parti.append(_conta(len(da_fare) - len(da_scrivere), "risposta da dare", "risposte da dare"))
+    sovrapposti = [r for r in da_fare if r.get("sovrapposti")]
+    if sovrapposti:
+        parti.append(_conta(len(sovrapposti), "giorno con turni sovrapposti", "giorni con turni sovrapposti"))
+    if len(da_fare) > len(da_scrivere) + len(sovrapposti):
+        parti.append(_conta(len(da_fare) - len(da_scrivere) - len(sovrapposti), "risposta da dare", "risposte da dare"))
     if da_scrivere:
         parti.append(_conta(len(da_scrivere), "esito da scrivere", "esiti da scrivere"))
     if n:

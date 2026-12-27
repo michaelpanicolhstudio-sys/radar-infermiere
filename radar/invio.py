@@ -878,6 +878,14 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 if r.get("data") and posta.turni_assegnati(r.get("testo") or ""):
                     riga["turni_date"] = posta.date_turni_assegnati(r.get("testo") or "", date.fromisoformat(r["data"]))
                     break
+            # 27/12 Molino: i turni (6/1 SP, 17/1 notte…) sono arrivati il 16/12 senza orari, che stavano nella
+            # legenda del 27/11 («N: 21.00-6.10»): l'orario si prende dalla legenda più recente della stessa struttura.
+            legenda = orari_noti(risposte)
+            for t in riga["turni_date"]:
+                o = legenda.get(str(t.get("turno") or "").lower()) or (
+                    legenda.get("n") if re.fullmatch(r"nott[ei]", str(t.get("turno") or ""), re.I) else None)
+                if not t.get("dalle") and o:
+                    t["dalle"], t["alle"], t["ore"] = o
         # 25/12 Vannetti: «Da quando: si può indicare una data successiva» (frase dell'avviso, scritta a mano) mentre i turni
         # assegnati cominciano il 14/01. Se «da quando» non ha una data, vale il primo turno assegnato.
         if riga["turni_date"] and not re.search(r"\d|" + "|".join(_MESI_NOMI) + r"|subito", str(riga.get("da_quando") or ""), re.I):
@@ -889,6 +897,43 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
     righe = _unisci_stessa_struttura(righe, contatti, ordine)
     _nota_strutture_con_no(righe)
     return sorted(righe, key=lambda r: (ordine.get(r["esito"], 9), -(r["euro_ora"] or 0), r["minuti"] if r["minuti"] is not None else 999))
+
+
+def orari_noti(risposte: list[dict]) -> dict:
+    """Le legende degli orari scritte da una struttura in tutte le sue risposte; la più recente vince."""
+    orari = {}
+    for r in sorted(risposte or [], key=lambda x: x.get("data") or ""):
+        orari.update(posta.orari_turni(r.get("testo") or ""))
+    return orari
+
+
+def turni_sovrapposti(righe: list[dict], oggi: date) -> list[dict]:
+    """27/12: Molino ha assegnato la notte del 17/01 (21:00–06:10) e Vannetti il secondo dello stesso giorno (14:00–22:00).
+    L'app lo segnava in rosso solo nel Planner di gennaio; l'email no. Ritorna i turni assegnati (da oggi in poi) di due
+    strutture diverse che si sovrappongono: [{"data", "a": {nome, turno, dalle, alle}, "b": {…}, "minuti"}]."""
+    turni = []
+    for r in righe or []:
+        if r.get("esito") in ("no", "più avanti"):
+            continue
+        for t in r.get("turni_date") or []:
+            if not (t.get("dalle") and t.get("alle")) or t["data"] < oggi.isoformat():
+                continue
+            base = date.fromisoformat(t["data"]).toordinal() * 1440
+            h1, m1 = (int(x) for x in t["dalle"].split(":"))
+            h2, m2 = (int(x) for x in t["alle"].split(":"))
+            inizio = base + h1 * 60 + m1
+            fine = base + h2 * 60 + m2 + (1440 if h2 * 60 + m2 <= h1 * 60 + m1 else 0)
+            turni.append((inizio, fine, {"nome": estrai.nome_da_mostrare(r.get("nome") or ""), "turno": t.get("turno"),
+                                         "dalle": t["dalle"], "alle": t["alle"], "data": t["data"]}))
+    turni.sort(key=lambda x: x[0])
+    fuori = []
+    for i, (ia, fa, a) in enumerate(turni):
+        for ib, fb, b in turni[i + 1:]:
+            if ib >= fa:
+                break
+            if a["nome"] != b["nome"]:
+                fuori.append({"data": b["data"], "a": a, "b": b, "minuti": min(fa, fb) - ib})
+    return fuori
 
 
 _PAROLE_COMUNI = {"santa", "santo", "sankt", "castel", "castello", "monte", "villa", "valle", "terme", "nuovo", "nuova"}

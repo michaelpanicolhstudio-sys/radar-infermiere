@@ -183,7 +183,7 @@ def main() -> int:
         dati_app = json.loads((dest / "dati.json").read_text(encoding="utf-8"))
         report["appuntamenti"] = uscite.appuntamenti_vicini(dati_app.get("incontri") or [], oggi, adesso=datetime.now(uscite.ROMA))
         # 18/12: le risposte che aspettano Michael («Tocca a te» in app) vanno anche nell'email (Campagnola, date proposte).
-        report["da_fare"] = uscite.da_fare_email(dati_app.get("resoconto") or [])
+        report["da_fare"] = uscite.da_fare_email(dati_app.get("resoconto") or [], oggi)
     except (OSError, ValueError):
         report["appuntamenti"], report["da_fare"] = [], []
     report["lettere_inviate"] = [v["nome"] for v in inviate]

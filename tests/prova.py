@@ -3355,5 +3355,35 @@ console.log(JSON.stringify([
     verifica("posta di ieri, 15:30: avviso", (_ris[2] or "").startswith("Risposte delle strutture controllate l'ultima volta il 26/12"), True)
     verifica("posta di due giorni fa: avviso anche al mattino", (_ris[3] or "").startswith("Risposte delle strutture controllate l'ultima volta il 25/12"), True)
 
+print("Email: turni assegnati da due strutture che si sovrappongono")
+# 27/12: Molino ha assegnato la notte del 17/01 (legenda del 27/11: «N: 21.00-6.10»), Vannetti il secondo dello stesso
+# giorno (14:00–22:00): l'app lo segnava in rosso solo nel Planner di gennaio, l'email del mattino non lo diceva mai.
+_r_mol = {"nome": "A.P.S.P. Residenza Molino", "esito": "sì", "turni_date": [
+    {"data": "2027-01-06", "turno": "SP", "dalle": "16:00", "alle": "21:10", "ore": 5.17},
+    {"data": "2027-01-17", "turno": "notte", "dalle": "21:00", "alle": "06:10", "ore": 9.17},
+    {"data": "2027-01-30", "turno": "SO", "dalle": "06:00", "alle": "11:00", "ore": 5.0}]}
+_r_van = {"nome": "APSP «Clementino Vannetti»", "esito": "sì", "turni_date": [
+    {"data": "2027-01-17", "turno": "secondo", "dalle": "14:00", "alle": "22:00", "ore": 8.0},
+    {"data": "2027-01-18", "turno": "primo", "dalle": "06:00", "alle": "14:00", "ore": 8.0},
+    {"data": "2027-01-30", "turno": "secondo", "dalle": "14:00", "alle": "22:00", "ore": 8.0}]}
+_sov = invio.turni_sovrapposti([_r_mol, _r_van], date(2026, 12, 28))
+verifica("17/01: notte a Molino e secondo a Vannetti si sovrappongono (la notte che finisce il 18 alle 6:10 e il primo del 18 alle 6 pure)",
+         [(x["data"], x["a"]["nome"][:8], x["b"]["nome"][:8], x["minuti"]) for x in _sov],
+         [("2027-01-17", "APSP «Cl", "A.P.S.P.", 60), ("2027-01-18", "A.P.S.P.", "APSP «Cl", 10)])
+verifica("30/01: SO fino alle 11 e secondo dalle 14 non si sovrappongono; passati o con «no» non contano",
+         (invio.turni_sovrapposti([_r_mol, _r_van], date(2027, 1, 19)), invio.turni_sovrapposti([_r_mol, {**_r_van, "esito": "no"}], date(2026, 12, 28))), ([], []))
+_df_sov = uscite.da_fare_email([_r_mol, _r_van], date(2026, 12, 28))
+verifica("email: la sovrapposizione è in «Tocca a te»", _df_sov[0]["prossimo"],
+         "domenica 17/01: APSP «Clementino Vannetti», secondo 14:00–22:00, e A.P.S.P. Residenza Molino, notte 21:00–06:10, "
+         "si sovrappongono di 1 ora. Se non l'hai già sistemato dalla tua casella, avvisa una delle due strutture.")
+verifica("email: la notte del giorno prima ha la sua data", "notte 21:00–06:10 del 17/01" in _df_sov[1]["prossimo"], True)
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-28", "da_fare": _df_sov}, None)
+verifica("email: l'oggetto conta i giorni con turni sovrapposti, non «risposte da dare»", _o, "Radar 28/12: 2 giorni con turni sovrapposti")
+verifica("senza oggi l'email resta com'era", uscite.da_fare_email([_r_mol, _r_van]), [])
+_leg = invio.orari_noti([{"data": "2026-11-27", "testo": "I turni sono questi:\nSO: 6-11\nM: 6-13.30\nN: 21.00-6.10"},
+                         {"data": "2026-12-16", "testo": "6 gennaio: SP\n17 gennaio: notte"}])
+verifica("orari dalla legenda di un'altra email della stessa struttura", (_leg.get("n"), _leg.get("so")),
+         (["21:00", "06:10", 9.17], ["06:00", "11:00", 5.0]))
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
