@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-27 (sera) — Una sovrapposizione tra turni già assegnati da due strutture va nel report tra i «Tocca a te»; gli orari si prendono anche da una legenda mandata dalla struttura in un'email precedente; nei riassunti dei turni assegnati si contano solo quelli da oggi.
 - 2026-12-27 — Il giro del mattino arriva ormai tra le 11:40 e le 14 di Roma: si dice a Michael che non è partito solo dopo le 15 (prima «a metà mattina», che dava falsi allarmi).
 - 2026-12-25 (sera) — Un appuntamento di oggi conta come passato appena passata l'ora: nel report del pomeriggio si chiede com'è andato, non si ripete «fissato per…».
 - 2026-12-25 — Ciò che una struttura promette «entro» un termine (convenzione di Stella Montis «entro la prossima settimana») si ricontrolla dopo il termine e, se non si vede, si propone di sollecitare prima dell'inizio; `da_quando` in esiti.json è sempre una data (senza data vale il primo turno assegnato).
