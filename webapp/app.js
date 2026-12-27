@@ -1713,7 +1713,9 @@ function incontroFinito(x) {
     if (!postaLetta) return null;
     function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
     var oggiIso = iso(adesso), ieri = new Date(adesso.getFullYear(), adesso.getMonth(), adesso.getDate() - 1);
-    if (postaLetta >= oggiIso || (postaLetta >= iso(ieri) && adesso.getHours() < 11)) return null;
+    // 27/12: dal 17/12 GitHub fa partire il primo giro del giorno tra le 11:41 e le 13:53 di Roma: con la posta di ieri
+    // l'avviso aspetta le 15, altrimenti diceva ogni giorno «non sta girando» a Radar funzionante.
+    if (postaLetta >= oggiIso || (postaLetta >= iso(ieri) && adesso.getHours() < 15)) return null;
     return "Risposte delle strutture controllate l'ultima volta il " + postaLetta.slice(8, 10) + "/" + postaLetta.slice(5, 7) +
       ": il Radar non sta girando. Guarda tu la casella di lavoro, oppure avvialo da GitHub (Actions → Radar giornaliero → Run workflow, con «Solo controllo delle risposte»).";
   }

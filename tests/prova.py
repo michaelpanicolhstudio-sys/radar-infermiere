@@ -3336,5 +3336,24 @@ verifica("fonti: un 404 resta subito un problema",
 verifica("fonti: senza una lettura buona un errore passeggero resta un problema",
          motore.aggiorna_stato_fonti({}, _f_pg, _es_pg, date(2026, 12, 26)), "Gruppo Bonvicini: risposta HTTP 202")
 
+print("App: l'avviso «il Radar non sta girando» aspetta il giro del giorno, che GitHub fa partire tardi")
+# 27/12: dal 17/12 GitHub fa partire il primo giro pianificato del giorno tra le 11:41 e le 13:53 di Roma (elenco delle
+# esecuzioni di Actions), mentre l'avviso scattava alle 11:00 se la posta era di ieri: ogni giorno, per 1-3 ore, Oggi diceva
+# «il Radar non sta girando» a Radar funzionante. Con la posta di ieri l'avviso aspetta le 15; con la posta più vecchia resta subito.
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <avviso-posta>"):_js.index("// </avviso-posta>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + """
+console.log(JSON.stringify([
+  avvisoPosta("2026-12-26", new Date(2026, 11, 27, 11, 56)),
+  avvisoPosta("2026-12-26", new Date(2026, 11, 27, 13, 50)),
+  avvisoPosta("2026-12-26", new Date(2026, 11, 27, 15, 30)),
+  avvisoPosta("2026-12-25", new Date(2026, 11, 27, 9, 0))]));
+"""], capture_output=True, text=True, check=True).stdout)
+    verifica("posta di ieri, 11:56: il giro di oggi può ancora arrivare", _ris[0], None)
+    verifica("posta di ieri, 13:50: il giro di oggi può ancora arrivare", _ris[1], None)
+    verifica("posta di ieri, 15:30: avviso", (_ris[2] or "").startswith("Risposte delle strutture controllate l'ultima volta il 26/12"), True)
+    verifica("posta di due giorni fa: avviso anche al mattino", (_ris[3] or "").startswith("Risposte delle strutture controllate l'ultima volta il 25/12"), True)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
