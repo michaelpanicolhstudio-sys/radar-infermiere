@@ -819,6 +819,94 @@
   "url": "https://www.vds-suedtirol.it/de/swh/469/job/berufskrankenpflegerin-berufsbild-nr-64-der-viiter-funktionsebeneinfermierea-2",
   "zona": "Cornedo all'Isarco"
  },
+ "2520bf34250f": {
+  "affidabilita": "ufficiale",
+  "avvisi": [
+   "Cita tedesco o bilinguismo"
+  ],
+  "cambi": [],
+  "campi_manuali": [
+   "titolo",
+   "datore",
+   "contratto",
+   "turni",
+   "segnali_turni",
+   "zona",
+   "km",
+   "minuti",
+   "pubblicato"
+  ],
+  "cita_tedesco": true,
+  "compenso": null,
+  "contratto": "P.IVA / libera professione",
+  "da_pdf": null,
+  "data_novita": null,
+  "datore": "Paziente privato (tramite OPI Bolzano)",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "libera professione / P.IVA",
+    "punti": 30,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 35 min d'auto",
+    "punti": 12,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "3 h al giorno, 5–6 giorni a settimana",
+    "punti": 4,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "email": null,
+  "estratto": "CERCASI INFERMIERE/A PER EMODIALISI DOMICILIARE – BOLZANO Si ricerca infermiere/a per assistere un paziente nell’esecuzione dell’emodialisi domiciliare presso il proprio domicilio a Bolzano. Impegno richiesto: 3 ore al g…",
+  "euro_ora": null,
+  "fonte": "OPI Bolzano – offerte di lavoro",
+  "id": "2520bf34250f",
+  "impronta": "425181896b0e",
+  "in_tedesco": false,
+  "km": 42,
+  "letto_il": "2026-12-23",
+  "minuti": 35,
+  "nota_manuale": "Inserito a mano il 12/11/2026. Serve esperienza dialitica. Annuncio di fine luglio: chiedere se è ancora aperto.",
+  "novita": null,
+  "origine": "manuale",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-11-12",
+  "pubblicato": "2026-07-28",
+  "punteggio": 61,
+  "regole": 20,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "scadenza_ora": null,
+  "segnali_turni": {
+   "ore_settimana": 16
+  },
+  "struttura": "Domiciliare",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a per emodialisi domiciliare",
+  "turni": "3 h al giorno, 5–6 giorni a settimana",
+  "ultimo_visto": "2026-12-27",
+  "url": "https://www.opibz.it/cercasi-infermiere-a-per-emodialisi-domiciliare-bolzano/",
+  "zona": "Bolzano"
+ },
  "25f691690999": {
   "affidabilita": "struttura",
   "avvisi": [
@@ -1856,6 +1944,90 @@
   "url": "https://www.opibz.it/fondazione-casa-di-riposo-heinrich-von-rottenburg-caldaro/",
   "zona": "Caldaro"
  },
+ "574415e5114d": {
+  "affidabilita": "struttura",
+  "avvisi": [],
+  "cambi": [],
+  "campi_manuali": [
+   "titolo",
+   "datore",
+   "turni",
+   "segnali_turni",
+   "zona",
+   "km",
+   "minuti"
+  ],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": null,
+  "da_pdf": null,
+  "data_novita": null,
+  "datore": "Gruppo Bonvicini",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "contratto non indicato",
+    "punti": 8,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 35 min d'auto",
+    "punti": 12,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "36 h/settimana (Centro Emodialisi)",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "sito della struttura",
+    "punti": 8,
+    "voce": "Fonte"
+   }
+  ],
+  "email": null,
+  "estratto": "…ndicativo: 8.00 – 15.30/16.00 Candidati Infermiere Casa di Cura Bonvicini Candidati OSS (Operatore Socio Sanitario) Casa di Cura Bonvicini Candidati Infermiere Centro Emodialisi Alto Adige 36 ore settimanali Candidati Me…",
+  "euro_ora": null,
+  "fonte": "Gruppo Bonvicini – lavora con noi",
+  "id": "574415e5114d",
+  "impronta": "3937fb7aa78f",
+  "in_tedesco": false,
+  "km": 42,
+  "letto_il": "2026-12-27",
+  "minuti": 35,
+  "nota_manuale": "Inserito a mano il 12/11/2026. Contratto non indicato.",
+  "novita": null,
+  "origine": "manuale",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-11-12",
+  "pubblicato": null,
+  "punteggio": 40,
+  "regole": 20,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "scadenza_ora": null,
+  "segnali_turni": {
+   "ore_settimana": 36
+  },
+  "struttura": "Clinica o ambulatorio",
+  "tipo_fonte": "pagina",
+  "titolo": "Infermiere – Casa di Cura e Centro Emodialisi",
+  "turni": "36 h/settimana (Centro Emodialisi)",
+  "ultimo_visto": "2026-12-27",
+  "url": "https://www.gruppobonvicini.it/lavora-con-noi/",
+  "zona": "Bolzano"
+ },
  "58b32002d315": {
   "affidabilita": "struttura",
   "avvisi": [
@@ -2787,6 +2959,94 @@
   "ultimo_visto": "2026-12-02",
   "url": "https://cts.indeed.com/v3/H4sIAAAAAAAA_42Ry46iQBRA_4VkXA0t74eJmSiIja02ZrBp3BioKqAosRAKATv971M9i17MalY3OSc3N7nnQ-iEmVAwVrez6RSzJ3yFCMEnQKtpA6bgQn6VZI5kXdMz05KgoSiyqk-yhlbzkqZYSc58VAkDhdigBDB8TximVxEz0Q_PqErwZcLIXCaWRexM0wtdZ5YkTdJ03rLcTzO6CIf7SjrVDiAKzg50S0LNqCjrq8MYvMO3OB4Wvp8CzzzV3TC0mbOse213GV9hGCm7Y3aEmqt6p0Qj4gs5NzvbXMSRggbRxq7XxFE5itG2uroVpuujt6HjfrPWvUvVnlRklrv--e15cPKYLz3aQ_jerinsl-V5IHl5dbAUuLflNu6NU_BwsCvuV9FeGuQXBPvWKMbO9pxI-qG6k4GAdP6bLkTD3Cmpn98CbxBXhbRNHwQ6MAgmTVl_vwKRpDXtmyXpwk-hEmYfQgIA7a7MhzyIouqmbBuWpUlcJ3m-oelfIUuqqsmGrFgKF-CCAQmLhnZ5wSVrOvRNxxpxdMeo54E4_UrGwf9G4xuMfB38J5zw-fkHbB4A5TQCAAA/gpSkVXFWXEptvnRCd675ICBT1rdZSS3hglw3XNCOaBU",
   "zona": "Trento"
+ },
+ "74acb1da2a46": {
+  "affidabilita": "ufficiale",
+  "avvisi": [],
+  "cambi": [],
+  "campi_manuali": [
+   "titolo",
+   "datore",
+   "contratto",
+   "compenso",
+   "turni",
+   "segnali_turni",
+   "zona",
+   "km",
+   "minuti",
+   "pubblicato"
+  ],
+  "cita_tedesco": false,
+  "compenso": "da circa 2.500 € netti al mese",
+  "contratto": "Dipendente a tempo determinato",
+  "da_pdf": null,
+  "data_novita": null,
+  "datore": "RSA Ciasa de Palsa Ojöp Frëinademetz",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "posto da dipendente",
+    "punti": 5,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato (da circa 2.500 € netti al mese)",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 105 min d'auto: lontano",
+    "punti": 0,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "36 h/settimana o part-time, alloggio",
+    "punti": 7,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "email": null,
+  "estratto": "CERCHIAMO INFERMIERE:I (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz CERCHIAMO INFERMIERE:I (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz, STRUTTURA PUBBLICA, sita in Val Badia – Provincia Auton…",
+  "euro_ora": null,
+  "fonte": "OPI Bolzano – offerte di lavoro",
+  "id": "74acb1da2a46",
+  "impronta": "84e5fc6647b9",
+  "in_tedesco": false,
+  "km": 125,
+  "letto_il": "2026-12-27",
+  "minuti": 105,
+  "nota_manuale": "Inserito a mano il 12/11/2026. Alloggio nella struttura per 6 mesi.",
+  "novita": null,
+  "origine": "manuale",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-11-12",
+  "pubblicato": "2026-10-27",
+  "punteggio": 27,
+  "regole": 20,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "scadenza_ora": null,
+  "segnali_turni": {
+   "ore_settimana": 36,
+   "pieno": true
+  },
+  "struttura": "RSA o casa di riposo",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere/a (m/f/d) per la RSA",
+  "turni": "36 h/settimana o part-time, alloggio",
+  "ultimo_visto": "2026-12-27",
+  "url": "https://www.opibz.it/cerchiamo-infermierei-m-f-d-per-la-nostra-rsa-ciasa-de-palsa-ojop-freinademetz/",
+  "zona": "Val Badia"
  },
  "7fb4e88bed46": {
   "affidabilita": "ufficiale",
@@ -4862,6 +5122,88 @@
   "ultimo_visto": "2026-12-21",
   "url": "https://sozialgenossenschaft-vinzenz.it/vinzenzhaus/vinzenzhaus-jobs/",
   "zona": "Bolzano"
+ },
+ "c833b99cef99": {
+  "affidabilita": "ufficiale",
+  "avvisi": [],
+  "cambi": [],
+  "campi_manuali": [
+   "titolo",
+   "datore",
+   "contratto",
+   "zona",
+   "km",
+   "minuti",
+   "pubblicato"
+  ],
+  "cita_tedesco": false,
+  "compenso": null,
+  "contratto": "P.IVA o dipendente",
+  "da_pdf": null,
+  "data_novita": null,
+  "datore": "Hotel Palace Merano",
+  "dettaglio_punteggio": [
+   {
+    "max": 30,
+    "motivo": "P.IVA possibile (anche assunzione)",
+    "punti": 24,
+    "voce": "Contratto"
+   },
+   {
+    "max": 25,
+    "motivo": "compenso orario non indicato",
+    "punti": 5,
+    "voce": "Compenso"
+   },
+   {
+    "max": 20,
+    "motivo": "circa 55 min d'auto",
+    "punti": 5,
+    "voce": "Distanza"
+   },
+   {
+    "max": 15,
+    "motivo": "ore e turni non indicati",
+    "punti": 5,
+    "voce": "Ore e turni"
+   },
+   {
+    "max": 10,
+    "motivo": "ente o albo ufficiale",
+    "punti": 10,
+    "voce": "Fonte"
+   }
+  ],
+  "email": "ufficio.personale@palace.it",
+  "estratto": "Hotel Palace Merano cerca infermiere L’ Hotel Palace, prestigioso 5* sito a Merano, per ampliamento dell’organico del proprio reparto sanitario, è alla ricerca di nuovi collaboratori con la mansione di: Infermiere profes…",
+  "euro_ora": null,
+  "fonte": "OPI Bolzano – offerte di lavoro",
+  "id": "c833b99cef99",
+  "impronta": "e35986935a8a",
+  "in_tedesco": false,
+  "km": 70,
+  "letto_il": "2026-12-23",
+  "minuti": 55,
+  "nota_manuale": "Inserito a mano il 12/11/2026. Annuncio di marzo 2026: verificare se è ancora aperto.",
+  "novita": null,
+  "origine": "manuale",
+  "pdf_letti": [],
+  "pec": null,
+  "primo_visto": "2026-11-12",
+  "pubblicato": "2026-03-05",
+  "punteggio": 49,
+  "regole": 20,
+  "scadenza": null,
+  "scadenza_frase": null,
+  "scadenza_ora": null,
+  "segnali_turni": {},
+  "struttura": "Stagionale o turistico",
+  "tipo_fonte": "elenco",
+  "titolo": "Infermiere professionale – si valuta anche la libera professione",
+  "turni": null,
+  "ultimo_visto": "2026-12-27",
+  "url": "https://www.opibz.it/hotel-palace-merano-cerca-infermiere/",
+  "zona": "Merano"
  },
  "cc96d9f11099": {
   "affidabilita": "ufficiale",
