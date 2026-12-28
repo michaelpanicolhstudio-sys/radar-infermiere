@@ -3439,5 +3439,18 @@ if shutil.which("node"):
         capture_output=True, text=True, check=True).stdout)
     verifica("app: in «Da fare» fino al giorno del turno, poi no; senza dati niente", _ris, [len(_sov_app), 0, 0])
 
+print("Offerte a mano rilette da una fonte: un errore passeggero della fonte non le cancella")
+# 28/12: nel secondo giro di prova OPI Bolzano (anti-robot) e Bonvicini («HTTP 202») non rispondevano e quattro offerte scritte
+# a mano il 12/11 ma rilette ogni giorno dalla loro fonte (Bonvicini, Ciasa de Palsa, Hotel Palace, emodialisi domiciliare)
+# sono state cancellate dalla regola dei 45 giorni, pensata per quelle mai ricontrollate: al primo giro buono sarebbero
+# tornate come «novità» (visto confrontando data/annunci.json prima e dopo il giro delle 10:57 UTC).
+_man_r = dict(_man, id="r1", fonte="Gruppo Bonvicini – lavora con noi", tipo_fonte="pagina", letto_il="2026-12-27", ultimo_visto="2026-12-27")
+_mem_r = {"r1": dict(_man_r)}
+_es_r = motore.aggiorna_memoria(_mem_r, [], set(), {"Gruppo Bonvicini – lavora con noi"}, set(), date(2026, 12, 28), CFG)
+verifica("riletta, fonte che oggi non risponde: resta e non è tra le tolte", (sorted(_mem_r), _es_r["tolti"]), (["r1"], []))
+_mem_r2 = {"r1": dict(_man_r)}
+motore.aggiorna_memoria(_mem_r2, [], {"Gruppo Bonvicini – lavora con noi"}, {"Gruppo Bonvicini – lavora con noi"}, set(), date(2026, 12, 28), CFG)
+verifica("riletta, fonte letta e offerta non più in elenco: segnata sparita come le altre", _mem_r2["r1"].get("sparito_dal"), "2026-12-28")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

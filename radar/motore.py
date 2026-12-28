@@ -615,7 +615,10 @@ def aggiorna_memoria(memoria: dict, trovati: list[dict], fonti_lette: set[str], 
         if ident in visti_oggi:
             a.pop("sparito_dal", None)
             continue
-        if a.get("origine") == "manuale":
+        # 28/12: un'offerta a mano che una fonte rilegge (`letto_il`: Bonvicini, Ciasa de Palsa, Hotel Palace…) segue le regole
+        # della sua fonte; la regola dei 45 giorni vale solo per quelle mai ricontrollate. Prima un errore passeggero della
+        # fonte (OPI Bolzano anti-robot, Bonvicini «HTTP 202») le cancellava, e al giro buono dopo tornavano come «novità».
+        if a.get("origine") == "manuale" and not (a.get("letto_il") and a.get("fonte") in fonti_attive):
             # Annunci inseriti a mano: restano finché non scadono (+7 giorni) o per 45 giorni.
             limite = (date.fromisoformat(a["scadenza"]) + timedelta(days=7)) if a.get("scadenza") \
                 else date.fromisoformat(a["primo_visto"]) + timedelta(days=45)
