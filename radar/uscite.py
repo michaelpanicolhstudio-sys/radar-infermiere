@@ -180,6 +180,10 @@ def _testo_sovrapposti(x: dict) -> str:
             f"si sovrappongono di {quanto}. Se non l'hai già sistemato dalla tua casella, avvisa una delle due strutture.")
 
 
+def sovrapposti_app(resoconto: list[dict], oggi: date) -> list[dict]:
+    return [{"data": x["data"], "testo": _testo_sovrapposti(x)} for x in invio.turni_sovrapposti(resoconto, oggi)]
+
+
 def da_fare_email(resoconto: list[dict], oggi: date | None = None) -> list[dict]:
     """18/12 Campagnola: le strutture che aspettano una risposta di Michael («da fare» nel resoconto dell'app), per l'email.
     27/12: con `oggi`, anche i turni assegnati da due strutture che si sovrappongono (Molino e Vannetti il 17/01)."""
@@ -683,6 +687,9 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             "strutture": [{**s, "nome": estrai.nome_da_mostrare(s["nome"])} for s in invio.strutture_unite(strutture, righe_resoconto)],
             "incontri": sorted(({**i, "nome": estrai.nome_da_mostrare(i["nome"])} for i in incontri), key=lambda x: x["data"]),
             "lettere": [{**v, "nome": estrai.nome_da_mostrare(v["nome"])} for v in lettere_app], "resoconto": righe_resoconto, "invio": invio_info,
+            # 28/12: la sovrapposizione del 17/01 (Molino notte, Vannetti secondo) era in «Tocca a te» dell'email ma in app
+            # solo nel Planner: Oggi → «Da fare» la prende da qui, con lo stesso testo e la stessa regola dell'email.
+            "sovrapposti": sovrapposti_app(righe_resoconto, oggi),
             "conti": {**parametri, "quota_netta": round(conti.quota_netta(parametri), 5)}}
     (dest / "dati.json").write_text(json.dumps(dati, ensure_ascii=False), encoding="utf-8")
 

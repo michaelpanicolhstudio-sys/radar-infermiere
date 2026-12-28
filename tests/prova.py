@@ -3423,5 +3423,21 @@ verifica("email: spiega perché e le elenca",
          ("OFFERTE TOLTE" in _t, "mai ricontrollate da 45 giorni (1 in libera professione)" in _t,
           "- ParaMedica srl (Rovereto): Infermieri RSA zona Rovereto" in _t, "Offerte tolte" in _h), (True, True, True, True))
 
+print("App: i turni sovrapposti vanno anche in Oggi → «Da fare», come nell'email")
+# 28/12: la sovrapposizione del 17/01 (Molino notte dalle 21:00, Vannetti secondo fino alle 22:00) era in «Tocca a te» dell'email
+# dal 27/12 sera, ma in app solo aprendo il Planner di gennaio (problema aperto (3) della sera del 27/12).
+_sov_app = uscite.sovrapposti_app([_r_mol, _r_van], date(2026, 12, 28))
+verifica("dati dell'app: le sovrapposizioni con il testo dell'email",
+         [(x["data"], x["testo"]) for x in _sov_app][:1], [("2027-01-17", _df_sov[0]["prossimo"])])
+verifica("dati dell'app: nessuna se una struttura ha detto no", uscite.sovrapposti_app([_r_mol, {**_r_van, "esito": "no"}], date(2026, 12, 28)), [])
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <da-fare-oggi>"):_js.index("// </da-fare-oggi>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + "console.log(JSON.stringify([sovrappostiDaFare("
+        + _json.dumps(_sov_app, ensure_ascii=False) + ", '2026-12-28').length, sovrappostiDaFare("
+        + _json.dumps(_sov_app, ensure_ascii=False) + ", '2027-01-19').length, sovrappostiDaFare(undefined, '2026-12-28').length]));"],
+        capture_output=True, text=True, check=True).stdout)
+    verifica("app: in «Da fare» fino al giorno del turno, poi no; senza dati niente", _ris, [len(_sov_app), 0, 0])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

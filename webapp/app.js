@@ -310,6 +310,14 @@
     attivita.appendChild(el("h2", { id: "priorita", text: "Da fare" }));
     var lista = el("div", { class: "priorita" });
     var righe = (DATI.resoconto || []).map(passatoIncontro);
+    sovrappostiDaFare(DATI.sovrapposti, isoDi(oggi)).forEach(function (x) {
+      lista.appendChild(el("button", { class: "priorita-riga", onclick: function () {
+        MESE_PL = x.data.slice(0, 7); GIORNO_PL = x.data; cambiaVista("planner");
+      } }, iconaPriorita("calendario"),
+        el("span", {}, el("small", { text: "Turni sovrapposti · " + giornoBreve(x.data) }), el("strong", { text: "Sistema i turni" }),
+          el("span", { class: "priorita-anteprima", text: x.testo })),
+        el("span", { "aria-hidden": "true", text: "›" })));
+    });
     righe.filter(inDaFare).forEach(function (r) {
       var azione = azioneDaFare(r);
       lista.appendChild(attivitaContatto(azione[0], azione[1], r));
@@ -1857,6 +1865,10 @@ function incontroFinito(x) {
     if (r.dopo_incontro) return ["calendario", "Com'è andato?"];
     if (r.esito !== "da fare" && (r.documenti || r.attesa_scaduta)) return ["posta", "Tocca a te"];
     return [r.esito !== "da fare" && passoToccaATe(r.prossimo) ? "posta" : "telefono", etichettaTelefono(r)];
+  }
+  // 28/12: turni assegnati da due strutture che si sovrappongono (calcolati dal Radar come per l'email), da oggi in poi.
+  function sovrappostiDaFare(lista, oggiIso) {
+    return (lista || []).filter(function (x) { return x.data >= oggiIso; });
   }
   // </da-fare-oggi>
 
