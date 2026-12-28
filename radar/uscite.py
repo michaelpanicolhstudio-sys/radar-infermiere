@@ -74,6 +74,32 @@ def appuntamenti_vicini(incontri: list[dict], oggi: date, giorni: int = 7, adess
     return vicini
 
 
+def turni_vicini(resoconto: list[dict], oggi: date, giorni: int = 7, adesso: datetime | None = None) -> list[dict]:
+    """28/12 sera: dal 5/01 Michael lavora (Molino 6/01 SP 16:00–21:10), ma i turni assegnati stavano solo in Agenda e
+    Planner: né l'email né Oggi dicevano «domani turno a Molino». Turni assegnati (`turni_date` del resoconto) da oggi ai
+    prossimi `giorni` giorni, esclusi i «no»/«più avanti»; con `adesso` quelli di oggi già finiti restano fuori
+    (la notte che passa la mezzanotte non è finita)."""
+    fine, ora_adesso, vicini = (oggi + timedelta(days=giorni)).isoformat(), f"{adesso:%H:%M}" if adesso else None, []
+    for r in resoconto or []:
+        if r.get("esito") in ("no", "più avanti"):
+            continue
+        for t in r.get("turni_date") or []:
+            if not (oggi.isoformat() <= (t.get("data") or "") <= fine):
+                continue
+            dalle, alle = t.get("dalle"), t.get("alle")
+            if (ora_adesso and t["data"] == oggi.isoformat() and dalle and alle and alle > dalle and alle <= ora_adesso):
+                continue
+            vicini.append({"nome": estrai.nome_da_mostrare(r.get("nome") or ""), "comune": r.get("comune"),
+                           "data": t["data"], "turno": t.get("turno"), "dalle": dalle, "alle": alle})
+    return sorted(vicini, key=lambda x: (x["data"], x.get("dalle") or ""))
+
+
+def _riga_turno(t: dict, oggi: date) -> str:
+    orario = f" {t['dalle']}–{t['alle']}" if t.get("dalle") and t.get("alle") else ""
+    return f"{_quando({'data': t['data']}, oggi)} – turno {t.get('turno') or ''}{orario}: {t.get('nome') or 'n.d.'}".replace("turno :", "turno:") + (
+        f" ({t['comune']})" if t.get("comune") else "")
+
+
 # 02/12 (Residenza Molino): «La struttura si trova in via Molino 11 a Dro». La via si copia dalla risposta, mai indovinata.
 _RE_VIA = re.compile(
     r"\b((?i:via|viale|piazza|piazzale|corso|vicolo|largo|strada|località|loc\.)\s+[A-ZÀ-Ý][\w'’.]*(?:\s+[A-ZÀ-Ýd][\w'’.]*){0,3}"
@@ -214,7 +240,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
     appuntamenti = report.get("appuntamenti") or []
     da_fare = report.get("da_fare") or []
     tolti = report.get("tolti") or []
-    if not (n or s or p or aggiornati or risposte or appuntamenti or da_fare or tolti):
+    turni = report.get("turni_vicini") or []
+    if not (n or s or p or aggiornati or risposte or appuntamenti or da_fare or tolti or turni):
         oggetto = f"Radar {breve}: niente di nuovo"
         riga = f"Niente di nuovo oggi. {stato[0].upper() + stato[1:]}."
         if url_app:
@@ -224,6 +251,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
     parti = []
     if appuntamenti:
         parti.append(_conta(len(appuntamenti), "appuntamento", "appuntamenti"))
+    if turni:
+        parti.append(_conta(len(turni), "turno nei prossimi giorni", "turni nei prossimi giorni"))
     if risposte:
         parti.append(_conta(len(risposte), "risposta arrivata", "risposte arrivate"))
     da_scrivere = [r for r in da_fare if r.get("esito_da_scrivere")]
@@ -282,6 +311,13 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
             testo.append(f"- {_quando(inc, giorno)} – {cosa}: {chi}")
             corpo.append(f"<p style='margin:0 0 8px;font-size:14px'><b>{html.escape(_quando(inc, giorno))}</b> – "
                          f"{cosa}: {html.escape(chi)}</p>")
+    if turni:
+        # 28/12 sera: i turni assegnati dei prossimi 7 giorni (dal 6/01 Molino), come gli appuntamenti.
+        testo += ["", "TURNI DEI PROSSIMI GIORNI"] + ["- " + _riga_turno(t, giorno) for t in turni]
+        corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Turni dei prossimi giorni</h2>")
+        for t in turni:
+            quando, resto = _riga_turno(t, giorno).split(" – ", 1)
+            corpo.append(f"<p style='margin:0 0 8px;font-size:14px'><b>{html.escape(quando)}</b> – {html.escape(resto)}</p>")
     if da_fare:
         testo += ["", "TOCCA A TE"]
         corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Tocca a te</h2>")
@@ -690,6 +726,8 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             # 28/12: la sovrapposizione del 17/01 (Molino notte, Vannetti secondo) era in «Tocca a te» dell'email ma in app
             # solo nel Planner: Oggi → «Da fare» la prende da qui, con lo stesso testo e la stessa regola dell'email.
             "sovrapposti": sovrapposti_app(righe_resoconto, oggi),
+            # 28/12 sera: i turni assegnati dei prossimi 7 giorni anche in Oggi → «Da fare», come nell'email.
+            "turni_vicini": turni_vicini(righe_resoconto, oggi),
             "conti": {**parametri, "quota_netta": round(conti.quota_netta(parametri), 5)}}
     (dest / "dati.json").write_text(json.dumps(dati, ensure_ascii=False), encoding="utf-8")
 

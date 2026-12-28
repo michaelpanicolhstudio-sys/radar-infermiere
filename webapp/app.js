@@ -318,6 +318,14 @@
           el("span", { class: "priorita-anteprima", text: x.testo })),
         el("span", { "aria-hidden": "true", text: "›" })));
     });
+    turniViciniOggi(DATI.turni_vicini, isoDi(oggi)).forEach(function (x) {
+      lista.appendChild(el("button", { class: "priorita-riga", onclick: function () {
+        MESE_PL = x.data.slice(0, 7); GIORNO_PL = x.data; cambiaVista("planner");
+      } }, iconaPriorita("calendario"),
+        el("span", {}, el("small", { text: "Turno · " + giornoBreve(x.data) + (x.dalle && x.alle ? " · " + x.dalle + "–" + x.alle : "") + (x.comune ? " · " + x.comune : "") }),
+          el("strong", { text: x.nome }), el("span", { text: "Turno " + (x.turno || "") })),
+        el("span", { "aria-hidden": "true", text: "›" })));
+    });
     righe.filter(inDaFare).forEach(function (r) {
       var azione = azioneDaFare(r);
       lista.appendChild(attivitaContatto(azione[0], azione[1], r));
@@ -1868,6 +1876,10 @@ function incontroFinito(x) {
   }
   // 28/12: turni assegnati da due strutture che si sovrappongono (calcolati dal Radar come per l'email), da oggi in poi.
   function sovrappostiDaFare(lista, oggiIso) {
+    return (lista || []).filter(function (x) { return x.data >= oggiIso; });
+  }
+  // 28/12 sera: i turni assegnati dei prossimi giorni (preparati dal Radar come per l'email), da oggi in poi.
+  function turniViciniOggi(lista, oggiIso) {
     return (lista || []).filter(function (x) { return x.data >= oggiIso; });
   }
   // </da-fare-oggi>

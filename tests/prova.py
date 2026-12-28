@@ -3452,5 +3452,30 @@ _mem_r2 = {"r1": dict(_man_r)}
 motore.aggiorna_memoria(_mem_r2, [], {"Gruppo Bonvicini – lavora con noi"}, {"Gruppo Bonvicini – lavora con noi"}, set(), date(2026, 12, 28), CFG)
 verifica("riletta, fonte letta e offerta non più in elenco: segnata sparita come le altre", _mem_r2["r1"].get("sparito_dal"), "2026-12-28")
 
+print("Email e app: i turni assegnati dei prossimi 7 giorni")
+# 28/12 (sera): dal 5/01 Michael comincia a lavorare (Molino 6/01 SP 16:00–21:10, 7/01 P), ma né l'email del mattino né
+# Oggi in app dicevano «domani turno a Molino»: i turni assegnati stavano solo in Agenda/Planner e nel passo (visto
+# ricostruendo il resoconto con i dati veri per il 05/01 e confrontando `appuntamenti_vicini` con `turni_date`).
+# Regola del 28/11: ciò che fissa Michael a un giorno va nell'email per i 7 giorni dopo.
+_tv = uscite.turni_vicini([_r_mol, _r_van, {**_r_van, "nome": "Borgo", "esito": "no"}], date(2027, 1, 5))
+verifica("05/01: solo il turno del 6/01 di Molino (gli altri sono oltre 7 giorni, i «no» non contano)",
+         [(x["data"], x["turno"], x["dalle"], x["alle"], x["nome"]) for x in _tv],
+         [("2027-01-06", "SP", "16:00", "21:10", "A.P.S.P. Residenza Molino")])
+_tv2 = uscite.turni_vicini([_r_mol, _r_van], date(2027, 1, 17), adesso=datetime(2027, 1, 17, 22, 30, tzinfo=uscite.ROMA))
+verifica("17/01 alle 22:30: il secondo (fino alle 22) è finito, la notte no; poi il 18 e il 30 non oltre i 7 giorni",
+         [(x["data"], x["turno"]) for x in _tv2], [("2027-01-17", "notte"), ("2027-01-18", "primo")])
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2027-01-05", "turni_vicini": _tv}, None)
+verifica("email: l'oggetto conta il turno, non «niente di nuovo»", _o, "Radar 05/01: 1 turno nei prossimi giorni")
+verifica("email: la riga del turno dice quando, orario e struttura", "- domani – turno SP 16:00–21:10: A.P.S.P. Residenza Molino" in _t, True)
+verifica("senza turni l'email resta com'era", uscite.componi_email({**_vuoto, "data": "2027-01-05", "turni_vicini": []}, None)[0], "Radar 05/01: niente di nuovo")
+if shutil.which("node"):
+    _js = (RADICE / "webapp" / "app.js").read_text(encoding="utf-8")
+    _pezzo = _js[_js.index("// <da-fare-oggi>"):_js.index("// </da-fare-oggi>")]
+    _ris = _json.loads(subprocess.run(["node", "-e", _pezzo + "console.log(JSON.stringify([turniViciniOggi("
+        + _json.dumps(_tv, ensure_ascii=False) + ", '2027-01-05').length, turniViciniOggi("
+        + _json.dumps(_tv, ensure_ascii=False) + ", '2027-01-07').length, turniViciniOggi(undefined, '2027-01-05').length]));"],
+        capture_output=True, text=True, check=True).stdout)
+    verifica("app: il turno resta in Oggi fino al suo giorno, poi no; senza dati niente", _ris, [1, 0, 0])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -184,8 +184,10 @@ def main() -> int:
         report["appuntamenti"] = uscite.appuntamenti_vicini(dati_app.get("incontri") or [], oggi, adesso=datetime.now(uscite.ROMA))
         # 18/12: le risposte che aspettano Michael («Tocca a te» in app) vanno anche nell'email (Campagnola, date proposte).
         report["da_fare"] = uscite.da_fare_email(dati_app.get("resoconto") or [], oggi)
+        # 28/12 sera: anche i turni assegnati dei prossimi 7 giorni (dal 6/01 Molino), come gli appuntamenti.
+        report["turni_vicini"] = uscite.turni_vicini(dati_app.get("resoconto") or [], oggi, adesso=datetime.now(uscite.ROMA))
     except (OSError, ValueError):
-        report["appuntamenti"], report["da_fare"] = [], []
+        report["appuntamenti"], report["da_fare"], report["turni_vicini"] = [], [], []
     report["lettere_inviate"] = [v["nome"] for v in inviate]
     report["da_contattare"] = [{"id": a["id"], "titolo": a["titolo"], "datore": a.get("datore")}
                                for a in uscite.scegli_da_contattare(memoria, contatti, cfg, oggi)]
