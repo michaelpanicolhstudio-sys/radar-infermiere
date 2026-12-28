@@ -3399,5 +3399,29 @@ verifica("turni tutti passati: lo dice e chiede quelli nuovi", invio.passo_turni
          "18/12: ti hanno mandato 6 turni (dal 14/01 al 30/01), ormai passati. Se ne hai concordati altri dalla tua casella, "
          "scrivili con Claude, così entrano nel calendario.")
 
+print("Offerte a mano tolte dopo 45 giorni: l'email lo dice")
+# 28/12: sette offerte a mano del 12/11 mai rilette (ParaMedica, Italiassistenza ×2…) uscivano tutte insieme e gli attivi
+# scendevano da 35 a 28 (P.IVA da 9 a 3) senza una parola nell'email (problema aperto della sera del 27/12).
+_man = {"id": "m1", "titolo": "Infermieri RSA zona Rovereto", "datore": "ParaMedica srl", "zona": "Rovereto", "minuti": 40,
+        "contratto": "P.IVA / libera professione", "origine": "manuale", "primo_visto": "2026-11-12", "ultimo_visto": "2026-11-12",
+        "url": "https://it.indeed.com/x", "punteggio": 61}
+_man_sc = dict(_man, id="m2", scadenza="2026-11-27", titolo="Avviso scaduto")
+_mem_t = {"m1": dict(_man), "m2": dict(_man_sc)}
+_es_t = motore.aggiorna_memoria(_mem_t, [], set(), set(), set(), date(2026, 12, 28), CFG)
+verifica("offerta a mano dopo 45 giorni: tolta ed elencata (lo scaduto no)",
+         (sorted(_mem_t), [(r["id"], r["datore"], r["piva"], r["motivo"]) for r in _es_t["tolti"]]),
+         ([], [("m1", "ParaMedica srl", True, "inserita a mano il 12/11 e mai ricontrollata")]))
+_mem_t2 = {"m1": dict(_man)}
+verifica("il giorno 45 resta e non è tra le tolte",
+         (sorted(_mem_t2), motore.aggiorna_memoria(_mem_t2, [], set(), set(), set(), date(2026, 12, 27), CFG)["tolti"]), (["m1"], []))
+verifica("le tolte da un giro di prova arrivano al giro con email dello stesso giorno",
+         [r["id"] for r in motore.unisci_tolti([], {"data": "2026-12-28", "tolti": _es_t["tolti"]}, {}, date(2026, 12, 28))], ["m1"])
+verifica("non quelle di ieri", motore.unisci_tolti([], {"data": "2026-12-27", "tolti": _es_t["tolti"]}, {}, date(2026, 12, 28)), [])
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2026-12-28", "tolti": _es_t["tolti"]}, None)
+verifica("email: l'oggetto conta le offerte tolte", _o, "Radar 28/12: 1 offerta tolta")
+verifica("email: spiega perché e le elenca",
+         ("OFFERTE TOLTE" in _t, "mai ricontrollate da 45 giorni (1 in libera professione)" in _t,
+          "- ParaMedica srl (Rovereto): Infermieri RSA zona Rovereto" in _t, "Offerte tolte" in _h), (True, True, True, True))
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -209,7 +209,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
     risposte, proposte = report.get("risposte_nuove") or [], report.get("da_contattare") or []
     appuntamenti = report.get("appuntamenti") or []
     da_fare = report.get("da_fare") or []
-    if not (n or s or p or aggiornati or risposte or appuntamenti or da_fare):
+    tolti = report.get("tolti") or []
+    if not (n or s or p or aggiornati or risposte or appuntamenti or da_fare or tolti):
         oggetto = f"Radar {breve}: niente di nuovo"
         riga = f"Niente di nuovo oggi. {stato[0].upper() + stato[1:]}."
         if url_app:
@@ -235,6 +236,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
         parti.append(_conta(len(aggiornati), "annuncio aggiornato", "annunci aggiornati"))
     if s:
         parti.append(_conta(s, "scadenza vicina", "scadenze vicine"))
+    if tolti:
+        parti.append(_conta(len(tolti), "offerta tolta", "offerte tolte"))
     if p and not parti:
         parti.append(_conta(p, "fonte da controllare", "fonti da controllare"))
     titolo = ", ".join(parti)
@@ -314,6 +317,19 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
             extra = ("Cambiato: " + "; ".join(r.get("cambi") or [])) if con_cambi and r.get("cambi") else ""
             testo.append("- " + _riga_testo(r, giorno) + (f"\n   {extra}" if extra else ""))
             corpo.append(_riga_html(r, url_app, extra, giorno))
+    if tolti:
+        # 28/12: le offerte a mano mai ricontrollate escono dopo 45 giorni; senza questa riga gli attivi calavano senza motivo.
+        piva_t = sum(1 for r in tolti if r.get("piva"))
+        spiega = (f"Tolte oggi perché inserite a mano e mai ricontrollate da 45 giorni"
+                  + (f" ({piva_t} in libera professione)" if piva_t else "")
+                  + ". Se una è ancora aperta, segnalala di nuovo e torna nel Radar.")
+        testo += ["", "OFFERTE TOLTE", spiega] + [
+            f"- {r.get('datore') or r['titolo']}" + (f" ({r['zona']})" if r.get("zona") else "") + f": {r['titolo']}" for r in tolti]
+        corpo.append("<h2 style='margin:22px 0 8px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Offerte tolte</h2>"
+                     f"<p style='margin:0 0 8px;font-size:13px;color:#5B6873'>{html.escape(spiega)}</p>"
+                     + "".join(f"<p style='margin:0 0 4px;font-size:14px'><b>{html.escape(r.get('datore') or r['titolo'])}</b>"
+                               + (f" ({html.escape(r['zona'])})" if r.get("zona") else "")
+                               + f"<br><span style='font-size:13px;color:#5B6873'>{html.escape(r['titolo'])}</span></p>" for r in tolti))
     if report["problemi"]:
         testo += ["", "FONTI DA CONTROLLARE"] + [f"- {x}" for x in report["problemi"]]
         corpo.append("<h2 style='margin:22px 0 10px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Fonti da controllare</h2>")

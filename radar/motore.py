@@ -599,6 +599,7 @@ def aggiorna_memoria(memoria: dict, trovati: list[dict], fonti_lette: set[str], 
         memoria[a["id"]] = a
 
     giorni = int(cfg.get("giorni_prima_di_togliere", 30))
+    tolti: list[dict] = []
     for ident, a in list(memoria.items()):
         cambio = passa_alla_prossima_scadenza(a, oggi)
         if cambio:
@@ -619,6 +620,11 @@ def aggiorna_memoria(memoria: dict, trovati: list[dict], fonti_lette: set[str], 
             limite = (date.fromisoformat(a["scadenza"]) + timedelta(days=7)) if a.get("scadenza") \
                 else date.fromisoformat(a["primo_visto"]) + timedelta(days=45)
             if oggi > limite:
+                # 28/12: sette offerte a mano del 12/11 uscivano tutte insieme (attivi da 35 a 28, P.IVA da 9 a 3)
+                # senza che l'email lo dicesse: quelle ancora visibili si elencano tra le «tolte».
+                if not a.get("scadenza") and aperto(a, oggi, cfg):
+                    tolti.append(dict(_riga(a), nota_email=None,
+                                      motivo=f"inserita a mano il {a['primo_visto'][8:10]}/{a['primo_visto'][5:7]} e mai ricontrollata"))
                 del memoria[ident]
             continue
         if ident in scartati:
@@ -637,7 +643,15 @@ def aggiorna_memoria(memoria: dict, trovati: list[dict], fonti_lette: set[str], 
         a.setdefault("sparito_dal", oggi_s)
         if (oggi - date.fromisoformat(a["sparito_dal"])).days > giorni:
             del memoria[ident]
-    return {"nuovi": nuovi, "aggiornati": aggiornati}
+    return {"nuovi": nuovi, "aggiornati": aggiornati, "tolti": tolti}
+
+
+def unisci_tolti(tolti: list[dict], precedente: dict | None, memoria: dict, oggi: date) -> list[dict]:
+    """Le offerte tolte oggi da un giro di prova (push) devono arrivare anche nell'email del giro pianificato."""
+    gia = [r for r in (precedente or {}).get("tolti", [])
+           if (precedente or {}).get("data") == oggi.isoformat() and r.get("id") not in memoria]
+    visti = {r["id"] for r in tolti}
+    return tolti + [r for r in gia if r.get("id") not in visti]
 
 
 def _norm_nome(s: str, senza_parentesi: bool = True) -> str:
@@ -1049,6 +1063,7 @@ def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
                       key=lambda a: a["scadenza"])
     nuovi = sorted((_riga(a) for a in novita["nuovi"] if aperto(a, oggi, cfg)), key=lambda r: -r["punteggio"])
     aggiornati = [_riga(a) for a in novita["aggiornati"] if aperto(a, oggi, cfg)]
+    precedente = leggi_json(CARTELLA_REPORT / f"{oggi.isoformat()}.json", None)
     report = {
         "data": oggi.isoformat(),
         "attivi": len(attivi),
@@ -1057,6 +1072,7 @@ def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
         "aggiornati": aggiornati,
         "top5": cinque_migliori(attivi, annunci_con_no(memoria, leggi_json(RADICE / "data" / "esiti.json", {}))),
         "scadenze7": [_riga(a) for a in scadenze],
+        "tolti": unisci_tolti(novita.get("tolti", []), precedente, memoria, oggi),
         "problemi": problemi,
         "fonti_lette": len(fonti_lette),
         "fonti_totali": len(fonti_attive),
@@ -1064,7 +1080,6 @@ def giro(cfg: dict, rete, oggi: date, registra=print, diagnostica: bool = True,
     }
     # Più giri nello stesso giorno: nell'archivio le novità si sommano, non si sovrascrivono.
     del_giorno = dict(report)
-    precedente = leggi_json(CARTELLA_REPORT / f"{oggi.isoformat()}.json", None)
     if precedente and precedente.get("data") == oggi.isoformat():
         for voce in ("nuovi", "aggiornati"):
             presenti = {r["id"] for r in report[voce]}
