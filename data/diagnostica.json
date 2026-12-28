@@ -1105,61 +1105,6 @@
     ]
    ]
   },
-  "Avvisi email – Adecco": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Etjca": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Gi Group": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Indeed": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – InfoJobs": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Jobrapido": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – LinkedIn": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Manpower": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Openjobmetis": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Randstad": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Umana": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1379,13 +1324,26 @@
    "accettati": [],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 414,
+     "candidati": 2,
+     "caratteri": 2177,
      "titolo_feed": "Google Alert - infermiere Trento OR Trentino lavoro",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "Trentino , via libera al sostegno di 2.000 euro per chi si forma come oss - Nurse Times",
+     "notizia, non un'offerta di lavoro",
+     "https://nursetimes.org/trentino-via-libera-al-sostegno-di-2-000-euro-per-chi-si-forma-come-oss"
+    ],
+    [
+     "Infermiere con doppio lavoro condannato: deve restituire 8.100 euro - Nurse24.it",
+     "notizia, non un'offerta di lavoro",
+     "https://www.nurse24.it/infermiere/leggi-normative/infermiere-doppio-lavoro-condanna-corte-dei-conti.html"
+    ]
+   ],
+   "senza_pdf": []
   },
   "Google Alerts 5": {
    "accettati": [],
@@ -1877,7 +1835,7 @@
    ]
   }
  },
- "richieste": 102,
+ "richieste": 106,
  "strutture": {
   "saltato": "aggiornato il 2026-12-27"
  }
