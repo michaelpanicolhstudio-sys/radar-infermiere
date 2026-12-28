@@ -356,16 +356,17 @@
  },
  "Gruppo Bonvicini – lavora con noi": {
   "giorni_a_zero": 0,
-  "letti": 1,
+  "letti": 0,
   "massimo_candidati": 1,
-  "pertinenti": 1,
+  "pertinenti": 0,
   "regole": 20,
   "riusati": 0,
   "scartati": 0,
   "scarti": {},
   "ultimi_candidati": 1,
+  "ultimo_errore": "risposta HTTP 202",
   "ultimo_giro": "2026-12-28",
-  "ultimo_ok": "2026-12-28"
+  "ultimo_ok": "2026-12-27"
  },
  "Martinsbrunn Merano – Job & Karriere": {
   "giorni_a_zero": 0,
@@ -395,12 +396,12 @@
  },
  "OPI Bolzano – offerte di lavoro": {
   "giorni_a_zero": 0,
-  "letti": 3,
+  "letti": 0,
   "massimo_candidati": 20,
-  "pertinenti": 15,
+  "pertinenti": 0,
   "regole": 20,
-  "riusati": 12,
-  "scartati": 5,
+  "riusati": 0,
+  "scartati": 0,
   "scarti": {
    "5bafa01d710d": {
     "d": "2026-12-23",
@@ -434,8 +435,9 @@
    }
   },
   "ultimi_candidati": 20,
+  "ultimo_errore": "pagina di controllo anti-robot al posto dell'elenco (passeggero): annunci tenuti dall'ultima lettura buona",
   "ultimo_giro": "2026-12-28",
-  "ultimo_ok": "2026-12-28"
+  "ultimo_ok": "2026-12-27"
  },
  "OPI Trento – annunci di lavoro": {
   "giorni_a_zero": 0,
