@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2026-12-29 (sera) — Una risposta va riassunta con tutte le sue notizie (incontro e turni insieme); turni senza orario o incontri senza ora nello stesso giorno di un altro turno vanno segnalati; un bando ripubblicato con nuova scadenza vale come aperto.
 - 2026-12-29 — Nel report anche il primo giorno annunciato da una struttura senza turni (Stella Montis 8/01, orario da chiedere); i turni assegnati si contano da oggi anche nel campo «turni» di Contatti.
 - 2026-12-28 (sera) — Nel report i turni già assegnati dei prossimi 7 giorni vanno con gli appuntamenti (orario e paese); le offerte a mano tolte dopo 45 giorni (solo se mai rilette) vanno elencate con il motivo.
 - 2026-12-27 (sera) — Una sovrapposizione tra turni già assegnati da due strutture va nel report tra i «Tocca a te»; gli orari si prendono anche da una legenda mandata dalla struttura in un'email precedente; nei riassunti dei turni assegnati si contano solo quelli da oggi.
