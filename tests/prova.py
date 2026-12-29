@@ -3548,5 +3548,33 @@ motore.segna_doppioni(_rip, _D29)
 verifica("ripubblicato con nuova scadenza: vince l'avviso aperto anche sul vecchio scritto a mano",
          [_rip["v"].get("doppione_di"), _rip["n"].get("doppione_di")], ["n", None])
 
+print("Resoconto: una risposta con un incontro e i turni dice entrambe le cose")
+# 29/12: Stella Montis (29/12) propone l'incontro del 7/01 (chiavi e divisa) e i primi turni (8/1 mattina … 20/1 pomeriggio,
+# «se per Lei va bene»). Il passo diceva solo «colloquio di giovedì 07/01»: i turni proposti, la notizia più grossa, mancavano
+# (visto ricostruendo il resoconto con i dati veri del 29/12).
+_t_sm = ("Buon pomeriggio,\nabbiamo iniziato a predisporre la convenzione e, se per Lei va bene, potremmo incontrarci il 7 gennaio per la "
+         "consegna delle chiavi e della divisa e per condividere l'organizzazione dei primi sovraturni.\nL'ipotesi sarebbe la seguente:\n\n"
+         "  *\n08/01 – mattina\n  *\n09/01 – mattina\n  *\n10/01 – mattina\n  *\n11/01 – mattina\n  *\n12/01 – pomeriggio\n  *\n20/01 – pomeriggio\n\n"
+         "Un cordiale saluto.")
+_c_sm = {"s:sm": {"inviata_il": "2026-11-17", "risposte": [
+    {"data": "2026-12-14", "testo": "Confermo l'interesse a collaborare da gennaio."},
+    {"data": "2026-12-29", "testo": _t_sm, "incontro": {"data": "2027-01-07", "ora": None}}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:sm": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: conferma scritta."}}
+    _r_sm = invio.resoconto([{"chiave": "s:sm", "nome": "Stella Montis"}], {}, _c_sm, CFG, date(2026, 12, 29))[0]
+    verifica("Stella Montis: il passo dice l'incontro e i turni proposti", (_r_sm["esito"], _r_sm["prossimo"]),
+             ("sì", "Nuova risposta del 29/12: colloquio di giovedì 07/01 (letta in automatico: controllala). "
+                    "29/12: ti hanno mandato i turni: 8/1 mattina, 9/1 mattina, 10/1 mattina, 11/1 mattina, 12/1 pomeriggio, 20/1 pomeriggio. "
+                    "Segnali nel calendario e controlla che non si sovrappongano agli altri."))
+    verifica("Stella Montis: i turni entrano nel calendario", [t["data"] for t in _r_sm["turni_date"]],
+             ["2027-01-08", "2027-01-09", "2027-01-10", "2027-01-11", "2027-01-12", "2027-01-20"])
+    _c_sm["s:sm"]["risposte"][1]["testo"] = _t_sm.split("L'ipotesi")[0]
+    _r_sm = invio.resoconto([{"chiave": "s:sm", "nome": "Stella Montis"}], {}, _c_sm, CFG, date(2026, 12, 29))[0]
+    verifica("senza elenco di turni il passo resta solo l'incontro", _r_sm["prossimo"],
+             "Nuova risposta del 29/12: colloquio di giovedì 07/01 (letta in automatico: controllala).")
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -640,6 +640,8 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} {'confermato' if cosa == 'Colloquio' else 'fissata' if cosa == 'Visita medica' else 'confermata'} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
                                     + " (data letta in automatico: controllala).")
+                if posta.turni_assegnati(utile.get("testo") or ""):
+                    riga["prossimo"] += " " + passo_turni(utile, oggi)
             elif posta.turni_assegnati(utile.get("testo") or ""):
                 riga["prossimo"] = passo_turni(utile, oggi)
             elif posta.cose_annunciate(utile.get("testo") or ""):
@@ -657,6 +659,10 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga["prossimo"] = (f"Nuova risposta del {gg(utile['data'])}: {cosa_incontro(inc)} di {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
                                     + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
                                     + " (letta in automatico: controllala).")
+                # 29/12 Stella Montis: l'incontro del 7/01 e i primi turni (8/1 … 20/1) nella stessa email; il passo diceva solo
+                # l'incontro. Se la stessa risposta porta anche i turni, il passo li dice.
+                if posta.turni_assegnati(utile.get("testo") or ""):
+                    riga["prossimo"] += " " + passo_turni(utile, oggi)
             elif riga["esito"] == mano_prima.get("esito") and posta.turni_assegnati(utile.get("testo") or ""):
                 riga["prossimo"] = passo_turni(utile, oggi)
             elif riga["esito"] == mano_prima.get("esito") and posta.cose_annunciate(utile.get("testo") or ""):
