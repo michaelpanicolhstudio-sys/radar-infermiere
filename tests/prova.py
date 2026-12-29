@@ -3502,5 +3502,22 @@ verifica("email: solo l'inizio, l'oggetto non parla di turni",
          uscite.componi_email({**_vuoto, "data": "2027-01-02", "turni_vicini": uscite.turni_vicini([_r_ste], date(2027, 1, 2))}, None)[0],
          "Radar 02/01: 1 inizio di collaborazione")
 
+print("Contatti: il campo «turni» dei turni assegnati conta solo quelli che restano")
+# 29/12: problema aperto del 28/12 sera. In Contatti Molino ha «turni: 6 turni assegnati: 6/1 SP, 7/1 P, 17/1 notte, …» e dopo
+# il 7/01 avrebbe elencato anche i turni già fatti, a febbraio tutti (visto ricostruendo il resoconto per l'08/01 e il 01/02).
+# Stessa regola del passo (27/12, `passo_turni`): una frase con date si prova anche dopo le date.
+_mol_t = "6 turni assegnati: 6/1 SP, 7/1 P, 17/1 notte, 22/1 M, 23/1 SO, 30/1 SO"
+_mol_d = [{"data": d, "turno": t} for d, t in [("2027-01-06", "SP"), ("2027-01-07", "P"), ("2027-01-17", "notte"),
+                                                ("2027-01-22", "M"), ("2027-01-23", "SO"), ("2027-01-30", "SO")]]
+verifica("turni: prima del primo turno l'elenco è intero", invio.turni_da_mostrare(_mol_t, _mol_d, date(2027, 1, 5)), _mol_t)
+verifica("turni: l'08/01 restano 4", invio.turni_da_mostrare(_mol_t, _mol_d, date(2027, 1, 8)),
+         "6 turni assegnati, ne restano 4: 17/1 notte, 22/1 M, 23/1 SO, 30/1 SO")
+verifica("turni: il giorno del turno conta ancora", invio.turni_da_mostrare(_mol_t, _mol_d, date(2027, 1, 30)),
+         "6 turni assegnati, ne resta 1: 30/1 SO")
+verifica("turni: a febbraio tutti passati", invio.turni_da_mostrare(_mol_t, _mol_d, date(2027, 2, 1)),
+         "6 turni assegnati (dal 06/01 al 30/01), tutti passati")
+verifica("turni: un testo che non è un elenco di turni resta com'è", invio.turni_da_mostrare("diurni", [], date(2027, 2, 1)), "diurni")
+verifica("turni: se date e elenco non combaciano resta com'è", invio.turni_da_mostrare(_mol_t, _mol_d[:3], date(2027, 1, 8)), _mol_t)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

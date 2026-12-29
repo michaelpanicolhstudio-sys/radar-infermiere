@@ -888,6 +888,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             primo = min(t["data"] for t in riga["turni_date"])
             g, me = int(primo[8:10]), int(primo[5:7])
             riga["da_quando"] = ("dall'" if g in (8, 11) else "dal ") + f"{g} {_MESI_NOMI[me - 1]} (primo turno assegnato)"
+        riga["turni"] = turni_da_mostrare(riga.get("turni"), riga["turni_date"], oggi)
         # 29/12 Stella Montis: l'inizio annunciato senza turni assegnati va tra i turni dei prossimi giorni (email e Oggi).
         riga["inizio_annunciato"] = inizio_annunciato(risposte) if riga["esito"] not in ("no", "più avanti") else None
         righe.append(riga)
@@ -895,6 +896,25 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
     righe = _unisci_stessa_struttura(righe, contatti, ordine)
     _nota_strutture_con_no(righe)
     return sorted(righe, key=lambda r: (ordine.get(r["esito"], 9), -(r["euro_ora"] or 0), r["minuti"] if r["minuti"] is not None else 999))
+
+
+def turni_da_mostrare(turni: str | None, turni_date: list[dict], oggi: date) -> str | None:
+    """29/12 Molino: «6 turni assegnati: 6/1 SP, 7/1 P, …» in Contatti avrebbe elencato anche i turni già fatti. Come il passo
+    (`passo_turni`), dal giorno dopo il primo turno si contano solo quelli da oggi; se elenco e date non combaciano resta com'è."""
+    m = re.match(r"(\d+) turni assegnati: (.+)$", str(turni or ""))
+    if not m or not turni_date:
+        return turni
+    voci = [v.strip() for v in m.group(2).split(",")]
+    if len(voci) != len(turni_date) or int(m.group(1)) != len(voci):
+        return turni
+    restano = [v for v, d in zip(voci, turni_date) if (d.get("data") or "") >= oggi.isoformat()]
+    if len(restano) == len(voci):
+        return turni
+    gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+    if restano:
+        return f"{len(voci)} turni assegnati, ne rest{'a' if len(restano) == 1 else 'ano'} {len(restano)}: {', '.join(restano)}"
+    giorni = [d["data"] for d in turni_date]
+    return f"{len(voci)} turni assegnati (dal {gg(min(giorni))} al {gg(max(giorni))}), tutti passati"
 
 
 def inizio_annunciato(risposte: list[dict]) -> str | None:
