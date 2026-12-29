@@ -888,11 +888,24 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             primo = min(t["data"] for t in riga["turni_date"])
             g, me = int(primo[8:10]), int(primo[5:7])
             riga["da_quando"] = ("dall'" if g in (8, 11) else "dal ") + f"{g} {_MESI_NOMI[me - 1]} (primo turno assegnato)"
+        # 29/12 Stella Montis: l'inizio annunciato senza turni assegnati va tra i turni dei prossimi giorni (email e Oggi).
+        riga["inizio_annunciato"] = inizio_annunciato(risposte) if riga["esito"] not in ("no", "più avanti") else None
         righe.append(riga)
     ordine = {"da fare": 0, "sì": 1, "hai risposto": 1.5, "da leggere": 2, "più avanti": 3, "in attesa": 4, "no": 5}
     righe = _unisci_stessa_struttura(righe, contatti, ordine)
     _nota_strutture_con_no(righe)
     return sorted(righe, key=lambda r: (ordine.get(r["esito"], 9), -(r["euro_ora"] or 0), r["minuti"] if r["minuti"] is not None else 999))
+
+
+def inizio_annunciato(risposte: list[dict]) -> str | None:
+    """29/12 Stella Montis: «Partiamo il 08.01» (23/12) senza un elenco di turni: il primo giorno di lavoro non entrava tra i
+    turni dei prossimi giorni (email e Oggi). Data intera dell'inizio scritto nella risposta più recente che lo dice."""
+    for r in reversed(risposte or []):
+        if r.get("data"):
+            iso = posta.inizio_iso(solo_risposta(r.get("testo") or ""), date.fromisoformat(r["data"]))
+            if iso:
+                return iso
+    return None
 
 
 def passo_turni(risposta: dict, oggi: date) -> str:

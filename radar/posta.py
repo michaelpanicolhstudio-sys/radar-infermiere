@@ -430,14 +430,20 @@ def attesa_scaduta(testo: str, giorno_risposta: date, oggi: date) -> dict | None
         entro = giorno_risposta + timedelta(days=(_GIORNO_ENTRO[quando[:-1]] - giorno_risposta.weekday() - 1) % 7 + 1)
     if oggi <= entro:
         return None
-    inizio = data_inizio(testo)
-    if inizio:
-        anno = giorno_risposta.year + (1 if inizio[1] < giorno_risposta.month else 0)
-        try:
-            inizio = date(anno, inizio[1], inizio[0]).isoformat()
-        except ValueError:
-            inizio = None
-    return {"cosa": m.group(1).lower(), "entro": entro.isoformat(), "inizio": inizio}
+    return {"cosa": m.group(1).lower(), "entro": entro.isoformat(), "inizio": inizio_iso(testo, giorno_risposta)}
+
+
+def inizio_iso(testo: str, giorno_risposta: date) -> str | None:
+    """Data intera dell'inizio annunciato («Partiamo il 08.01» il 23/12 → "2027-01-08"): un mese prima di quello della
+    risposta è dell'anno dopo. Solo il testo della struttura, senza la citazione sotto."""
+    inizio = data_inizio(taglia_citazione(testo or ""))
+    if not inizio:
+        return None
+    anno = giorno_risposta.year + (1 if inizio[1] < giorno_risposta.month else 0)
+    try:
+        return date(anno, inizio[1], inizio[0]).isoformat()
+    except ValueError:
+        return None
 
 
 # 24/12 Molino (Denise Berteotti, 23/12): «Chiedo gentilmente di inviarci carta d'identità, codice fiscale, diploma di laurea ed

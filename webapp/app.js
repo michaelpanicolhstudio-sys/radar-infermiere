@@ -322,8 +322,9 @@
       lista.appendChild(el("button", { class: "priorita-riga", onclick: function () {
         MESE_PL = x.data.slice(0, 7); GIORNO_PL = x.data; cambiaVista("planner");
       } }, iconaPriorita("calendario"),
-        el("span", {}, el("small", { text: "Turno · " + giornoBreve(x.data) + (x.dalle && x.alle ? " · " + x.dalle + "–" + x.alle : "") + (x.comune ? " · " + x.comune : "") }),
-          el("strong", { text: x.nome }), el("span", { text: "Turno " + (x.turno || "") })),
+        el("span", {}, el("small", { text: (x.inizio ? "Inizio" : "Turno") + " · " + giornoBreve(x.data) + (x.dalle && x.alle ? " · " + x.dalle + "–" + x.alle : "") + (x.comune ? " · " + x.comune : "") }),
+          // 29/12 Stella Montis: il primo giorno annunciato («Partiamo il 08.01») senza turni assegnati.
+          el("strong", { text: x.nome }), el("span", { text: x.inizio ? "Primo giorno annunciato (orario da chiedere)" : "Turno " + (x.turno || "") })),
         el("span", { "aria-hidden": "true", text: "›" })));
     });
     righe.filter(inDaFare).forEach(function (r) {

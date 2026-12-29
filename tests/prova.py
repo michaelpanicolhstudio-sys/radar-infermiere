@@ -3477,5 +3477,30 @@ if shutil.which("node"):
         capture_output=True, text=True, check=True).stdout)
     verifica("app: il turno resta in Oggi fino al suo giorno, poi no; senza dati niente", _ris, [1, 0, 0])
 
+print("Email e app: l'inizio annunciato da una struttura entra tra i turni dei prossimi giorni")
+# 29/12: Stella Montis ha scritto il 23/12 «Partiamo il 08.01» (35 h/settimana, la copertura più grossa), ma senza un elenco
+# di turni non c'erano `turni_date`: dal 01/01 l'email avrebbe detto solo i turni di Molino e Oggi in app nulla, proprio
+# sul primo giorno di lavoro alla struttura più grande (visto ricostruendo il resoconto con i dati veri per il 01, 05 e 08/01).
+_stella = [{"data": "2026-12-23", "testo": "Buongiorno Michael, Partiamo il 08.01 per convenzione e dettagli entro prossima settimana. Saluti"}]
+verifica("inizio annunciato: «Partiamo il 08.01» del 23/12 è l'8 gennaio 2027", invio.inizio_annunciato(_stella), "2027-01-08")
+verifica("inizio annunciato: senza frase d'inizio niente", invio.inizio_annunciato([{"data": "2026-12-23", "testo": "Grazie, a presto"}]), None)
+verifica("inizio annunciato: la frase citata sotto (di Michael) non conta",
+         invio.inizio_annunciato([{"data": "2026-12-23", "testo": "Va bene.\n\nIl giorno mar 22 dic 2026 Michael ha scritto:\n> partiamo il 08.01?"}]), None)
+_r_ste = {"nome": "Cooperativa Sociale Stella Montis", "comune": "Fondo", "esito": "sì", "turni_date": [], "inizio_annunciato": "2027-01-08"}
+_tv3 = uscite.turni_vicini([_r_mol, _r_ste, {**_r_ste, "nome": "Altra", "esito": "più avanti"}], date(2027, 1, 5))
+verifica("05/01: Molino il 6/01 e l'inizio di Stella Montis l'8/01 (i «più avanti» no)",
+         [(x["data"], x.get("turno"), x.get("inizio", False), x["nome"]) for x in _tv3],
+         [("2027-01-06", "SP", False, "A.P.S.P. Residenza Molino"), ("2027-01-08", None, True, "Cooperativa Sociale Stella Montis")])
+verifica("02/01: l'8/01 è a 6 giorni, c'è già", [x["data"] for x in uscite.turni_vicini([_r_ste], date(2027, 1, 2))], ["2027-01-08"])
+verifica("con i turni assegnati l'inizio non si ripete (vale il primo turno)",
+         [x.get("inizio", False) for x in uscite.turni_vicini([{**_r_mol, "inizio_annunciato": "2027-01-06"}], date(2027, 1, 5))], [False])
+_o3, _t3, _h3 = uscite.componi_email({**_vuoto, "data": "2027-01-05", "turni_vicini": _tv3}, None)
+verifica("email: l'oggetto conta il turno e l'inizio a parte", _o3, "Radar 05/01: 1 turno nei prossimi giorni, 1 inizio di collaborazione")
+verifica("email: la riga dell'inizio dice il giorno, la struttura e che l'orario non è scritto",
+         "- venerdì 8 gennaio – inizio annunciato: Cooperativa Sociale Stella Montis (Fondo); orario non scritto, chiedilo se non lo sai" in _t3, True)
+verifica("email: solo l'inizio, l'oggetto non parla di turni",
+         uscite.componi_email({**_vuoto, "data": "2027-01-02", "turni_vicini": uscite.turni_vicini([_r_ste], date(2027, 1, 2))}, None)[0],
+         "Radar 02/01: 1 inizio di collaborazione")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

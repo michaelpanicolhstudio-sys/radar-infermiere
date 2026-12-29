@@ -91,10 +91,18 @@ def turni_vicini(resoconto: list[dict], oggi: date, giorni: int = 7, adesso: dat
                 continue
             vicini.append({"nome": estrai.nome_da_mostrare(r.get("nome") or ""), "comune": r.get("comune"),
                            "data": t["data"], "turno": t.get("turno"), "dalle": dalle, "alle": alle})
+        # 29/12 Stella Montis («Partiamo il 08.01»): il primo giorno annunciato senza turni assegnati è un impegno a giorno fisso.
+        inizio = r.get("inizio_annunciato")
+        if inizio and not r.get("turni_date") and oggi.isoformat() <= inizio <= fine:
+            vicini.append({"nome": estrai.nome_da_mostrare(r.get("nome") or ""), "comune": r.get("comune"),
+                           "data": inizio, "turno": None, "dalle": None, "alle": None, "inizio": True})
     return sorted(vicini, key=lambda x: (x["data"], x.get("dalle") or ""))
 
 
 def _riga_turno(t: dict, oggi: date) -> str:
+    if t.get("inizio"):
+        return (f"{_quando({'data': t['data']}, oggi)} – inizio annunciato: {t.get('nome') or 'n.d.'}"
+                + (f" ({t['comune']})" if t.get("comune") else "") + "; orario non scritto, chiedilo se non lo sai")
     orario = f" {t['dalle']}–{t['alle']}" if t.get("dalle") and t.get("alle") else ""
     return f"{_quando({'data': t['data']}, oggi)} – turno {t.get('turno') or ''}{orario}: {t.get('nome') or 'n.d.'}".replace("turno :", "turno:") + (
         f" ({t['comune']})" if t.get("comune") else "")
@@ -251,8 +259,11 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
     parti = []
     if appuntamenti:
         parti.append(_conta(len(appuntamenti), "appuntamento", "appuntamenti"))
-    if turni:
-        parti.append(_conta(len(turni), "turno nei prossimi giorni", "turni nei prossimi giorni"))
+    inizi = [t for t in turni if t.get("inizio")]
+    if len(turni) > len(inizi):
+        parti.append(_conta(len(turni) - len(inizi), "turno nei prossimi giorni", "turni nei prossimi giorni"))
+    if inizi:
+        parti.append(_conta(len(inizi), "inizio di collaborazione", "inizi di collaborazione"))
     if risposte:
         parti.append(_conta(len(risposte), "risposta arrivata", "risposte arrivate"))
     da_scrivere = [r for r in da_fare if r.get("esito_da_scrivere")]
