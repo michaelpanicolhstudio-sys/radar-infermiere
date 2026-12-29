@@ -791,7 +791,9 @@ def segna_doppioni(memoria: dict, oggi: date) -> list[dict]:
         togli_dal_doppione(a)
 
     def preferenza(a: dict):
-        return (a.get("origine") != "manuale", -(date.fromisoformat(a["pubblicato"]).toordinal() if a.get("pubblicato") else 0),
+        # 29/12: prima chi è ancora aperto. Il bando Eggental ripubblicato (scade l'08/01) restava doppione di quello
+        # di novembre già scaduto (stesso datore, titolo e zona; vinceva il più vecchio) e dal 10/12 non si vedeva.
+        return (e_scaduto(a, oggi), a.get("origine") != "manuale", -(date.fromisoformat(a["pubblicato"]).toordinal() if a.get("pubblicato") else 0),
                 -a.get("punteggio", 0), a.get("primo_visto", ""))
 
     def risolvi(gruppi: dict, stesso_bando: bool = False) -> None:

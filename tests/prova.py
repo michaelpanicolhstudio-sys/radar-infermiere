@@ -3519,5 +3519,34 @@ verifica("turni: a febbraio tutti passati", invio.turni_da_mostrare(_mol_t, _mol
 verifica("turni: un testo che non è un elenco di turni resta com'è", invio.turni_da_mostrare("diurni", [], date(2027, 2, 1)), "diurni")
 verifica("turni: se date e elenco non combaciano resta com'è", invio.turni_da_mostrare(_mol_t, _mol_d[:3], date(2027, 1, 8)), _mol_t)
 
+print("Doppioni: un bando nuovo e aperto non resta nascosto dietro quello vecchio e scaduto")
+# 29/12: il bando comune Eggental (Claraheim, Leoheim, Peter Paul Schrott) ripubblicato l'11/12 con scadenza 08/01 era
+# segnato come doppione del bando di novembre (scaduto il 30/11): stesso datore, titolo e zona, e vinceva il più vecchio
+# (visto nei dati: 27ecb992bacb, 1ecaaab78c3a, 65eb39c57947 con `doppione_di` = 21790443e949, scaduto). Dal 10/12 non si vedeva.
+_D29 = date(2026, 12, 29)
+_vds = "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/"
+_eg = {}
+for _k, _dat, _zona, _sc, _pdf, _pt, _pv in [
+        ("c1", "Claraheim", "Cornedo all'Isarco", "2026-11-30", "20261104_kundmachung_berufskrankenpfleger_0.pdf", 37, "2026-11-13"),
+        ("l1", "Leoheim", "Nova Levante", "2026-11-30", "20261104_kundmachung_berufskrankenpfleger_1.pdf", 30, "2026-11-13"),
+        ("s1", "Peter Paul Schrott", "Nova Ponente", "2026-11-30", "20261104_kundmachung_berufskrankenpfleger.pdf", 30, "2026-11-13"),
+        ("c2", "Claraheim", "Cornedo all'Isarco", "2027-01-08", "20261211_kundmachung_berufskrankenpfleger_0.pdf", 37, "2026-12-10"),
+        ("l2", "Leoheim", "Nova Levante", "2027-01-08", "20261211_kundmachung_berufskrankenpfleger.pdf", 30, "2026-12-10"),
+        ("s2", "Peter Paul Schrott", "Nova Ponente", "2027-01-08", "20261211_kundmachung_berufskrankenpfleger_1.pdf", 30, "2026-12-10")]:
+    _eg[_k] = {"id": _k, "titolo": "Infermiere/a", "datore": f'Seniorenwohnheim "{_dat}"', "zona": _zona, "scadenza": _sc,
+               "contratto": "Concorso / graduatoria", "pdf_letti": [_vds + _pdf], "punteggio": _pt, "primo_visto": _pv, "avvisi": []}
+motore.segna_doppioni(_eg, _D29)
+verifica("Eggental: il bando di dicembre (aperto) si vede, quello di novembre (scaduto) no",
+         {k: _eg[k].get("doppione_di") for k in ["c1", "l1", "s1", "c2", "l2", "s2"]},
+         {"c1": "c2", "l1": "c2", "s1": "c2", "c2": None, "l2": "c2", "s2": "c2"})
+verifica("Eggental: il bando aperto è visibile e aperto", motore.aperto(_eg["c2"], _D29, CFG), True)
+_rip = {"v": {"id": "v", "titolo": "Incarichi libero-professionali di infermiere", "datore": "APSP Vannetti", "zona": "Rovereto",
+              "scadenza": "2026-11-27", "contratto": "P.IVA / libera professione", "punteggio": 70, "primo_visto": "2026-11-13", "origine": "manuale"},
+        "n": {"id": "n", "titolo": "Incarichi libero-professionali di infermiere", "datore": "APSP Vannetti", "zona": "Rovereto",
+              "scadenza": "2027-01-31", "contratto": "P.IVA / libera professione", "punteggio": 60, "primo_visto": "2026-12-20"}}
+motore.segna_doppioni(_rip, _D29)
+verifica("ripubblicato con nuova scadenza: vince l'avviso aperto anche sul vecchio scritto a mano",
+         [_rip["v"].get("doppione_di"), _rip["n"].get("doppione_di")], ["n", None])
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)
