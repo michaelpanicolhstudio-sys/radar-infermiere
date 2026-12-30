@@ -3610,5 +3610,23 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+print("Resoconto: un incontro nello stesso giorno di un turno di un'altra struttura")
+# 30/12: Stella Montis propone l'incontro del 7/01 a Fondo (ora non scritta) e il 7/01 Michael ha il pomeriggio a Molino
+# (P, 13:30–19:30, Dro). Il controllo delle sovrapposizioni guarda solo i turni con orario: nessun avviso (problema aperto (2)).
+_righe_it = [{"nome": "Stella Montis", "comune": "Fondo", "esito": "da fare", "prossimo": "Proposta.",
+              "incontro": {"data": "2027-01-07", "ora": None}, "turni_date": []},
+             {"nome": "A.P.S.P. Residenza Molino", "comune": "Dro", "esito": "sì", "prossimo": "Turni.", "incontro": None,
+              "turni_date": [{"data": "2027-01-07", "turno": "P", "dalle": "13:30", "alle": "19:30"}]},
+             {"nome": "Casa X", "comune": "Arco", "esito": "no", "prossimo": "No.", "incontro": None,
+              "turni_date": [{"data": "2027-01-07", "turno": "M"}]}]
+invio._nota_incontri_e_turni(_righe_it, date(2026, 12, 30))
+verifica("incontro senza ora nel giorno di un turno: il passo lo dice", _righe_it[0]["prossimo"],
+         "Proposta. Attenzione: il 07/01 hai anche il turno P di A.P.S.P. Residenza Molino (Dro, 13:30–19:30): "
+         "l'ora dell'incontro non è scritta, concordala in modo che non si sovrapponga.")
+verifica("le altre righe non cambiano", [r["prossimo"] for r in _righe_it[1:]], ["Turni.", "No."])
+_righe_it[0]["prossimo"] = "Proposta."
+invio._nota_incontri_e_turni(_righe_it, date(2027, 1, 8))
+verifica("incontro passato: nessun avviso", _righe_it[0]["prossimo"], "Proposta.")
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

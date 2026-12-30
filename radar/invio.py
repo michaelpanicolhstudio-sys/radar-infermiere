@@ -924,6 +924,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
     ordine = {"da fare": 0, "sì": 1, "hai risposto": 1.5, "da leggere": 2, "più avanti": 3, "in attesa": 4, "no": 5}
     righe = _unisci_stessa_struttura(righe, contatti, ordine)
     _nota_strutture_con_no(righe)
+    _nota_incontri_e_turni(righe, oggi)
     return sorted(righe, key=lambda r: (ordine.get(r["esito"], 9), -(r["euro_ora"] or 0), r["minuti"] if r["minuti"] is not None else 999))
 
 
@@ -1012,6 +1013,30 @@ def turni_sovrapposti(righe: list[dict], oggi: date) -> list[dict]:
             if a["nome"] != b["nome"]:
                 fuori.append({"data": b["data"], "a": a, "b": b, "minuti": min(fa, fb) - ib})
     return fuori
+
+
+def _nota_incontri_e_turni(righe: list[dict], oggi: date) -> None:
+    """30/12: Stella Montis propone l'incontro del 7/01 a Fondo senza ora, e il 7/01 pomeriggio Michael è di turno a Molino
+    (Dro, 13:30–19:30). Nessuno lo diceva: il controllo delle sovrapposizioni guarda solo turni con orario. Se un incontro
+    futuro cade lo stesso giorno di un turno assegnato da un'altra struttura, il passo dell'incontro lo dice."""
+    gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
+    for r in righe or []:
+        inc = r.get("incontro") or {}
+        if r.get("esito") in ("no",) or not inc.get("data") or inc["data"] < oggi.isoformat() or not r.get("prossimo"):
+            continue
+        stessi = []
+        for altra in righe:
+            if altra is r or altra.get("esito") in ("no", "più avanti"):
+                continue
+            for t in altra.get("turni_date") or []:
+                if t.get("data") == inc["data"]:
+                    tra = ", ".join(x for x in (altra.get("comune"), f"{t['dalle']}–{t['alle']}" if t.get("dalle") and t.get("alle") else "") if x)
+                    stessi.append(" ".join(x for x in ("il turno", t.get("turno") or "", "di", estrai.nome_da_mostrare(altra.get("nome") or "")) if x)
+                                  + (f" ({tra})" if tra else ""))
+        if stessi:
+            r["prossimo"] += (f" Attenzione: il {gg(inc['data'])} hai anche {' e '.join(stessi)}"
+                              + (": l'ora dell'incontro non è scritta, concordala in modo che non si sovrapponga."
+                                 if not inc.get("ora") else f": controlla che l'incontro delle {inc['ora']} non si sovrapponga."))
 
 
 _PAROLE_COMUNI = {"santa", "santo", "sankt", "castel", "castello", "monte", "villa", "valle", "terme", "nuovo", "nuova"}
