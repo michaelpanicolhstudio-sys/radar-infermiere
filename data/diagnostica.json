@@ -31,7 +31,7 @@
     ],
     [
      "Fondazione Martinsheim.",
-     "https://www.vds-suedtirol.it/it/swh/470/job/auswahlverfahren-verwaltungsleiterinerster-mitarbeiterin-procedura-di-selezione"
+     "https://www.vds-suedtirol.it/it/swh/470/job/auswahlverfahren-verwaltungsleiterinerster-mitarbeiterin-procedura-di-selezione-0"
     ],
     [
      "Fondazione Casa di Riposo Santa Valburga A.P.S.P.",
@@ -1052,19 +1052,19 @@
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=1"
     },
     {
-     "candidati": 0,
+     "candidati": 1,
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=2"
     },
     {
-     "candidati": 1,
+     "candidati": 0,
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=3"
     },
     {
-     "candidati": 1,
+     "candidati": 0,
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=4"
     },
     {
-     "candidati": 1,
+     "candidati": 2,
      "url": "https://www.asuit.tn.it/bandi-concorsi?page=5"
     },
     {
@@ -1104,6 +1104,61 @@
      "la pagina oggi non nomina infermieri: forse la posizione è chiusa"
     ]
    ]
+  },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
   },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
@@ -1443,18 +1498,52 @@
    "scartati": []
   },
   "OPI Bolzano – offerte di lavoro": {
-   "accettati": [],
+   "accettati": [
+    "Ricerca infermiere professionale — Hotel Palace Merano",
+    "Cerchiamo infermiere:i (m/f/d) per la nostra RSA Ciasa de Palsa Ojöp Frëinademetz",
+    "La casa di riposo di Silandro cerca nuovi collaboratori/trici"
+   ],
+   "gia_scartati": [
+    [
+     "Ricerca di funzionario sanitario in comando presso l’INPS di Bolzano",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/ricerca-di-funzionario-sanitario-in-comando-presso-linps-di-bolzano/",
+     "2026-12-23"
+    ],
+    [
+     "Infermiere a Caorle",
+     "fuori regione",
+     "https://www.opibz.it/infermiere-a-caorle/",
+     "2026-12-23"
+    ],
+    [
+     "Cerchiamo un RESPONSABILE TECNICO-ASSISTENZIALE",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-responsabile-tecnico-assistenziale/",
+     "2026-12-23"
+    ],
+    [
+     "CERCHIAMO UN/UNA RESPONSABILE DI PIANO",
+     "ruolo diverso (dal titolo)",
+     "https://www.opibz.it/cerchiamo-un-una-responsabile-di-piano/",
+     "2026-12-23"
+    ],
+    [
+     "INPS – Ricerca infermiere/a",
+     "ruolo diverso (coordinamento, direzione o comando)",
+     "https://www.opibz.it/inps-ricerca-infermiere-a/",
+     "2026-12-23"
+    ]
+   ],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 12001,
-     "inizio": "Un momento, per favore… Loader Attendi che la tua richiesta venga verificata…",
-     "link_in_pagina": [],
-     "titolo": "Un momento, per favore…",
+     "candidati": 20,
      "url": "https://www.opibz.it/?page_id=5109"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [],
+   "senza_pdf": []
   },
   "OPI Trento – annunci di lavoro": {
    "accettati": [
@@ -1796,7 +1885,7 @@
    ]
   }
  },
- "richieste": 100,
+ "richieste": 102,
  "strutture": {
   "saltato": "aggiornato il 2026-12-27"
  }
