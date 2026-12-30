@@ -280,6 +280,12 @@ RE_CHIEDE_DISP = re.compile(r"(?:chied\w*|indic\w*|comunic\w*|far\w*\s+sapere|se
                             r"(?:quando|quali\s+giorn\w*|che\s+giorn\w*)[^.?!\n]{0,40}?(?:potrebbe|può|sarebbe|preferisce)\b[^.?!\n]{0,40}?"
                             r"(?:colloqui|incontr|venire|passare)|"
                             r"wann\s+(?:hätten|haben)\s+sie\s+zeit", re.I)
+# 30/12 Stella Montis: «se per Lei va bene, potremmo incontrarci il 7 gennaio» e l'elenco dei primi turni: è una proposta che
+# aspetta il sì di Michael, non un appuntamento già fissato.
+RE_CHIEDE_CONFERMA = re.compile(r"\bse\s+(?:per\s+(?:lei|te|voi)\s+)?(?:le|ti|vi)?\s*va\s+bene|\bse\s+(?:è|e['’]?)\s+d['’]\s*accordo|"
+                                r"(?:attendo|attendiamo|aspetto|aspettiamo|in\s+attesa\s+d\w*)\s+(?:(?:una|sua|tua|vostra|cortese|gentile)\s+)*conferma|"
+                                r"\b(?:mi|ci)\s+(?:faccia|fai|fate)\s+sapere\s+se|\bpu(?:ò|o'|oi)\s+confermar|\bconfermi\b|"
+                                r"wenn\s+es\s+(?:ihnen|dir)\s+passt|bitte\s+um\s+(?:kurze\s+)?best[äa]tigung", re.I)
 RE_RICHIAMA_A_GIORNI = re.compile(r"\b(?:contattar|chiamar|richiamar|ricontattar|sentir)\w*[^.?!\n]{0,30}?"
                                   r"\b(?:oggi|domani|dopodomani|in\s+giornata|a\s+breve|lunedì|martedì|mercoledì|giovedì|venerdì)\b", re.I)
 RE_COLLABORA_LP = re.compile(r"(?<!non\s)collabor\w*\s+(?:anche\s+|già\s+)?con\s+(?:gli\s+|degli\s+|dei\s+)?(?:infermier\w*|liberi\s+professionist)", re.I)
@@ -861,6 +867,23 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                             + ("Se non l'hai già fatto dalla tua casella, rispondi con Claude allegandoli." if verbo == "inviare"
                                else "Preparali per il giorno dell'appuntamento."))
                     break
+        # 30/12 Stella Montis: il 29/12 propongono l'incontro del 7/01 e i primi turni «se per Lei va bene»; la riga restava
+        # «sì» con «Segnali nel calendario», e nessuno diceva a Michael che aspettano la sua conferma. Una proposta (incontro
+        # futuro o turni) che chiede il suo sì, senza una sua risposta dopo né un esito a mano più nuovo, è «Tocca a te».
+        if ultima and ultima.get("data") and riga["esito"] in ("sì", "più avanti", "in attesa", "da leggere") \
+                and not riga.get("dopo_incontro") and RE_CHIEDE_CONFERMA.search(solo_risposta(ultima.get("testo") or "")) \
+                and not any((m.get("data") or "") >= ultima["data"] for m in mie) \
+                and not (mano and (mano.get("aggiornato") or "") >= ultima["data"]):
+            inc_u = ultima.get("incontro") or {}
+            futuro = (inc_u.get("data") or "") >= oggi.isoformat()
+            if futuro or posta.turni_assegnati(ultima.get("testo") or ""):
+                cosa = " e ".join(x for x in (cosa_incontro(inc_u) if futuro else "",
+                                               "turni" if posta.turni_assegnati(ultima.get("testo") or "") else "") if x)
+                riga["esito"] = "da fare"
+                riga["prossimo"] = ((riga["prossimo"] + " ") if riga.get("prossimo") else "") + (
+                    f"È una proposta ({cosa}): chiedono se ti va bene. Rispondi alla loro email per confermare o proporre altro"
+                    + (" e chiedi l'ora dell'incontro, che non è scritta" if futuro and not inc_u.get("ora") else "")
+                    + "; se hai già risposto dalla tua casella, scrivilo con Claude.")
         if riga["euro_ora"]:
             dal_passo = {}
             if mano_conti.get("prossimo") and not mano_conti.get("turni_max_mese"):

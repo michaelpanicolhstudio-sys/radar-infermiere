@@ -3564,15 +3564,49 @@ try:
     invio.esiti_manuali = lambda percorso=None: {"s:sm": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: conferma scritta."}}
     _r_sm = invio.resoconto([{"chiave": "s:sm", "nome": "Stella Montis"}], {}, _c_sm, CFG, date(2026, 12, 29))[0]
     verifica("Stella Montis: il passo dice l'incontro e i turni proposti", (_r_sm["esito"], _r_sm["prossimo"]),
-             ("sì", "Nuova risposta del 29/12: colloquio di giovedì 07/01 (letta in automatico: controllala). "
+             ("da fare", "Nuova risposta del 29/12: colloquio di giovedì 07/01 (letta in automatico: controllala). "
                     "29/12: ti hanno mandato i turni: 8/1 mattina, 9/1 mattina, 10/1 mattina, 11/1 mattina, 12/1 pomeriggio, 20/1 pomeriggio. "
-                    "Segnali nel calendario e controlla che non si sovrappongano agli altri."))
+                    "Segnali nel calendario e controlla che non si sovrappongano agli altri. "
+                    "È una proposta (colloquio e turni): chiedono se ti va bene. Rispondi alla loro email per confermare o proporre altro "
+                    "e chiedi l'ora dell'incontro, che non è scritta; se hai già risposto dalla tua casella, scrivilo con Claude."))
     verifica("Stella Montis: i turni entrano nel calendario", [t["data"] for t in _r_sm["turni_date"]],
              ["2027-01-08", "2027-01-09", "2027-01-10", "2027-01-11", "2027-01-12", "2027-01-20"])
     _c_sm["s:sm"]["risposte"][1]["testo"] = _t_sm.split("L'ipotesi")[0]
     _r_sm = invio.resoconto([{"chiave": "s:sm", "nome": "Stella Montis"}], {}, _c_sm, CFG, date(2026, 12, 29))[0]
     verifica("senza elenco di turni il passo resta solo l'incontro", _r_sm["prossimo"],
-             "Nuova risposta del 29/12: colloquio di giovedì 07/01 (letta in automatico: controllala).")
+             "Nuova risposta del 29/12: colloquio di giovedì 07/01 (letta in automatico: controllala). "
+             "È una proposta (colloquio): chiedono se ti va bene. Rispondi alla loro email per confermare o proporre altro "
+             "e chiedi l'ora dell'incontro, che non è scritta; se hai già risposto dalla tua casella, scrivilo con Claude.")
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
+print("Resoconto: una proposta che chiede il sì di Michael è «Tocca a te»")
+# 30/12: Stella Montis il 29/12 propone l'incontro del 7/01 e i primi turni «se per Lei va bene». La riga restava «sì» con
+# «Segnali nel calendario»: nessun «Tocca a te», nessuna riga nell'email tra le cose da fare (visto ricostruendo il resoconto
+# con i dati veri del 30/12). Dopo una risposta di Michael, o con un incontro confermato senza domanda, no.
+verifica("«se per Lei va bene» chiede conferma", bool(invio.RE_CHIEDE_CONFERMA.search(_t_sm)), True)
+verifica("«attendo sua conferma» chiede conferma", bool(invio.RE_CHIEDE_CONFERMA.search("Attendo sua cortese conferma.")), True)
+verifica("«Le confermo l'incontro» non chiede conferma",
+         bool(invio.RE_CHIEDE_CONFERMA.search("Le confermo l'incontro del 7 gennaio alle 10. Cordiali saluti")), False)
+_c_cf = {"s:cf": {"inviata_il": "2026-11-17", "risposte": [
+    {"data": "2026-12-14", "testo": "Confermo l'interesse a collaborare da gennaio."},
+    {"data": "2026-12-29", "testo": _t_sm, "incontro": {"data": "2027-01-07", "ora": None}}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:cf": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: conferma scritta."}}
+    _r_cf = invio.resoconto([{"chiave": "s:cf", "nome": "Stella Montis"}], {}, _c_cf, CFG, date(2026, 12, 30))[0]
+    verifica("proposta con «se per Lei va bene»: Tocca a te", _r_cf["esito"], "da fare")
+    verifica("i turni proposti restano nel calendario", len(_r_cf["turni_date"]), 6)
+    _c_cf["s:cf"]["mie_risposte"] = [{"data": "2026-12-30", "a": "x@y.it"}]
+    _r_cf = invio.resoconto([{"chiave": "s:cf", "nome": "Stella Montis"}], {}, _c_cf, CFG, date(2026, 12, 30))[0]
+    verifica("dopo la risposta di Michael non è più «da fare»", _r_cf["esito"] != "da fare", True)
+    _c_cf["s:cf"].pop("mie_risposte")
+    _c_cf["s:cf"]["risposte"][1]["testo"] = "Le confermo l'incontro del 7 gennaio per la consegna delle chiavi."
+    _r_cf = invio.resoconto([{"chiave": "s:cf", "nome": "Stella Montis"}], {}, _c_cf, CFG, date(2026, 12, 30))[0]
+    verifica("incontro confermato senza domanda: resta «sì»", _r_cf["esito"], "sì")
+    _c_cf["s:cf"]["risposte"][1]["testo"] = _t_sm
+    _r_cf = invio.resoconto([{"chiave": "s:cf", "nome": "Stella Montis"}], {}, _c_cf, CFG, date(2027, 1, 8))[0]
+    verifica("passato l'incontro, la domanda non è più «da fare»", _r_cf["esito"] != "da fare", True)
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
