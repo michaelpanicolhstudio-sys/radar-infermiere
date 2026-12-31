@@ -1,5 +1,5 @@
 {
- "data": "2026-12-30",
+ "data": "2026-12-31",
  "esplora": [
   {
    "caratteri": 3405,
@@ -150,7 +150,7 @@
    "url": "https://www.vds-suedtirol.it/it/jobs"
   },
   {
-   "caratteri": 2914,
+   "caratteri": 2874,
    "inizio": "Die Stiftung St. Elisabeth ist mehr als eine Pflegeinstitution. Mit 5 Seniorenwohnheimen, 2 Privatkliniken, einem Bildungs- & Tagungszentrum, einem Mehrgenerationenhaus und einer Kita bieten wir an 7 Standorten im ganzen Land Raum für verschiedenste Talente und Qualifikationen. 7 Standorte 700 Mitar",
    "link": [
     [
@@ -196,10 +196,6 @@
     [
      "Stationsarzt/Stationsärztin (m/w/d) Marienklinik (Bozen) Vollzeit",
      "https://stiftung-st-elisabeth.onboard.org/de/jobs/VG8DJxG9"
-    ],
-    [
-     "Krankenpfleger/Krankenpflegerin (m/w/d) Marienklinik (Bozen) Vollzeit,",
-     "https://stiftung-st-elisabeth.onboard.org/de/jobs/54WXJ7G9"
     ],
     [
      "Hausmeister/Hausmeisterin (m/w/d) Marienklinik (Bozen) Vollzeit",
@@ -642,7 +638,7 @@
    "url": "https://www.civicatnapsp.it/"
   },
   {
-   "caratteri": 2159,
+   "caratteri": 2118,
    "inizio": "S. Spirito - Fondazione Montel dal curare al prendersi cura Tutti i servizi Contatti Azienda Pubblica di Servizi alla Persona Orientiamo la nostra attività al rispetto della dignità della persona e alla garanzia del principio di riservatezza. Garantiamo adeguatezza, flessibilità e personalizzazione ",
    "link": [
     [
@@ -682,8 +678,12 @@
      "https://www.apsp-pergine.it/principale/servizi_residenziali/residenza_sanitaria_assistenziale/"
     ],
     [
-     "Casa di Soggiorno",
+     "Accoglienza per anziani",
      "https://www.apsp-pergine.it/principale/servizi_residenziali/casa_di_soggiorno/"
+    ],
+    [
+     "Nucleo MIFA (p.l. a minor fabbisogno assistenziale)",
+     "https://www.apsp-pergine.it/principale/servizi_residenziali/nucleo-mifa-pl-a-minor-fabbisogno-assistenziale/"
     ],
     [
      "Nucleo Alzheimer",
@@ -744,10 +744,6 @@
     [
      "RETTE E TARIFFE",
      "https://www.apsp-pergine.it/principale/servizi_domiciliari_e_alberghieri/rette_e_tariffe-5/"
-    ],
-    [
-     "Servizi informativi e consulenziali",
-     "https://www.apsp-pergine.it/principale/servizi_informativi_e_consulenziali/"
     ]
    ],
    "titolo": "S. Spirito - Fondazione Montel",
@@ -1307,13 +1303,21 @@
    "accettati": [],
    "pagine": [
     {
-     "candidati": 0,
-     "caratteri": 439,
+     "candidati": 1,
+     "caratteri": 1271,
      "titolo_feed": "Google Alert - infermiere lavoro Rovereto OR Riva OR Arco OR Pergine OR Cles",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
+     "notizia, non un'offerta di lavoro",
+     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html"
+    ]
+   ],
+   "senza_pdf": []
   },
   "Google Alerts 17": {
    "accettati": [],
@@ -1377,23 +1381,23 @@
   },
   "Google Alerts 4": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "Licenziato da Ast Macerata per aver svolto doppio lavoro : Corte dei conti condanna ...",
-     "notizia, non un'offerta di lavoro",
-     "https://nursetimes.org/licenziato-da-ast-macerata-per-aver-svolto-doppio-lavoro-corte-dei-conti-condanna-infermiere-a-restituire-8-100-euro",
-     "2026-12-29"
-    ]
-   ],
    "pagine": [
     {
      "candidati": 1,
-     "caratteri": 1365,
+     "caratteri": 1246,
      "titolo_feed": "Google Alert - infermiere Trento OR Trentino lavoro",
      "url": "feed"
     }
    ],
-   "scartati": []
+   "pdf_scartati": [],
+   "scartati": [
+    [
+     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
+     "notizia, non un'offerta di lavoro",
+     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html"
+    ]
+   ],
+   "senza_pdf": []
   },
   "Google Alerts 5": {
    "accettati": [],
@@ -1475,7 +1479,7 @@
    ],
    "pagine": [
     {
-     "caratteri": 2914,
+     "caratteri": 2874,
      "inizio": "Die Stiftung St. Elisabeth ist mehr als eine Pflegeinstitution. Mit 5 Seniorenwohnheimen, 2 Privatkliniken, einem Bildungs- & Tagungszentrum, einem Mehrgenerationenhaus und einer Kita bieten wir an 7 Standorten im ganzen Land Raum für verschiedenste Talente und Qualifikationen. 7 Standorte 700 Mitarbeitende Unsere Einrichtungen 1 Freyenthurn Mühlbach 2 Grieserhof Bozen 3 Jesuheim Girlan 4 Lebensrä",
      "pdf": [],
      "url": "https://www.martinsbrunn.it/job-karriere/"
@@ -1885,7 +1889,7 @@
    ]
   }
  },
- "richieste": 102,
+ "richieste": 105,
  "strutture": {
   "saltato": "aggiornato il 2026-12-27"
  }
