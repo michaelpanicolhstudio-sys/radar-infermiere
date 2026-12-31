@@ -638,7 +638,7 @@
    "url": "https://www.civicatnapsp.it/"
   },
   {
-   "caratteri": 2118,
+   "caratteri": 2063,
    "inizio": "S. Spirito - Fondazione Montel dal curare al prendersi cura Tutti i servizi Contatti Azienda Pubblica di Servizi alla Persona Orientiamo la nostra attività al rispetto della dignità della persona e alla garanzia del principio di riservatezza. Garantiamo adeguatezza, flessibilità e personalizzazione ",
    "link": [
     [
@@ -1101,61 +1101,6 @@
     ]
    ]
   },
-  "Avvisi email – Adecco": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Etjca": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Gi Group": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Indeed": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – InfoJobs": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Jobrapido": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – LinkedIn": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Manpower": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Openjobmetis": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Randstad": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
-  "Avvisi email – Umana": {
-   "accettati": 0,
-   "candidati": 0,
-   "scartati": []
-  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1301,6 +1246,14 @@
   },
   "Google Alerts 16": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
+     "notizia, non un'offerta di lavoro",
+     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html",
+     "2026-12-31"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1309,15 +1262,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
-     "notizia, non un'offerta di lavoro",
-     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html"
-    ]
-   ],
-   "senza_pdf": []
+   "scartati": []
   },
   "Google Alerts 17": {
    "accettati": [],
@@ -1381,6 +1326,14 @@
   },
   "Google Alerts 4": {
    "accettati": [],
+   "gia_scartati": [
+    [
+     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
+     "notizia, non un'offerta di lavoro",
+     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html",
+     "2026-12-31"
+    ]
+   ],
    "pagine": [
     {
      "candidati": 1,
@@ -1389,15 +1342,7 @@
      "url": "feed"
     }
    ],
-   "pdf_scartati": [],
-   "scartati": [
-    [
-     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
-     "notizia, non un'offerta di lavoro",
-     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html"
-    ]
-   ],
-   "senza_pdf": []
+   "scartati": []
   },
   "Google Alerts 5": {
    "accettati": [],
@@ -1889,7 +1834,7 @@
    ]
   }
  },
- "richieste": 105,
+ "richieste": 102,
  "strutture": {
   "saltato": "aggiornato il 2026-12-27"
  }
