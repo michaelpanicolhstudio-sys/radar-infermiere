@@ -3628,5 +3628,49 @@ _righe_it[0]["prossimo"] = "Proposta."
 invio._nota_incontri_e_turni(_righe_it, date(2027, 1, 8))
 verifica("incontro passato: nessun avviso", _righe_it[0]["prossimo"], "Proposta.")
 
+print("Resoconto: prova della divisa a scelta (Molino, 31/12)")
+# 31/12: Selene (Molino) chiede i documenti e «se il 4 o il 5 gennaio riuscissi a passare per provare la divisa, preferibilmente
+# intorno alle 9:00». Le due date con un'ora sola non erano lette: il passo diceva ancora «Visita medica fissata per martedì
+# 29/12» (passata) e nessuno diceva a Michael di scegliere il giorno. In più i documenti finivano con «frequentato?.».
+_t_div = ("Buonasera,\n\npotresti gentilmente inviarmi la tua partita IVA, una copia della carta d'identità, l'iscrizione all'Ordine e "
+          "gli eventuali attestati relativi ai corsi di formazione che hai frequentato?\n\nInoltre, ti chiederei se il 4 o il 5 gennaio "
+          "riuscissi a passare per provare la divisa, preferibilmente intorno alle 9:00..\n\nTi ringrazio e ti auguro un buon inizio "
+          "del nuovo anno!\n\nSelene")
+from radar import posta as _po3
+verifica("«il 4 o il 5 gennaio … intorno alle 9:00»: due date a scelta", _po3.date_proposte(_t_div, date(2026, 12, 31)),
+         [{"data": "2027-01-04", "ora": "09:00", "circa": True}, {"data": "2027-01-05", "ora": "09:00", "circa": True}])
+verifica("«il 4 o il 5 gennaio» senza ora: due date a scelta",
+         _po3.date_proposte("Puoi passare il 4 o il 5 gennaio per la divisa?", date(2026, 12, 31)),
+         [{"data": "2027-01-04", "ora": None}, {"data": "2027-01-05", "ora": None}])
+verifica("«dal 4 al 5 gennaio» non è una scelta", _po3.date_proposte("Sarò assente dal 4 al 5 gennaio.", date(2026, 12, 31)), [])
+verifica("«3 o 4 turni al mese» non è una scelta",
+         _po3.date_proposte("Ci servirebbero 3 o 4 turni a gennaio, alle 7.", date(2026, 12, 31)), [])
+verifica("prova della divisa: nessun appuntamento fissato", _po3.trova_incontro(_t_div, date(2026, 12, 31)), None)
+verifica("documenti senza «?.»", _po3.documenti_richiesti(_t_div)["cosa"].endswith("frequentato"), True)
+_t_vis = "Buongiorno, ti confermo la visita del medico competente per 29/12 ore 11:15 a Trento.\nSelene"
+_c_div = {"s:mo": {"inviata_il": "2026-11-18", "mie_risposte": [], "risposte": [
+    {"data": "2026-12-23", "testo": _t_vis, "incontro": {"data": "2026-12-29", "ora": "11:15", "tipo": "visita medica"}},
+    {"data": "2026-12-31", "testo": _t_div, "incontro": None}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:mo": {"esito": "sì", "aggiornato": "2026-12-18", "prossimo": "18/12: turni."}}
+    _r_div = invio.resoconto([{"chiave": "s:mo", "nome": "Residenza Molino"}], {}, _c_div, CFG, date(2027, 1, 1))[0]
+    verifica("prova della divisa a scelta: Tocca a te", _r_div["esito"], "da fare")
+    verifica("prova della divisa a scelta: il passo", _r_div["prossimo"],
+             "Il 31/12 ti hanno proposto la prova della divisa a scelta: lunedì 04/01 verso le 09:00 o martedì 05/01 verso le 09:00. "
+             "Scegline una e rispondi alla loro email (non è ancora fissato). Il 31/12 ti hanno chiesto di inviare: la tua partita IVA, "
+             "una copia della carta d'identità, l'iscrizione all'Ordine e gli eventuali attestati relativi ai corsi di formazione che "
+             "hai frequentato. Se non l'hai già fatto dalla tua casella, rispondi con Claude allegandoli.")
+    _r_div = invio.resoconto([{"chiave": "s:mo", "nome": "Residenza Molino"}], {}, _c_div, CFG, date(2027, 1, 6))[0]
+    verifica("prova della divisa: date passate", _r_div["prossimo"].startswith(
+        "Le date proposte il 31/12 per la prova della divisa (lunedì 04/01 verso le 09:00, martedì 05/01 verso le 09:00) sono passate"), True)
+    # Senza la risposta del 31/12 con le date, la visita passata non resta «fissata per martedì 29/12».
+    _c_div["s:mo"]["risposte"][1]["testo"] = "Ti auguro un buon inizio del nuovo anno!\nSelene"
+    _r_div = invio.resoconto([{"chiave": "s:mo", "nome": "Residenza Molino"}], {}, _c_div, CFG, date(2027, 1, 1))[0]
+    verifica("visita passata: non più «fissata per»", "fissata per" in _r_div["prossimo"], False)
+    verifica("visita passata: lo dice", _r_div["prossimo"].startswith("23/12: Visita medica di martedì 29/12 alle 11:15 (passata)."), True)
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

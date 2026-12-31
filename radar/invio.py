@@ -643,9 +643,15 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             if inc and inc.get("data"):
                 giorno = date.fromisoformat(inc["data"])
                 cosa = cosa_incontro(inc).capitalize()
-                riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} {'confermato' if cosa == 'Colloquio' else 'fissata' if cosa == 'Visita medica' else 'confermata'} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
-                                    + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
-                                    + " (data letta in automatico: controllala).")
+                if inc["data"] < oggi.isoformat():
+                    # 31/12 Molino: dopo una risposta nuova senza novità il passo diceva ancora «Visita medica fissata per
+                    # martedì 29/12» a visita fatta. Un appuntamento passato si dice passato.
+                    riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} di {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                                        + (f" alle {inc['ora']}" if inc.get("ora") else "") + f" (passat{'o' if cosa == 'Colloquio' else 'a'}).")
+                else:
+                    riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} {'confermato' if cosa == 'Colloquio' else 'fissata' if cosa == 'Visita medica' else 'confermata'} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                                        + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
+                                        + " (data letta in automatico: controllala).")
                 if posta.turni_assegnati(utile.get("testo") or ""):
                     riga["prossimo"] += " " + passo_turni(utile, oggi)
             elif posta.turni_assegnati(utile.get("testo") or ""):
@@ -763,14 +769,14 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 coda = "Scrivi con Claude quale, così entra negli appuntamenti."
             elif ancora:
                 coda = (f"Se era {' o '.join(quando(p) for p in passate)}, è passato: scrivi con Claude com'è andato il colloquio; "
-                        f"se è {' o '.join(quando(p) + ' alle ' + p['ora'] for p in ancora)}, scrivilo con Claude, "
+                        f"se è {' o '.join(quando(p) + posta.ora_proposta(p) for p in ancora)}, scrivilo con Claude, "
                         f"così entra negli appuntamenti.")
             else:
                 coda = ("Le date sono passate: se sei andato al colloquio, scrivi con Claude com'è andato "
                         "(turni, ore al mese, compenso, da quando).")
             riga["esito"] = "da fare"
             riga["prossimo"] = (f"Il {gg(risposte[-2]['data'])} ti hanno proposto un colloquio a scelta ("
-                                + " o ".join(f"{quando(p)} alle {p['ora']}" for p in scelta_fuori)
+                                + " o ".join(quando(p) + posta.ora_proposta(p) for p in scelta_fuori)
                                 + f") e poi hanno risposto «{parola}»: sembra che tu abbia scelto una data dalla tua casella, "
                                   f"che il Radar non vede. {coda}")
         chiede_quando = (bool(RE_CHIEDE_DISP.search(testo_ultima)) or bool(proposte)) and not (ultima or {}).get("incontro")
@@ -782,25 +788,27 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 riga["prossimo"] = (f"Hai risposto il {gg(dopo[-1]['data'])}: ora tocca a loro "
                                     f"{'confermare' if proposte else 'fissare'} il colloquio.")
             elif proposte:
-                quando = lambda p: f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])} alle {p['ora']}"
-                quando_ora = lambda p: (f"oggi ({_GIORNI[oggi.weekday()]} {gg(p['data'])}) alle {p['ora']}"
+                # 31/12 Molino: «il 4 o il 5 gennaio … per provare la divisa, intorno alle 9:00»: non è un colloquio e l'ora è indicativa.
+                un, il_ = posta.cosa_proposta(testo_ultima)
+                quando = lambda p: f"{_GIORNI[date.fromisoformat(p['data']).weekday()]} {gg(p['data'])}{posta.ora_proposta(p)}"
+                quando_ora = lambda p: (f"oggi ({_GIORNI[oggi.weekday()]} {gg(p['data'])}){posta.ora_proposta(p)}"
                                         if p["data"] == oggi.isoformat() else quando(p))
                 riga["esito"] = "da fare"
                 if len(a_scelta) >= 2:
-                    riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto un colloquio a scelta: "
+                    riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto {un} a scelta: "
                                         f"{' o '.join(quando_ora(p) for p in a_scelta)}. "
                                         f"Scegline una e rispondi alla loro email (non è ancora fissato).")
                 elif a_scelta:
                     passate = "l'altra è passata" if len(proposte) == 2 else "le altre sono passate"
-                    riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto {len(proposte)} date per il colloquio: "
+                    riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto {len(proposte)} date per {il_}: "
                                         f"resta {quando_ora(a_scelta[0])} ({passate}). "
                                         + ("Se vuoi andarci, conferma subito rispondendo alla loro email (non è ancora fissato)."
                                            if a_scelta[0]["data"] == oggi.isoformat() else
                                            "Rispondi alla loro email per confermarla (non è ancora fissato)."))
                 else:
-                    riga["prossimo"] = (f"Le date proposte il {gg(ultima['data'])} per il colloquio "
+                    riga["prossimo"] = (f"Le date proposte il {gg(ultima['data'])} per {il_} "
                                         f"({', '.join(quando(p) for p in proposte)}) sono passate e il Radar non vede una tua risposta "
-                                        f"(vede solo quelle mandate dall'app): se il colloquio l'hai fissato o fatto per conto tuo, "
+                                        f"(vede solo quelle mandate dall'app): se {il_} l'hai {'fissata o fatta' if il_.startswith('la ') else 'fissato o fatto'} per conto tuo, "
                                         f"scrivi con Claude l'esito; altrimenti scrivi alla loro email per fissarne un'altra.")
             else:
                 riga["esito"] = "da fare"

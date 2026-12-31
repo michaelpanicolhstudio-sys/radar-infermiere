@@ -189,10 +189,67 @@ RE_DATE_A_SCELTA = re.compile(r"alcune\s+date|(?:le\s+)?seguenti\s+date|pi[uù]\
                               r"\boppure\b|a\s+scelta|quale\s+(?:data|giorno)\s+(?:preferisce|le\s+va)|folgende\s+termine", re.I)
 
 
+def _due_giorni_a_scelta(testo: str, oggi: date) -> list[dict]:
+    """31/12 Molino: «se il 4 o il 5 gennaio riuscissi a passare per provare la divisa, preferibilmente intorno alle 9:00».
+    Due giorni uniti da «o/oppure» con un mese solo, e al più un'ora per tutti e due (nella stessa frase, dopo)."""
+    for m in RE_DUE_GIORNI.finditer(testo):
+        mese = int(m.group(3)) if m.group(3) else estrai.MESI[m.group(4).lower()]
+        anno = oggi.year + (1 if mese < oggi.month - 1 else 0)
+        frase = re.split(r"\n|[.!?](?:\s|$)", testo[m.end():], maxsplit=1)[0][:120]
+        o = RE_ORA_PROPOSTA.search(frase)
+        ora = None
+        if o:
+            h, minuti = int(o.group(2)), int(o.group(3) or 0)
+            if 6 <= h <= 21 and minuti < 60:
+                ora = f"{h:02d}:{minuti:02d}"
+        fuori = []
+        for n in (int(m.group(1)), int(m.group(2))):
+            try:
+                giorno = date(anno, mese, n)
+            except ValueError:
+                break
+            if not 0 <= (giorno - oggi).days <= 120:
+                break
+            voce = {"data": giorno.isoformat(), "ora": ora}
+            if ora and o.group(1):
+                voce["circa"] = True
+            fuori.append(voce)
+        if len(fuori) == 2 and fuori[0] != fuori[1]:
+            return fuori
+    return []
+
+
+# «ore 14,30 oppure 14 gennaio» (Eremo) non è «30 o 14 gennaio»: prima del primo giorno niente ora né separatori.
+RE_DUE_GIORNI = re.compile(r"(?<![\d,.:/])(?<!ore )(?<!alle )\b(?:il\s+)?(\d{1,2})(?:\s*/\s*\d{1,2})?\s+(?:o|oppure)\s+(?:il\s+)?(\d{1,2})"
+                           r"(?:\s*/\s*(\d{1,2})|\s+(" + _MESI_OPZ + r"))\b", re.I)
+RE_ORA_PROPOSTA = re.compile(r"\b(?:(intorno\s+alle|verso\s+le|circa\s+alle)|alle(?:\s+ore)?|ore)\s+(\d{1,2})(?:[:.,](\d{2}))?\b", re.I)
+
+
+def cosa_proposta(testo: str) -> tuple[str, str]:
+    """Che cosa propongono con le date a scelta: ("un colloquio", "il colloquio"), salvo che la risposta parli della divisa
+    senza nominare un colloquio (31/12 Molino: «passare per provare la divisa» → "la prova della divisa")."""
+    testo = taglia_citazione(testo or "")
+    if re.search(r"\bdivis[ae]\b", testo, re.I) and not re.search(r"colloqui|vorstellungsgespr", testo, re.I):
+        return "la prova della divisa", "la prova della divisa"
+    return "un colloquio", "il colloquio"
+
+
+def ora_proposta(p: dict) -> str:
+    """« alle 10:30», « verso le 09:00» (ora indicativa) o "" se la proposta non ha l'ora."""
+    if not p.get("ora"):
+        return ""
+    return (" verso le " if p.get("circa") else " alle ") + p["ora"]
+
+
 def date_proposte(testo: str, oggi: date) -> list[dict]:
     """Le date (con l'ora) che la struttura propone a scelta; vuota se non sono almeno due o se non c'è una parola di scelta.
-    Vale solo una data con il giorno della settimana o il mese accanto («Giovedì 17 ore 14», «21/12 alle 10.30»)."""
+    Vale solo una data con il giorno della settimana o il mese accanto («Giovedì 17 ore 14», «21/12 alle 10.30»).
+    Anche due giorni con un mese e un'ora soli («il 4 o il 5 gennaio … intorno alle 9»): lì l'ora può mancare (None)
+    e «circa» dice che l'ora è indicativa."""
     testo = taglia_citazione(testo or "")
+    due = _due_giorni_a_scelta(testo, oggi)
+    if due:
+        return due
     if not RE_DATE_A_SCELTA.search(testo):
         return []
     viste = []
@@ -461,7 +518,7 @@ def documenti_richiesti(testo: str) -> dict | None:
         if not re.search(r"\bchied|\bpreg|\bgentilmente|\bcortesemente|\bdovr|\bserv(?:e|ono)\b|\bnecessari|\bbitte\b", frase, re.I):
             continue
         for v in _RE_DOC_VERBO.finditer(frase):
-            cosa = frase[v.end():].strip(" .;:!")
+            cosa = frase[v.end():].strip(" .;:!?")  # 31/12 Molino: «…che hai frequentato?» dava «frequentato?.»
             cosa = re.sub(r"^(?:(?:ci|mi|a\s+noi|anche|i\s+seguenti\s+documenti|questi\s+documenti)\s*:?\s+)+", "", cosa, flags=re.I)
             if _RE_DOC.search(cosa[:80]):
                 return {"verbo": "portare" if v.group(2) else "inviare", "cosa": cosa[:200]}
