@@ -3672,5 +3672,36 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+print("Resoconto: «mi trovi sia il 4 che il 5» dopo la prova della divisa a scelta (Molino, 31/12 sera)")
+# 01/01: dopo la proposta del 31/12 Selene ha riscritto «Va bene, grazie mille! Per le divise mi trovi sia il 4 che il 5, ti chiedo
+# verso le 9.00». Il passo diceva «ti hanno proposto un colloquio a scelta … e poi hanno risposto «Va bene»: sembra che tu abbia
+# scelto una data»: non è un colloquio e Michael non ha scelto, vanno bene tutti e due i giorni.
+_t_div2 = ("Va bene , grazie mille!\nPer le divise mi trovi sia il 4 che il 5, ti chiedo verso le 9.00 così sono tranquille in "
+           "lavanderia!\n\nGrazie\n\nSelene")
+verifica("«sia il 4 che il 5»: tutti e due i giorni", bool(_po3.RE_TUTTI_E_DUE.search(_t_div2)), True)
+verifica("«sia il CV che la lettera» non è una data", bool(_po3.RE_TUTTI_E_DUE.search("Mandi sia il CV che la lettera.")), False)
+_c_div["s:mo"]["risposte"] = [
+    {"data": "2026-12-31", "testo": _t_div, "incontro": None},
+    {"data": "2026-12-31", "testo": _t_div2, "incontro": None}]
+try:
+    invio.esiti_manuali = lambda percorso=None: {}
+    _r_div = invio.resoconto([{"chiave": "s:mo", "nome": "Residenza Molino"}], {}, _c_div, CFG, date(2027, 1, 1))[0]
+    verifica("tutti e due i giorni: Tocca a te", _r_div["esito"], "da fare")
+    verifica("tutti e due i giorni: il passo", _r_div["prossimo"].split(" Il 31/12 ti hanno chiesto")[0],
+             "Il 31/12 ti hanno proposto la prova della divisa a scelta (lunedì 04/01 verso le 09:00 o martedì 05/01 verso le 09:00) "
+             "e poi hanno scritto che vanno bene tutti e due i giorni: passa quello che preferisci, verso le 09:00.")
+    _r_div = invio.resoconto([{"chiave": "s:mo", "nome": "Residenza Molino"}], {}, _c_div, CFG, date(2027, 1, 4), ora="12:00")[0]
+    verifica("tutti e due i giorni, passato il primo", _r_div["prossimo"].split(" Il 31/12 ti hanno chiesto")[0].split(": ", 1)[1],
+             "se sei passato lunedì 04/01, scrivi con Claude com'è andata la prova della divisa; altrimenti resta martedì 05/01 verso le 09:00.")
+    _r_div = invio.resoconto([{"chiave": "s:mo", "nome": "Residenza Molino"}], {}, _c_div, CFG, date(2027, 1, 6))[0]
+    verifica("tutti e due i giorni, passati", "Le date sono passate: se sei passato per la prova della divisa, scrivi con Claude com'è andata." in _r_div["prossimo"], True)
+    # Con una sola conferma («Va bene»), senza «tutti e due», resta la scelta fatta dalla casella, ma col nome giusto.
+    _c_div["s:mo"]["risposte"][1]["testo"] = "Va bene, grazie mille!\nSelene"
+    _r_div = invio.resoconto([{"chiave": "s:mo", "nome": "Residenza Molino"}], {}, _c_div, CFG, date(2027, 1, 1))[0]
+    verifica("conferma semplice: la prova della divisa, non un colloquio",
+             _r_div["prossimo"].startswith("Il 31/12 ti hanno proposto la prova della divisa a scelta (") and "colloquio" not in _r_div["prossimo"], True)
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

@@ -49,6 +49,11 @@ RE_GIORNO_SOLO = re.compile(r"\b(?:il|lo|del|per\s+il)\s+giorno\s+(\d{1,2})\b(?!
 # Conferma di un giorno proposto da Michael: la parola e, subito dopo (al massimo «per / allora / il»), giorno e ora.
 RE_CONFERMA = re.compile(r"\b(?:va\s+bene|ok(?:ay)?|perfetto|confermo|confermiamo|d'accordo|benissimo|ottimo|"
                          r"passt|einverstanden)\b[\s,!.:]*(?:(?:per|allora|quindi|anche)\s+)?(?:il\s+|am\s+)?", re.I)
+# 01/01: dopo le date a scelta per la divisa Selene (Molino) ha scritto «mi trovi sia il 4 che il 5, ti chiedo verso le 9.00»:
+# non è una scelta fatta da Michael, vanno bene tutti e due i giorni. Solo con numeri di giorno o «entrambi/tutti e due i giorni».
+RE_TUTTI_E_DUE = re.compile(r"\bsia\s+(?:il\s+|l')?\d{1,2}\b[^.\n]{0,25}?\bche\s+(?:il\s+|l')?\d{1,2}\b|"
+                            r"\b(?:entramb[ei]|tutti\s+e\s+due)\s+(?:i\s+)?(?:giorni|le\s+date|date)\b|"
+                            r"\bin\s+entramb[ei]\s+(?:i\s+)?giorni\b|\bvanno\s+bene\s+entramb[ei]\b", re.I)
 # 15/12 Vannetti: «Ti proporrei il giorno 17/12 ad ore 11.00 qui in ufficio da me» (e nel passo a mano «Grott ha proposto
 # giovedì 17/12 alle 11») non dava nessun appuntamento: manca la parola «colloquio». Una proposta della struttura seguita
 # subito da giorno e ora è un appuntamento, come una conferma. «hai proposto» (Michael) non c'è: «(?<!hai )».

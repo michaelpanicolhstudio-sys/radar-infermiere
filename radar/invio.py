@@ -765,20 +765,41 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             ancora = [p for p in scelta_fuori if p["data"] > oggi.isoformat()
                       or (p["data"] == oggi.isoformat() and not (ora and (p.get("ora") or "99:99") <= ora))]
             passate = [p for p in scelta_fuori if p not in ancora]
-            if not passate:
+            # 01/01 Molino: la proposta era la prova della divisa, non un colloquio, e la conferma diceva «mi trovi sia il 4 che
+            # il 5»: vanno bene tutti e due i giorni, Michael non ha scelto nulla.
+            un, il_ = posta.cosa_proposta(solo_risposta(risposte[-2].get("testo") or ""))
+            com_e = f"com'è andat{'a' if il_.startswith('la ') else 'o'}"
+            andato = f"{com_e} {il_}"
+            tutti = bool(posta.RE_TUTTI_E_DUE.search(testo_ultima))
+            ora_tutti = posta.ora_proposta(scelta_fuori[0]) if len({posta.ora_proposta(p) for p in scelta_fuori}) == 1 else ""
+            if tutti and not passate:
+                coda = f"passa quello che preferisci{',' + ora_tutti if ora_tutti else ''}."
+            elif tutti and ancora:
+                coda = (f"se sei passato {' o '.join(quando(p) for p in passate)}, scrivi con Claude {andato}; "
+                        f"altrimenti resta {' o '.join(quando(p) + posta.ora_proposta(p) for p in ancora)}.")
+            elif tutti:
+                coda = f"Le date sono passate: se sei passato per {il_}, scrivi con Claude {com_e}."
+            elif not passate:
                 coda = "Scrivi con Claude quale, così entra negli appuntamenti."
             elif ancora:
-                coda = (f"Se era {' o '.join(quando(p) for p in passate)}, è passato: scrivi con Claude com'è andato il colloquio; "
+                coda = (f"Se era {' o '.join(quando(p) for p in passate)}, è passato: scrivi con Claude {andato}; "
                         f"se è {' o '.join(quando(p) + posta.ora_proposta(p) for p in ancora)}, scrivilo con Claude, "
                         f"così entra negli appuntamenti.")
-            else:
+            elif il_ == "il colloquio":
                 coda = ("Le date sono passate: se sei andato al colloquio, scrivi con Claude com'è andato "
                         "(turni, ore al mese, compenso, da quando).")
+            else:
+                coda = f"Le date sono passate: se sei passato per {il_}, scrivi con Claude {com_e}."
             riga["esito"] = "da fare"
-            riga["prossimo"] = (f"Il {gg(risposte[-2]['data'])} ti hanno proposto un colloquio a scelta ("
-                                + " o ".join(quando(p) + posta.ora_proposta(p) for p in scelta_fuori)
-                                + f") e poi hanno risposto «{parola}»: sembra che tu abbia scelto una data dalla tua casella, "
-                                  f"che il Radar non vede. {coda}")
+            riga["date_a_scelta"] = ancora
+            proposta = (f"Il {gg(risposte[-2]['data'])} ti hanno proposto {un} a scelta ("
+                        + " o ".join(quando(p) + posta.ora_proposta(p) for p in scelta_fuori) + ")")
+            if tutti:
+                riga["prossimo"] = (f"{proposta} e poi hanno scritto che vanno bene tutti e due i giorni"
+                                    + (f": {coda}" if ancora else f". {coda}"))
+            else:
+                riga["prossimo"] = (f"{proposta} e poi hanno risposto «{parola}»: sembra che tu abbia scelto una data dalla tua "
+                                    f"casella, che il Radar non vede. {coda}")
         chiede_quando = (bool(RE_CHIEDE_DISP.search(testo_ultima)) or bool(proposte)) and not (ultima or {}).get("incontro")
         if not mano and ultima and riga["esito"] not in ("no", "da fare", "hai risposto") and chiede_quando:
             gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
