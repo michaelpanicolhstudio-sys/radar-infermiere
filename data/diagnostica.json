@@ -1,5 +1,5 @@
 {
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "esplora": [
   {
    "caratteri": 3405,
@@ -638,7 +638,7 @@
    "url": "https://www.civicatnapsp.it/"
   },
   {
-   "caratteri": 2063,
+   "caratteri": 2031,
    "inizio": "S. Spirito - Fondazione Montel dal curare al prendersi cura Tutti i servizi Contatti Azienda Pubblica di Servizi alla Persona Orientiamo la nostra attività al rispetto della dignità della persona e alla garanzia del principio di riservatezza. Garantiamo adeguatezza, flessibilità e personalizzazione ",
    "link": [
     [
@@ -1101,6 +1101,61 @@
     ]
    ]
   },
+  "Avvisi email – Adecco": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Etjca": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Gi Group": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Indeed": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – InfoJobs": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Jobrapido": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – LinkedIn": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Manpower": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Openjobmetis": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Randstad": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
+  "Avvisi email – Umana": {
+   "accettati": 0,
+   "candidati": 0,
+   "scartati": []
+  },
   "Brixsana Bressanone – Karriere": {
    "accettati": [
     "Infermiere/a (KrankenpflegerIn) – tempo pieno, da subito"
@@ -1121,12 +1176,11 @@
     "Infermiere/a",
     "Infermiere/a",
     "Infermiere/a",
-    "Infermiere/a",
     "Infermiere/a"
    ],
    "pagine": [
     {
-     "candidati": 5,
+     "candidati": 4,
      "url": "https://www.vds-suedtirol.it/de/jobs"
     },
     {
@@ -1144,18 +1198,6 @@
     {
      "candidati": 0,
      "url": "https://www.vds-suedtirol.it/de/jobs?page=4"
-    }
-   ],
-   "pdf_scartati": [
-    {
-     "lasciati": [
-      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/ansuchen_provisorische_aufnahme-domanda_ass._provv_1.pdf",
-      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/260813_km_krankenpfleger.pdfp500040047.pdf"
-     ],
-     "presi": [
-      "https://www.vds-suedtirol.it/sites/vds-suedtirol.it/files/job-documents/260813_km_krankenpfleger.pdfp500040047.pdf"
-     ],
-     "url": "https://www.vds-suedtirol.it/de/swh/519/job/berufskrankenpflegerin"
     }
    ],
    "scartati": []
@@ -1246,18 +1288,10 @@
   },
   "Google Alerts 16": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
-     "notizia, non un'offerta di lavoro",
-     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html",
-     "2026-12-31"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1271,
+     "candidati": 0,
+     "caratteri": 439,
      "titolo_feed": "Google Alert - infermiere lavoro Rovereto OR Riva OR Arco OR Pergine OR Cles",
      "url": "feed"
     }
@@ -1326,18 +1360,10 @@
   },
   "Google Alerts 4": {
    "accettati": [],
-   "gia_scartati": [
-    [
-     "Non si presenta al lavoro : infermiere 34enne trovato morto in casa - PadovaOggi",
-     "notizia, non un'offerta di lavoro",
-     "https://www.padovaoggi.it/attualita/torreglia-morto-infermiere-ospedale-schiavonia-30-dicembre-2026.html",
-     "2026-12-31"
-    ]
-   ],
    "pagine": [
     {
-     "candidati": 1,
-     "caratteri": 1246,
+     "candidati": 0,
+     "caratteri": 414,
      "titolo_feed": "Google Alert - infermiere Trento OR Trentino lavoro",
      "url": "feed"
     }
@@ -1791,11 +1817,11 @@
    ],
    "pagine": [
     {
-     "candidati": 3,
+     "candidati": 4,
      "url": "https://www.upipa.tn.it/Bacheca/Concorsi"
     },
     {
-     "candidati": 1,
+     "candidati": 0,
      "url": "https://www.upipa.tn.it/Bacheca/Concorsi/(offset)/10"
     }
    ],
@@ -1834,7 +1860,7 @@
    ]
   }
  },
- "richieste": 102,
+ "richieste": 101,
  "strutture": {
   "saltato": "aggiornato il 2026-12-27"
  }
