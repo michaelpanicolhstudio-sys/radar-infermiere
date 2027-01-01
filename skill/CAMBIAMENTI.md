@@ -1,5 +1,6 @@
 # Cambiamenti della skill radar-infermiere (dal più recente)
 
+- 2027-01-01 — Dopo date a scelta, «mi trovi sia il 4 che il 5» vuol dire che vanno bene tutti e due i giorni (Michael non deve scegliere); anche le date ancora a scelta si confrontano con i turni delle altre strutture.
 - 2026-12-31 — Le date a scelta valgono anche con un'ora sola per tutte («il 4 o il 5 gennaio, intorno alle 9») e si chiamano per quello che sono (prova della divisa, non colloquio); un appuntamento passato non si scrive più «fissato per».
 - 2026-12-30 — Una proposta di incontro o turni che chiede il sì di Michael («se per Lei va bene») è «Tocca a te» fino alla sua risposta; nella bozza si chiede l'ora mancante e si controlla lo stesso giorno sugli altri turni.
 - 2026-12-29 (sera) — Una risposta va riassunta con tutte le sue notizie (incontro e turni insieme); turni senza orario o incontri senza ora nello stesso giorno di un altro turno vanno segnalati; un bando ripubblicato con nuova scadenza vale come aperto.
