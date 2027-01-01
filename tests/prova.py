@@ -3703,5 +3703,30 @@ try:
 finally:
     invio.esiti_manuali = _vecchi_manuali
 
+print("Resoconto: date a scelta nello stesso giorno di un turno di un'altra struttura")
+# 01/01 (problema aperto del 30/12): Eremo propone il colloquio il 12/01 o il 14/01 alle 14:30 e il 12/01 pomeriggio c'è il turno
+# proposto da Stella Montis; le date a scelta non sono un `incontro` e nessuno lo diceva.
+_righe_ds = [{"nome": "Casa di Cura Eremo", "comune": "Arco", "esito": "da fare", "prossimo": "Scegli.", "incontro": None,
+              "date_a_scelta": [{"data": "2027-01-12", "ora": "14:30"}, {"data": "2027-01-14", "ora": "14:30"}], "turni_date": []},
+             {"nome": "Cooperativa Sociale Stella Montis", "comune": "Borgo d'Anaunia", "esito": "da fare", "prossimo": "Turni.",
+              "incontro": None, "turni_date": [{"data": "2027-01-12", "turno": "pomeriggio"}]},
+             {"nome": "APSP Vannetti", "comune": "Rovereto", "esito": "sì", "prossimo": "Turni.", "incontro": None,
+              "turni_date": [{"data": "2027-01-15", "turno": "primo", "dalle": "06:00", "alle": "14:00"}]}]
+invio._nota_incontri_e_turni(_righe_ds, date(2027, 1, 1))
+verifica("date a scelta nel giorno di un turno: il passo lo dice", _righe_ds[0]["prossimo"],
+         "Scegli. Attenzione: il 12/01 hai anche il turno pomeriggio di Cooperativa Sociale Stella Montis (Borgo d'Anaunia): "
+         "se scegli quel giorno, controlla che l'incontro delle 14:30 non si sovrapponga.")
+verifica("le righe dei turni non cambiano", [r["prossimo"] for r in _righe_ds[1:]], ["Turni.", "Turni."])
+_righe_ds[0]["prossimo"] = "Scegli."
+_righe_ds[2]["turni_date"][0]["data"] = "2027-01-14"
+invio._nota_incontri_e_turni(_righe_ds, date(2027, 1, 1))
+verifica("due date a scelta con turni: una frase sola", _righe_ds[0]["prossimo"],
+         "Scegli. Attenzione: il 12/01 hai anche il turno pomeriggio di Cooperativa Sociale Stella Montis (Borgo d'Anaunia); "
+         "il 14/01 hai anche il turno primo di APSP Vannetti (Rovereto, 06:00–14:00): se scegli uno di quei giorni, "
+         "controlla che l'incontro delle 14:30 non si sovrapponga.")
+_righe_ds[0]["prossimo"] = "Scegli."
+invio._nota_incontri_e_turni(_righe_ds, date(2027, 1, 13))
+verifica("date a scelta passate: nessun avviso per quelle", _righe_ds[0]["prossimo"].startswith("Scegli. Attenzione: il 14/01"), True)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

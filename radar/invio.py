@@ -815,6 +815,7 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 quando_ora = lambda p: (f"oggi ({_GIORNI[oggi.weekday()]} {gg(p['data'])}){posta.ora_proposta(p)}"
                                         if p["data"] == oggi.isoformat() else quando(p))
                 riga["esito"] = "da fare"
+                riga["date_a_scelta"] = a_scelta
                 if len(a_scelta) >= 2:
                     riga["prossimo"] = (f"Il {gg(ultima['data'])} ti hanno proposto {un} a scelta: "
                                         f"{' o '.join(quando_ora(p) for p in a_scelta)}. "
@@ -1049,23 +1050,46 @@ def _nota_incontri_e_turni(righe: list[dict], oggi: date) -> None:
     (Dro, 13:30–19:30). Nessuno lo diceva: il controllo delle sovrapposizioni guarda solo turni con orario. Se un incontro
     futuro cade lo stesso giorno di un turno assegnato da un'altra struttura, il passo dell'incontro lo dice."""
     gg = lambda iso: f"{iso[8:10]}/{iso[5:7]}"
-    for r in righe or []:
-        inc = r.get("incontro") or {}
-        if r.get("esito") in ("no",) or not inc.get("data") or inc["data"] < oggi.isoformat() or not r.get("prossimo"):
-            continue
+
+    def turni_stesso_giorno(r: dict, giorno: str) -> list[str]:
         stessi = []
         for altra in righe:
             if altra is r or altra.get("esito") in ("no", "più avanti"):
                 continue
             for t in altra.get("turni_date") or []:
-                if t.get("data") == inc["data"]:
+                if t.get("data") == giorno:
                     tra = ", ".join(x for x in (altra.get("comune"), f"{t['dalle']}–{t['alle']}" if t.get("dalle") and t.get("alle") else "") if x)
                     stessi.append(" ".join(x for x in ("il turno", t.get("turno") or "", "di", estrai.nome_da_mostrare(altra.get("nome") or "")) if x)
                                   + (f" ({tra})" if tra else ""))
-        if stessi:
-            r["prossimo"] += (f" Attenzione: il {gg(inc['data'])} hai anche {' e '.join(stessi)}"
-                              + (": l'ora dell'incontro non è scritta, concordala in modo che non si sovrapponga."
-                                 if not inc.get("ora") else f": controlla che l'incontro delle {inc['ora']} non si sovrapponga."))
+        return stessi
+
+    for r in righe or []:
+        if r.get("esito") in ("no",) or not r.get("prossimo"):
+            continue
+        inc = r.get("incontro") or {}
+        if inc.get("data") and inc["data"] >= oggi.isoformat():
+            stessi = turni_stesso_giorno(r, inc["data"])
+            if stessi:
+                r["prossimo"] += (f" Attenzione: il {gg(inc['data'])} hai anche {' e '.join(stessi)}"
+                                  + (": l'ora dell'incontro non è scritta, concordala in modo che non si sovrapponga."
+                                     if not inc.get("ora") else f": controlla che l'incontro delle {inc['ora']} non si sovrapponga."))
+            continue
+        # 01/01 (problema aperto del 30/12): Eremo propone il 12/01 o il 14/01 alle 14:30 e il 12/01 pomeriggio c'è il turno
+        # proposto da Stella Montis. Anche le date ancora a scelta si confrontano con i turni delle altre strutture.
+        pezzi, ore = [], set()
+        for p in r.get("date_a_scelta") or []:
+            if not p.get("data") or p["data"] < oggi.isoformat():
+                continue
+            stessi = turni_stesso_giorno(r, p["data"])
+            if stessi:
+                pezzi.append(f"il {gg(p['data'])} hai anche {' e '.join(stessi)}")
+                ore.add(p.get("ora"))
+        if pezzi:
+            quale = "quel giorno" if len(pezzi) == 1 else "uno di quei giorni"
+            ora_inc = next(iter(ore)) if len(ore) == 1 else None
+            r["prossimo"] += (f" Attenzione: {'; '.join(pezzi)}: se scegli {quale}, "
+                              + (f"controlla che l'incontro delle {ora_inc} non si sovrapponga." if ora_inc
+                                 else "controlla che l'incontro non si sovrapponga."))
 
 
 _PAROLE_COMUNI = {"santa", "santo", "sankt", "castel", "castello", "monte", "villa", "valle", "terme", "nuovo", "nuova"}
