@@ -75,6 +75,24 @@ def appuntamenti_vicini(incontri: list[dict], oggi: date, giorni: int = 7, adess
     return vicini
 
 
+def appuntamenti_a_scelta(resoconto: list[dict], oggi: date, giorni: int = 7, adesso: datetime | None = None) -> list[dict]:
+    """02/01 Molino: «per le divise mi trovi sia il 4 che il 5 … verso le 9»: l'appuntamento c'è, il giorno lo sceglie Michael.
+    Le date ancora buone (`date_a_scelta` delle righe con `date_tutte_buone`) dei prossimi `giorni` giorni diventano un
+    appuntamento solo, col primo giorno e gli altri in `oppure`. Con `adesso` una data di oggi a ora passata resta fuori.
+    Le date da scegliere (Michael deve rispondere) non sono appuntamenti: restano nel «Tocca a te»."""
+    fine, ora_adesso, vicini = (oggi + timedelta(days=giorni)).isoformat(), f"{adesso:%H:%M}" if adesso else None, []
+    for r in resoconto or []:
+        if not r.get("date_tutte_buone") or r.get("esito") == "no":
+            continue
+        buone = [p for p in r.get("date_a_scelta") or [] if oggi.isoformat() <= (p.get("data") or "") <= fine
+                 and not (ora_adesso and p["data"] == oggi.isoformat() and p.get("ora") and p["ora"] < ora_adesso)]
+        if buone:
+            vicini.append({"nome": estrai.nome_da_mostrare(r.get("nome") or ""), "comune": r.get("comune"), "luogo": None,
+                           "data": buone[0]["data"], "ora": buone[0].get("ora"), "circa": bool(buone[0].get("circa")),
+                           "tipo": r.get("cosa_a_scelta") or "colloquio", "oppure": [p["data"] for p in buone[1:]]})
+    return vicini
+
+
 def turni_vicini(resoconto: list[dict], oggi: date, giorni: int = 7, adesso: datetime | None = None) -> list[dict]:
     """28/12 sera: dal 5/01 Michael lavora (Molino 6/01 SP 16:00–21:10), ma i turni assegnati stavano solo in Agenda e
     Planner: né l'email né Oggi dicevano «domani turno a Molino». Turni assegnati (`turni_date` del resoconto) da oggi ai
@@ -134,7 +152,7 @@ def luogo_incontro(incontro: dict, comune: str | None, altri_nomi: list[str] | N
 def _quando(inc: dict, oggi: date) -> str:
     d = date.fromisoformat(inc["data"])
     giorno = "oggi" if d == oggi else "domani" if (d - oggi).days == 1 else data_lunga(d)
-    return giorno + (f" alle {inc['ora']}" if inc.get("ora") else "")
+    return giorno + ((" verso le " if inc.get("circa") else " alle ") + inc["ora"] if inc.get("ora") else "")
 
 
 def _conta(n: int, uno: str, molti: str) -> str:
@@ -317,6 +335,8 @@ def componi_email(report: dict, url_app: str | None) -> tuple[str, str, str]:
         corpo.append("<h2 style='margin:22px 0 12px;padding-top:14px;border-top:1px solid #DCE2E7;font-size:16px;font-weight:700'>Appuntamenti dei prossimi giorni</h2>")
         for inc in appuntamenti:
             cosa = invio.cosa_incontro(inc)
+            if inc.get("oppure"):  # 02/01 Molino: giorni a scelta, tutti buoni
+                cosa += " (oppure " + ", ".join(data_lunga(date.fromisoformat(d)) for d in inc["oppure"]) + ")"
             # 01/12: senza il paese l'email non diceva dove andare (Cles).
             dove = inc.get("luogo") or inc.get("comune")  # 02/12: la via, se la risposta la scrive (Molino)
             chi = (inc.get("nome") or "n.d.") + (f" ({dove})" if dove else "")

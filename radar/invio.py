@@ -533,7 +533,7 @@ RE_INCONTRO_PRATICO = re.compile(r"\b(?:chiavi|divis[ae]|badge|Dienstkleidung|Sc
 def cosa_incontro(inc: dict) -> str:
     """«telefonata», «visita medica», «incontro» (chiavi, divisa: 02/01 Stella Montis) o «colloquio»
     (18/12: la visita dal medico competente di Molino)."""
-    if inc.get("tipo") in ("telefonata", "visita medica", "incontro"):
+    if inc.get("tipo") in ("telefonata", "visita medica", "incontro", "prova della divisa"):
         return inc["tipo"]
     frase = inc.get("frase") or ""
     if RE_INCONTRO_PRATICO.search(frase) and not re.search(r"colloqui|vorstellungsgespr", frase, re.I):
@@ -804,6 +804,8 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 coda = f"Le date sono passate: se sei passato per {il_}, scrivi con Claude {com_e}."
             riga["esito"] = "da fare"
             riga["date_a_scelta"] = ancora
+            # 02/01: con tutti e due i giorni buoni l'appuntamento c'è (manca solo il giorno): va tra gli appuntamenti dell'email.
+            riga["date_tutte_buone"], riga["cosa_a_scelta"] = tutti, re.sub(r"^(?:il|la|lo|l')\s*", "", il_)
             proposta = (f"Il {gg(risposte[-2]['data'])} ti hanno proposto {un} a scelta ("
                         + " o ".join(quando(p) + posta.ora_proposta(p) for p in scelta_fuori) + ")")
             if tutti:

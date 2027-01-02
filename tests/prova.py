@@ -3760,5 +3760,36 @@ verifica("appuntamenti: il tipo passa all'email", _app_inc[0]["tipo"], "incontro
 _o, _t, _h = uscite.componi_email({**_vuoto, "data": "2027-01-03", "appuntamenti": _app_inc}, None)
 verifica("email: «incontro: Stella Montis»", "– incontro: Stella Montis (Fondo)" in _t, True)
 
+print("Appuntamenti: la prova della divisa a scelta, con tutti e due i giorni buoni, entra negli appuntamenti (Molino)")
+# 02/01 (problema aperto (2) dell'01/01): Molino aspetta Michael lunedì 4 o martedì 5/01 verso le 9 per la divisa («mi trovi sia il 4
+# che il 5»), ma l'email del 03/01 diceva «1 appuntamento» (Stella Montis) e la prova stava solo in fondo, nel «Tocca a te»
+# (visto ricostruendo il resoconto e `appuntamenti_vicini` con i dati veri per il 03/01 e il 04/01).
+_c_div["s:mo"]["risposte"] = [
+    {"data": "2026-12-31", "testo": _t_div, "incontro": None},
+    {"data": "2026-12-31", "testo": _t_div2, "incontro": None}]
+try:
+    invio.esiti_manuali = lambda percorso=None: {}
+    _r_lib = invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino", "comune": "Dro"}], {}, _c_div, CFG, date(2027, 1, 3))
+    _r_lib[0]["comune"] = "Dro"
+    _lib = uscite.appuntamenti_a_scelta(_r_lib, date(2027, 1, 3))
+    verifica("un appuntamento solo, col primo giorno e l'altro",
+             [(x["data"], x["ora"], x["tipo"], x["oppure"]) for x in _lib], [("2027-01-04", "09:00", "prova della divisa", ["2027-01-05"])])
+    _o, _t, _h = uscite.componi_email({**_vuoto, "data": "2027-01-03", "appuntamenti": _lib}, None)
+    verifica("email: la riga della prova", "- domani verso le 09:00 – prova della divisa (oppure martedì 5 gennaio): A.P.S.P. Residenza Molino (Dro)" in _t, True)
+    verifica("email: nel titolo", "1 appuntamento" in _o, True)
+    _lib = uscite.appuntamenti_a_scelta(invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino"}], {}, _c_div, CFG,
+                                                        date(2027, 1, 4), ora="14:30"), date(2027, 1, 4), adesso=datetime(2027, 1, 4, 14, 30))
+    verifica("passato il primo giorno resta il secondo", [(x["data"], x["oppure"]) for x in _lib], [("2027-01-05", [])])
+    _lib = uscite.appuntamenti_a_scelta(invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino"}], {}, _c_div, CFG,
+                                                        date(2027, 1, 6)), date(2027, 1, 6))
+    verifica("passati tutti e due: niente", _lib, [])
+    # Se Michael deve scegliere (semplice «Va bene»), non è un appuntamento: la data non si sa.
+    _c_div["s:mo"]["risposte"][1]["testo"] = "Va bene, grazie mille!\nSelene"
+    _lib = uscite.appuntamenti_a_scelta(invio.resoconto([{"chiave": "s:mo", "nome": "A.P.S.P. Residenza Molino"}], {}, _c_div, CFG,
+                                                        date(2027, 1, 3)), date(2027, 1, 3))
+    verifica("da scegliere: non è un appuntamento", _lib, [])
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

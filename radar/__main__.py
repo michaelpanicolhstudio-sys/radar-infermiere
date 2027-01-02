@@ -182,6 +182,9 @@ def main() -> int:
     try:  # gli appuntamenti sono già calcolati per l'app: l'email li ripete (28/11, colloquio di Cles)
         dati_app = json.loads((dest / "dati.json").read_text(encoding="utf-8"))
         report["appuntamenti"] = uscite.appuntamenti_vicini(dati_app.get("incontri") or [], oggi, adesso=datetime.now(uscite.ROMA))
+        # 02/01: anche la prova della divisa di Molino «il 4 o il 5, tutti e due vanno bene» (giorno a scelta di Michael).
+        report["appuntamenti"] = sorted(report["appuntamenti"] + uscite.appuntamenti_a_scelta(
+            dati_app.get("resoconto") or [], oggi, adesso=datetime.now(uscite.ROMA)), key=lambda x: (x["data"], x.get("ora") or ""))
         # 18/12: le risposte che aspettano Michael («Tocca a te» in app) vanno anche nell'email (Campagnola, date proposte).
         report["da_fare"] = uscite.da_fare_email(dati_app.get("resoconto") or [], oggi)
         # 28/12 sera: anche i turni assegnati dei prossimi 7 giorni (dal 6/01 Molino), come gli appuntamenti.
