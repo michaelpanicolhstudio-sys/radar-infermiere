@@ -70,7 +70,8 @@ def appuntamenti_vicini(incontri: list[dict], oggi: date, giorni: int = 7, adess
         if ora_adesso and inc["data"] == oggi.isoformat() and inc.get("ora") and inc["ora"] < ora_adesso:
             continue
         visti.add(chiave)
-        vicini.append({k: inc.get(k) for k in ("nome", "comune", "luogo", "data", "ora", "tipo")})
+        # 02/01: il tipo si decide qui (anche dalla frase: «incontro» per chiavi e divisa), perché la frase non va all'email.
+        vicini.append({**{k: inc.get(k) for k in ("nome", "comune", "luogo", "data", "ora")}, "tipo": invio.cosa_incontro(inc)})
     return vicini
 
 
@@ -732,7 +733,8 @@ def costruisci_sito(cfg: dict, oggi: date, destinazione: Path | None = None) -> 
             # Nomi da mostrare leggibili (03/12: «SUOR FILIPPINA», «Male'»); le chiavi restano quelle di sempre.
             # 15/12: una struttura scritta a più indirizzi (Anaunia) è una scheda sola, come nel resoconto.
             "strutture": [{**s, "nome": estrai.nome_da_mostrare(s["nome"])} for s in invio.strutture_unite(strutture, righe_resoconto)],
-            "incontri": sorted(({**i, "nome": estrai.nome_da_mostrare(i["nome"])} for i in incontri), key=lambda x: x["data"]),
+            "incontri": sorted(({**i, "nome": estrai.nome_da_mostrare(i["nome"]), "tipo": invio.cosa_incontro(i)} for i in incontri),
+                               key=lambda x: x["data"]),
             "lettere": [{**v, "nome": estrai.nome_da_mostrare(v["nome"])} for v in lettere_app], "resoconto": righe_resoconto, "invio": invio_info,
             # 28/12: la sovrapposizione del 17/01 (Molino notte, Vannetti secondo) era in «Tocca a te» dell'email ma in app
             # solo nel Planner: Oggi → «Da fare» la prende da qui, con lo stesso testo e la stessa regola dell'email.

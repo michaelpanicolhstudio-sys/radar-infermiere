@@ -3728,5 +3728,37 @@ _righe_ds[0]["prossimo"] = "Scegli."
 invio._nota_incontri_e_turni(_righe_ds, date(2027, 1, 13))
 verifica("date a scelta passate: nessun avviso per quelle", _righe_ds[0]["prossimo"].startswith("Scegli. Attenzione: il 14/01"), True)
 
+print("Appuntamenti: l'incontro per chiavi e divisa non è un colloquio (Stella Montis, 7/01)")
+# 02/01 (problema aperto (1) dell'01/01): Stella Montis propone il 7/01 «la consegna delle chiavi e della divisa e … i primi
+# sovraturni», ma app, email e passo dicevano «colloquio», e passato il 7/01 il passo avrebbe chiesto «turni, ore al mese,
+# compenso, da quando», che in parte sono già arrivati (visto ricostruendo il resoconto con i dati veri per il 03/01 e l'08/01).
+_fr_sm = ("predisporre la convenzione e, se per Lei va bene, potremmo incontrarci il 7 gennaio per la consegna delle chiavi e "
+          "della divisa e per condividere l'organizzazione dei primi sovraturni, pensati per con")
+verifica("chiavi e divisa: incontro", invio.cosa_incontro({"data": "2027-01-07", "ora": None, "frase": _fr_sm}), "incontro")
+verifica("colloquio con la divisa: resta colloquio",
+         invio.cosa_incontro({"data": "2027-01-07", "frase": "Le propongo un colloquio il 7 gennaio, così prova anche la divisa"}), "colloquio")
+verifica("senza frase: colloquio", invio.cosa_incontro({"data": "2027-01-07"}), "colloquio")
+verifica("telefonata resta telefonata", invio.cosa_incontro({"data": "2027-01-07", "tipo": "telefonata", "frase": _fr_sm}), "telefonata")
+_c_inc = {"s:sm": {"inviata_il": "2026-11-17", "risposte": [
+    {"data": "2026-12-14", "testo": "Confermo l'interesse a collaborare da gennaio."},
+    {"data": "2026-12-29", "testo": _t_sm, "incontro": {"data": "2027-01-07", "ora": None, "frase": _fr_sm}}]}}
+_vecchi_manuali = invio.esiti_manuali
+try:
+    invio.esiti_manuali = lambda percorso=None: {"s:sm": {"esito": "sì", "aggiornato": "2026-12-14", "prossimo": "14/12: conferma scritta."}}
+    _r_inc = invio.resoconto([{"chiave": "s:sm", "nome": "Stella Montis"}], {}, _c_inc, CFG, date(2027, 1, 3))[0]
+    verifica("il passo dice «incontro», non «colloquio»",
+             (_r_inc["prossimo"].startswith("Nuova risposta del 29/12: incontro di giovedì 07/01"), "colloquio" in _r_inc["prossimo"],
+              "È una proposta (incontro e turni)" in _r_inc["prossimo"]), (True, False, True))
+    _r_inc = invio.resoconto([{"chiave": "s:sm", "nome": "Stella Montis"}], {}, _c_inc, CFG, date(2027, 1, 8))[0]
+    verifica("passato l'incontro: la domanda giusta", _r_inc["prossimo"],
+             "L'incontro di giovedì 07/01 è passato: com'è andato? Scrivi con Claude l'esito (orari dei turni, compenso, convenzione o contratto).")
+finally:
+    invio.esiti_manuali = _vecchi_manuali
+_app_inc = uscite.appuntamenti_vicini([{"nome": "Stella Montis", "comune": "Fondo", "data": "2027-01-07", "ora": None, "frase": _fr_sm}],
+                                      date(2027, 1, 3))
+verifica("appuntamenti: il tipo passa all'email", _app_inc[0]["tipo"], "incontro")
+_o, _t, _h = uscite.componi_email({**_vuoto, "data": "2027-01-03", "appuntamenti": _app_inc}, None)
+verifica("email: «incontro: Stella Montis»", "– incontro: Stella Montis (Fondo)" in _t, True)
+
 print("\n" +("TUTTO OK" if not errori else f"{len(errori)} PROVE FALLITE: {errori}"))
 sys.exit(1 if errori else 0)

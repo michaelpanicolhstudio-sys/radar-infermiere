@@ -1804,7 +1804,8 @@
   // 18/12: la visita dal medico competente (Molino) è un appuntamento a sé: si chiama così e si fa dove dice la risposta,
 // non nel paese della struttura.
 function tipoIncontro(x, altrimenti) {
-  return x.tipo === "telefonata" ? "Telefonata" : x.tipo === "visita medica" ? "Visita medica" : altrimenti;
+  // 02/01: l'incontro per chiavi e divisa (Stella Montis, 7/01) non è un colloquio.
+  return x.tipo === "telefonata" ? "Telefonata" : x.tipo === "visita medica" ? "Visita medica" : x.tipo === "incontro" ? "Incontro" : altrimenti;
 }
 function luogoIncontro(x) {
   return x.tipo === "visita medica" ? x.luogo : (x.luogo || x.comune);

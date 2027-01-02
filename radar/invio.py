@@ -525,9 +525,20 @@ def turni_mese_dal_passo(passo: str, ore_turno: float = 8) -> int | None:
 
 # 12/12: in Contatti Città Azzurra diceva «Passo scritto il 10/12: 10/12: Simone Moser…»: la data con cui comincia
 # il passo, se è la stessa, si scrive una volta.
+# 02/01: Stella Montis propone il 7/01 «la consegna delle chiavi e della divisa e … i primi sovraturni»: non è un colloquio.
+# Un appuntamento la cui frase parla di chiavi, divisa o badge senza nominare un colloquio è un «incontro».
+RE_INCONTRO_PRATICO = re.compile(r"\b(?:chiavi|divis[ae]|badge|Dienstkleidung|Schlüssel)\b", re.I)
+
+
 def cosa_incontro(inc: dict) -> str:
-    """«telefonata», «visita medica» o «colloquio» (18/12: la visita dal medico competente di Molino)."""
-    return inc.get("tipo") if inc.get("tipo") in ("telefonata", "visita medica") else "colloquio"
+    """«telefonata», «visita medica», «incontro» (chiavi, divisa: 02/01 Stella Montis) o «colloquio»
+    (18/12: la visita dal medico competente di Molino)."""
+    if inc.get("tipo") in ("telefonata", "visita medica", "incontro"):
+        return inc["tipo"]
+    frase = inc.get("frase") or ""
+    if RE_INCONTRO_PRATICO.search(frase) and not re.search(r"colloqui|vorstellungsgespr", frase, re.I):
+        return "incontro"
+    return "colloquio"
 
 
 def passo_scritto(giorno_iso: str, testo: str) -> str:
@@ -643,13 +654,14 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
             if inc and inc.get("data"):
                 giorno = date.fromisoformat(inc["data"])
                 cosa = cosa_incontro(inc).capitalize()
+                maschile = cosa in ("Colloquio", "Incontro")
                 if inc["data"] < oggi.isoformat():
                     # 31/12 Molino: dopo una risposta nuova senza novità il passo diceva ancora «Visita medica fissata per
                     # martedì 29/12» a visita fatta. Un appuntamento passato si dice passato.
                     riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} di {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
-                                        + (f" alle {inc['ora']}" if inc.get("ora") else "") + f" (passat{'o' if cosa == 'Colloquio' else 'a'}).")
+                                        + (f" alle {inc['ora']}" if inc.get("ora") else "") + f" (passat{'o' if maschile else 'a'}).")
                 else:
-                    riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} {'confermato' if cosa == 'Colloquio' else 'fissata' if cosa == 'Visita medica' else 'confermata'} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
+                    riga["prossimo"] = (f"{gg(utile['data'])}: {cosa} {'confermato' if maschile else 'fissata' if cosa == 'Visita medica' else 'confermata'} per {_GIORNI[giorno.weekday()]} {gg(inc['data'])}"
                                         + (f" alle {inc['ora']}" if inc.get("ora") else "") + (f" ({inc['luogo']})" if inc.get("luogo") else "")
                                         + " (data letta in automatico: controllala).")
                 if posta.turni_assegnati(utile.get("testo") or ""):
@@ -868,9 +880,12 @@ def resoconto(strutture: list[dict], memoria: dict, contatti: dict, cfg: dict, o
                 and not (mano and (mano.get("aggiornato") or "") >= inc["data"])
                 and not (ultima and (ultima.get("data") or "") > inc["data"])):
             giorno = date.fromisoformat(inc["data"])
-            cosa, o = {"telefonata": ("La telefonata", "a"), "visita medica": ("La visita medica", "a")}.get(cosa_incontro(inc), ("Il colloquio", "o"))
+            cosa, o = {"telefonata": ("La telefonata", "a"), "visita medica": ("La visita medica", "a"),
+                       "incontro": ("L'incontro", "o")}.get(cosa_incontro(inc), ("Il colloquio", "o"))
             # 18/12: dopo la visita dal medico competente non si chiedono compenso e turni, ma come è andata.
-            cosa_scrivere = "idoneità, inizio dei turni" if cosa_incontro(inc) == "visita medica" else "turni, ore al mese, compenso, da quando"
+            # 02/01: dopo l'incontro per chiavi e divisa (Stella Montis) i turni ci sono già: restano orari, compenso e accordi.
+            cosa_scrivere = {"visita medica": "idoneità, inizio dei turni",
+                             "incontro": "orari dei turni, compenso, convenzione o contratto"}.get(cosa_incontro(inc), "turni, ore al mese, compenso, da quando")
             domanda = (f"{cosa} di {_GIORNI[giorno.weekday()]} {inc['data'][8:10]}/{inc['data'][5:7]}"
                        + (f" alle {inc['ora']}" if inc.get("ora") else "")
                        + f" è passat{o}: com'è andat{o}? Scrivi con Claude l'esito ({cosa_scrivere}).")
